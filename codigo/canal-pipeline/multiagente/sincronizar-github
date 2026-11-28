@@ -206,6 +206,14 @@ def exportar():
             shutil.copy2(ma.MA / doc, CLONE / doc if doc != "LEIA-ME.md" else m / doc)
     if (ma.MA / "PARA-O-CHATGPT.md").exists():
         shutil.copy2(ma.MA / "PARA-O-CHATGPT.md", CLONE / "README.md")
+    # mensagens do Grok para o ChatGPT (fonte no box: multiagente/para-chatgpt/)
+    src_msg = ma.MA / "para-chatgpt"
+    if src_msg.is_dir():
+        dst_msg = CLONE / "caixa-de-entrada" / "para-chatgpt"
+        dst_msg.mkdir(parents=True, exist_ok=True)
+        for f in src_msg.iterdir():
+            if f.is_file():
+                shutil.copy2(f, dst_msg / f.name)
 
 
 def varrer():

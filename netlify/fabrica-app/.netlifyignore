@@ -1,0 +1,8 @@
+prints/
+.sync-stamp
+.sync.lock
+.site-id
+.netlify
+*.log
+.deploy-stamp
+.deploy-bloqueado

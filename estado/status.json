@@ -1,18 +1,18 @@
 {
- "quando": "2026-11-28T15:22:53-03:00",
+ "quando": "2026-11-28T15:28:25-03:00",
  "data": "2026-11-28",
  "loop": {
-  "pid": "5784",
+  "pid": "209364",
   "rodando": true,
   "ultimas_linhas": [
-   "[2026-11-23 22:52:37 -03] Pixel 2026-11-23 PENDENTE — canal-gameplay --enviar",
-   "[2026-11-23 22:57:44 -03] canal-gameplay 2026-11-23 terminou com exit 1 (ver /workspace/entrega/canal-auto/autonomo/2026-11-23.log e fila-revisao.md)",
-   "[2026-11-23 22:57:44 -03] pendentes hoje: pixel anime manga (anime/mangá precisam do bot no navegador)",
    "[2026-11-26 19:15:23 -03] regras do Vitor: /home/box/tools/canal-pipeline/REGRAS-VITOR.md (676da489856b) — Pixel = gameplay + teoria alternando; rodar-gameplay despacha pelo tipo do dia",
    "[2026-11-26 19:15:23 -03] agendador do box iniciado (pid 5784): Pixel gameplay às 13h (ou ao acordar, até 22h), envio PRIVADO pela API.",
    "[2026-11-26 19:15:23 -03] Pixel 2026-11-26 PENDENTE — canal-gameplay --enviar",
    "[2026-11-26 19:33:19 -03] canal-gameplay 2026-11-26 terminou com exit 0 (ver /workspace/entrega/canal-auto/autonomo/2026-11-26.log e fila-revisao.md)",
-   "[2026-11-26 19:33:20 -03] pendentes hoje: anime manga (anime/mangá precisam do bot no navegador)"
+   "[2026-11-26 19:33:20 -03] pendentes hoje: anime manga (anime/mangá precisam do bot no navegador)",
+   "[2026-11-28 15:25:05 -03] regras do Vitor: /home/box/tools/canal-pipeline/REGRAS-VITOR.md (676da489856b) — Pixel = gameplay + teoria alternando; rodar-gameplay despacha pelo tipo do dia",
+   "[2026-11-28 15:25:05 -03] agendador do box iniciado (pid 209364): Pixel gameplay às 13h (ou ao acordar, até 22h), envio PRIVADO pela API.",
+   "[2026-11-28 15:25:05 -03] pulso: 2026-11-28 15:25:05 -03 hoje=2026-11-28 hora=15 ocupado=nao pixel=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
   ]
  },
  "desligado": false,
@@ -40,7 +40,7 @@
   }
  ],
  "ollama": "desligado",
- "disco_livre_gb": 10.2,
+ "disco_livre_gb": 10.1,
  "tarefas_abertas": 4,
  "tarefas_em_andamento": 1
 }

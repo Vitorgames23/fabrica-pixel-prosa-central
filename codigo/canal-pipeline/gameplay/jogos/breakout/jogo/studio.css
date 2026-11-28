@@ -1,0 +1,17 @@
+/* Pixel Prosa — moldura comum 1920x1080 dos jogos (HUD + palco com o jogo num iframe). 21/11/2026 */
+@font-face { font-family: 'Luckiest Guy'; src: url('LuckiestGuy-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Montserrat'; src: url('Montserrat-VariableFont_wght.ttf') format('truetype'); font-weight: 100 900; }
+html, body { margin: 0; padding: 0; width: 1920px; height: 1080px; overflow: hidden; background: #12151f; color: #fff; cursor: none !important; }
+* { cursor: none !important; }
+#hud { position: absolute; top: 0; left: 0; right: 0; height: 200px; display: flex; align-items: center;
+  justify-content: space-between; padding: 10px 64px 0 64px; box-sizing: border-box; z-index: 10; }
+.brand { font-family: 'Luckiest Guy', sans-serif; font-size: 64px; color: #FFD60A; line-height: 1; }
+.tag { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px; color: #c9cde0; margin-top: 8px; }
+.jogo-nome { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 26px; color: #fff; margin-top: 6px; }
+.hud-mid { text-align: center; }
+#st-pontos { font-family: 'Luckiest Guy', sans-serif; font-size: 112px; color: #fff; line-height: 0.9; }
+.hud-mid .lbl { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: 6px; color: #9aa0b8; }
+.hud-right { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 28px; text-align: right; line-height: 1.45; min-width: 420px; }
+.hud-right .k { color: #9aa0b8; font-size: 18px; letter-spacing: 2px; }
+#stage { position: absolute; left: 0; right: 0; top: 210px; height: 850px; display: flex; align-items: center; justify-content: center; }
+#game { border: 0; background: #000; box-shadow: 0 0 0 6px #FFD60A33, 0 20px 60px #0008; border-radius: 12px; }

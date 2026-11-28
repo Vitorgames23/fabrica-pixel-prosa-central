@@ -1,0 +1,372 @@
+#!/usr/bin/env python3
+"""Um ciclo de sync GitHub (ChatGPT <-> fábrica). Não executa código da caixa.
+
+flock; pull --rebase (conflito: aborta, nota, nunca force-push); ações do protocolo
+com livro de ids; varredura de segredo antes do push; PRs viram tarefa de revisão
+(sem merge). Se a produção estiver ocupada: modo leve (sem copiar a árvore toda
+nem gitleaks pesado).
+"""
+from __future__ import annotations
+import fcntl, hashlib, json, os, re, shutil, subprocess, sys
+from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+import ma  # noqa: E402
+
+CLONE = Path("/home/box/tools/fabrica-central-repo")
+REPO = "Vitorgames23/fabrica-pixel-prosa-central"
+DIR = Path("/workspace/entrega/canal-auto/multiagente-sync")
+LOCKF = DIR / "ciclo.lock"
+LEDGER = ma.MA / "dados" / "caixa-ledger.json"
+NOTA = DIR / "CONFLITO.md"
+ACOES = {"nova_tarefa", "pegar", "concluir", "liberar", "bloquear", "comentar", "log", "lembrar", "changelog"}
+SCAN = re.compile(
+    r"ya29\.[\w.-]{20,}|1//[\w.-]{30,}|gh[opsur]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|"
+    r"GOCSPX-[\w-]{10,}|AIza[\w-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY|"
+    r"\"refresh_token\"\s*:\s*\"[^\"]{8,}|\"client_secret\"\s*:\s*\"[^\"]{8,}"
+)
+PROIBIDO = re.compile(
+    r"(?i)token_(pixel|anime|manga)\.json$|client_secret.*\.json$|mcp_tokens|"
+    r"cookies?\.(txt|json|sqlite)$"
+)
+OCUPADO = re.compile(
+    r"canal-pipeline/rodar\.sh|canal-pipeline/etapas/|"
+    r"gameplay/(gravar|rodar-gameplay|jogos/.*/produzir)|"
+    r"voz-natural|qc-video|yt-enviar|/ffmpeg "
+)
+
+
+def log(msg: str) -> None:
+    DIR.mkdir(parents=True, exist_ok=True)
+    line = f"[{ma.agora()}] {msg}"
+    print(line, flush=True)
+    with open(DIR / "ciclo.log", "a", encoding="utf-8") as f:
+        f.write(line + "\n")
+
+
+def sh(*c, check=True):
+    r = subprocess.run(list(c), cwd=CLONE, capture_output=True, text=True)
+    if check and r.returncode:
+        raise SystemExit(f"falhou: {' '.join(c)}\n{(r.stderr or '')[-1500:]}")
+    return r
+
+
+def ocupada() -> bool:
+    r = subprocess.run(["ps", "-eo", "args="], capture_output=True, text=True)
+    return bool(OCUPADO.search(r.stdout or ""))
+
+
+def ledger_load():
+    if LEDGER.exists():
+        try:
+            return json.loads(LEDGER.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {"versao": 1, "itens": {}}
+
+
+def ledger_save(d):
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    tmp = LEDGER.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp.replace(LEDGER)
+
+
+def chave(nome: str, raw: bytes) -> str:
+    return nome + ":" + hashlib.sha256(raw).hexdigest()
+
+
+def semear(ledger):
+    proc = CLONE / "caixa-de-entrada" / "processados"
+    if not proc.is_dir():
+        return ledger
+    mudou = False
+    for f in proc.glob("*.json"):
+        k = chave(f.name, f.read_bytes())
+        if k not in ledger["itens"]:
+            ledger["itens"][k] = {"arquivo": f.name, "quando": ma.agora(), "origem": "processados-existentes"}
+            mudou = True
+    if mudou:
+        ledger_save(ledger)
+    return ledger
+
+
+def puxar() -> bool:
+    r = sh("git", "pull", "--rebase", "--autostash", check=False)
+    txt = (r.stdout or "") + (r.stderr or "")
+    reb = (CLONE / ".git" / "rebase-merge").exists() or (CLONE / ".git" / "rebase-apply").exists()
+    if r.returncode and (reb or re.search(r"conflict|CONFLICT|rebase in progress", txt, re.I)):
+        sh("git", "rebase", "--abort", check=False)
+        sh("git", "merge", "--abort", check=False)
+        NOTA.write_text(
+            f"# Conflito na sincronização GitHub — {ma.agora()}\n\n"
+            "O `git pull --rebase` entrou em conflito. O rebase foi **abortado**. "
+            "**Não** houve force-push.\n\nSaída:\n\n```\n" + txt[-2000:] + "\n```\n",
+            encoding="utf-8",
+        )
+        log("CONFLITO no pull --rebase: abortado, nota em " + str(NOTA))
+        ma.registrar("sistema", "erro", "sync GitHub: conflito no pull --rebase (abortado, sem force-push)", txt[-1500:])
+        return False
+    if r.returncode:
+        log("git pull falhou (sem conflito): " + txt[-800:])
+        return False
+    return True
+
+
+def aplicar_acao(d):
+    ag = d.get("agente", "chatgpt")
+    if ag not in ("chatgpt", "vitor"):
+        raise ValueError("pelo repo só entram ações de chatgpt ou vitor")
+    ac = d.get("acao")
+    if ac not in ACOES:
+        raise ValueError(f"acao não permitida ou desconhecida: {ac}")
+    if ac == "nova_tarefa":
+        return ma.adicionar_tarefa(ag, d["titulo"], d.get("descricao", ""), d.get("tipo", "outro"),
+                                   d.get("prioridade", 3), d.get("canal"), d.get("data_alvo"), d.get("para"))
+    if ac == "pegar":
+        return ma.pegar_tarefa(ag, d["id"], d.get("horas", 4))
+    if ac == "concluir":
+        return ma.concluir_tarefa(ag, d["id"], d.get("resultado", ""), d.get("nota", ""))
+    if ac == "liberar":
+        return ma.liberar_tarefa(ag, d["id"], d.get("nota", ""))
+    if ac == "bloquear":
+        return ma.bloquear_tarefa(ag, d["id"], d.get("nota", ""))
+    if ac == "comentar":
+        return ma.comentar_tarefa(ag, d["id"], d.get("nota", ""))
+    if ac == "log":
+        return ma.registrar(ag, d.get("tipo", "nota"), d["resumo"], d.get("detalhes", ""), d.get("tarefa"))
+    if ac == "lembrar":
+        ma.lembrar(ag, d["texto"], d.get("secao", "Aprendizados"))
+        return "ok"
+    if ac == "changelog":
+        ma.changelog(ag, d["texto"])
+        return "ok"
+    raise ValueError(f"acao desconhecida: {ac}")
+
+
+def mover_processado(f: Path):
+    cx = CLONE / "caixa-de-entrada"
+    dest = cx / "processados" / f.name
+    rel, drel = str(f.relative_to(CLONE)), str(dest.relative_to(CLONE))
+    sh("git", "mv", "-k", rel, drel, check=False)
+    if f.exists():
+        f.rename(dest)
+
+
+def processar(ledger):
+    cx = CLONE / "caixa-de-entrada"
+    (cx / "processados").mkdir(parents=True, exist_ok=True)
+    (cx / "resultados").mkdir(parents=True, exist_ok=True)
+    feitos = []
+    for f in sorted(cx.glob("*.json")):
+        raw = f.read_bytes()
+        k = chave(f.name, raw)
+        if k in ledger["itens"]:
+            res = {"ok": True, "resultado": "já processado (livro de ids; não executado de novo)"}
+            tag = "idempotente"
+        else:
+            try:
+                res = {"ok": True, "resultado": aplicar_acao(json.loads(raw.decode("utf-8")))}
+            except Exception as ex:
+                res = {"ok": False, "erro": str(ex)}
+                ma.registrar("sistema", "erro", f"caixa-de-entrada {f.name}: {ex}")
+            ledger["itens"][k] = {"arquivo": f.name, "quando": ma.agora(), "ok": res.get("ok", False), "origem": "ciclo"}
+            tag = "novo"
+        (cx / "resultados" / (f.name + ".resultado.json")).write_text(
+            json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding="utf-8"
+        )
+        mover_processado(f)
+        feitos.append((f.name, res.get("ok", False), tag))
+    ledger_save(ledger)
+    return feitos
+
+
+def copiar_mensagens():
+    src = ma.MA / "para-chatgpt"
+    if not src.is_dir():
+        return 0
+    dst = CLONE / "caixa-de-entrada" / "para-chatgpt"
+    dst.mkdir(parents=True, exist_ok=True)
+    n = 0
+    for p in sorted(src.glob("*")):
+        if p.is_file() and (not (dst / p.name).exists() or (dst / p.name).read_bytes() != p.read_bytes()):
+            shutil.copy2(p, dst / p.name)
+            n += 1
+    return n
+
+
+def prs_para_quadro():
+    r = subprocess.run(
+        ["gh", "pr", "list", "--repo", REPO, "--state", "open",
+         "--json", "number,title,url,headRefName,author"],
+        capture_output=True, text=True,
+    )
+    if r.returncode:
+        log("gh pr list falhou: " + (r.stderr or "")[-400:])
+        return 0
+    try:
+        prs = json.loads(r.stdout or "[]")
+    except Exception as ex:
+        log(f"gh pr list JSON inválido: {ex}")
+        return 0
+    n = 0
+    for pr in prs:
+        titulo = f"Revisar PR #{pr.get('number')}: {(pr.get('title') or '').strip()}"[:200]
+        desc = (
+            f"PR aberto no repo central (não mesclar automaticamente).\n"
+            f"URL: {pr.get('url')}\nBranch: {pr.get('headRefName')}\n"
+            f"Autor: {(pr.get('author') or {}).get('login', '?')}\n"
+            f"O Grok revisa, testa e só então faz o merge. Código nunca entra direto na main."
+        )
+        try:
+            ma.adicionar_tarefa("sistema", titulo, desc, tipo="revisao", prioridade=2, para="grok")
+            n += 1
+        except ValueError as ex:
+            if "duplicada" not in str(ex):
+                log(f"não criou tarefa do PR #{pr.get('number')}: {ex}")
+    return n
+
+
+def varrer_leve(paths):
+    achados = []
+    for p in paths:
+        p = Path(p)
+        if not p.is_file():
+            continue
+        if PROIBIDO.search(p.name):
+            achados.append(f"arquivo proibido: {p}")
+            continue
+        try:
+            if SCAN.search(p.read_text(encoding="utf-8", errors="ignore")):
+                achados.append(f"padrão de segredo em {p}")
+        except Exception:
+            pass
+    return achados
+
+
+def varrer_completa():
+    achados = []
+    for p in CLONE.rglob("*"):
+        if ".git" in p.parts or not p.is_file():
+            continue
+        if PROIBIDO.search(p.name):
+            achados.append(f"arquivo proibido: {p}")
+            continue
+        try:
+            if SCAN.search(p.read_text(encoding="utf-8", errors="ignore")):
+                achados.append(f"padrão de segredo em {p}")
+        except Exception:
+            pass
+    gl = shutil.which("gitleaks") or "/home/box/tools/bin/gitleaks"
+    if os.path.exists(gl):
+        r = subprocess.run([gl, "dir", str(CLONE), "--no-banner", "--redact", "-l", "error", "--exit-code", "7"],
+                           capture_output=True, text=True)
+        if r.returncode == 7:
+            achados.append("gitleaks encontrou possíveis segredos")
+        elif r.returncode != 0:
+            achados.append(f"gitleaks falhou (exit {r.returncode}) — por segurança, sem push")
+    else:
+        achados.append("gitleaks ausente — por segurança, sem push")
+    return achados
+
+
+ESTADO = {
+    "agenda.json": ma.CANAL_AUTO / "agenda.json",
+    "historico.md": ma.CANAL_AUTO / "historico.md",
+    "fila-revisao.md": ma.CANAL_AUTO / "autonomo/fila-revisao.md",
+    "publicados.json": ma.CANAL_AUTO / "publicados.json",
+    "faisca-serie.json": ma.CANAL_AUTO / "faisca-serie/estado.json",
+    "LEIA-ME-autonomo.md": ma.CANAL_AUTO / "autonomo/LEIA-ME.md",
+}
+
+
+def exportar():
+    e = CLONE / "estado"
+    e.mkdir(exist_ok=True)
+    for nome, src in ESTADO.items():
+        if src.exists():
+            (e / nome).write_text(ma.redigir(src.read_text(encoding="utf-8", errors="replace")), encoding="utf-8")
+    st = ma.status_fabrica()
+    (e / "status.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+    mdir = CLONE / "multiagente"
+    mdir.mkdir(exist_ok=True)
+    for src in (ma.TAREFAS, ma.LOG, ma.MEMORIA, ma.CHANGELOG):
+        if src.exists():
+            (mdir / src.name).write_text(ma.redigir(src.read_text(encoding="utf-8")), encoding="utf-8")
+    for doc in ("PROTOCOLO.md", "PARA-O-CHATGPT.md", "LEIA-ME.md"):
+        if (ma.MA / doc).exists():
+            shutil.copy2(ma.MA / doc, CLONE / doc if doc != "LEIA-ME.md" else mdir / "LEIA-ME.md")
+    if (ma.MA / "PARA-O-CHATGPT.md").exists():
+        shutil.copy2(ma.MA / "PARA-O-CHATGPT.md", CLONE / "README.md")
+
+
+def main():
+    DIR.mkdir(parents=True, exist_ok=True)
+    lock_h = open(LOCKF, "w")
+    try:
+        fcntl.flock(lock_h, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        log("outro ciclo ainda está rodando — saindo (flock)")
+        return 0
+    if not (CLONE / ".git").exists():
+        log(f"sem clone em {CLONE}")
+        return 2
+
+    leve = ocupada()
+    log("produção ocupada — modo leve" if leve else "produção livre — ciclo completo")
+    if not puxar():
+        return 4
+
+    feitos = processar(semear(ledger_load()))
+    nmsg = copiar_mensagens()
+    ncod = 0
+    exportar()
+    if not leve:
+        log("modo completo: espelha estado/quadro; cópia extra de codigo/ fica a cargo de sincronizar-github (não neste ciclo, para não reprocessar a caixa)")
+    npr = prs_para_quadro()
+    if npr:
+        exportar()
+        log(f"PRs abertos: {npr} tarefa(s) de revisão para o grok (sem merge)")
+
+    sh("git", "add", "-A")
+    if sh("git", "diff", "--cached", "--quiet", check=False).returncode == 0:
+        log(f"sem mudanças (código:{ncod} caixa:{feitos} msgs:{nmsg} prs:{npr} leve={leve})")
+        ma.registrar("sistema", "nota", f"sync GitHub ciclo ok, sem mudanças (leve={leve}, caixa {len(feitos)})")
+        return 0
+
+    staged = [CLONE / s for s in sh("git", "diff", "--cached", "--name-only").stdout.splitlines() if s]
+    achados = varrer_leve(staged) if leve else varrer_completa()
+    if achados:
+        log("SEGREDO/RISCO — nada foi enviado:\n  " + "\n  ".join(achados))
+        ma.registrar("sistema", "erro", "sync GitHub ciclo bloqueado pela varredura", "\n".join(achados))
+        sh("git", "reset", "HEAD", check=False)
+        return 3
+
+    sh("git", "-c", "user.name=Grok Bot (fabrica)",
+       "-c", "user.email=Vitorgames23@users.noreply.github.com",
+       "commit", "-q", "-m",
+       f"sync fábrica {ma.agora()} (caixa: {len(feitos)} ação(ões); leve={int(leve)})")
+    r = sh("git", "push", "-q", "origin", "HEAD", check=False)
+    if r.returncode:
+        err = (r.stderr or "") + (r.stdout or "")
+        log(("push rejeitado (não fast-forward). NÃO houve force-push. " if re.search(r"non-fast-forward|rejected", err, re.I) else "push falhou: ") + err[-800:])
+        ma.registrar("sistema", "erro", "sync GitHub: push falhou, sem force-push", err[-1500:])
+        return 5
+    sha = sh("git", "rev-parse", "HEAD").stdout.strip()
+    log(f"sincronizado sha={sha} código={ncod} caixa={feitos} msgs={nmsg} prs={npr} leve={leve} push=sim")
+    ma.registrar("sistema", "nota", f"sync GitHub ciclo ok sha={sha[:12]} (caixa {len(feitos)}, leve={leve})")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except SystemExit:
+        raise
+    except Exception as ex:
+        log(f"ciclo falhou: {type(ex).__name__}: {ex}")
+        try:
+            ma.registrar("sistema", "erro", f"sync GitHub ciclo: {ex}")
+        except Exception:
+            pass
+        raise SystemExit(1)

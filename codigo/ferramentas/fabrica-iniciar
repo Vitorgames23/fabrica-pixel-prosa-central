@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Liga o agendador do box (fabrica-autonoma-loop) se não estiver rodando. Idempotente e rápido.
+# Também liga o sincronizador GitHub multiagente (a cada 5 min), sem substituir o agendador de produção.
+# 28/11/2026: set +m e setsid -f para o iniciar sair de verdade (com job control, o exit esperava os filhos).
+set +m
+A=/workspace/entrega/canal-auto/autonomo
+S=/workspace/entrega/canal-auto/multiagente-sync
+
+# Sync GitHub roda mesmo se a produção estiver DESLIGADA (comunicação com o ChatGPT).
+if [ -z "${FABRICA_SYNC_SKIP:-}" ] && [ ! -f "$S/DESLIGADO" ]; then
+  sp=$(cat "$S/loop.pid" 2>/dev/null)
+  if [ -n "$sp" ] && kill -0 "$sp" 2>/dev/null; then
+    [ "${1:-}" = "-v" ] && echo "sincronizador GitHub rodando (pid $sp)"
+  else
+    mkdir -p "$S"
+    cd / && nohup setsid -f /home/box/tools/canal-pipeline/multiagente/sincronizar-github-loop </dev/null >/dev/null 2>&1 &
+    disown 2>/dev/null || true
+    [ "${1:-}" = "-v" ] && echo "sincronizador GitHub iniciado"
+  fi
+fi
+
+[ -n "${FABRICA_AUTONOMA_SKIP:-}" ] && exit 0
+[ -f "$A/DESLIGADO" ] && exit 0
+p=$(cat "$A/loop.pid" 2>/dev/null)
+if [ -n "$p" ] && kill -0 "$p" 2>/dev/null; then [ "${1:-}" = "-v" ] && echo "agendador rodando (pid $p)"; exit 0; fi
+mkdir -p "$A"
+cd / && nohup setsid -f /home/box/tools/canal-pipeline/bin/fabrica-autonoma-loop </dev/null >/dev/null 2>&1 &
+disown 2>/dev/null || true
+for _ in 1 2 3 4 5 6 7 8; do
+  p=$(cat "$A/loop.pid" 2>/dev/null)
+  [ -n "$p" ] && kill -0 "$p" 2>/dev/null && break
+  sleep 0.5
+done
+[ "${1:-}" = "-v" ] && echo "agendador iniciado (pid $(cat "$A/loop.pid" 2>/dev/null))"
+exit 0

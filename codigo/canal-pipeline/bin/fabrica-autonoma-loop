@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# AGENDADOR DO BOX — fábrica 100% automática, SEM o Grok Bot (atualizado 21/11/2026).
+# AGENDADOR DO BOX — fábrica 100% automática, SEM o Grok Bot (atualizado 28/11/2026).
 # Não há cron/systemd de usuário nesta máquina: este loop (nohup) + gancho no ~/.profile fazem o papel.
 # A cada 5 min:
 #  1) Pixel de HOJE PENDENTE e hora >= FABRICA_HORA (padrão 13h) -> rodar-gameplay --enviar (DESPACHA pelo tipo do dia:
@@ -11,6 +11,9 @@
 #  3) ENVIADO PRIVADO -> nada: a rotina das 15h do bot só troca para Público (1 passo) e marca FEITO.
 #  4) agenda sem o dia -> agenda-gameplay. Anime/mangá: só anota pendentes (envio pelo Studio = bot).
 # Recuperação: se o box estava desligado às 13h, roda quando acordar (até FABRICA_HORA_FIM, 22h).
+# 28/11/2026: pulso no log a cada volta (o log ficava mudo fora da janela ou com a fábrica ocupada;
+# após retomar o box isso parecia um loop morto). Se o relógio local atrasar/adiantar >120s em relação
+# ao Date HTTP, a janela 13h–22h usa a hora da rede — a decisão de produzir/enviar é a mesma de antes.
 # Parar: fabrica-autonoma --desligar (cria autonomo/DESLIGADO). Religar: renomear DESLIGADO + nohup deste script.
 set -uo pipefail
 export TZ=America/Sao_Paulo
@@ -42,10 +45,33 @@ ocupado() {
     || pgrep -f "gameplay/(gravar|rodar-gameplay|jogos/.*/produzir)" >/dev/null 2>&1
 }
 
+# Se o relógio do box atrasar após um resume, date +%H mente e a janela 13h–22h é perdida.
+ajustar_relogio() {
+  hoje=$(date +%F)
+  hora=$((10#$(date +%H)))
+  local hdr ts_local ts_rede delta abs
+  ts_local=$(date +%s)
+  hdr=$(curl -sI -m 5 --retry 0 https://www.google.com 2>/dev/null | tr -d '\r' | awk 'BEGIN{IGNORECASE=1}/^Date:/{sub(/^Date:[ \t]*/,""); print; exit}')
+  if [[ -n "${hdr:-}" ]]; then
+    ts_rede=$(date -u -d "$hdr" +%s 2>/dev/null || true)
+    if [[ -n "${ts_rede:-}" ]]; then
+      delta=$((ts_local - ts_rede))
+      abs=$delta
+      (( abs < 0 )) && abs=$((-abs))
+      if (( abs > 120 )); then
+        log "AVISO: relógio local ${delta}s em relação à rede ($hdr). Usando hora da rede para a janela 13h–22h."
+        hoje=$(TZ=America/Sao_Paulo date -d "@$ts_rede" +%F)
+        hora=$((10#$(TZ=America/Sao_Paulo date -d "@$ts_rede" +%H)))
+      fi
+    fi
+  fi
+}
+
 ultimo_aviso=""
 while true; do
   [[ -f "$AUTO/DESLIGADO" ]] && { log "DESLIGADO presente — encerrando"; exit 0; }
-  hoje=$(date +%F); hora=$((10#$(date +%H)))
+  echo $$ >"$PIDF"
+  ajustar_relogio
   if (( hora >= HORA && hora <= HORA_FIM )) && ! ocupado; then
     "$DIA" estado --canal pixel --data "$hoje" >/dev/null 2>&1; ec=$?
     if ! /home/box/canalenv/bin/python3 -c "import json,sys;d=json.load(open('/workspace/entrega/canal-auto/agenda.json'));sys.exit(0 if any(x.get('data')==sys.argv[1] and x.get('jogo_id') for x in d.get('dias',[])) else 1)" "$hoje" 2>/dev/null; then
@@ -71,5 +97,8 @@ while true; do
       log "pendentes hoje: $pend (anime/mangá precisam do bot no navegador)"; ultimo_aviso="$pend"
     fi
   fi
+  oc=nao; ocupado && oc=sim
+  "$DIA" estado --canal pixel --data "$hoje" >/dev/null 2>&1; pec=$?
+  log "pulso: $(date '+%F %T %Z') hoje=$hoje hora=$hora ocupado=$oc pixel=$pec (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
   sleep 300
 done

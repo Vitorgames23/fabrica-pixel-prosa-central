@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fábrica Pixel Prosa</title>
+<meta name="description" content="Painel ao vivo da fábrica do canal Pixel Prosa.">
+<meta name="theme-color" content="#0d0f1a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fábrica">
+<link rel="icon" href="icons/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="oficial">
+  <div class="oficial-marca"><span class="sprite mini robo-vitor"></span><b>Fabrica Pixel Prosa</b></div>
+  <div class="oficial-pt">
+    <p><strong>Fabrica Pixel Prosa</strong> é o aplicativo do dono dos canais no YouTube
+    <a href="https://www.youtube.com/@Pixel-Prosa" target="_blank" rel="noopener">Pixel Prosa</a>,
+    Vitor Games e Vitormax tv.
+    Ele envia vídeos para esses canais do próprio dono, usando a YouTube Data API.
+    Contato pelo canal <a href="https://www.youtube.com/@Pixel-Prosa" target="_blank" rel="noopener">https://www.youtube.com/@Pixel-Prosa</a>.</p>
+    <p class="oficial-links"><a href="privacidade.html">Política de Privacidade</a> · <a href="termos.html">Termos de Uso</a></p>
+  </div>
+  <div class="oficial-en" lang="en">
+    <p><strong>Fabrica Pixel Prosa</strong> is the owner’s app for their YouTube channels
+    <a href="https://www.youtube.com/@Pixel-Prosa" target="_blank" rel="noopener">Pixel Prosa</a>,
+    Vitor Games and Vitormax tv.
+    It uploads videos to those same owner-owned channels using the YouTube Data API.
+    Contact via the channel <a href="https://www.youtube.com/@Pixel-Prosa" target="_blank" rel="noopener">https://www.youtube.com/@Pixel-Prosa</a>.</p>
+    <p class="oficial-links"><a href="privacidade.html">Privacy Policy</a> · <a href="termos.html">Terms of Use</a></p>
+  </div>
+</header>
+<div id="app">
+  <aside id="lado">
+    <div class="marca"><span class="sprite mini robo-vitor"></span><div><b>Pixel Prosa</b><small>@Pixel-Prosa</small></div></div>
+    <nav>
+      <a class="ativo" href="#escritorio">🏭 Fábrica</a>
+      <a href="#agenda">📅 Agenda</a>
+      <a href="#ultimo">▶️ Último vídeo</a>
+      <a href="#longo">🎬 Vídeo longo</a>
+      <a href="#historico">🗂️ Histórico</a>
+      <a href="#linha">🕘 Hoje</a>
+      <a href="#legenda">❔ Ajuda</a>
+    </nav>
+    <div id="etapas-lista"></div>
+    <div id="conexao" class="conexao">conectando…</div>
+    <div class="links-legais">
+      <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a>
+    </div>
+  </aside>
+
+  <main>
+    <header id="topo">
+      <div>
+        <h1>Pixel Prosa – Fábrica</h1>
+        <div id="sub">—</div>
+      </div>
+      <div class="topo-dir">
+        <div id="contagem" class="contagem" title="a rotina diária roda às 15:00 BRT">⏱ próximo Short às 15:00 · —</div>
+        <div id="chip" class="chip espera">Fábrica em espera</div>
+      </div>
+    </header>
+
+    <section id="escritorio">
+      <div class="parede">
+        <div class="janela"><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="sprite quadro1 deco d-wide" style="left:200px;top:26px"></span>
+        <span class="sprite quadro2 deco d-wide" style="left:298px;top:30px"></span>
+        <span class="sprite relogio deco" style="left:184px;top:22px"></span>
+        <div class="letreiro">PIXEL PROSA<br>★ SHORTS ★</div>
+        <span class="sprite cafe deco d-wide" style="right:130px;top:56px"></span>
+        <span class="sprite rack deco" style="right:70px;top:18px"></span>
+        <span class="sprite rack deco d-wide" style="right:16px;top:18px"></span>
+      </div>
+      <div class="chao">
+        <div id="mesas"></div>
+        <span class="sprite planta deco" style="left:8px;bottom:6px"></span>
+        <div id="vitor" class="vitor"><div class="balao" id="vitor-balao">bora!</div><span class="sprite grande robo-vitor anim"></span><div class="nome">Vitor</div></div>
+      </div>
+    </section>
+
+    <footer id="rodape">
+      <div class="barra-geral"><div id="barra-geral"></div></div>
+      <div id="msg-geral">Fábrica em espera</div>
+      <div id="atualizado"></div>
+    </footer>
+  </main>
+
+  <aside id="direita">
+    <section id="ultimo" class="card">
+      <h2>▶ Último vídeo publicado</h2>
+      <a id="ult-link" target="_blank" rel="noopener"><img id="ult-thumb" alt=""></a>
+      <div id="ult-titulo">—</div>
+      <div id="ult-info" class="muted"></div>
+    </section>
+    <section id="longo" class="card">
+      <h2>🎬 Último vídeo longo</h2>
+      <a id="longo-link" target="_blank" rel="noopener"><img id="longo-thumb" alt=""></a>
+      <div id="longo-titulo">—</div>
+      <div id="longo-info" class="muted"></div>
+    </section>
+    <section id="historico" class="card">
+      <h2>🗂 Histórico · 7 últimos publicados</h2>
+      <ol id="hist-lista"><li class="muted">carregando…</li></ol>
+    </section>
+    <section id="linha" class="card">
+      <h2>🕘 Linha do tempo · run de hoje</h2>
+      <ol id="linha-lista"><li class="muted">nenhum evento ainda</li></ol>
+    </section>
+    <section id="agenda" class="card">
+      <h2>📅 Agenda · próximos 7 dias</h2>
+      <ol id="agenda-lista"><li class="muted">carregando…</li></ol>
+    </section>
+    <section id="legenda" class="card muted pequeno">
+      Cada robô tem uma <b>IA própria</b>. O painel atualiza sozinho a cada 30 s. Só leitura: nada daqui controla a fábrica.
+      <div class="dica">No Android: menu do Chrome → Adicionar à tela inicial.</div>
+    </section>
+  </aside>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

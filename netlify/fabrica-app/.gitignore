@@ -1,0 +1,6 @@
+.netlify
+.sync-stamp
+.sync.lock
+*.log
+.deploy-stamp
+.deploy-bloqueado

@@ -152,6 +152,10 @@ def nos_fatos(termo: str, fatos_n: str) -> bool:
     t = norm(termo)
     if not t or t in ALLOW:
         return True
+    # Números/datas/versões exigem correspondência integral; não aceitar
+    # fragmentos de números maiores nem fallback por tokens separados.
+    if re.search(r"\d", t):
+        return bool(re.search(r"(?<!\w)" + re.escape(t) + r"(?!\w)", fatos_n))
     if t in fatos_n:
         return True
     # tokens longos: todos presentes

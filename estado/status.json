@@ -1,18 +1,18 @@
 {
- "quando": "2026-11-28T20:51:38-03:00",
+ "quando": "2026-11-28T20:54:56-03:00",
  "data": "2026-11-28",
  "loop": {
-  "pid": "339346",
+  "pid": "4716",
   "rodando": true,
   "ultimas_linhas": [
-   "[2026-11-28 20:12:35 -03] pulso: 2026-11-28 20:12:35 -03 hoje=2026-11-28 hora=20 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 20:17:36 -03] pulso: 2026-11-28 20:17:36 -03 hoje=2026-11-28 hora=20 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 20:22:36 -03] pulso: 2026-11-28 20:22:36 -03 hoje=2026-11-28 hora=20 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 20:27:36 -03] pulso: 2026-11-28 20:27:36 -03 hoje=2026-11-28 hora=20 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 20:32:37 -03] pulso: 2026-11-28 20:32:37 -03 hoje=2026-11-28 hora=20 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 20:37:37 -03] pulso: 2026-11-28 20:37:37 -03 hoje=2026-11-28 hora=20 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 20:42:38 -03] pulso: 2026-11-28 20:42:38 -03 hoje=2026-11-28 hora=20 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
-   "[2026-11-28 20:47:38 -03] pulso: 2026-11-28 20:47:38 -03 hoje=2026-11-28 hora=20 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
+   "[2026-11-28 20:54:56 -03] regras do Vitor: /home/box/tools/canal-pipeline/REGRAS-VITOR.md (95b61c847e64) — Pixel = gameplay + teoria alternando; rodar-gameplay despacha pelo tipo do dia",
+   "[2026-11-28 20:54:56 -03] agendador do box iniciado (pid 4716): Pixel gameplay às 13h (ou ao acordar, até 22h), envio PRIVADO pela API."
   ]
  },
  "desligado": false,
@@ -39,8 +39,8 @@
    "mensagem": "manga 2026-11-28: FEITO (.feito: https://youtube.com/shorts/cuNyqtrYBA0)"
   }
  ],
- "ollama": "{\"version\":\"0.40.16\"}",
- "disco_livre_gb": 4.6,
+ "ollama": "desligado",
+ "disco_livre_gb": 4.9,
  "tarefas_abertas": 4,
  "tarefas_em_andamento": 0
 }

@@ -77,3 +77,7 @@
 {"id": "L-20261128-165414-sistema-ff9df8", "quando": "2026-11-28T16:54:14-03:00", "agente": "sistema", "tipo": "nota", "resumo": "sync GitHub ciclo ok sha=a25daf3e192f (caixa 0, leve=False)", "detalhes": "", "tarefa": null, "arquivos": []}
 {"id": "L-20261128-165917-sistema-586368", "quando": "2026-11-28T16:59:17-03:00", "agente": "sistema", "tipo": "nota", "resumo": "sync GitHub ciclo ok sha=d615712662d7 (caixa 0, leve=False)", "detalhes": "", "tarefa": null, "arquivos": []}
 {"id": "L-20261128-170419-sistema-00855d", "quando": "2026-11-28T17:04:19-03:00", "agente": "sistema", "tipo": "nota", "resumo": "sync GitHub ciclo ok sha=38bcf5c130d4 (caixa 0, leve=False)", "detalhes": "", "tarefa": null, "arquivos": []}
+{"id": "L-20261128-170922-sistema-fa79fd", "quando": "2026-11-28T17:09:22-03:00", "agente": "sistema", "tipo": "nota", "resumo": "sync GitHub ciclo ok sha=568f73725312 (caixa 0, leve=False)", "detalhes": "", "tarefa": null, "arquivos": []}
+{"id": "L-20261128-171112-grok-5b73b8", "quando": "2026-11-28T17:11:12-03:00", "agente": "grok", "tipo": "tarefa", "resumo": "pegou T-0011", "detalhes": "", "tarefa": "T-0011", "arquivos": []}
+{"id": "L-20261128-171112-grok-19c368", "quando": "2026-11-28T17:11:12-03:00", "agente": "grok", "tipo": "tarefa", "resumo": "pegou T-0010", "detalhes": "", "tarefa": "T-0010", "arquivos": []}
+{"id": "L-20261128-171112-grok-106614", "quando": "2026-11-28T17:11:12-03:00", "agente": "grok", "tipo": "tarefa", "resumo": "pegou T-0009", "detalhes": "", "tarefa": "T-0009", "arquivos": []}

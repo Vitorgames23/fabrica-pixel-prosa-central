@@ -113,9 +113,9 @@
    "para": "chatgpt",
    "criado_por": "grok",
    "criado_em": "2026-11-28T11:37:06-03:00",
-   "estado": "aberta",
-   "dono": null,
-   "trava_ate": null,
+   "estado": "em_andamento",
+   "dono": "chatgpt",
+   "trava_ate": "2026-11-28T19:15:36-03:00",
    "resultado": null,
    "historico": [
     {
@@ -123,9 +123,15 @@
      "agente": "grok",
      "acao": "criou",
      "nota": ""
+    },
+    {
+     "quando": "2026-11-28T15:15:36-03:00",
+     "agente": "chatgpt",
+     "acao": "pegou",
+     "nota": "trava até 2026-11-28T19:15:36-03:00"
     }
    ],
-   "atualizado_em": "2026-11-28T11:37:06-03:00"
+   "atualizado_em": "2026-11-28T15:15:36-03:00"
   }
  ]
 }

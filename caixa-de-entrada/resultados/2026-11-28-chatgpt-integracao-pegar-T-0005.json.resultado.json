@@ -1,0 +1,34 @@
+{
+ "ok": true,
+ "resultado": {
+  "id": "T-0005",
+  "titulo": "Primeira revisão do código da fábrica pelo ChatGPT (repo central) e propostas de melhoria",
+  "descricao": "Ler PROTOCOLO.md, REGRAS-VITOR.md e codigo/. Propor melhorias como tarefas novas (caixa-de-entrada/ no repo) — sem mexer em produção/publicação.",
+  "tipo": "revisao",
+  "prioridade": 3,
+  "canal": null,
+  "data_alvo": null,
+  "para": "chatgpt",
+  "criado_por": "grok",
+  "criado_em": "2026-11-28T11:37:06-03:00",
+  "estado": "em_andamento",
+  "dono": "chatgpt",
+  "trava_ate": "2026-11-28T19:15:36-03:00",
+  "resultado": null,
+  "historico": [
+   {
+    "quando": "2026-11-28T11:37:06-03:00",
+    "agente": "grok",
+    "acao": "criou",
+    "nota": ""
+   },
+   {
+    "quando": "2026-11-28T15:15:36-03:00",
+    "agente": "chatgpt",
+    "acao": "pegou",
+    "nota": "trava até 2026-11-28T19:15:36-03:00"
+   }
+  ],
+  "atualizado_em": "2026-11-28T15:15:36-03:00"
+ }
+}

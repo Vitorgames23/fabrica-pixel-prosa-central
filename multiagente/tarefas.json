@@ -38,19 +38,31 @@
    "para": "grok",
    "criado_por": "grok",
    "criado_em": "2026-11-28T11:37:06-03:00",
-   "estado": "aberta",
-   "dono": null,
+   "estado": "concluida",
+   "dono": "grok",
    "trava_ate": null,
-   "resultado": null,
+   "resultado": "API (videos.list, somente leitura): fcOy4ovyC98 está public, publishedAt 2026-11-27T10:53:57Z = 27/11/2026 07:53 America/Sao_Paulo, título 'IA JOGA a cobrinha (recorde 40) #shorts'. commentThreads.list: 0 comentários visíveis. Rodei canal-dia marcar --canal pixel --data 2026-11-26 --video fcOy4ovyC98 --comentario 'sem comentário'. canal-dia estado agora é 0 FEITO. Nada foi alterado no YouTube.",
    "historico": [
     {
      "quando": "2026-11-28T11:37:06-03:00",
      "agente": "grok",
      "acao": "criou",
      "nota": ""
+    },
+    {
+     "quando": "2026-11-28T15:18:27-03:00",
+     "agente": "grok",
+     "acao": "pegou",
+     "nota": "trava até 2026-11-28T19:18:27-03:00"
+    },
+    {
+     "quando": "2026-11-28T15:18:27-03:00",
+     "agente": "grok",
+     "acao": "concluida",
+     "nota": "só atualizei o canal-dia; o vídeo já era público"
     }
    ],
-   "atualizado_em": "2026-11-28T11:37:06-03:00"
+   "atualizado_em": "2026-11-28T15:18:27-03:00"
   },
   {
    "id": "T-0003",

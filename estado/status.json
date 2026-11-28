@@ -1,5 +1,5 @@
 {
- "quando": "2026-11-28T15:15:36-03:00",
+ "quando": "2026-11-28T15:22:39-03:00",
  "data": "2026-11-28",
  "loop": {
   "pid": "5784",
@@ -20,9 +20,9 @@
   {
    "canal": "pixel",
    "data": "2026-11-28",
-   "codigo": 1,
-   "estado": "PENDENTE",
-   "mensagem": "pixel 2026-11-28: PENDENTE"
+   "codigo": 3,
+   "estado": "PRONTO (falta enviar)",
+   "mensagem": "pixel 2026-11-28: PRONTO (pacote validado esperando envio: /workspace/entrega/canal-auto/2026-11-28-hextris/pacote-short)"
   },
   {
    "canal": "anime",
@@ -39,8 +39,8 @@
    "mensagem": "manga 2026-11-28: PENDENTE"
   }
  ],
- "ollama": "{\"version\":\"0.40.16\"}",
- "disco_livre_gb": 10.4,
- "tarefas_abertas": 5,
+ "ollama": "desligado",
+ "disco_livre_gb": 10.2,
+ "tarefas_abertas": 4,
  "tarefas_em_andamento": 1
 }

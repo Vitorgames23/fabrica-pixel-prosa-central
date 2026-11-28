@@ -36,7 +36,7 @@ W, H, FPS = 1920, 1080, 30
 
 # Pronúncia só no texto do TTS (legendas ficam com a grafia certa).
 TTS_PAIRS = [tuple(p) for p in CFG.get("tts", [])] + [
-    (r"Pixel Prosa", "Píxel Prósa"),
+    (r"Pixel Prosa", "Pixel Prosa"),
     (r"YouTube", "Iutúbi"),
 ]
 

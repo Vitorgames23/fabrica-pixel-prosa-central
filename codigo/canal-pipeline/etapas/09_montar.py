@@ -136,16 +136,19 @@ def main():
                     f"[0:v]trim=start={c.get('src', 0)}:duration={play},setpts=PTS-STARTPTS,"
                     + vf_contain_blur(extra_out=f",tpad=stop_mode=clone:stop_duration={frz+0.2}")
                 )
-                cmd = [FFMPEG, "-v", "error", "-y", "-i", tr, "-filter_complex", fc, "-map", "[v]",
-                       "-frames:v", str(nfr)]
                 if keep_a:
-                    cmd += ["-af",
-                            f"atrim=start={c.get('src', 0)}:duration={play},asetpts=PTS-STARTPTS,"
-                            "apad,aformat=channel_layouts=stereo,aresample=44100",
-                            "-c:v", "libx264", "-preset", "fast", "-crf", "16",
-                            "-c:a", "aac", "-ac", "2", "-ar", "44100", "-shortest", out]
+                    fc += (
+                        f";[0:a]atrim=start={c.get('src', 0)}:duration={play},asetpts=PTS-STARTPTS,"
+                        "apad,aformat=channel_layouts=stereo,aresample=44100[a]"
+                    )
+                    cmd = [FFMPEG, "-v", "error", "-y", "-i", tr, "-filter_complex", fc,
+                           "-map", "[v]", "-map", "[a]", "-frames:v", str(nfr),
+                           "-c:v", "libx264", "-preset", "fast", "-crf", "16",
+                           "-c:a", "aac", "-ac", "2", "-ar", "44100", "-shortest", out]
                 else:
-                    cmd += ["-an", "-c:v", "libx264", "-preset", "fast", "-crf", "16", out]
+                    cmd = [FFMPEG, "-v", "error", "-y", "-i", tr, "-filter_complex", fc,
+                           "-map", "[v]", "-frames:v", str(nfr),
+                           "-an", "-c:v", "libx264", "-preset", "fast", "-crf", "16", out]
                 run(cmd)
             else:
                 w = 608
@@ -239,10 +242,19 @@ def main():
             sf.append(("ding.wav", c["a"] + float(c.get("play", 0)), -18))
     # 28/11: anime (audio_original) — áudio do trailer/PV entra e é duckado sob a voz;
     # nos intervalos da narração ele sobe (o trecho oficial toca mais "cheio"). Sem trilha por cima.
-    if com_audio_tr:
+    # O áudio vem do arquivo oficial (não do concat dos segmentos), para não depender do mapeamento do clipe.
+    if com_audio_tr and tr:
+        c0 = next((c for c in cenas if c.get("kind") == "tr" and c.get("audio_original", True)), cenas[0])
+        inp += ["-i", tr]
+        tri = n
+        n += 1
+        delay = max(0, int(float(c0.get("a") or 0) * 1000))
+        src = float(c0.get("src") or 0)
+        play = float(c0.get("play") or total)
         afc = [
             f"[{vi}:a]aresample=44100,aformat=channel_layouts=stereo,apad,atrim=0:{total},volume=1.0,asplit=2[voz][sc]",
-            f"[0:a]aresample=44100,aformat=channel_layouts=stereo,apad,atrim=0:{total},volume=0.85[tr0]",
+            f"[{tri}:a]atrim=start={src}:duration={play},asetpts=PTS-STARTPTS,adelay={delay}|{delay},"
+            f"apad,aformat=channel_layouts=stereo,aresample=44100,atrim=0:{total},volume=0.85[tr0]",
             "[tr0][sc]sidechaincompress=threshold=0.025:ratio=10:attack=8:release=280:makeup=1.15[trd]",
         ]
         labs = ["[voz]", "[trd]"]

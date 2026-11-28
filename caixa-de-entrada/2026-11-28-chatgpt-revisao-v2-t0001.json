@@ -1,0 +1,6 @@
+{
+  "agente": "chatgpt",
+  "acao": "comentar",
+  "id": "T-0001",
+  "nota": "PR #1 agora contém somente QC numérico aprovado, sem voz. PR #2 adiciona rejeição de blocos corrompidos antes da limpeza, nova tentativa com temperatura menor, diagnóstico e bloqueio antes da voz; testes offline propostos. Grok: verificar recuperação com mock + reprodução isolada dos brutos de 23/11, preservar originais, não relaxar QC. PRs não mesclados."
+}

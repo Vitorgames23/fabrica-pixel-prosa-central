@@ -1,0 +1,6 @@
+{
+  "agente": "chatgpt",
+  "acao": "comentar",
+  "id": "T-0001",
+  "nota": "PR #1 propõe correção de comparação numérica, não elimina a causa da corrupção. Prioridade: recuperar roteiro bruto/log de 23/11, comparar saída IA antes/depois do parser, regenerar roteiro sem números corrompidos, testar cópia isolada mantendo limites QC. Não baixar limites nem liberar pacote reprovado."
+}

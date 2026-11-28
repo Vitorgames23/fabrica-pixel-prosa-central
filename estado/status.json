@@ -1,18 +1,18 @@
 {
- "quando": "2026-11-28T19:35:27-03:00",
+ "quando": "2026-11-28T19:40:30-03:00",
  "data": "2026-11-28",
  "loop": {
   "pid": "339346",
   "rodando": true,
   "ultimas_linhas": [
-   "[2026-11-28 17:52:41 -03] pulso: 2026-11-28 17:52:41 -03 hoje=2026-11-28 hora=17 ocupado=sim pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 18:00:35 -03] pulso: 2026-11-28 18:00:35 -03 hoje=2026-11-28 hora=18 ocupado=nao pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 18:00:47 -03] regras do Vitor: /home/box/tools/canal-pipeline/REGRAS-VITOR.md (676da489856b) — Pixel = gameplay + teoria alternando; rodar-gameplay despacha pelo tipo do dia",
    "[2026-11-28 18:00:47 -03] agendador do box iniciado (pid 339346): Pixel gameplay às 13h (ou ao acordar, até 22h), envio PRIVADO pela API.",
    "[2026-11-28 18:00:48 -03] pulso: 2026-11-28 18:00:48 -03 hoje=2026-11-28 hora=18 ocupado=nao pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 18:05:48 -03] pulso: 2026-11-28 18:05:48 -03 hoje=2026-11-28 hora=18 ocupado=nao pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 19:27:32 -03] pulso: 2026-11-28 19:27:32 -03 hoje=2026-11-28 hora=19 ocupado=nao pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
-   "[2026-11-28 19:32:32 -03] pulso: 2026-11-28 19:32:32 -03 hoje=2026-11-28 hora=19 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
+   "[2026-11-28 19:32:32 -03] pulso: 2026-11-28 19:32:32 -03 hoje=2026-11-28 hora=19 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
+   "[2026-11-28 19:37:33 -03] pulso: 2026-11-28 19:37:33 -03 hoje=2026-11-28 hora=19 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
   ]
  },
  "desligado": false,
@@ -40,7 +40,7 @@
   }
  ],
  "ollama": "{\"version\":\"0.40.16\"}",
- "disco_livre_gb": 5.9,
+ "disco_livre_gb": 5.7,
  "tarefas_abertas": 4,
  "tarefas_em_andamento": 0
 }

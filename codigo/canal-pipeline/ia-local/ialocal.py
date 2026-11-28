@@ -246,12 +246,25 @@ def dedup(novas, ja):
     return "\n".join(out)
 
 
+def corrupcao_roteiro(texto, fatos=""):
+    """Identifica padrões de saída quebrada; não substitui a checagem factual."""
+    if re.search(r"[{}]", texto):
+        return "marcacao de objeto no texto falado"
+    if re.search(r"\b\d{3,}:\d{1,2}:\d{1,2}\b", texto):
+        return "sequencia numerica malformada"
+    for m in re.finditer(r"(?<!\d)(\d)\1{4,}(?!\d)", texto):
+        if not re.search(r"(?<!\d)" + re.escape(m.group(0)) + r"(?!\d)", fatos):
+            return "digitos repetidos sem fonte"
+    return ""
+
+
 def roteiro(cid, tema, fatos="", tentativas=2):
     """monta o roteiro em blocos, com abertura honesta e avisos FIXOS (não dependem do modelo)."""
     fixos, blocos = FIXOS.get(cid, FIXOS["pixel"]), BLOCOS.get(cid, BLOCOS["pixel"])
     base = (f"Tema do vídeo de hoje: {tema}\nFatos confirmados (use só estes como fato):\n"
             f"{fatos or '(nenhum fato extra: o que não for fato vira teoria/opinião)'}\n\n")
     partes, hist, total = [], [], 0.0
+    blocos_corrompidos = []
     for nome, n, instr in blocos:
         if nome.startswith("FIXO:"):
             partes.append(fixos[nome[5:]])
@@ -263,9 +276,15 @@ def roteiro(cid, tema, fatos="", tentativas=2):
         pedido = base + (f"Últimas falas já escritas (NÃO repita nada disso):\n{ult}\n\n" if ult else "") + instr.format(n=n) + \
             "\nResponda só com as falas novas, uma por linha, sem títulos nem marcações."
         melhor = ""
+        rejeicoes = 0
         for k in range(tentativas):
-            txt, meta = chat(pedido, "roteiro", cid, max_tokens=max(60, int(n * 2.6)), temperatura=0.7)
+            txt, meta = chat(pedido, "roteiro", cid, max_tokens=max(60, int(n * 2.6)), temperatura=0.45 if k == 0 else 0.25)
             total += meta["segundos"]
+            erro = corrupcao_roteiro(txt, fatos)
+            if erro:
+                rejeicoes += 1
+                hist.append({"bloco": nome, "rejeitado": erro, **meta})
+                continue
             t = dedup(limpar_falas(txt), "\n".join(partes))
             if nome == "gancho":
                 t = "\n".join(t.splitlines()[:2])
@@ -280,6 +299,8 @@ def roteiro(cid, tema, fatos="", tentativas=2):
                 melhor = t
             if len(t.split()) >= n * 0.75:
                 break
+        if rejeicoes and not melhor:
+            blocos_corrompidos.append(nome)
         partes.append(melhor)
         if nome == "gancho":
             partes.append(fixos["abertura"])
@@ -293,8 +314,12 @@ def roteiro(cid, tema, fatos="", tentativas=2):
         falta = lo - len(texto.split()) + 20
         txt, meta = chat(base + "Roteiro até aqui:\n" + texto + f"\n\nEscreva mais umas {falta} palavras de FATOS e detalhes "
                          "concretos (sem repetir) para entrar ANTES da teoria. Só as falas, uma por linha.", "roteiro", cid,
-                         max_tokens=int(falta * 2.6))
+                         max_tokens=int(falta * 2.6), temperatura=0.3)
         total += meta["segundos"]
+        erro = corrupcao_roteiro(txt, fatos)
+        if erro:
+            hist.append({"bloco": "complemento", "rejeitado": erro, **meta})
+            continue
         extra = dedup(limpar_falas(txt), texto)
         hist.append({"bloco": "complemento", "palavras": len(extra.split()), **meta})
         marca = fixos["teoria"].split("\n")[0] if fixos["teoria"] else fixos["aviso"].split("\n")[0]
@@ -315,7 +340,12 @@ def roteiro(cid, tema, fatos="", tentativas=2):
     texto = "\n".join(falas)
     n, probs = checar_roteiro(texto, cid)
     probs = list(probs) + revisar(falas)
-    return texto, {"tentativas": hist, "segundos_total": round(total, 1), "ok": not probs, "problemas": probs, "palavras": n}
+    erro_final = corrupcao_roteiro(texto, fatos)
+    if erro_final:
+        blocos_corrompidos.append("texto_final")
+    if blocos_corrompidos:
+        probs.append("corrupcao no roteiro: " + ", ".join(blocos_corrompidos))
+    return texto, {"tentativas": hist, "segundos_total": round(total, 1), "ok": not probs, "problemas": probs, "palavras": n, "blocos_corrompidos": blocos_corrompidos}
 
 
 def roteiro_livre(cid, tema, fatos="", tentativas=3):

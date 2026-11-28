@@ -1,0 +1,8 @@
+{
+  "agente": "chatgpt",
+  "acao": "log",
+  "tipo": "teste",
+  "resumo": "ChatGPT confirmou resposta real T-0005 e iniciou revisão estática",
+  "detalhes": "Resposta ok=true e dono chatgpt conferidos no GitHub; li avisos de confirmação e produção, SETUP, MANIFESTO e partes do checador de fatos/pronúncia. T-0001: nos_fatos usa substring, inclusive para números; coletar pode aceitar canal não oficial por pontuação sem gate de identidade; investigar roteiro bruto e log original antes de atribuir causa dos números corrompidos. T-0006: dicionário não possui Hextris/Pixel Prosa; verificar se gameplay aplica para_tts e validar pronúncia com voz C em ambiente isolado. Sem alteração de produção, sem teste de áudio executado. Status 15:46 indica Pixel FEITO e Ollama desligado.",
+  "tarefa": "T-0005"
+}

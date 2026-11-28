@@ -5,6 +5,8 @@
         exit 0 = FEITO (público; não produzir de novo) · 1 = PENDENTE · 3 = PRONTO (pacote do dia
         validado esperando envio; enviar esse, não gerar outro) · 4 = ENVIADO PRIVADO pelo box
         (a rotina do bot SÓ troca para Público no Studio e roda `canal-dia marcar`)
+        · 5 = GITHUB cuida deste canal/dia (produzindo, enviado privado p/ revisão, ou aguardando o horário do
+        GitHub Actions `fabrica-produzir`): box e rotinas NÃO produzem nem publicam (28/11/2026)
   canal-dia enviado  --canal C [--data D] --video ID --pasta DIR   # o box subiu PRIVADO pela API
   canal-dia marcar   --canal C [--data D] --video URL_OU_ID [--nota "texto"] [--comentario ESTADO]
         grava <saida>/.feito/<data>.json (chamar logo depois de publicar). ESTADO do comentário:
@@ -39,6 +41,60 @@ def perfil(c):
 
 def hoje():
     return datetime.now(TZ).strftime("%Y-%m-%d")
+
+
+# 28/11/2026: fábrica no GitHub Actions (fabrica-produzir). Estado em <clone>/estado/canal-dia/<canal>/<data>.json
+# (o sincronizador do box faz pull a cada 5 min). ATIVO.json diz quais canais o GitHub produz; o box vira reserva.
+GH_CLONE = Path(os.environ.get("FABRICA_GH_CLONE", "/home/box/tools/fabrica-central-repo"))
+GH_HORA = {"pixel": "13:30", "anime": "16:00", "manga": "18:00"}
+GH_GRACA_MIN = int(os.environ.get("FABRICA_GH_GRACA_MIN", "75"))
+
+
+def estado_github(c, data, fase):
+    """fase 'final': estados do GitHub que impedem o box (publicado/enviado/produzindo).
+    fase 'espera': canal ATIVO no GitHub e ainda dentro do horário+graça -> o box espera."""
+    if os.environ.get("CANAL_DIA_IGNORAR_GH") == "1":
+        return None
+    base = GH_CLONE / "estado" / "canal-dia"
+    if not base.is_dir():
+        return None
+    agora = datetime.now(TZ)
+    f = base / c / f"{data}.json"
+    if fase == "final":
+        if not f.is_file():
+            return None
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            return None
+        st, v = str(d.get("status") or ""), d.get("video") or "?"
+        if st == "publicado":
+            return 0, f"FEITO pelo GitHub (público: https://youtube.com/shorts/{v})"
+        if st in ("enviado_privado", "reprovado_privado"):
+            return 5, (f"GITHUB: enviado PRIVADO ({st}, videoId={v}) — aguardando revisão do Grok/Vitor "
+                       f"(fabrica-publicar). Box NÃO produz outro.")
+        if st == "produzindo":
+            try:
+                q = datetime.fromisoformat(d.get("quando"))
+                if (agora - q).total_seconds() < 4 * 3600:
+                    return 5, f"GITHUB: produzindo agora ({d.get('run_url') or 'run'}) — box espera"
+            except Exception:
+                pass
+        return None  # falhou / delegado_box / produzindo velho -> o box assume (reserva)
+    if f.is_file() or data != agora.strftime("%Y-%m-%d"):
+        return None
+    try:
+        ativo = json.loads((base / "ATIVO.json").read_text(encoding="utf-8")).get(c) is True
+    except Exception:
+        ativo = False
+    if not ativo:
+        return None
+    hh, mm = map(int, GH_HORA[c].split(":"))
+    limite = agora.replace(hour=hh, minute=mm, second=0, microsecond=0).timestamp() + GH_GRACA_MIN * 60
+    if agora.timestamp() < limite:
+        lim = datetime.fromtimestamp(limite, TZ).strftime("%H:%M")
+        return 5, f"GITHUB: canal ativo no GitHub (produz ~{GH_HORA[c]}); o box só assume se nada aparecer até {lim}"
+    return None
 
 
 def estado(c, data):
@@ -89,6 +145,9 @@ def estado(c, data):
         return 4, (f"ENVIADO PRIVADO pelo box (videoId={v}). ÚNICO passo do bot: abrir "
                    f"https://studio.youtube.com/video/{v}/edit -> Visibilidade: Público -> Salvar; fixar comentário "
                    f"se der; depois: canal-dia marcar --canal {c} --data {data} --video https://youtube.com/shorts/{v}")
+    g = estado_github(c, data, "final")
+    if g:
+        return g
     p = fd / f"{data}.pronto.json"
     if p.is_file():
         try:
@@ -96,6 +155,9 @@ def estado(c, data):
         except Exception:
             d = {}
         return 3, f"PRONTO (pacote validado esperando envio: {d.get('pasta') or '?'})"
+    g = estado_github(c, data, "espera")
+    if g:
+        return g
     return 1, "PENDENTE"
 
 

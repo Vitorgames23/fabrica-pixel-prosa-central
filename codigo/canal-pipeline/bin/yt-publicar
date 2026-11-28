@@ -1,0 +1,225 @@
+#!/home/box/tools/yt-api-venv/bin/python
+"""Troca um vídeo já enviado como PRIVADO para Público pela YouTube Data API.
+
+  yt-publicar --perfil pixel|anime|manga --video ID_OU_URL
+              [--titulo "título"] [--comentario "texto"] [--dry-run]
+
+O que faz (só sem --dry-run):
+  1) channels.list mine=true no token do perfil; recusa se o vídeo não for desse canal;
+  2) recusa se o título/descrição/comentário bater na lista de bloqueio (Roblox, GTA 6, Faísca;
+     canal-bloqueio; Roblox e GTA 6 nunca têm exceção);
+  3) só altera privacidade de private → public (recusa unlisted/public/outros);
+  4) videos.update (snippet+status), preservando descrição, tags, categoria, idioma, licença,
+     embed, selfDeclaredMadeForKids e containsSyntheticMedia=true se a API aceitar;
+  5) se --comentario for passado e o canal ainda não comentou neste vídeo, faz
+     commentThreads.insert. A API não consegue fixar.
+
+NÃO faz: upload, apagar, tornar privado, publicar tema bloqueado, falar com outros bots.
+Token: /workspace/entrega/youtube-api/token_<perfil>.json (nunca é impresso).
+"""
+from __future__ import annotations
+import json, os, re, subprocess, sys
+from pathlib import Path
+
+D = Path("/workspace/entrega/youtube-api")
+ROOT = Path("/home/box/tools/canal-pipeline")
+SCOPES = [
+    "https://www.googleapis.com/auth/youtube.upload",
+    "https://www.googleapis.com/auth/youtube.force-ssl",
+    "https://www.googleapis.com/auth/youtube.readonly",
+]
+PERFIS = {"pixel", "anime", "manga"}
+a = sys.argv[1:]
+
+
+def opt(n, d=None):
+    return a[a.index(n) + 1] if n in a and a.index(n) + 1 < len(a) else d
+
+
+def video_id(s: str) -> str:
+    s = (s or "").strip()
+    m = re.search(r"(?:v=|/shorts/|/live/|/embed/|/youtu\.be/)([A-Za-z0-9_-]{11})", s)
+    if m:
+        return m.group(1)
+    m = re.fullmatch(r"[A-Za-z0-9_-]{11}", s)
+    if m:
+        return s
+    raise SystemExit(f"video id inválido: {s!r}")
+
+
+def servico(perfil: str):
+    from google.oauth2.credentials import Credentials
+    from google.auth.transport.requests import Request
+    from googleapiclient.discovery import build
+    tok = D / f"token_{perfil}.json"
+    if not tok.is_file():
+        raise SystemExit(f"sem token para o perfil {perfil}: rode /home/box/tools/yt-api/autorizar.py {perfil}")
+    creds = Credentials.from_authorized_user_file(str(tok), SCOPES)
+    if not creds.valid and creds.refresh_token:
+        creds.refresh(Request())
+        tmp = tok.with_suffix(".tmp")
+        tmp.write_text(creds.to_json())
+        os.chmod(tmp, 0o600)
+        os.replace(tmp, tok)
+    if not creds.valid:
+        raise SystemExit(f"credencial inválida para o perfil {perfil} (valores não impressos)")
+    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+
+def bloqueado(*textos: str) -> str | None:
+    blob = "\n".join(t for t in textos if t)
+    if not blob.strip():
+        return None
+    exe = ROOT / "bin/canal-bloqueio"
+    r = subprocess.run([str(exe), "texto", blob], capture_output=True, text=True)
+    if r.returncode != 0:
+        return (r.stdout or r.stderr or "bloqueio").strip()
+    return None
+
+
+def err_txt(e) -> str:
+    try:
+        return f"HTTP {e.resp.status} {e.content.decode('utf-8', 'replace')[:400]}"
+    except Exception:
+        return str(e)[:400]
+
+
+def main() -> int:
+    if not a or "-h" in a or "--help" in a:
+        print(__doc__)
+        return 2
+    perfil = opt("--perfil")
+    raw = opt("--video")
+    titulo = opt("--titulo")
+    comentario = opt("--comentario")
+    dry = "--dry-run" in a
+    if perfil not in PERFIS or not raw:
+        print("uso: yt-publicar --perfil pixel|anime|manga --video ID_OU_URL [--titulo T] [--comentario C] [--dry-run]")
+        return 2
+    vid = video_id(raw)
+
+    yt = servico(perfil)
+    ch = yt.channels().list(part="id,snippet", mine=True).execute()
+    items = ch.get("items") or []
+    if not items:
+        print("sem canal para este token")
+        return 1
+    channel_id = items[0]["id"]
+    channel_title = items[0].get("snippet", {}).get("title", "")
+    print(f"canal {channel_title} ({channel_id}) perfil={perfil}")
+
+    r = yt.videos().list(part="id,snippet,status,contentDetails", id=vid).execute()
+    vitems = r.get("items") or []
+    if not vitems:
+        print(f"vídeo não encontrado: {vid}")
+        return 1
+    v = vitems[0]
+    sn, st = v.get("snippet") or {}, v.get("status") or {}
+    if sn.get("channelId") != channel_id:
+        print(f"STOP: o vídeo é do canal {sn.get('channelTitle')} ({sn.get('channelId')}), não de {channel_title}")
+        return 1
+    priv = st.get("privacyStatus")
+    novo_titulo = (titulo or sn.get("title") or "").strip()
+    desc = sn.get("description") or ""
+    print(f"vídeo {vid} privacidade={priv} título atual: {sn.get('title')}")
+
+    hit = bloqueado(novo_titulo, desc, comentario or "")
+    if hit:
+        print("BLOQUEADO — não publico:", hit)
+        return 1
+    if priv != "private":
+        print(f"recusado: só troca private → public (atual: {priv})")
+        return 1
+    if not novo_titulo:
+        print("título vazio — recusado")
+        return 1
+
+    snippet_body = {
+        "title": novo_titulo[:100],
+        "description": desc,
+        "tags": sn.get("tags") or [],
+        "categoryId": sn.get("categoryId") or {"pixel": "20", "anime": "1", "manga": "24"}[perfil],
+        "defaultLanguage": sn.get("defaultLanguage") or "pt-BR",
+        "defaultAudioLanguage": sn.get("defaultAudioLanguage") or "pt-BR",
+    }
+    status_body = {
+        "privacyStatus": "public",
+        "license": st.get("license") or "youtube",
+        "embeddable": st.get("embeddable", True),
+        "publicStatsViewable": st.get("publicStatsViewable", True),
+        "selfDeclaredMadeForKids": False,
+        "containsSyntheticMedia": True,
+    }
+    print(f"vai publicar como público, título: {snippet_body['title']}")
+    if comentario:
+        print(f"comentário previsto: {comentario}")
+    if dry:
+        print("DRY-RUN: nada foi alterado.")
+        return 0
+
+    from googleapiclient.errors import HttpError
+
+    def update(status):
+        return yt.videos().update(
+            part="snippet,status",
+            body={"id": vid, "snippet": snippet_body, "status": status},
+        ).execute()
+
+    try:
+        resp = update(status_body)
+        print("containsSyntheticMedia: aceito")
+    except HttpError as e:
+        print("containsSyntheticMedia não aceito:", err_txt(e))
+        status_body.pop("containsSyntheticMedia", None)
+        try:
+            resp = update(status_body)
+        except HttpError as e2:
+            print("update falhou:", err_txt(e2))
+            return 1
+
+    rst, rsn = resp.get("status") or {}, resp.get("snippet") or {}
+    print(f"publicado: https://youtube.com/shorts/{vid}")
+    print(f"privacidade={rst.get('privacyStatus')} título={rsn.get('title')}")
+
+    if not comentario:
+        print("sem --comentario: não comento (a API também não fixa)")
+        return 0 if rst.get("privacyStatus") == "public" else 1
+
+    channel_ja = False
+    try:
+        cts = yt.commentThreads().list(
+            part="snippet", videoId=vid, maxResults=50, textFormat="plainText"
+        ).execute()
+        for it in cts.get("items") or []:
+            tsn = it["snippet"]["topLevelComment"]["snippet"]
+            aid = (tsn.get("authorChannelId") or {}).get("value")
+            if aid == channel_id:
+                channel_ja = True
+                print(f"canal já comentou neste vídeo ({it.get('id')}); não posto outro")
+                break
+    except HttpError as e:
+        print("não deu para listar comentários:", err_txt(e))
+        print("comentário não postado")
+        return 0 if rst.get("privacyStatus") == "public" else 1
+
+    if not channel_ja:
+        try:
+            ins = yt.commentThreads().insert(
+                part="snippet",
+                body={
+                    "snippet": {
+                        "videoId": vid,
+                        "channelId": channel_id,
+                        "topLevelComment": {"snippet": {"textOriginal": comentario}},
+                    }
+                },
+            ).execute()
+            print(f"comentário postado id={ins.get('id')} (fixar não é possível pela API)")
+        except HttpError as e:
+            print("comentário não postado:", err_txt(e))
+
+    return 0 if rst.get("privacyStatus") == "public" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

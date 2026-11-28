@@ -77,9 +77,8 @@ Todo bloco do roteiro e do `texto_narracao` deixa claro o que é **fato confirma
 - Sem “neste vídeo iremos analisar”, sem bordão de outro canal
 
 ### Trailer no corte
-- Cada clipe de trailer: **3 a 5 segundos** (`play` ≤ 5)
-- Soma dos clipes de trailer: **no máximo 40%** da duração total
-- Sem áudio do trailer (a Tesoura silencia; você já marca `kind: "tr"` só no visual)
+- **Pixel**: cada clipe de trailer **3 a 5 segundos** (`play` ≤ 5); soma **no máximo 40%** da duração; sem áudio do trailer (a Tesoura silencia; você marca `kind: "tr"` só no visual).
+- **Anime/mangá (28/11, Tudo original)**: o material oficial entra **inteiro**, sem recorte nem zoom, no Short 1:30–2:30. Anime: um `kind: "tr"` contínuo com `fit: contain`, `audio_original: true` (áudio duckado na montagem). Mangá: prévia oficial inteira + capas/frames `fit: contain`, `zoom: 0`. Nunca episódio/capítulo completo.
 - `credito_trailer` com título, link e canal — obrigatório se houver qualquer frame de trailer
 
 ### Outras
@@ -97,12 +96,12 @@ Todo bloco do roteiro e do `texto_narracao` deixa claro o que é **fato confirma
 - [ ] Texto dá para falar no call (guia de fala); pontuação com pontos e reticências, sem bloco único
 - [ ] Cliques de trailer ≤ 5 s cada e ≤ 40% do total; crédito e URL presentes
 - [ ] `traducoes` pt-PT / en / es cobrem a abertura honesta e todos os `subs`
-- [ ] Sem Faísca/Free Fire, sem copiar outro youtuber, sem áudio de trailer previsto
+- [ ] Sem Faísca/Free Fire, sem copiar outro youtuber; Pixel: sem áudio de trailer; anime: áudio original do PV duckado
 - [ ] `canal-rodar --only roteiro` passou
 
 ## Se falhar
 
-Tente **uma** alternativa: enxugue o texto e os cortes (caiba em 160–175 s e na regra dos 40%) ou troque um clipe de trailer por cena de IA (`kind: "img"` + prompt). Se ainda falhar a validação, grave `roteiro.done.json` com erro, deixe o rascunho no disco e a nota do que falta. Não invente timestamps de trailer que não existem em `cenas.json`.
+Tente **uma** alternativa: enxugue o texto e os cortes (Pixel: caiba em 160–175 s e na regra dos 40%; anime/mangá: 100–150 s com o material oficial inteiro). Nunca complete com arte de IA. Se ainda falhar a validação, grave `roteiro.done.json` com erro, deixe o rascunho no disco e a nota do que falta. Não invente timestamps de trailer que não existem em `cenas.json`.
 
 ## Entrega (handoff)
 

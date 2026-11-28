@@ -1,0 +1,96 @@
+# Troca um vídeo PRIVADO para PÚBLICO (mesma lógica do yt-publicar do box: confere o canal do token, lista de
+# bloqueio Roblox/GTA 6/Faísca/Free Fire, só private -> public, containsSyntheticMedia, comentário sem duplicar).
+# SÓ disparo manual (workflow_dispatch) — é o caminho de revisão para vídeos que o fabrica-produzir deixou privados
+# (reprovado_privado / enviado_privado). Padrão dry_run=true.
+name: fabrica-publicar
+run-name: fabrica-publicar ${{ inputs.canal }} ${{ inputs.video }} (dry_run=${{ inputs.dry_run }})
+on:
+  workflow_dispatch:
+    inputs:
+      canal:
+        description: "Canal"
+        type: choice
+        required: true
+        options: [pixel, anime, manga]
+      video:
+        description: "ID ou URL do vídeo (precisa estar PRIVADO e ser deste canal)"
+        type: string
+        required: true
+      data:
+        description: "Data AAAA-MM-DD do dia (opcional: atualiza estado/canal-dia para publicado)"
+        type: string
+        default: ""
+      titulo:
+        description: "Novo título (opcional)"
+        type: string
+        default: ""
+      comentario:
+        description: "Comentário do canal (opcional; a API não fixa)"
+        type: string
+        default: ""
+      dry_run:
+        description: "true = só confere. false = deixa público."
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: fabrica-publicar
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CANAL: ${{ inputs.canal }}
+      VIDEO: ${{ inputs.video }}
+      DATA: ${{ inputs.data }}
+      TITULO: ${{ inputs.titulo }}
+      COMENTARIO: ${{ inputs.comentario }}
+      DRY: ${{ inputs.dry_run }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Ambiente leve
+        run: |
+          set +x
+          sudo mkdir -p /home/box/tools /workspace/entrega && sudo chown -R "$(id -u):$(id -g)" /home/box /workspace
+          ln -sfn "$GITHUB_WORKSPACE/codigo/canal-pipeline" /home/box/tools/canal-pipeline
+          chmod +x codigo/canal-pipeline/bin/* || true
+          python3 -m venv /home/box/canalenv
+          /home/box/canalenv/bin/pip install --quiet google-api-python-client google-auth google-auth-oauthlib
+          ln -sfn /home/box/canalenv /home/box/tools/yt-api-venv
+      - name: Publicar
+        id: pub
+        env:
+          YOUTUBE_TOKEN_PIXEL: ${{ secrets.YOUTUBE_TOKEN_PIXEL }}
+          YOUTUBE_TOKEN_ANIME: ${{ secrets.YOUTUBE_TOKEN_ANIME }}
+          YOUTUBE_TOKEN_MANGA: ${{ secrets.YOUTUBE_TOKEN_MANGA }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+        run: |
+          set +x
+          python3 .github/scripts/fabrica_gh.py token --canal "$CANAL"
+          unset YOUTUBE_TOKEN_PIXEL YOUTUBE_TOKEN_ANIME YOUTUBE_TOKEN_MANGA YOUTUBE_CLIENT_SECRET
+          A=(--perfil "$CANAL" --video "$VIDEO")
+          [[ -n "$TITULO" ]] && A+=(--titulo "$TITULO")
+          [[ -n "$COMENTARIO" ]] && A+=(--comentario "$COMENTARIO")
+          [[ "$DRY" == "true" ]] && A+=(--dry-run)
+          set +e
+          /home/box/tools/canal-pipeline/bin/yt-publicar "${A[@]}" > /tmp/pub.log 2>&1; ec=$?
+          grep -vE "ya29\.|refresh_token|client_secret" /tmp/pub.log
+          vid=$(grep -oE "shorts/[A-Za-z0-9_-]{11}" /tmp/pub.log | head -1 | cut -d/ -f2)
+          echo "vid=$vid" >> "$GITHUB_OUTPUT"
+          exit $ec
+      - name: Estado do dia -> publicado
+        if: env.DRY != 'true' && env.DATA != '' && steps.pub.outputs.vid != ''
+        env:
+          VID: ${{ steps.pub.outputs.vid }}
+        run: |
+          set +x
+          [[ "$DATA" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::data inválida"; exit 2; }
+          python3 .github/scripts/fabrica_gh.py estado --canal "$CANAL" --data "$DATA" --status publicado --video "$VID" \
+            --nota "publicado pelo fabrica-publicar (revisão manual)" --run-url "$RUN_URL"
+          bash .github/scripts/fabrica_commit.sh "fabrica-publicar: $CANAL $DATA publicado"

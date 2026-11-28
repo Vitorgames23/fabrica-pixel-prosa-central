@@ -106,6 +106,9 @@ while true; do
       v="FABRICA_HORA_CANAL_${c^^}"; hc="${!v:-$hc}"
       (( hora < hc )) && continue
       "$DIA" estado --canal "$c" --data "$hoje" >/dev/null 2>&1; cec=$?
+      # só age se o dia está PENDENTE (1) ou PRONTO (3) E ninguém (rotina do bot, outro executor) está usando o canal/dia
+      (( cec == 1 || cec == 3 )) || continue
+      "$ROOT/bin/canal-trava" --canal "$c" --data "$hoje" --testar >/dev/null 2>&1 || { log "$c $hoje: canal/dia em uso por outro executor — pulo"; continue; }
       SC="/workspace/entrega/canal-$c/autonomo"; mkdir -p "$SC"
       if [[ $cec -eq 1 ]]; then
         n=0; for m in "$SC/${hoje}.producao-$c-"*; do [[ -f "$m" ]] && n=$((n+1)); done

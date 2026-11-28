@@ -1,0 +1,22 @@
+#!/home/box/tools/mt-venv/bin/python
+"""Tradução automática OFFLINE (OPUS-MT, modelos baixados do Hugging Face; sem API paga, sem chave) — 28/11/2026.
+  echo '["frase 1", "frase 2"]' | mt-traduzir --dst pt|es     # en -> pt (Brasil/Portugal neutro) ou en -> es
+Saída: JSON com a lista traduzida (mesma ordem). Só traduz (não inventa); quem chama confere nomes próprios."""
+import json, os, sys, warnings
+warnings.filterwarnings("ignore")
+os.environ.setdefault("HF_HOME", "/home/box/tools/hf-cache")
+os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
+os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
+dst = sys.argv[sys.argv.index("--dst") + 1] if "--dst" in sys.argv else "pt"
+MOD = {"pt": ("Helsinki-NLP/opus-mt-tc-big-en-pt", ">>por<< "), "es": ("Helsinki-NLP/opus-mt-en-es", "")}
+name, pref = MOD[dst]
+from transformers import MarianMTModel, MarianTokenizer
+tok = MarianTokenizer.from_pretrained(name)
+m = MarianMTModel.from_pretrained(name)
+src = json.load(sys.stdin)
+out = []
+for i in range(0, len(src), 8):
+    b = tok([pref + s for s in src[i:i + 8]], return_tensors="pt", padding=True, truncation=True, max_length=256)
+    g = m.generate(**b, num_beams=4, max_new_tokens=200)
+    out += [x.strip() for x in tok.batch_decode(g, skip_special_tokens=True)]
+print(json.dumps(out, ensure_ascii=False))

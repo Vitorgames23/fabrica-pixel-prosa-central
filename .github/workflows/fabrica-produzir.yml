@@ -1,0 +1,242 @@
+# FÁBRICA NO GITHUB (28/11/2026): produz o vídeo do dia de um canal num runner do GitHub, sem o computador do Grok.
+# Hoje roda no GitHub: Pixel Prosa GAMEPLAY (bot joga jogo open source no Chrome+Xvfb, voz edge-tts, legendas
+# faster-whisper, montagem ffmpeg, QC, checagem de narração/fatos). Teoria (pixel), anime e mangá: delegados ao box
+# (trailer oficial + IA local) — ver PARA-O-CHATGPT.md, seção "Fábrica no GitHub".
+# Publicação: se QC + checagem + lista de bloqueio passarem -> sobe e deixa PÚBLICO (pedido do Vitor 28/11 19:40).
+# Se algo reprovar -> fica PRIVADO e vai para revisão (estado reprovado_privado). Bloqueado (Roblox/GTA 6/Faísca/Free Fire)
+# -> NÃO sobe nada. Agendado só roda canais com true em estado/canal-dia/ATIVO.json (o box é a reserva).
+# Segurança: só schedule/workflow_dispatch (nunca pull_request*). Token só no passo de envio, mascarado, nunca em artefato.
+name: fabrica-produzir
+run-name: fabrica-produzir ${{ inputs.canal || 'agendado' }} ${{ inputs.data }} (dry_run=${{ inputs.dry_run || 'false' }})
+on:
+  workflow_dispatch:
+    inputs:
+      canal:
+        description: "Canal (pixel=@Pixel-Prosa, anime=Vitor Games, manga=Vitormax tv)"
+        type: choice
+        required: true
+        default: pixel
+        options: [pixel, anime, manga]
+      data:
+        description: "Data AAAA-MM-DD (vazio = hoje, horário de Brasília)"
+        type: string
+        default: ""
+      dry_run:
+        description: "true = produz e confere, NÃO envia nem grava estado. false = envia (público se passar em tudo)."
+        type: boolean
+        default: true
+      jogo:
+        description: "(pixel gameplay) id do jogos.json; vazio = o da agenda"
+        type: string
+        default: ""
+      dur:
+        description: "(pixel gameplay) segundos de gravação (620 ≈ longo de 10 min)"
+        type: string
+        default: "620"
+      forcar:
+        description: "Ignora o estado do dia (vídeo extra). Cuidado: pode postar 2x."
+        type: boolean
+        default: false
+  schedule:
+    - cron: "30 16 * * *"   # pixel  13:30 BRT
+    - cron: "0 19 * * *"    # anime  16:00 BRT
+    - cron: "0 21 * * *"    # manga  18:00 BRT
+permissions:
+  contents: write
+concurrency:
+  group: fabrica-produzir-${{ inputs.canal || github.event.schedule }}
+  cancel-in-progress: false
+jobs:
+  produzir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Canal e data
+        id: alvo
+        env:
+          IN_CANAL: ${{ inputs.canal }}
+          IN_DATA: ${{ inputs.data }}
+          SCHED: ${{ github.event.schedule }}
+        run: |
+          set +x
+          case "$SCHED" in "30 16 * * *") c=pixel;; "0 19 * * *") c=anime;; "0 21 * * *") c=manga;; *) c="$IN_CANAL";; esac
+          case "$c" in pixel|anime|manga) ;; *) echo "::error::canal inválido"; exit 2;; esac
+          d="${IN_DATA:-$(TZ=America/Sao_Paulo date +%F)}"
+          [[ "$d" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::data inválida"; exit 2; }
+          echo "canal=$c" >> "$GITHUB_OUTPUT"; echo "data=$d" >> "$GITHUB_OUTPUT"
+          echo "CANAL=$c" >> "$GITHUB_ENV"; echo "DATA=$d" >> "$GITHUB_ENV"
+      - name: Decidir (ATIVO, estado do GitHub e do box, bloqueio, tipo do dia)
+        id: dec
+        env:
+          FORCAR: ${{ inputs.forcar }}
+        run: |
+          set +x
+          f=(); [[ "$FORCAR" == "true" || "$DRY" == "true" ]] && f+=(--forcar)
+          [[ "${{ github.event_name }}" == "workflow_dispatch" ]] && f+=(--manual)
+          python3 .github/scripts/fabrica_gh.py decidir --canal "$CANAL" --data "$DATA" "${f[@]}"
+      - name: Delegar ao box (tipo do dia ainda não roda no GitHub)
+        if: steps.dec.outputs.delegar == 'true' && env.DRY != 'true'
+        env:
+          MOTIVO: ${{ steps.dec.outputs.motivo }}
+        run: |
+          set +x
+          python3 .github/scripts/fabrica_gh.py estado --canal "$CANAL" --data "$DATA" --status delegado_box \
+            --nota "$MOTIVO" --run-url "$RUN_URL"
+          bash .github/scripts/fabrica_commit.sh "fabrica-produzir: $CANAL $DATA delegado ao box"
+      - name: Nada a fazer
+        if: steps.dec.outputs.produzir != 'true'
+        env:
+          MOTIVO: ${{ steps.dec.outputs.motivo }}
+        run: |
+          echo "### fabrica-produzir — nada a produzir: $MOTIVO" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Preparar /home/box (para o cache)
+        if: steps.dec.outputs.produzir == 'true'
+        run: sudo mkdir -p /home/box/tools && sudo chown -R "$(id -u):$(id -g)" /home/box
+      - uses: actions/setup-python@v5
+        if: steps.dec.outputs.produzir == 'true'
+        with:
+          python-version: "3.13"
+      - name: Cache (whisper small + ffmpeg estático)
+        if: steps.dec.outputs.produzir == 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            /home/box/tools/hf-cache
+            /home/box/tools/ffmpeg
+          key: fabrica-modelos-v1
+      - name: Reservar o dia (estado produzindo)
+        if: steps.dec.outputs.produzir == 'true' && env.DRY != 'true'
+        run: |
+          set +x
+          python3 .github/scripts/fabrica_gh.py estado --canal "$CANAL" --data "$DATA" --status produzindo --run-url "$RUN_URL"
+          bash .github/scripts/fabrica_commit.sh "fabrica-produzir: $CANAL $DATA produzindo"
+      - name: Ambiente (layout do box no runner)
+        if: steps.dec.outputs.produzir == 'true'
+        run: bash .github/scripts/fabrica_ambiente.sh
+      - name: Produzir (gameplay) + checagens
+        id: prod
+        if: steps.dec.outputs.produzir == 'true' && steps.dec.outputs.tipo == 'gameplay'
+        env:
+          IN_JOGO: ${{ inputs.jogo }}
+          IN_DUR: ${{ inputs.dur || '620' }}
+          AG_JOGO: ${{ steps.dec.outputs.jogo }}
+        run: |
+          set +x
+          jogo="${IN_JOGO:-$AG_JOGO}"
+          [[ "$jogo" =~ ^[a-z0-9_-]*$ && "$IN_DUR" =~ ^[0-9]+$ ]] || { echo "::error::jogo/dur inválidos"; exit 2; }
+          A=(--data "$DATA" --dur "$IN_DUR" --forcar); [[ -n "$jogo" ]] && A+=(--jogo "$jogo")
+          export GAMEPLAY_SAIDA=/workspace/entrega/canal-auto GAMEPLAY_DISPLAY=:99
+          [[ "$DRY" == "true" ]] && export GAMEPLAY_TESTE=1
+          t0=$(date +%s)
+          set +e; /home/box/tools/canal-pipeline/gameplay/rodar-gameplay "${A[@]}"; rc=$?; set -e
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          echo "segundos=$(( $(date +%s) - t0 ))" >> "$GITHUB_OUTPUT"
+          run=$(ls -d /workspace/entrega/canal-auto/"$DATA"-* 2>/dev/null | head -1)
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "rodar-gameplay rc=$rc run=$run"
+          [[ -n "$run" ]] && tail -n 40 "$run/work/rodar-gameplay.log" || true
+      - name: Portões (QC + checagem + bloqueio + crédito/transparência)
+        id: portao
+        if: steps.prod.outputs.run != ''
+        env:
+          RUN: ${{ steps.prod.outputs.run }}
+          RC: ${{ steps.prod.outputs.rc }}
+        run: |
+          python3 .github/scripts/fabrica_gh.py portao --canal "$CANAL" --pasta "$RUN/pacote-short" --rc "$RC"
+      - name: Validar pacote (yt-enviar --dry-run, sem credencial)
+        if: steps.portao.outputs.tem_pacote == 'true' && steps.portao.outputs.bloqueado != 'true'
+        env:
+          RUN: ${{ steps.prod.outputs.run }}
+          APROVADO: ${{ steps.portao.outputs.aprovado }}
+        run: |
+          set +e
+          /home/box/tools/canal-pipeline/bin/yt-enviar "$RUN/pacote-short" --perfil "$CANAL" --dry-run $([[ "$APROVADO" == "true" ]] || echo --ignorar-validacao)
+          echo "yt-enviar --dry-run exit $?"
+      - name: Enviar (público se aprovado; privado p/ revisão se reprovado)
+        id: env
+        if: env.DRY != 'true' && steps.portao.outputs.tem_pacote == 'true' && steps.portao.outputs.bloqueado != 'true'
+        env:
+          YOUTUBE_TOKEN_PIXEL: ${{ secrets.YOUTUBE_TOKEN_PIXEL }}
+          YOUTUBE_TOKEN_ANIME: ${{ secrets.YOUTUBE_TOKEN_ANIME }}
+          YOUTUBE_TOKEN_MANGA: ${{ secrets.YOUTUBE_TOKEN_MANGA }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          COMENTARIO: ${{ steps.portao.outputs.comentario }}
+          APROVADO: ${{ steps.portao.outputs.aprovado }}
+          RUN: ${{ steps.prod.outputs.run }}
+        run: |
+          set +x
+          PK="$RUN/pacote-short"
+          python3 .github/scripts/fabrica_gh.py token --canal "$CANAL"
+          unset YOUTUBE_TOKEN_PIXEL YOUTUBE_TOKEN_ANIME YOUTUBE_TOKEN_MANGA YOUTUBE_CLIENT_SECRET
+          extra=(); [[ "$APROVADO" == "true" ]] || extra+=(--ignorar-validacao)
+          set +e
+          /home/box/tools/canal-pipeline/bin/yt-enviar "$PK" --perfil "$CANAL" "${extra[@]}" > /tmp/yt-enviar.log 2>&1; ec=$?
+          grep -vE "ya29\.|refresh_token|client_secret" /tmp/yt-enviar.log | tail -n 30
+          vid=$(python3 .github/scripts/fabrica_gh.py video-id --pasta "$PK")
+          echo "video=$vid" >> "$GITHUB_OUTPUT"
+          if [[ -z "$vid" ]]; then echo "status=falhou" >> "$GITHUB_OUTPUT"; echo "::error::envio falhou (exit $ec)"; exit 0; fi
+          if [[ "$APROVADO" != "true" ]]; then echo "status=reprovado_privado" >> "$GITHUB_OUTPUT"; exit 0; fi
+          c=(); [[ -n "$COMENTARIO" ]] && c=(--comentario "$COMENTARIO")
+          /home/box/tools/canal-pipeline/bin/yt-publicar --perfil "$CANAL" --video "$vid" "${c[@]}" > /tmp/yt-publicar.log 2>&1; pc=$?
+          grep -vE "ya29\.|refresh_token|client_secret" /tmp/yt-publicar.log | tail -n 20
+          if [[ $pc -eq 0 ]]; then echo "status=publicado" >> "$GITHUB_OUTPUT"; else echo "status=enviado_privado" >> "$GITHUB_OUTPUT"; fi
+      - name: Gravar estado do dia (estado/canal-dia)
+        if: always() && env.DRY != 'true' && steps.dec.outputs.produzir == 'true'
+        env:
+          ST: ${{ steps.env.outputs.status }}
+          BLOQ: ${{ steps.portao.outputs.bloqueado }}
+          VID: ${{ steps.env.outputs.video }}
+          MOTIVOS: ${{ steps.portao.outputs.motivos }}
+        run: |
+          set +x
+          st="$ST"
+          [[ "$BLOQ" == "true" ]] && st=bloqueado
+          [[ "$st" =~ ^[a-z_]+$ ]] || st=falhou
+          python3 .github/scripts/fabrica_gh.py estado --canal "$CANAL" --data "$DATA" --status "$st" \
+            --video "$VID" --nota "$MOTIVOS" --run-url "$RUN_URL"
+          bash .github/scripts/fabrica_commit.sh "fabrica-produzir: $CANAL $DATA $st"
+      - name: Resumo
+        if: always() && steps.dec.outputs.produzir == 'true'
+        env:
+          TIPO: ${{ steps.dec.outputs.tipo }}
+          JOGO: ${{ inputs.jogo || steps.dec.outputs.jogo }}
+          RC: ${{ steps.prod.outputs.rc }}
+          SEG: ${{ steps.prod.outputs.segundos }}
+          APROV: ${{ steps.portao.outputs.aprovado }}
+          MOTIVOS: ${{ steps.portao.outputs.motivos }}
+          TITULO: ${{ steps.portao.outputs.titulo }}
+          ST: ${{ steps.env.outputs.status || 'não enviado (dry-run ou sem pacote)' }}
+          VID: ${{ steps.env.outputs.video }}
+        run: |
+          {
+            echo "### fabrica-produzir $CANAL $DATA (dry_run=$DRY)"
+            echo "- tipo: $TIPO · jogo: $JOGO"
+            echo "- rodar-gameplay: rc=$RC em $SEG s"
+            echo "- portões: aprovado=$APROV · $MOTIVOS"
+            echo "- título: $TITULO"
+            echo "- envio: $ST $VID"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Separar artefato (sem token)
+        if: always() && steps.prod.outputs.run != ''
+        env:
+          R: ${{ steps.prod.outputs.run }}
+        run: |
+          O=/tmp/artefato; mkdir -p "$O"
+          cp -a "$R/pacote-short" "$O/" 2>/dev/null || true
+          cp "$R"/work/*.log "$R"/work/*.json "$O/" 2>/dev/null || true
+          cp -a "$R/srt" "$O/" 2>/dev/null || true
+          [[ -f "$R/longo.mp4" ]] && cp "$R/longo.mp4" "$O/" || true
+          find "$O" -iname "*token*" -o -iname "*secret*" | xargs -r rm -f
+          ls -la "$O" | head -40
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.prod.outputs.run != ''
+        with:
+          name: fabrica-${{ env.CANAL }}-${{ env.DATA }}-${{ github.run_id }}
+          path: /tmp/artefato
+          retention-days: 14

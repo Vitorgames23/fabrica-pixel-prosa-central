@@ -138,16 +138,36 @@ def fase_ajustar():
         if acc >= ab_n + len(falas[0].split()) and ab_n:
             honesta = s[1]
             break
-    # cenas: SOMENTE footage/frames oficiais (SEM_ARTE_IA). Clipe curto ou still do trailer.
+    # cenas: SOMENTE footage/frames oficiais (SEM_ARTE_IA).
+    # 28/11/2026: anime/mangá (mostrar_inteiro) — material oficial INTEIRO, sem recorte/zoom, sem teto 30%/2–4s.
+    # Pixel permanece com clipe curto + still (regras do perfil).
     regras = perf.get("regras_imagem", {})
     clip_max = float(regras.get("clipe_max_s", 4))
-    pct = float(regras.get("oficial_max_pct", 40)) / 100  # teto só dos CLIPES em movimento
+    pct = float(regras.get("oficial_max_pct", 40)) / 100  # teto só dos CLIPES em movimento (pixel)
+    inteiro = bool(regras.get("mostrar_inteiro") or regras.get("sem_recorte") or regras.get("sem_zoom"))
+    cid = perf.get("id") or ""
     tr_ok = any((W / "trailer").glob("*.mp4")) if (W / "trailer").is_dir() else False
     if not tr_ok and not list((W / "oficial").glob("*.png")) if (W / "oficial").is_dir() else True:
         # sem fonte oficial não inventamos arte IA — a etapa arte / o QA reprovam
         print("AVISO: sem trailer oficial; cenas ainda serão marcadas como oficial (arte deve falhar se não houver frame)", flush=True)
     tcenas = jl(W / "trailer/cenas.json", []) or []
     tdur = max([c.get("end", 0) for c in tcenas] + [0])
+    tr_path = next((p for p in (W / "trailer").glob("*.mp4") if p.name == "trailer.mp4"), None) if (W / "trailer").is_dir() else None
+    if tr_path is None and (W / "trailer").is_dir():
+        trs = list((W / "trailer").glob("*.mp4"))
+        tr_path = trs[0] if trs else None
+    tdur_file = dur(tr_path) if tr_path else 0.0
+    if tdur_file and tdur_file > tdur:
+        tdur = tdur_file
+    # 28/11: se o trailer oficial for mais longo que a voz, estica o Short até dur_max para mostrar o máximo dele.
+    if inteiro:
+        total = max(dv + 1.2, float(perf["dur_min"]) + 0.2)
+        if tdur_file:
+            total = max(total, min(tdur_file, float(perf["dur_max"])))
+        total = round(min(total, float(perf["dur_max"])), 2)
+        if subs:
+            subs[-1][1] = round(min(max(subs[-1][1], dv + 0.3), total), 2)
+        print(f"mostrar_inteiro: vídeo {total:.1f}s (voz {dv:.1f}s, material oficial {tdur_file:.1f}s, máx {perf['dur_max']})", flush=True)
     grupos, cur = [], []
     for s in subs:
         cur.append(s)
@@ -162,27 +182,64 @@ def fase_ajustar():
     srcs = [c["start"] + 0.2 for c in tcenas if tdur and 0.06 * tdur < c["start"] < 0.92 * tdur and c.get("dur", 0) > 1.0]
     if not srcs and tdur:
         srcs = [max(0.5, tdur * x) for x in (0.12, 0.28, 0.45, 0.62, 0.78)]
-    for gi, g in enumerate(grupos):
-        a, b = g[0][0], g[-1][1]
-        if gi == len(grupos) - 1:
-            b = total
-        d = b - a
-        # abertura (gi==0) e blocos ímpares: clipe oficial se couber no teto de clipes
-        querer_tr = tr_ok and srcs and (gi == 0 or gi % 2 == 1)
-        usar_tr = querer_tr and tr_tempo + min(d, clip_max) <= max(pct, 0.55) * total
-        if usar_tr:
-            src = srcs[(ntr * 7) % len(srcs)]
-            play = round(min(d, clip_max), 2)
-            cenas.append({"a": round(a, 2), "b": round(b, 2), "kind": "tr", "src": round(src, 2),
-                          "play": play, "cx": 0.5, "fonte": "oficial"})
-            tr_tempo += play; ntr += 1
-        else:
-            src_t = srcs[gi % len(srcs)] if srcs else 1.0
-            cenas.append({"a": round(a, 2), "b": round(b, 2), "kind": "img",
-                          "png": f"oficial/f_{gi:02d}.png", "fonte": "oficial", "src_t": round(src_t, 2),
-                          "z": "in" if gi % 2 == 0 else "out"})
-    if len(cenas) == len(subs) and len(cenas) > 1:
-        c = cenas.pop(); cenas[-1]["b"] = c["b"]
+    if inteiro and cid == "anime" and tr_ok:
+        play = round(min(tdur_file or total, total), 2)
+        cenas.append({"a": 0.0, "b": round(total, 2), "kind": "tr", "src": 0.0,
+                      "play": play, "cx": 0.5, "fonte": "oficial",
+                      "fit": "contain", "zoom": 0, "audio_original": not regras.get("sem_audio_original", True)})
+        tr_tempo, ntr = play, 1
+    elif inteiro and cid == "manga":
+        t0 = 0.0
+        # prévia oficial (PV/trailer) entra uma vez, inteira, sem recorte/zoom; o resto são capas/frames inteiros
+        if tr_ok and (tdur_file or 0) >= 5:
+            play = round(min(tdur_file, total), 2)
+            b_pv = play if play <= total - 8 else total
+            cenas.append({"a": 0.0, "b": round(b_pv, 2), "kind": "tr", "src": 0.0,
+                          "play": play if play <= b_pv else round(b_pv, 2), "cx": 0.5,
+                          "fonte": "oficial", "fit": "contain", "zoom": 0,
+                          "audio_original": bool(regras.get("audio_original_duck")) and not regras.get("sem_audio_original", True)})
+            tr_tempo, ntr, t0 = float(cenas[-1]["play"]), 1, float(cenas[-1]["b"])
+        if t0 < total - 0.2:
+            n_stills = max(3, min(int(regras.get("max_paineis") or 8), 10))
+            span = total - t0
+            step = span / n_stills
+            oficiais = sorted((W / "oficial").glob("*.png")) if (W / "oficial").is_dir() else []
+            for gi in range(n_stills):
+                a = t0 + gi * step
+                b = total if gi == n_stills - 1 else t0 + (gi + 1) * step
+                if oficiais and gi < len(oficiais):
+                    src_t = srcs[gi % len(srcs)] if srcs else 1.0
+                    png = str(oficiais[gi])
+                    # se o png já era de uma produção antiga, a etapa arte reextrai quando REFAZER_ARTE=1
+                else:
+                    src_t = srcs[gi % len(srcs)] if srcs else round(max(0.5, (tdur_file or 8) * (0.12 + 0.7 * gi / max(1, n_stills))), 2)
+                    png = f"oficial/f_{gi:02d}.png"
+                cenas.append({"a": round(a, 2), "b": round(b, 2), "kind": "img",
+                              "png": png if not str(png).startswith(str(W)) else f"oficial/{Path(png).name}",
+                              "fonte": "oficial", "src_t": round(float(src_t), 2),
+                              "fit": "contain", "zoom": 0, "z": "none"})
+    else:
+        for gi, g in enumerate(grupos):
+            a, b = g[0][0], g[-1][1]
+            if gi == len(grupos) - 1:
+                b = total
+            d = b - a
+            # abertura (gi==0) e blocos ímpares: clipe oficial se couber no teto de clipes
+            querer_tr = tr_ok and srcs and (gi == 0 or gi % 2 == 1)
+            usar_tr = querer_tr and tr_tempo + min(d, clip_max) <= max(pct, 0.55) * total
+            if usar_tr:
+                src = srcs[(ntr * 7) % len(srcs)]
+                play = round(min(d, clip_max), 2)
+                cenas.append({"a": round(a, 2), "b": round(b, 2), "kind": "tr", "src": round(src, 2),
+                              "play": play, "cx": 0.5, "fonte": "oficial"})
+                tr_tempo += play; ntr += 1
+            else:
+                src_t = srcs[gi % len(srcs)] if srcs else 1.0
+                cenas.append({"a": round(a, 2), "b": round(b, 2), "kind": "img",
+                              "png": f"oficial/f_{gi:02d}.png", "fonte": "oficial", "src_t": round(src_t, 2),
+                              "z": "in" if gi % 2 == 0 else "out"})
+        if len(cenas) == len(subs) and len(cenas) > 1:
+            c = cenas.pop(); cenas[-1]["b"] = c["b"]
     pedidos = [" ".join(s[2] for s in g) for g in grupos][:len(cenas)]
     jogo = rot.get("jogo") or ""
     tema = rot.get("tema") or ""
@@ -208,8 +265,15 @@ def fase_ajustar():
     cred = rot.get("credito_trailer") or {}
     fonte = ""
     if cred.get("url"):
-        fonte = (f"Trailer: {cred.get('titulo', '')} — {cred.get('canal', '')}\n{cred['url']}\n"
-                 "Clipes curtos do vídeo oficial usados para comentário e análise, sem o áudio original.")
+        if inteiro and cid == "anime":
+            fonte = (f"Trailer/PV oficial: {cred.get('titulo', '')} — {cred.get('canal', '')}\n{cred['url']}\n"
+                     "Trailer/PV oficial exibido por inteiro (dentro do limite de Short), com o áudio original, para crítica e comentário.")
+        elif inteiro:
+            fonte = (f"Material oficial: {cred.get('titulo', '')} — {cred.get('canal', '')}\n{cred['url']}\n"
+                     "Capas, artes promocionais e prévias oficiais exibidas por inteiro, para comentário.")
+        else:
+            fonte = (f"Trailer: {cred.get('titulo', '')} — {cred.get('canal', '')}\n{cred['url']}\n"
+                     "Clipes curtos do vídeo oficial usados para comentário e análise, sem o áudio original.")
     hashtags = tit.get("hashtags") or "#shorts"
     titulos_ok = {}
     for lang, val in (tit.get("titulos") or {}).items():
@@ -217,10 +281,11 @@ def fase_ajustar():
             titulos_ok[lang] = val
         else:
             print(f"AVISO título {lang} não está no idioma (não publico título em português no lugar): {val!r}", flush=True)
+    fixos = str((rot.get("ia_local") or {}).get("modo", "")).startswith("modelo") and rot.get("titulos") and rot.get("descricoes")
     rot.update({
         "total_s": total, "subs": subs, "cenas": cenas, "traducoes": trad,
-        "honesta_ate": honesta, "titulos": titulos_ok,
-        "descricoes": {l: ((tit.get("resumos") or {}).get(l, "") + "\n\n" + hashtags).strip() for l in ia.LANGS},
+        "honesta_ate": honesta, "titulos": rot["titulos"] if fixos else titulos_ok,
+        "descricoes": rot["descricoes"] if fixos else {l: ((tit.get("resumos") or {}).get(l, "") + "\n\n" + hashtags).strip() for l in ia.LANGS},
         "fonte": fonte, "thumb_texto": headline((cenas[0].get("head") or [""])[0] if cenas else "", rot.get("tema") or "", rot.get("jogo") or "") if cenas else (rot.get("titulo") or ""),
         "thumb_prompt": "", "sem_arte_ia": True,
     })

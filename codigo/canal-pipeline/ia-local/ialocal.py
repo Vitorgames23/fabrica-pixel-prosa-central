@@ -382,8 +382,9 @@ def traduzir(falas, lang, tentativas=3):
     }
     instr, max_igual = pedido_lang.get(lang, (f"Traduza para {lang}.", 0.5))
     out = []
-    for i in range(0, len(falas), 14):  # blocos de 14 (o 3b erra a contagem em listas longas)
-        bloco = falas[i:i + 14]
+    NB = int(os.environ.get("IA_TRAD_BLOCO", "14"))   # 28/11: anime/manga usam 5 (o 3b erra a contagem em listas longas)
+    for i in range(0, len(falas), NB):  # blocos de 14 (o 3b erra a contagem em listas longas)
+        bloco = falas[i:i + NB]
         res, motivo = None, ""
         for k in range(tentativas):
             txt, _m = chat(f"{instr} Devolva exatamente {len(bloco)} itens, na mesma ordem.\n"

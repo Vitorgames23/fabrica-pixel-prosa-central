@@ -1,0 +1,6 @@
+{
+ "_leia": "true = o GitHub (fabrica-produzir agendado) produz e publica este canal; false = o box produz. Box vira reserva quando true.",
+ "pixel": false,
+ "anime": false,
+ "manga": false
+}

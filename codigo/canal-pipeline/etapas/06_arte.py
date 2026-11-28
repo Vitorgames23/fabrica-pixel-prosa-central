@@ -1,6 +1,8 @@
 #!/home/box/canalenv/bin/python3
 """Preenche cenas kind=img com FRAMES OFICIAIS do trailer (ou prints em oficial/).
 NÃO gera arte de IA. Sem fonte oficial, a etapa falha (o QA também reprova).
+28/11/2026: com regras_imagem.mostrar_inteiro (anime/mangá), o frame é extraído INTEIRO,
+sem recorte/zoom; a montagem enquadra em 9:16 por contain. Pixel segue com crop vertical.
 """
 from __future__ import annotations
 import json, os, subprocess, sys
@@ -9,6 +11,8 @@ from pathlib import Path
 WORKDIR = Path(os.environ.get("WORKDIR", "."))
 FFMPEG = os.environ.get("FFMPEG", "/home/box/tools/bin/ffmpeg")
 FFPROBE = os.environ.get("FFPROBE", "/home/box/tools/bin/ffprobe")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from perfil import carregar as _perfil  # noqa: E402
 
 
 def dur(p: Path) -> float:
@@ -20,10 +24,14 @@ def dur(p: Path) -> float:
         return 0.0
 
 
-def extrair(tr: Path, t: float, dest: Path) -> bool:
+def extrair(tr: Path, t: float, dest: Path, inteiro: bool = False) -> bool:
     dest.parent.mkdir(parents=True, exist_ok=True)
-    # frame 1080x1920 (crop central vertical se o trailer for 16:9)
-    vf = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=saturation=1.08:contrast=1.04"
+    if inteiro:
+        # quadro oficial completo, sem recorte; a montagem faz o contain
+        vf = "scale=1920:1920:force_original_aspect_ratio=decrease:flags=lanczos"
+    else:
+        # frame 1080x1920 (crop central vertical se o trailer for 16:9)
+        vf = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=saturation=1.08:contrast=1.04"
     r = subprocess.run(
         [FFMPEG, "-v", "error", "-y", "-ss", f"{max(0, t):.3f}", "-i", str(tr), "-frames:v", "1", "-vf", vf, str(dest)],
         timeout=60,
@@ -33,6 +41,9 @@ def extrair(tr: Path, t: float, dest: Path) -> bool:
 
 def main():
     os.chdir(WORKDIR)
+    perf = _perfil()
+    regras = perf.get("regras_imagem") or {}
+    inteiro = bool(regras.get("mostrar_inteiro") or regras.get("sem_recorte") or regras.get("sem_zoom"))
     roteiro = json.loads((WORKDIR / "roteiro.json").read_text(encoding="utf-8"))
     cenas = roteiro.get("cenas") or []
     trs = sorted((WORKDIR / "trailer").glob("*.mp4")) if (WORKDIR / "trailer").is_dir() else []
@@ -63,7 +74,7 @@ def main():
         if t is None and tdur:
             t = tdur * (0.12 + 0.7 * ((i * 5 + 3) % 10) / 10)
         t = float(t or 1.0)
-        if tr is None or not extrair(tr, t, dest):
+        if tr is None or not extrair(tr, t, dest, inteiro=inteiro or (c.get("fit") == "contain")):
             # tenta um print oficial já existente
             if prontos:
                 import shutil

@@ -42,31 +42,35 @@
   "pt-BR": [
    "Review feito por um bot de IA que cuida do canal enquanto o criador trabalha.",
    "Os vídeos podem atrasar às vezes por causa do limite de uso do bot.",
-   "Créditos: imagens do anime pertencem aos seus estúdios/detentores; usadas em trechos curtos para crítica e comentário."
+   "Créditos: imagens e áudio do trailer/PV oficial pertencem aos seus estúdios/detentores; o material oficial é exibido por inteiro (dentro do limite de Short) para crítica e comentário."
   ],
   "pt-PT": [
    "Review feita por um bot de IA que cuida do canal enquanto o criador trabalha.",
    "Os vídeos podem atrasar às vezes por causa do limite de utilização do bot.",
-   "Créditos: as imagens do anime pertencem aos respetivos estúdios/detentores; usadas em excertos curtos para crítica e comentário."
+   "Créditos: imagens e áudio do trailer/PV oficial pertencem aos respetivos estúdios/detentores; o material oficial é exibido por inteiro (dentro do limite de Short) para crítica e comentário."
   ],
   "en": [
    "Review made by an AI bot that runs the channel while the creator is at work.",
    "Videos may sometimes be delayed because of the bot's usage limit.",
-   "Credits: anime footage belongs to its studios/rights holders; short excerpts used for review and commentary."
+   "Credits: official trailer/PV footage and audio belong to their studios/rights holders; the official material is shown in full (within the Short limit) for review and commentary."
   ],
   "es": [
    "Reseña hecha por un bot de IA que cuida el canal mientras el creador trabaja.",
    "Los videos pueden retrasarse a veces por el límite de uso del bot.",
-   "Créditos: las imágenes del anime pertenecen a sus estudios/titulares; fragmentos cortos usados para crítica y comentario."
+   "Créditos: las imágenes y el audio del tráiler/PV oficial pertenecen a sus estudios/titulares; el material oficial se muestra entero (dentro del límite de Short) para crítica y comentario."
   ]
  },
  "credito_obrigatorio": true,
  "regras_imagem": {
-  "fonte": "somente trailer/prints/frames oficiais (crédito + link); nunca arte de IA",
-  "clipe_max_s": 3,
-  "oficial_max_pct": 30,
-  "sem_audio_original": true,
-  "transformar": "zoom/recorte forte + texto + comentário; nunca cena inteira, nunca abertura/encerramento com música",
+  "fonte": "somente trailer/PV oficial do estúdio ou distribuidora (canal oficial no YouTube); crédito + link; nunca arte de IA; nunca episódio completo; nunca fonte pirata",
+  "clipe_max_s": 150,
+  "oficial_max_pct": 100,
+  "sem_audio_original": false,
+  "audio_original_duck": true,
+  "mostrar_inteiro": true,
+  "sem_recorte": true,
+  "sem_zoom": true,
+  "transformar": "mostrar o trailer/PV oficial inteiro, no maior tamanho possível sem recorte nem zoom (contain sobre fundo desfocado se for 16:9); áudio original com ducking sob a narração, mais alto nos intervalos da fala; se o trailer passar de 2:30, entra o máximo que couber no Short (1:30–2:30); nunca episódio completo",
   "sem_arte_ia": true,
   "stills_ok": true
  },

@@ -47,6 +47,10 @@ fila_add() {
 }
 exec 9>"$AUTO/${HOJE}.lock"
 flock -n 9 || { log "já existe um run de $CANAL $HOJE (trava). saio."; exit 0; }
+# 28/11/2026: se OUTRO executor (rotina do bot, outro agente) mexeu na pasta do dia nos últimos 5 min, não produzo por cima
+if [[ $FORCAR -eq 0 && -d "$DIR" ]] && [[ -n "$(find "$DIR" -maxdepth 3 -type f -mmin -5 2>/dev/null | head -1)" ]]; then
+  log "pasta $DIR em uso por outro executor (arquivo mexido há < 5 min) — não produzo (use --forcar só se tiver certeza)"; exit 0
+fi
 
 # regras do Vitor lidas antes de cada run
 [[ -s "$ROOT/regras.json" && -s "$ROOT/REGRAS-VITOR.md" ]] || { log "FALHA: sem regras do Vitor — não produzo"; exit 1; }
@@ -98,7 +102,7 @@ if ! BLQ=$("$ROOT/bin/canal-bloqueio" texto "$TEMA $JOGO" --data "$HOJE"); then
 fi
 mkdir -p "$WORK"
 cp -p "$ROOT/REGRAS-VITOR.md" "$WORK/REGRAS-VITOR.md" 2>/dev/null || true
-export CANAL IA=local CANAL_TEMA="$TEMA" FABRICA_NO_PUBLICAR=1
+export CANAL IA=local CANAL_TEMA="$TEMA" FABRICA_NO_PUBLICAR=1 IA_TRAD_BLOCO=5
 export CANAL_AGENDA="$AGENDA" CANAL_STATUS="$SAIDA/status.json" CANAL_PUBLICADOS="$SAIDA/publicados.json"
 
 if [[ $FORCAR -eq 0 && -f "$PJ" ]]; then

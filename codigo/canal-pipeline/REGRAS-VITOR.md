@@ -3,7 +3,7 @@
 > Arquivo ÚNICO de regras. A fábrica lê isto (e a versão de máquina `regras.json`, ao lado) antes de
 > CADA run: `fabrica-autonoma-loop` → `rodar-gameplay` (despacho) → gameplay **ou** teoria
 > (`fabrica-autonoma`), e a IA local recebe o resumo `para_ia_local` em todo prompt.
-> Atualizado: 21/11/2026 23:35 BRT. Mudou regra? Edite AQUI e no `regras.json` (guarde backup `.bak-<data>`).
+> Atualizado: 28/11/2026 (Tudo original nos canais de teste). Mudou regra? Edite AQUI e no `regras.json` (guarde backup `.bak-<data>`).
 > Segredos: este arquivo só tem CAMINHOS de token, nunca o conteúdo. Nunca imprimir tokens/segredos.
 
 ## 1. O que o Pixel Prosa posta
@@ -31,8 +31,12 @@
 - Erro demais na checagem (grave ou leves acima do limite) = **não posta nesse dia**.
 
 ## 4. Imagens e trechos
-- Só trechos/imagens **reais e oficiais** (trailer do canal oficial; gameplay gravado pelo bot) com **crédito e link**.
+- Só imagens e vídeos **reais e oficiais** (trailer do canal oficial; gameplay gravado pelo bot) com **crédito e link**.
 - **Nunca imagem gerada por IA.**
+- **Pixel Prosa**: clipes curtos do trailer oficial (3–5 s, ≤ 40%), transformados, **sem áudio original**.
+- **Vitor Games (anime) e Vitormax tv (mangá)**, pedido “Tudo original” (28/11/2026): mostrar o **material oficial inteiro**, sem recorte nem zoom, no maior tamanho que couber no Short (1:30–2:30).
+  - Anime: trailer/PV **oficial** do estúdio/distribuidora (canal oficial no YouTube), com o **áudio original** duckado sob a narração (mais alto nos intervalos da fala). Se o trailer for mais longo que 2:30, entra o máximo que couber no Short. **Nunca episódio completo.**
+  - Mangá: capas, artes promocionais e prévias oficiais gratuitas **inteiras**, sem recorte nem zoom. **Nunca capítulo completo**, nunca scan/site pirata.
 
 ## 5. Narração e formato
 - **Abertura honesta**: dizer que é um bot/IA cuidando do canal + aviso de que pode atrasar pelo **limite de uso do bot** —
@@ -60,7 +64,12 @@
 ## 8. Canais de teste
 - **Vitor Games** — review de anime, 17h (perfil `anime`).
 - **Vitormax tv** — recap de mangá, 19h (perfil `manga`).
-- Mesmas regras de fatos, imagens, abertura honesta e bloqueio.
+- Mesmas regras de fatos, abertura honesta e bloqueio. Imagens: ver §4 (material oficial inteiro, sem recorte/zoom).
+- **Produção automática no box (28/11/2026)**: `bin/fabrica-canal --canal anime|manga` (chamado pelo `fabrica-autonoma-loop`: anime a partir
+  das 14h, mangá a partir das 16h, até 22h). Tema = `bin/canal-escolher-tema` (só trailer/PV de canal OFICIAL, ≤150 dias, descrição oficial
+  que fala da obra); roteiro = `etapas/04c_roteiro_modelo.py` (esqueleto honesto + sinopse OFICIAL traduzida e verificada; sem nota inventada);
+  QC (regras fixas, qc-video, QC final) → envio **PRIVADO pela API** (`yt-enviar --perfil anime|manga`) → `canal-dia enviado` (estado 4).
+  O bot/Vitor só troca para Público às 17h/19h e roda `canal-dia marcar`. Token expirado → fila-revisao do canal (TOKEN EXPIRADO).
 
 ## 9. Onde a fábrica lê
 | Quem | O que lê |

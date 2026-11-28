@@ -1,5 +1,5 @@
 {
- "versao": "2026-11-21T23:35-03:00",
+ "versao": "2026-11-28T19:45:00-03:00",
  "arquivo_humano": "/home/box/tools/canal-pipeline/REGRAS-VITOR.md",
  "pixel": {
   "mix": [
@@ -60,7 +60,10 @@
  "imagens": {
   "so_oficiais_reais": true,
   "credito_e_link": true,
-  "nunca_ia": true
+  "nunca_ia": true,
+  "pixel": "clipes curtos de trailer oficial (3–5 s, ≤ 40%), sem áudio original, com zoom/recorte",
+  "anime": "trailer/PV oficial inteiro, sem recorte nem zoom, áudio original duckado sob a narração; nunca episódio completo; Short 1:30–2:30",
+  "manga": "capas, artes promocionais e prévias oficiais inteiras, sem recorte nem zoom; nunca capítulo completo nem fonte pirata"
  },
  "narracao": {
   "abertura_honesta_bot_ia": true,
@@ -99,12 +102,14 @@
   "anime": {
    "nome": "Vitor Games",
    "formato": "review de anime",
-   "horario": "17:00"
+   "horario": "17:00",
+   "imagens": "trailer/PV oficial inteiro, sem recorte nem zoom, áudio original duckado sob a narração; nunca episódio completo; Short 1:30–2:30"
   },
   "manga": {
    "nome": "Vitormax tv",
    "formato": "recap de mangá",
-   "horario": "19:00"
+   "horario": "19:00",
+   "imagens": "capas, artes promocionais e prévias oficiais inteiras, sem recorte nem zoom; nunca capítulo completo nem fonte pirata"
   }
  },
  "para_ia_local": [
@@ -114,7 +119,7 @@
   "Não invente números, datas, plataformas, nomes ou recursos.",
   "A abertura honesta (sou um bot/IA do canal; pode atrasar pelo limite de uso do bot) já vem fixa; depois dela, só falas sobre o jogo ou a teoria.",
   "Nada de pedir inscrição/like no meio, nada de metadado (duração, canal, data de upload) lido em voz alta.",
-  "Nunca descreva imagens geradas por IA: o vídeo usa só trechos oficiais/gameplay real.",
+  "Nunca descreva imagens geradas por IA: o vídeo usa só material oficial/gameplay real.",
   "Short de cerca de 2:50; frases curtas, pt-BR natural."
  ]
 }

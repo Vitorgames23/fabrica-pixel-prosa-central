@@ -102,6 +102,16 @@ Uma alternativa: refaça só a subetapa que quebrou (`--only musica|legendas|mon
 /home/box/tools/canal-pipeline/bin/fabrica-status etapa dublar pronto "SUA NOTA DE UMA LINHA"
 ```
 
+
+
+## Canais de teste (28/11/2026 — Tudo original)
+
+Quando `CANAL=anime` ou `CANAL=manga`, as regras de clipe curto / sem áudio de trailer **não valem**. O Pixel Prosa (acima) não muda.
+
+- **Vitor Games (anime)**: o trailer/PV oficial entra **inteiro**, sem recorte nem zoom, com o **áudio original** duckado sob a narração (mais alto nos intervalos da fala). Se for mais longo que 2:30, mostra o máximo que couber no Short (1:30–2:30). Nunca episódio completo.
+- **Vitormax tv (mangá)**: capas, artes promocionais e prévias oficiais **inteiras**, sem recorte nem zoom. Nunca capítulo completo, nunca scan pirata.
+- Crédito e link do material oficial continuam na descrição. QA e `qc-video` + folha de contato seguem obrigatórios.
+
 ## Atualização 15/11/2026 (Tesoura)
 
 - **Legenda palavra a palavra** (padrão): `08_legendas.py` roda `etapas/palavras.py` (faster-whisper *small*, só cache local) sobre `voz.mp3`, alinha com a grafia do `texto_narracao` e gera `caps/w###.png` + `caps/palavras_plano.json`. Blocos de até 3 palavras; a palavra falada fica **amarela e maior**. Zona segura do Shorts: x 60–900 (botões à direita), y ~1080–1330. As legendas por frase (`caps/s##.png`) continuam sendo geradas como reserva. `CANAL_LEGENDA=classica` volta ao modo antigo.

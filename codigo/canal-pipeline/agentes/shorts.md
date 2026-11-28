@@ -57,7 +57,7 @@ Não use ferramentas de views, inscritos, comentário automático ou qualquer bu
 - **Não publique.** Postagem é no YouTube Studio (navegador), depois do pacote pronto.
 - **Sem engajamento falso.** Sem bots de like, inscrito, view ou comentário.
 - Confirme a **abertura honesta** no áudio, na tela e nos textos (descrição + traduções).
-- Trailer: cortes ≤ 3–5 s, ≤ 40% do vídeo, **sem áudio do trailer**, crédito + link.
+- Trailer (Pixel): cortes ≤ 3–5 s, ≤ 40% do vídeo, **sem áudio do trailer**, crédito + link. Anime/mangá (28/11): material oficial **inteiro**, sem recorte nem zoom; anime com áudio original duckado sob a narração. Nunca episódio/capítulo completo.
 - Fato vs teoria: o título/descrição não vendem palpite como anúncio oficial. Prefira marcar “(teoria)” quando for o caso.
 - Sem Faísca, sem Free Fire, sem pirataria.
 - Não mexa nos vídeos antigos do Vitor com a voz real dele, nem no canal de forma destrutiva (apagar, trocar título de vídeo antigo etc.), a menos que o Vitor peça com clareza.

@@ -300,6 +300,50 @@ def exportar():
         shutil.copy2(ma.MA / "PARA-O-CHATGPT.md", CLONE / "README.md")
 
 
+def exportar_canal_dia_box():
+    """28/11/2026: estado do BOX por canal (hoje) em estado/canal-dia-box/<canal>.json, para o fabrica-produzir do GitHub
+    não produzir o que o box já fez/está fazendo. Sem horário no arquivo (só muda quando o estado muda)."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    hoje = datetime.now(ZoneInfo("America/Sao_Paulo")).strftime("%Y-%m-%d")
+    out = CLONE / "estado" / "canal-dia-box"
+    out.mkdir(parents=True, exist_ok=True)
+    ps = subprocess.run(["ps", "-eo", "args="], capture_output=True, text=True).stdout or ""
+    env = dict(os.environ, CANAL_DIA_IGNORAR_GH="1")
+    for c in ("pixel", "anime", "manga"):
+        try:
+            r = subprocess.run([str(ma.ROOT / "bin/canal-dia"), "estado", "--canal", c, "--data", hoje],
+                               capture_output=True, text=True, env=env, timeout=60)
+            if c == "pixel":
+                rodando = bool(re.search(r"gameplay/rodar-gameplay|bin/fabrica-autonoma( |$)", ps))
+            else:
+                rodando = f"fabrica-canal --canal {c}" in ps
+            d = {"canal": c, "data": hoje, "ec": r.returncode, "msg": ma.redigir((r.stdout or "").strip())[:300],
+                 "box_produzindo": rodando,
+                 "legenda": "ec 0=FEITO 1=PENDENTE 3=PRONTO 4=ENVIADO PRIVADO (box) 5=GitHub cuida"}
+            (out / f"{c}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        except Exception as ex:
+            log(f"canal-dia-box {c}: {type(ex).__name__}: {ex}")
+
+
+def copiar_codigo_completo() -> int:
+    """28/11/2026: no ciclo completo, espelha codigo/ (o fabrica-produzir do GitHub roda ESTE código)."""
+    import importlib.machinery, importlib.util
+    try:
+        ld = importlib.machinery.SourceFileLoader("sincronizar_github", str(ma.MA / "sincronizar-github"))
+        sp = importlib.util.spec_from_loader("sincronizar_github", ld)
+        m = importlib.util.module_from_spec(sp)
+        argv = sys.argv; sys.argv = [argv[0]]
+        try:
+            ld.exec_module(m)
+        finally:
+            sys.argv = argv
+        return m.copiar_codigo() + m.copiar_extras()
+    except Exception as ex:
+        log(f"cópia de codigo/ falhou: {type(ex).__name__}: {ex}")
+        return 0
+
+
 def main():
     DIR.mkdir(parents=True, exist_ok=True)
     lock_h = open(LOCKF, "w")
@@ -321,8 +365,10 @@ def main():
     nmsg = copiar_mensagens()
     ncod = 0
     exportar()
+    exportar_canal_dia_box()
     if not leve:
-        log("modo completo: espelha estado/quadro; cópia extra de codigo/ fica a cargo de sincronizar-github (não neste ciclo, para não reprocessar a caixa)")
+        ncod = copiar_codigo_completo()
+        log(f"modo completo: estado/quadro + codigo/ espelhado ({ncod} arquivos conferidos; caixa NÃO é reprocessada)")
     npr = prs_para_quadro()
     if npr:
         exportar()

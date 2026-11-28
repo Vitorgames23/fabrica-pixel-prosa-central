@@ -7,7 +7,11 @@ saída atômica (grava .tmp.mp4 e só renomeia no fim).
 Atualização grande 15/11/2026: CONTROLE DE TAMANHO automático pelo perfil do canal ($CANAL):
   maxrate = (alvo_MB*8/duração) - áudio, limitado a 3400k; se mesmo assim passar do máximo do perfil,
   refaz SÓ o vídeo em 2 passadas no bitrate exato do alvo (áudio copiado). Nunca mais reprova por tamanho.
-  CANAL_TAM_MB_ALVO / CANAL_TAM_MB_MAX sobrescrevem; padrão pixel = alvo 70 MB, máx 80 MB."""
+  CANAL_TAM_MB_ALVO / CANAL_TAM_MB_MAX sobrescrevem; padrão pixel = alvo 70 MB, máx 80 MB.
+Atualização 28/11/2026 (Vitor, 'Tudo original'): se o perfil tiver regras_imagem.mostrar_inteiro
+(anime/mangá), o material oficial entra INTEIRO, sem recorte nem zoom (contain sobre fundo
+desfocado do próprio quadro). Anime: trailer/PV oficial com áudio original duckado sob a narração.
+Mangá: capas/artes/prévias oficiais inteiras. Pixel não muda (clipes curtos, mudo, zoom/recorte)."""
 from __future__ import annotations
 import json, os, re, subprocess
 from pathlib import Path
@@ -35,6 +39,40 @@ def punch(i):
 
 def flash(i):
     return ",fade=t=in:st=0:d=0.10:color=white" if (PUNCH and i > 0) else ""
+
+
+def regras_img(perf):
+    return perf.get("regras_imagem") or {}
+
+
+def mostrar_inteiro(perf, cena=None):
+    r = regras_img(perf)
+    if cena is not None:
+        if cena.get("fit") == "contain" or cena.get("zoom") == 0 or cena.get("z") in ("none", "0"):
+            return True
+        if cena.get("fit") == "crop":
+            return False
+    return bool(r.get("mostrar_inteiro") or r.get("sem_recorte") or r.get("sem_zoom"))
+
+
+def usa_audio_original(perf, cenas):
+    r = regras_img(perf)
+    if r.get("sem_audio_original", True) and not r.get("audio_original_duck"):
+        # still honor an explicit per-scene flag
+        return any(c.get("audio_original") for c in cenas)
+    return any(c.get("kind") == "tr" and c.get("audio_original", not r.get("sem_audio_original", True)) for c in cenas)
+
+
+def vf_contain_blur(extra_in="", extra_out=""):
+    """Quadro oficial inteiro (sem recorte/zoom) no maior tamanho que cabe em 1080x1920,
+    sobre fundo desfocado do mesmo quadro (evita barra preta e não corta a imagem)."""
+    return (
+        f"{extra_in}setsar=1,fps={FPS},split=2[bg][fg];"
+        "[bg]scale=1080:1920:force_original_aspect_ratio=increase:flags=fast_bilinear,"
+        "crop=1080:1920,scale=180:320,gblur=sigma=8,scale=1080:1920:flags=bilinear,eq=brightness=-0.05[b];"
+        "[fg]scale=1080:1920:force_original_aspect_ratio=decrease:flags=lanczos[f];"
+        f"[b][f]overlay=(W-w)/2:(H-h)/2{extra_out},format=yuv420p[v]"
+    )
 
 
 def lufs(path):
@@ -77,40 +115,72 @@ def main():
     total = float(roteiro.get("total_s") or cenas[-1]["b"])
     tr = next((p for p in TR_CANDIDATES if Path(p).is_file()), None)
     Path("seg").mkdir(exist_ok=True)
+    inteiro = mostrar_inteiro(perf)
+    com_audio_tr = usa_audio_original(perf, cenas)
     for i, c in enumerate(cenas):
         out = f"seg/{i:02d}.mp4"
         if Path(out).exists() and os.environ.get("REUSE"):
             continue
         dur = c["b"] - c["a"]
         nfr = max(1, round(c["b"] * FPS) - round(c["a"] * FPS))
+        cena_inteira = mostrar_inteiro(perf, c)
         if c.get("kind") == "tr":
             if not tr:
                 raise SystemExit("cena de trailer sem arquivo em trailer/trailer.mp4")
-            w = 608
-            x = int(float(c.get("cx", 0.5)) * 1920 - w / 2)
-            x = max(0, min(1920 - w, x))
-            play = float(c.get("play", min(1.8, dur)))
+            play = float(c.get("play", dur if cena_inteira else min(1.8, dur)))
+            play = max(0.05, min(play, dur if dur > 0 else play))
             frz = max(0, dur - play)
-            vf = (
-                f"trim=start={c['src']}:duration={play},setpts=PTS-STARTPTS,fps={FPS},"
-                f"crop={w}:1080:{x}:0,scale=1080:1920:flags=lanczos,eq=saturation=1.15:contrast=1.06,"
-                f"tpad=stop_mode=clone:stop_duration={frz+0.2},"
-                f"zoompan=z='min(1+0.0022*on,1.25){punch(i)}':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps={FPS},"
-                f"vignette=PI/5{flash(i)},format=yuv420p"
-            )
-            run([FFMPEG, "-v", "error", "-y", "-i", tr, "-vf", vf, "-frames:v", str(nfr), "-an",
-                 "-c:v", "libx264", "-preset", "fast", "-crf", "16", out])
+            keep_a = com_audio_tr and c.get("audio_original", True)
+            if cena_inteira:
+                fc = (
+                    f"[0:v]trim=start={c.get('src', 0)}:duration={play},setpts=PTS-STARTPTS,"
+                    + vf_contain_blur(extra_out=f",tpad=stop_mode=clone:stop_duration={frz+0.2}")
+                )
+                cmd = [FFMPEG, "-v", "error", "-y", "-i", tr, "-filter_complex", fc, "-map", "[v]",
+                       "-frames:v", str(nfr)]
+                if keep_a:
+                    cmd += ["-af",
+                            f"atrim=start={c.get('src', 0)}:duration={play},asetpts=PTS-STARTPTS,"
+                            "apad,aformat=channel_layouts=stereo,aresample=44100",
+                            "-c:v", "libx264", "-preset", "fast", "-crf", "16",
+                            "-c:a", "aac", "-ac", "2", "-ar", "44100", "-shortest", out]
+                else:
+                    cmd += ["-an", "-c:v", "libx264", "-preset", "fast", "-crf", "16", out]
+                run(cmd)
+            else:
+                w = 608
+                x = int(float(c.get("cx", 0.5)) * 1920 - w / 2)
+                x = max(0, min(1920 - w, x))
+                vf = (
+                    f"trim=start={c['src']}:duration={play},setpts=PTS-STARTPTS,fps={FPS},"
+                    f"crop={w}:1080:{x}:0,scale=1080:1920:flags=lanczos,eq=saturation=1.15:contrast=1.06,"
+                    f"tpad=stop_mode=clone:stop_duration={frz+0.2},"
+                    f"zoompan=z='min(1+0.0022*on,1.25){punch(i)}':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps={FPS},"
+                    f"vignette=PI/5{flash(i)},format=yuv420p"
+                )
+                run([FFMPEG, "-v", "error", "-y", "-i", tr, "-vf", vf, "-frames:v", str(nfr), "-an",
+                     "-c:v", "libx264", "-preset", "fast", "-crf", "16", out])
         else:
-            z = ("1.0+0.0016*on" if c.get("z") == "in" else "1.18-0.0016*on") + punch(i)
             png = c.get("png") or f"oficial/f_{i:02d}.png"
             # 21/11/2026: SÓ imagem oficial/real. Nunca monta arte gerada por IA (ia/g_*.png).
-            if png.startswith("ia/") or "/ia/" in png or not Path(png).is_file():
+            # Exceção: cartão próprio (grafico/), que não é arte de IA.
+            proprio = png.startswith("grafico/") or c.get("fonte") == "grafico_proprio"
+            if not proprio and (png.startswith("ia/") or "/ia/" in png or not Path(png).is_file()):
                 raise SystemExit(f"FALHA: cena {i} sem imagem oficial ({png}) — recuso usar arte de IA; rode a etapa arte")
-            vf = (f"scale=2160:3840:flags=lanczos,zoompan=z='{z}':d={nfr}:"
-                  f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps={FPS}{flash(i)},format=yuv420p")
-            run([FFMPEG, "-v", "error", "-y", "-loop", "1", "-i", png, "-vf", vf, "-frames:v", str(nfr),
-                 "-an", "-c:v", "libx264", "-preset", "fast", "-crf", "16", out])
-        print("seg", i, nfr, flush=True)
+            if not Path(png).is_file():
+                raise SystemExit(f"FALHA: cena {i} sem arquivo de imagem ({png})")
+            if cena_inteira or (inteiro and not proprio):
+                fc = vf_contain_blur(extra_in="[0:v]", extra_out="")
+                run([FFMPEG, "-v", "error", "-y", "-loop", "1", "-i", png, "-filter_complex", fc,
+                     "-map", "[v]", "-frames:v", str(nfr), "-an", "-c:v", "libx264", "-preset", "fast",
+                     "-crf", "16", out])
+            else:
+                z = ("1.0+0.0016*on" if c.get("z") == "in" else "1.18-0.0016*on") + punch(i)
+                vf = (f"scale=2160:3840:flags=lanczos,zoompan=z='{z}':d={nfr}:"
+                      f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps={FPS}{flash(i)},format=yuv420p")
+                run([FFMPEG, "-v", "error", "-y", "-loop", "1", "-i", png, "-vf", vf, "-frames:v", str(nfr),
+                     "-an", "-c:v", "libx264", "-preset", "fast", "-crf", "16", out])
+        print("seg", i, nfr, "contain" if cena_inteira else "crop/zoom", flush=True)
     Path("seg/lista.txt").write_text("".join(f"file '{i:02d}.mp4'\n" for i in range(len(cenas))))
     run([FFMPEG, "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "seg/lista.txt", "-c", "copy", "seg/base.mp4"])
 
@@ -161,17 +231,28 @@ def main():
     inp += ["-i", "voz.mp3"]; vi = n; n += 1
     inp += ["-i", "musica.wav"]; mi = n; n += 1
     sf = []
-    for c in cenas[1:]:
-        sf.append(("whoosh.wav", max(0, c["a"] - 0.18), -16))
+    if not (inteiro and len(cenas) == 1):
+        for c in cenas[1:]:
+            sf.append(("whoosh.wav", max(0, c["a"] - 0.18), -16))
     for c in cenas:
         if c.get("circ"):
             sf.append(("ding.wav", c["a"] + float(c.get("play", 0)), -18))
-    afc = [
-        f"[{vi}:a]aresample=44100,aformat=channel_layouts=stereo,apad,atrim=0:{total},volume=1.0,asplit=2[voz][sc]",
-        f"[{mi}:a]atrim=0:{total},volume=0.30[mus0]",
-        "[mus0][sc]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=300:makeup=1[mus]",
-    ]
-    labs = ["[voz]", "[mus]"]
+    # 28/11: anime (audio_original) — áudio do trailer/PV entra e é duckado sob a voz;
+    # nos intervalos da narração ele sobe (o trecho oficial toca mais "cheio"). Sem trilha por cima.
+    if com_audio_tr:
+        afc = [
+            f"[{vi}:a]aresample=44100,aformat=channel_layouts=stereo,apad,atrim=0:{total},volume=1.0,asplit=2[voz][sc]",
+            f"[0:a]aresample=44100,aformat=channel_layouts=stereo,apad,atrim=0:{total},volume=0.85[tr0]",
+            "[tr0][sc]sidechaincompress=threshold=0.025:ratio=10:attack=8:release=280:makeup=1.15[trd]",
+        ]
+        labs = ["[voz]", "[trd]"]
+    else:
+        afc = [
+            f"[{vi}:a]aresample=44100,aformat=channel_layouts=stereo,apad,atrim=0:{total},volume=1.0,asplit=2[voz][sc]",
+            f"[{mi}:a]atrim=0:{total},volume=0.30[mus0]",
+            "[mus0][sc]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=300:makeup=1[mus]",
+        ]
+        labs = ["[voz]", "[mus]"]
     if plano.get("fim"):
         sf.append(("ding.wav", float(plano["fim"][0]) + 0.1, -20))
     for k, (fn, t, db) in enumerate(sf):

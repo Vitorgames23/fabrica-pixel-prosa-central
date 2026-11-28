@@ -90,21 +90,40 @@ def tempo(x, f):
     idx = np.linspace(0, len(x) - 1, n)
     return np.interp(idx, np.arange(len(x)), x).astype(np.float32)
 
+def _tem_audio_original(cenas):
+    return any(c.get("kind") == "tr" and c.get("audio_original") for c in cenas)
+
+
 def mix(voice, out, codec, cenas, total):
     inp = ["-i", voice, "-i", "musica.wav"]
     n = 2
     sfx = []
-    for c in cenas[1:]:
-        sfx.append(("whoosh.wav", max(0, c["a"] - 0.18), -16))
+    base_tr = Path("seg/base.mp4")
+    usar_tr = _tem_audio_original(cenas) and base_tr.is_file()
+    if usar_tr:
+        inp += ["-i", str(base_tr)]
+        tri = n
+        n += 1
+    if not (usar_tr and len(cenas) == 1):
+        for c in cenas[1:]:
+            sfx.append(("whoosh.wav", max(0, c["a"] - 0.18), -16))
     for c in cenas:
         if c.get("circ"):
             sfx.append(("ding.wav", c["a"] + float(c.get("play", 0)), -18))
-    afc = [
-        f"[0:a]aresample=44100,aformat=channel_layouts=stereo,apad,atrim=0:{total},asplit=2[voz][sc]",
-        f"[1:a]atrim=0:{total},volume=0.30[mus0]",
-        "[mus0][sc]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=300:makeup=1[mus]",
-    ]
-    labs = ["[voz]", "[mus]"]
+    if usar_tr:
+        afc = [
+            f"[0:a]aresample=44100,aformat=channel_layouts=stereo,apad,atrim=0:{total},asplit=2[voz][sc]",
+            f"[{tri}:a]aresample=44100,aformat=channel_layouts=stereo,apad,atrim=0:{total},volume=0.85[tr0]",
+            "[tr0][sc]sidechaincompress=threshold=0.025:ratio=10:attack=8:release=280:makeup=1.15[trd]",
+        ]
+        labs = ["[voz]", "[trd]"]
+    else:
+        afc = [
+            f"[0:a]aresample=44100,aformat=channel_layouts=stereo,apad,atrim=0:{total},asplit=2[voz][sc]",
+            f"[1:a]atrim=0:{total},volume=0.30[mus0]",
+            "[mus0][sc]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=300:makeup=1[mus]",
+        ]
+        labs = ["[voz]", "[mus]"]
     for k, (fn, t, db) in enumerate(sfx):
         inp += ["-i", fn]
         afc.append(f"[{n}:a]volume={db}dB,adelay={int(t*1000)}|{int(t*1000)}[x{k}]")

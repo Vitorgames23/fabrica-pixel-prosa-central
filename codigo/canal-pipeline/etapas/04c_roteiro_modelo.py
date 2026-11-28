@@ -76,34 +76,102 @@ def _toks(t):
     return {w[:5] for w in nz(t).split() if len(w) >= 4}
 
 
+def _traduz_uma(frase):
+    nomes = {w for w in re.findall(r"\b[A-Z][a-zA-Z']{2,}\b", frase) if w not in ("The", "In", "As", "Every", "When", "After", "His", "Her", "They", "Their", "But", "And", "With", "For", "Season", "Watch", "Meanwhile", "Now")}
+    ult = ""
+    for k in range(4):
+        pedido = ("Traduza a frase abaixo para português do Brasil, fielmente, no estilo de fala. "
+                  "NÃO acrescente nada, NÃO explique, NÃO comente. Mantenha os nomes próprios exatamente iguais. " + GLOSSARIO +
+                  " Responda só com a tradução.\n\nFrase: " + frase + (f"\n(Tentativa anterior ruim: {ult})" if ult else ""))
+        txt, _ = ia.chat(pedido, "traducao", "pixel", temperatura=0.1 + 0.1 * k, max_tokens=200)
+        t = re.sub(r"\s+", " ", txt.strip().strip('"“”'))
+        t = re.sub(r"^(Claro[!,.]?|Aqui está[^:]*:|Tradução:|Frase:)\s*", "", t, flags=re.I).strip()
+        sem_nomes = re.sub("|".join(re.escape(n) for n in nomes) or "$^", " ", t)
+        ok = bool(t) and 0.5 <= len(t) / max(1, len(frase)) <= 2.0 and all(n.lower() in t.lower() for n in nomes) \
+            and not re.search(r"(?i)\b(the|and|with|their|his|her)\b", sem_nomes) and "\n" not in txt.strip()
+        if not ok:
+            ult = "faltam nomes/ficou em inglês/tamanho fora"; continue
+        volta, _ = ia.chat("Translate this Portuguese sentence to English, literally. Answer only with the translation.\n\n" + t, "traducao", "pixel", temperatura=0.0, max_tokens=200)
+        orig = _toks(re.sub(r"\b[A-Z][a-zA-Z']{2,}\b", " ", frase))
+        rec = len(orig & _toks(volta)) / max(1, len(orig))
+        print(f"  volta-e-meia {rec:.0%}: {t[:90]}", flush=True)
+        if rec >= 0.4:
+            return t
+        ult = "o sentido mudou na volta"
+    return None
+
+
+def _nomes(f):
+    return {w for w in re.findall(r"\b(?:[A-Z][a-zA-Z']{2,}|[A-Z]{2,})\b", f) if w not in ("The", "In", "As", "Every", "When", "After", "His", "Her", "They", "Their", "But", "And", "With", "For", "Season", "Watch", "Meanwhile", "Now", "To")}
+
+
+def mt(frases, dst):
+    """OPUS-MT offline (bin/mt-traduzir). Devolve lista ou None se indisponível."""
+    import subprocess
+    try:
+        r = subprocess.run([str(ROOT / "bin/mt-traduzir"), "--dst", dst], input=json.dumps(frases), capture_output=True, text=True, timeout=600)
+        out = json.loads(r.stdout.strip().splitlines()[-1])
+        return out if isinstance(out, list) and len(out) == len(frases) else None
+    except Exception:
+        return None
+
+
 def traduzir_sinopse(frases):
-    """tradução pelo 3B só vale se passar: nomes preservados, tamanho, sem prefácio e VOLTA-E-MEIA (tradução de volta
-    para o inglês precisa recuperar >= 45% das palavras de conteúdo). Reprovou = None (não inventa)."""
+    """cada frase oficial é traduzida e verificada sozinha (nomes preservados, tamanho, sem inglês sobrando e VOLTA-E-MEIA:
+    a tradução de volta precisa recuperar >= 40% das palavras de conteúdo). Frases reprovadas são DESCARTADAS (nunca
+    inventadas); se nenhuma passar, retorna None e o roteiro não é gerado."""
     manual = W / "sinopse_pt.txt"
     if manual.is_file() and manual.read_text(encoding="utf-8").strip():
         return re.sub(r"\s+", " ", manual.read_text(encoding="utf-8").strip())
-    texto = " ".join(frases)
-    nomes = {w for w in re.findall(r"\b[A-Z][a-zA-Z']{2,}\b", texto) if w not in ("The", "In", "As", "Every", "When", "After", "His", "Her", "They", "Their", "But", "And", "With", "For", "Season")}
-    ult = ""
-    for k in range(4):
-        pedido = ("Traduza o texto abaixo para português do Brasil, fielmente, em 1 a 3 frases curtas, no estilo de fala. "
-                  "NÃO acrescente nada, NÃO explique, NÃO comente. Mantenha os nomes próprios exatamente iguais. " + GLOSSARIO +
-                  " Responda só com a tradução.\n\nTexto: " + texto + (f"\n(Tentativa anterior ruim: {ult})" if ult else ""))
-        txt, _ = ia.chat(pedido, "traducao", "pixel", temperatura=0.1 + 0.1 * k, max_tokens=260)
-        t = re.sub(r"\s+", " ", txt.strip().strip('"“”'))
-        t = re.sub(r"^(Claro[!,.]?|Aqui está[^:]*:|Tradução:)\s*", "", t, flags=re.I).strip()
-        ok = bool(t) and 0.55 <= len(t) / max(1, len(texto)) <= 1.9 and all(n.lower() in t.lower() for n in nomes) and not re.search(r"(?i)\b(the|and|with|their)\b", t)
-        if ok:
-            volta, _ = ia.chat("Translate this Portuguese text to English, literally. Answer only with the translation.\n\n" + t, "traducao", "pixel", temperatura=0.0, max_tokens=300)
-            orig = _toks(re.sub(r"\b[A-Z][a-zA-Z']{2,}\b", " ", texto))
-            rec = len(orig & _toks(volta)) / max(1, len(orig))
-            print(f"volta-e-meia: {rec:.0%} das palavras de conteúdo recuperadas", flush=True)
-            if rec >= 0.45:
-                return t
-            ult = "o sentido mudou na volta (palavras de conteúdo perdidas)"
-        else:
-            ult = "faltam nomes/ficou em inglês/tamanho fora"
-    return None
+    boas = []
+    mtp = mt(frases, "pt") or [None] * len(frases)
+    for f, tm in zip(frases, mtp):
+        # 1) MT offline; vale se preservar nomes/siglas e não ficar em inglês; 2) senão, 3B com volta-e-meia
+        if tm and all(n.lower() in tm.lower() for n in _nomes(f)) and 0.5 <= len(tm) / max(1, len(f)) <= 2.0:
+            print("  MT ok:", tm[:90], flush=True)
+            boas.append(tm); continue
+        t = _traduz_uma(f)
+        if t:
+            boas.append(t)
+    return " ".join(boas) if boas else None
+
+
+NOME_SERV = {"manga plus by shueisha": "MANGA Plus (Shueisha)", "viz": "VIZ", "webtoon": "WEBTOON", "tapas media": "Tapas",
+             "yen press": "Yen Press", "netflix anime": "Netflix", "crunchyroll": "Crunchyroll"}
+
+
+def link_oficial():
+    """primeiro link de domínio OFICIAL na descrição bruta do trailer (a limpeza de fatos tira os links)."""
+    for f in sorted((W / "trailer").glob("*.info.json")) if (W / "trailer").is_dir() else []:
+        d = jl(f, {}) or {}
+        for u in re.findall(r"https?://[^\s)>\]]+", d.get("description") or ""):
+            if re.search(r"(?i)mangaplus\.shueisha|netflix\.com|crunchyroll\.com|viz\.com|webtoons?\.com|tapas\.io|yenpress\.com|toho", u):
+                return u.rstrip(".,")
+    return ""
+
+
+def metadados_fixos(obra, anime, canal_of, sin_pt, sin_en, serv_fala, tema_tag, sin_es=None):
+    sin_es = sin_es or sin_en
+    """títulos e descrições nas 4 línguas SEM o 3B: nada de 'o mangá que...' nem texto inventado."""
+    nome = NOME_SERV.get(canal_of.lower(), canal_of or "canal oficial")
+    ver_pt, ver_en, ver_es = ("assistir", "watch", "ver") if anime else ("ler", "read", "leer")
+    lk = link_oficial()
+    lk_txt = (lambda l: f"\n{l}: {lk}" if lk else "")
+    tags = "#shorts #" + ("anime" if anime else "manga") + " #" + re.sub(r"[^A-Za-z0-9]", "", obra)
+    tit = {"pt-BR": f"{obra}: vale a pena? {'Review' if anime else 'Resumo'} sem spoiler",
+           "pt-PT": f"{obra}: vale a pena? {'Review' if anime else 'Resumo'} sem spoilers",
+           "en": f"{obra}: worth {'watching' if anime else 'reading'}? Spoiler-free {'review' if anime else 'summary'}",
+           "es": f"{obra}: ¿vale la pena? {'Reseña' if anime else 'Resumen'} sin spoilers"}
+    desc = {
+        "pt-BR": f"{'Review' if anime else 'Resumo'} de primeira impressão de {obra}, sem spoiler, só com o que o trailer e a descrição oficiais contam.\n\n"
+                 f"Premissa (descrição oficial): {sin_pt}\n\nOnde {ver_pt} (oficial): {nome}.{lk_txt('Link oficial')}\n\n{tags}",
+        "pt-PT": f"{'Review' if anime else 'Resumo'} de primeira impressão de {obra}, sem spoilers, só com o que o trailer e a descrição oficiais contam.\n\n"
+                 f"Premissa (descrição oficial): {sin_pt}\n\nOnde {ver_pt} (oficial): {nome}.{lk_txt('Link oficial')}\n\n{tags}",
+        "en": f"First-impressions, spoiler-free {'review' if anime else 'summary'} of {obra}, based only on what the official trailer and description say.\n\n"
+              f"Premise (official description): {sin_en}\n\nWhere to {ver_en} (official): {nome}.{lk_txt('Official link')}\n\n{tags}",
+        "es": f"{'Reseña' if anime else 'Resumen'} de primera impresión de {obra}, sin spoilers, solo con lo que cuentan el tráiler y la descripción oficiales.\n\n"
+              f"Sinopsis (descripción oficial): {sin_es}\n\nDónde {ver_es} (oficial): {nome}.{lk_txt('Enlace oficial')}\n\n{tags}"}
+    return tit, desc
 
 
 def data_fala(ud: str):
@@ -162,12 +230,19 @@ def main():
                  "Créditos das imagens na descrição.",
                  ("E agora me fala: você já viu " if anime else "E agora me fala: você já leu ") + f"{obra}? Comenta aí embaixo!"]
     texto = " ".join(falas)
+    sin_en = " ".join(fr) if not manual.is_file() else " ".join(sinopse(desc, obra))
+    sin_es = sin_en
+    fr_en = sinopse(desc, obra) if not manual.is_file() else []
+    es = mt(fr_en, "es") if fr_en else None
+    if es and all(all(n.lower() in e.lower() for n in _nomes(f)) for f, e in zip(fr_en, es)):
+        sin_es = " ".join(es)
+    titulos, descricoes = metadados_fixos(obra, anime, canal_of, sin_pt, sin_en, serv[0], "", sin_es)
     cred = {"titulo": fj.get("titulo") or "", "url": fj.get("url") or "", "canal": canal_of}
     total = float(perf["dur_alvo"])
     rot = {"titulo": f"{obra}: vale a pena? {'Review' if anime else 'Resumo'} sem spoiler"[:90], "tema": tema or obra, "obra": obra,
            "idioma": "pt-BR", "total_s": total, "texto_narracao": texto, "falas": falas, "abertura_honesta": abertura,
            "cenas": [{"a": 0.0, "b": total, "kind": "img", "png": "oficial/f_00.png", "fonte": "oficial", "z": "in", "head": ["..."]}],
-           "subs": [], "traducoes": {}, "credito_trailer": cred, "servico_oficial": serv[0],
+           "subs": [], "traducoes": {}, "credito_trailer": cred, "servico_oficial": serv[0], "titulos": titulos, "descricoes": descricoes,
            "ia_local": {"modelo": ia.MODELO, "fase": "roteiro", "modo": "modelo-fixo+traducao-da-sinopse", "palavras": len(texto.split()), "problemas": []}}
     (W / "roteiro.json").write_text(json.dumps(rot, ensure_ascii=False, indent=1), encoding="utf-8")
     (W / "roteiro_ia.txt").write_text("\n".join(falas) + "\n", encoding="utf-8")

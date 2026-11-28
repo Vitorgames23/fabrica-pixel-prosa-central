@@ -46,32 +46,35 @@
   "pt-BR": [
    "Resumo feito por um bot de IA que cuida do canal enquanto o criador trabalha.",
    "Os vídeos podem atrasar às vezes por causa do limite de uso do bot.",
-   "Créditos: obra e arte pertencem aos autores e editoras; trechos curtos usados para comentário. Leia no app/site oficial (link abaixo)."
+   "Créditos: obra e arte pertencem aos autores e editoras; capas, artes promocionais e prévias oficiais exibidas por inteiro para comentário. Leia no app/site oficial (link abaixo)."
   ],
   "pt-PT": [
    "Resumo feito por um bot de IA que cuida do canal enquanto o criador trabalha.",
    "Os vídeos podem atrasar às vezes por causa do limite de utilização do bot.",
-   "Créditos: a obra e a arte pertencem aos autores e editoras; excertos curtos usados para comentário. Lê na app/site oficial (link abaixo)."
+   "Créditos: a obra e a arte pertencem aos autores e editoras; capas, artes promocionais e prévias oficiais exibidas por inteiro para comentário. Lê na app/site oficial (link abaixo)."
   ],
   "en": [
    "Summary made by an AI bot that runs the channel while the creator is at work.",
    "Videos may sometimes be delayed because of the bot's usage limit.",
-   "Credits: the work and art belong to their authors and publishers; short excerpts used for commentary. Read it on the official app/site (link below)."
+   "Credits: the work and art belong to their authors and publishers; official covers, promo art and official free previews are shown in full for commentary. Read it on the official app/site (link below)."
   ],
   "es": [
    "Resumen hecho por un bot de IA que cuida el canal mientras el creador trabaja.",
    "Los videos pueden retrasarse a veces por el límite de uso del bot.",
-   "Créditos: la obra y el arte pertenecen a sus autores y editoriales; fragmentos cortos usados para comentario. Léelo en la app/sitio oficial (enlace abajo)."
+   "Créditos: la obra y el arte pertenecen a sus autores y editoriales; portadas, artes promocionales y adelantos oficiales se muestran enteros para comentario. Léelo en la app/sitio oficial (enlace abajo)."
   ]
  },
  "credito_obrigatorio": true,
  "regras_imagem": {
-  "fonte": "somente trailer/prints/frames oficiais (crédito + link); nunca arte de IA",
-  "clipe_max_s": 4,
-  "oficial_max_pct": 30,
-  "max_paineis": 6,
+  "fonte": "somente capas, artes promocionais e prévias oficiais gratuitas (editora, app ou canal oficial); crédito + link; nunca arte de IA; nunca capítulo completo; nunca scan/site pirata",
+  "clipe_max_s": 150,
+  "oficial_max_pct": 100,
+  "max_paineis": 10,
   "sem_audio_original": true,
-  "transformar": "1 painel por vez, recortado/zoom + texto; nunca páginas inteiras em sequência; nunca scans de sites piratas",
+  "mostrar_inteiro": true,
+  "sem_recorte": true,
+  "sem_zoom": true,
+  "transformar": "mostrar capas, artes promocionais e prévias oficiais inteiras, sem recorte nem zoom (contain sobre fundo desfocado se precisar); a prévia oficial (PV) entra uma vez por inteiro; nunca páginas de capítulo em sequência; nunca scans de sites piratas",
   "sem_arte_ia": true,
   "stills_ok": true
  },

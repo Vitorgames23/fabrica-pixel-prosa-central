@@ -146,9 +146,14 @@ def gerar(texto: str, saida: Path, seed: int = 7) -> dict:
         info["pronuncia"] = PRONUNCIA_VER
         src = td / "antonio_frases.wav"; sf.write(str(src), cru, SR)
         conv = td / "ov.wav"
-        g = gerar_mod()
-        refs = [p for p in g.DEFAULT_REFS if Path(p).is_file()]
-        g.openvoice_convert(src, refs, conv)
+        if os.environ.get("VOZ_SEM_TIMBRE") == "1":
+            # 28/11/2026 (GitHub Actions): sem amostras de voz do Vitor fora do box -> só edge-tts Antonio + mesma cadeia final
+            conv = src
+            info["modo"] = "natural-sem-timbre"
+        else:
+            g = gerar_mod()
+            refs = [p for p in g.DEFAULT_REFS if Path(p).is_file()]
+            g.openvoice_convert(src, refs, conv)
         y, sr = sf.read(str(conv), dtype="float32")
         if y.ndim > 1:
             y = y.mean(1)
@@ -193,6 +198,8 @@ def main(a):
     try:
         info = gerar(texto, saida)
     except Exception as e:  # rede/OpenVoice: cai no clássico
+        if os.environ.get("VOZ_SEM_TIMBRE") == "1":
+            print(f"[voz-natural] falhou sem timbre ({e})", file=sys.stderr); return 1
         print(f"[voz-natural] falhou ({e}); usando gerar.sh clássico", file=sys.stderr)
         rc = classico(texto, saida)
         info = {"modo": "classico-fallback", "erro": str(e)[:300], "out": str(saida), "rc": rc}

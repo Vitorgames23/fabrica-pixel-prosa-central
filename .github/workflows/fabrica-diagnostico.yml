@@ -1,0 +1,100 @@
+# Diagnóstico: o que da fábrica consegue rodar num runner do GitHub? (manual, sem segredos, não envia nada)
+# Testa: yt-dlp baixando trailer OFICIAL (IPs de datacenter costumam ser bloqueados pelo YouTube), edge-tts (voz),
+# Ollama + qwen2.5:3b em CPU (tempo de roteiro). Resultado no resumo do run e no artefato diagnostico.json.
+name: fabrica-diagnostico
+on:
+  workflow_dispatch:
+    inputs:
+      trailer:
+        description: "URL de um trailer OFICIAL para testar o yt-dlp"
+        type: string
+        default: "https://www.youtube.com/watch?v=9aFlpf00KZs"
+      ollama:
+        description: "Testar Ollama + qwen2.5:3b (≈ 2 GB de download)"
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TRAILER: ${{ inputs.trailer }}
+      OLLAMA: ${{ inputs.ollama }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Ferramentas
+        run: pip install --quiet yt-dlp edge-tts && nproc && free -g && df -h / | tail -1
+      - name: yt-dlp (trailer oficial)
+        id: ytdlp
+        run: |
+          set +e
+          [[ "$TRAILER" =~ ^https://(www\.)?(youtube\.com/watch\?v=|youtu\.be/)[A-Za-z0-9_-]{11}$ ]] || { echo "::error::URL inválida"; exit 2; }
+          t0=$(date +%s)
+          timeout 300 yt-dlp --no-playlist -f "bv*[height<=1080]+ba/b" --merge-output-format mp4 -o /tmp/trailer.%(ext)s "$TRAILER" > /tmp/ytdlp.log 2>&1; ec=$?
+          tail -n 15 /tmp/ytdlp.log
+          ok=false; [[ $ec -eq 0 && -s /tmp/trailer.mp4 ]] && ok=true
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"; echo "seg=$(( $(date +%s) - t0 ))" >> "$GITHUB_OUTPUT"
+          grep -qiE "sign in to confirm|bot" /tmp/ytdlp.log && echo "bloqueio=sim" >> "$GITHUB_OUTPUT" || echo "bloqueio=nao" >> "$GITHUB_OUTPUT"
+          ls -la /tmp/trailer.* 2>/dev/null || true
+      - name: edge-tts (voz Antonio)
+        id: tts
+        run: |
+          set +e
+          t0=$(date +%s)
+          edge-tts --voice pt-BR-AntonioNeural --text "Teste da fábrica no GitHub. Bora, bora!" --write-media /tmp/tts.mp3; ec=$?
+          ok=false; [[ $ec -eq 0 && -s /tmp/tts.mp3 ]] && ok=true
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"; echo "seg=$(( $(date +%s) - t0 ))" >> "$GITHUB_OUTPUT"
+      - name: Ollama + qwen2.5:3b (CPU)
+        id: oll
+        if: env.OLLAMA == 'true'
+        run: |
+          set +e
+          t0=$(date +%s)
+          curl -fsSL https://ollama.com/install.sh | sh > /tmp/oll-install.log 2>&1
+          (ollama serve > /tmp/oll.log 2>&1 &) ; sleep 5
+          t1=$(date +%s); ollama pull qwen2.5:3b > /tmp/pull.log 2>&1; pec=$?; t2=$(date +%s)
+          curl -s http://127.0.0.1:11434/api/generate -d '{"model":"qwen2.5:3b","stream":false,"options":{"num_predict":400},"prompt":"Escreva um roteiro curto (150 palavras) em português do Brasil para um Short sobre um jogo de quebra-cabeça hexagonal. Sem inventar fatos."}' > /tmp/gen.json
+          t3=$(date +%s)
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          try:
+              d = json.load(open("/tmp/gen.json"))
+              n = d.get("eval_count", 0); s = d.get("eval_duration", 1) / 1e9
+              print(f"tok={n}"); print(f"toks={n / s:.1f}")
+          except Exception as e:
+              print("tok=0"); print("toks=0")
+          PY
+          echo "install=$(( t1 - t0 ))" >> "$GITHUB_OUTPUT"; echo "pull=$(( t2 - t1 ))" >> "$GITHUB_OUTPUT"; echo "gen=$(( t3 - t2 ))" >> "$GITHUB_OUTPUT"
+          echo "pull_ok=$([[ $pec -eq 0 ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - name: Resumo
+        if: always()
+        env:
+          Y_OK: ${{ steps.ytdlp.outputs.ok }}
+          Y_SEG: ${{ steps.ytdlp.outputs.seg }}
+          Y_BLQ: ${{ steps.ytdlp.outputs.bloqueio }}
+          T_OK: ${{ steps.tts.outputs.ok }}
+          O_PULL: ${{ steps.oll.outputs.pull }}
+          O_GEN: ${{ steps.oll.outputs.gen }}
+          O_TOKS: ${{ steps.oll.outputs.toks }}
+          O_TOK: ${{ steps.oll.outputs.tok }}
+          O_INS: ${{ steps.oll.outputs.install }}
+        run: |
+          mkdir -p /tmp/d
+          python3 -c "import json,os;json.dump({k:os.environ.get(k) for k in ['Y_OK','Y_SEG','Y_BLQ','T_OK','O_INS','O_PULL','O_GEN','O_TOK','O_TOKS']},open('/tmp/d/diagnostico.json','w'),indent=1)"
+          cat /tmp/d/diagnostico.json
+          {
+            echo "### Diagnóstico da fábrica no GitHub"
+            echo "- yt-dlp trailer oficial: ok=$Y_OK em ${Y_SEG}s (bloqueio anti-bot: $Y_BLQ)"
+            echo "- edge-tts: ok=$T_OK"
+            echo "- Ollama: instalação ${O_INS}s, pull qwen2.5:3b ${O_PULL}s, geração ${O_GEN}s ($O_TOK tokens, $O_TOKS tok/s)"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diagnostico-${{ github.run_id }}
+          path: /tmp/d
+          retention-days: 14

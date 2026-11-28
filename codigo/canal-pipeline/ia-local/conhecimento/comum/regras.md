@@ -7,7 +7,7 @@
 - FECHAR com pergunta real para o público ("E aí? ... Comenta aí!"). Sem pedir like/inscrição no meio.
 - PROIBIDO: Faísca (pedido do Vitor), Free Fire, pirataria (jogo pirata, site de scan, anime/mangá em site não oficial, link pirata), clickbait mentiroso, engajamento falso (bots de view/like/inscrito, sorteio falso, "comenta 1000 vezes"), dizer que é o Vitor falando, inventar anúncio oficial.
 - Não falar de outros bots/assistentes. Não mencionar arquivos, caminhos, tokens, senhas.
-- IMAGENS OFICIAIS: só trechos curtos, transformados (zoom/recorte + texto + comentário), sem o áudio original, com crédito + link na descrição. Pixel: clipes de trailer de 3–5 s, até 40% do vídeo. Anime/mangá: ainda menos (ver regras do canal).
+- IMAGENS OFICIAIS: só material real e oficial, com crédito + link na descrição; nunca arte de IA. Pixel: clipes de trailer de 3–5 s, até 40% do vídeo, transformados (zoom/recorte + texto), sem o áudio original. Anime: trailer/PV oficial inteiro, sem recorte nem zoom, com áudio original duckado sob a narração; nunca episódio completo. Mangá: capas, artes promocionais e prévias oficiais inteiras, sem recorte nem zoom; nunca capítulo completo nem fonte pirata.
 - TEMAS VARIADOS: não repetir o mesmo jogo/obra em dias seguidos; não repetir tema que já está no histórico.
 - Duração (Short, nunca 3:00 ou mais): Pixel 2:40–2:55 = 330–390 palavras faladas; Anime/Mangá ~2:00 = 240–300 palavras.
 - Descrição SEMPRE começa com as linhas obrigatórias do canal (IA + aviso de atraso [+ créditos]) e depois o resumo, crédito com link, CTA de inscrição simples e hashtags. Tudo nas 4 línguas: pt-BR, pt-PT, en, es.

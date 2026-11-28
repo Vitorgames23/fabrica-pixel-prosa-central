@@ -30,9 +30,10 @@ Todo vídeo é um **Short** e **nunca** pode ter 3:00 ou mais.
 5. 🚫 **Sem engajamento falso**: nada de bots de view/like/inscrito, sorteio falso, "comenta 100 vezes".
 6. 🚫 **Sem clickbait mentiroso**: o título não vende palpite como anúncio oficial.
 7. **Fato ≠ teoria**: fato é o que saiu oficialmente; palpite é anunciado como teoria e repetido no fim que **ninguém confirmou**.
-8. **Imagens oficiais só em trechos curtos e transformados** (zoom/recorte + texto + comentário), **sem o áudio original**, com **crédito + link** na descrição.
-   - Pixel: clipes de trailer de 3–5 s, no máximo 40% do vídeo.
-   - Anime: trailer/PV oficial, até 3 s por trecho, no máximo 30%, nunca abertura/encerramento com música.
+8. **Imagens só oficiais e reais**, com **crédito + link** na descrição; nunca arte de IA.
+   - Pixel: clipes de trailer de 3–5 s, no máximo 40% do vídeo, transformados (zoom/recorte), **sem o áudio original**.
+   - Anime (28/11/2026): trailer/PV oficial **inteiro**, sem recorte nem zoom, com o **áudio original** duckado sob a narração; se passar de 2:30, entra o máximo que couber no Short; nunca episódio completo.
+   - Mangá (28/11/2026): capas, artes promocionais e prévias oficiais **inteiras**, sem recorte nem zoom; nunca capítulo completo nem fonte pirata.
    - Mangá: capas/painéis promocionais oficiais, no máximo 6 painéis, 1 por vez, nunca páginas inteiras em sequência.
 9. **Não mexa nos vídeos antigos com a voz real do Vitor.**
 10. Não fale de outros bots, arquivos, caminhos, senhas ou tokens.
@@ -83,7 +84,7 @@ Saída do roteiro: **só as falas, uma por linha**, sem rubricas, sem emojis, se
 **Descrição** (nesta ordem):
 1. Linhas obrigatórias do canal (o sistema insere — não repita):
    - Pixel: "Vídeo feito por um bot de IA que mantém o canal enquanto o criador trabalha." / "Os vídeos podem atrasar às vezes por causa do limite de uso do bot."
-   - Anime e Mangá: as mesmas ideias + **Créditos** (obra/imagens pertencem aos estúdios/autores/editoras; trechos curtos para comentário).
+   - Anime e Mangá: as mesmas ideias + **Créditos** (obra/imagens/áudio oficiais pertencem aos estúdios/autores/editoras; material oficial exibido por inteiro para comentário).
 2. Resumo de 2–3 frases separando **FATO** e **TEORIA**.
 3. Crédito do trailer/PV/obra com **link oficial** (+ onde assistir/ler oficialmente nos canais de teste).
 4. Convite simples para se inscrever (só no fim).

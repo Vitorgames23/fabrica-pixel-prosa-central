@@ -1,5 +1,5 @@
 {
- "quando": "2026-11-28T15:22:39-03:00",
+ "quando": "2026-11-28T15:22:50-03:00",
  "data": "2026-11-28",
  "loop": {
   "pid": "5784",
@@ -20,9 +20,9 @@
   {
    "canal": "pixel",
    "data": "2026-11-28",
-   "codigo": 3,
-   "estado": "PRONTO (falta enviar)",
-   "mensagem": "pixel 2026-11-28: PRONTO (pacote validado esperando envio: /workspace/entrega/canal-auto/2026-11-28-hextris/pacote-short)"
+   "codigo": 4,
+   "estado": "ENVIADO PRIVADO (falta Público)",
+   "mensagem": "pixel 2026-11-28: ENVIADO PRIVADO pelo box (videoId=TGlDofBbCEc). ÚNICO passo do bot: abrir https://studio.youtube.com/video/TGlDofBbCEc/edit -> Visibilidade: Público -> Salvar; fixar comentário se der; depois: canal-dia marcar --canal pixel --data 2026-11-28 --video https://youtube.com/shorts/TGlDofBbCEc"
   },
   {
    "canal": "anime",

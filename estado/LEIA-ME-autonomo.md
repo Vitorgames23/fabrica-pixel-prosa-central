@@ -74,6 +74,7 @@ lugar de en/es, imagens só oficiais/reais. Grave ou leves demais → exit 2 = *
 ## Canais de teste (Vitor Games / Vitormax tv) — AUTOMÁTICO desde 28/11/2026
 - `fabrica-autonoma-loop` chama `fabrica-canal --canal anime` (a partir das 14h) e `--canal manga` (a partir das 16h), em sequência
   depois do Pixel. Até 2 tentativas por canal/dia (30 min entre elas; a 2ª usa `--novo-tema`). PRONTO sem envio → reenvia 1x/hora.
+- TRAVA (28/11): `bin/canal-trava --canal C --testar` (exit 1 = ocupado) e `--segurar -- CMD`; o loop só produz se canal-dia=1/3 e a trava/pasta estiverem livres. Rotinas do bot devem testar antes de produzir.
 - Logs: `/workspace/entrega/canal-<anime|manga>/autonomo/<data>.log` e `fila-revisao.md` (TOKEN EXPIRADO aparece lá).
 - Teste sem enviar: `fabrica-canal --canal anime --data AAAA-MM-DD --dry-run` (usa uma data futura e já adianta o dia).
 - Passos antigos pelo Studio (abaixo) valem só para TROCAR PARA PÚBLICO e fixar comentário.

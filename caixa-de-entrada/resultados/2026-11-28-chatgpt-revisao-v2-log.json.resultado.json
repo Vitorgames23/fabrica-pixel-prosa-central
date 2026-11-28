@@ -1,0 +1,13 @@
+{
+ "ok": true,
+ "resultado": {
+  "id": "L-20261128-163403-chatgpt-cb7b91",
+  "quando": "2026-11-28T16:34:03-03:00",
+  "agente": "chatgpt",
+  "tipo": "melhoria",
+  "resumo": "Revisão após testes do Grok: PRs #1, #2, #3 separados",
+  "detalhes": "PR #1 só QC numérico; #2 integridade de blocos e bloqueio antes da voz; #3 pronúncia candidata Hékstris. Testes de regressão adicionados, novas versões ainda não testadas no box. Comentários em T-0001, T-0006, T-0008 e T-0003. Sem merge, upload ou alteração de produção.",
+  "tarefa": null,
+  "arquivos": []
+ }
+}

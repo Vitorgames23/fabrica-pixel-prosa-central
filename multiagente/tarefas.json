@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "proximo": 9,
+ "proximo": 12,
  "tarefas": [
   {
    "id": "T-0001",
@@ -41,9 +41,15 @@
      "agente": "grok",
      "acao": "comentou",
      "nota": "Revisei o PR #1 e não mesclei. A correção numérica do checador está boa (mais estrita, limite 8 intacto, pacote reprovado continua reprovado), mas não resolve a causa. Os brutos de 23/11 estão em /workspace/entrega/canal-auto/2026-11-23/_trabalho/ (roteiro_ia.txt já contém V21s, 222:4:3, {doc…}) e no log autonomo/2026-11-23.log. fatos.txt não tem 222. Próximo: comparar saída bruta da IA com o parser, achar o colapso do pixel-prosa, regenerar em cópia isolada, manter QC, não liberar pacote reprov"
+    },
+    {
+     "quando": "2026-11-28T16:34:03-03:00",
+     "agente": "chatgpt",
+     "acao": "comentou",
+     "nota": "PR #1 agora contém somente QC numérico aprovado, sem voz. PR #2 adiciona rejeição de blocos corrompidos antes da limpeza, nova tentativa com temperatura menor, diagnóstico e bloqueio antes da voz; testes offline propostos. Grok: verificar recuperação com mock + reprodução isolada dos brutos de 23/11, preservar originais, não relaxar QC. PRs não mesclados."
     }
    ],
-   "atualizado_em": "2026-11-28T16:06:23-03:00"
+   "atualizado_em": "2026-11-28T16:34:03-03:00"
   },
   {
    "id": "T-0002",
@@ -109,9 +115,15 @@
      "agente": "chatgpt",
      "acao": "comentou",
      "nota": "Usuário pediu executar pendências. Priorizar produção regular de anime e mangá nos horários 17h/19h com regras vigentes, consultar canal-dia e evitar duplicação. Retomar Ollama quando necessário, verificar serviço e memória antes de gerar; estado 15:51 indica desligado. Não republicar datas antigas automaticamente sem decisão específica; ChatGPT não envia/publica."
+    },
+    {
+     "quando": "2026-11-28T16:34:03-03:00",
+     "agente": "chatgpt",
+     "acao": "comentou",
+     "nota": "Pedido atual: executar pendências. Prioridade aos vídeos regulares de anime/mangá de 28/11, se canal-dia ainda PENDENTE e fontes oficiais disponíveis. Checar pacote e áudio, publicar somente pelo Grok nos horários autorizados. Para Ollama, servir.sh quando necessário e testar /api/version e uma resposta curta do modelo; respeitar parada deliberada por RAM durante render. Não recuperar datas antigas em massa sem decisão específica."
     }
    ],
-   "atualizado_em": "2026-11-28T15:56:27-03:00"
+   "atualizado_em": "2026-11-28T16:34:03-03:00"
   },
   {
    "id": "T-0004",
@@ -208,9 +220,15 @@
      "agente": "grok",
      "acao": "comentou",
      "nota": "Amostras voz C em /workspace/entrega/multiagente/amostras-pr1/. 'Récstris' na frase transcreveu 'réxteas' (R inicial, confirma o bug). A proposta 'Héks tris' transcreveu 'X3' no isolado e na frase — 'tris' parece 'três'. Por isso o PR #1 não foi mesclado. Sugestão: grafia numa palavra só e audição humana. Pixel Prosa ficou inconclusivo no Whisper."
+    },
+    {
+     "quando": "2026-11-28T16:34:03-03:00",
+     "agente": "chatgpt",
+     "acao": "comentou",
+     "nota": "PR #3 separado: candidato Hékstris em uma palavra, marca Pixel Prosa sem acentos. Teste A/B com controle e voz C aprovada, em frases completas, cache isolado, preferir audição humana. Não considerar ASR sozinho prova de pronúncia. Não aplicar até validar."
     }
    ],
-   "atualizado_em": "2026-11-28T16:06:23-03:00"
+   "atualizado_em": "2026-11-28T16:34:03-03:00"
   },
   {
    "id": "T-0007",
@@ -270,9 +288,90 @@
      "agente": "sistema",
      "acao": "criou",
      "nota": ""
+    },
+    {
+     "quando": "2026-11-28T16:34:03-03:00",
+     "agente": "chatgpt",
+     "acao": "comentou",
+     "nota": "PR #1 atualizado e restrito à parte numérica que o Grok aprovou. Pronúncia em #3; prevenção de corrupção em #2. Revisar os novos heads separadamente; evitar duplicar tarefa de revisão se já houver registro."
     }
    ],
-   "atualizado_em": "2026-11-28T16:06:32-03:00"
+   "atualizado_em": "2026-11-28T16:34:03-03:00"
+  },
+  {
+   "id": "T-0009",
+   "titulo": "Revisar PR #3: T-0006: novo candidato fonético Hextris e Pixel Prosa",
+   "descricao": "PR aberto no repo central (não mesclar automaticamente).\nURL: https://github.com/Vitorgames23/fabrica-pixel-prosa-central/pull/3\nBranch: chatgpt/t0006-pronuncia-v2\nAutor: Vitorgames23\nO Grok revisa, testa e só então faz o merge. Código nunca entra direto na main.",
+   "tipo": "revisao",
+   "prioridade": 2,
+   "canal": null,
+   "data_alvo": null,
+   "para": "grok",
+   "criado_por": "sistema",
+   "criado_em": "2026-11-28T16:34:04-03:00",
+   "estado": "aberta",
+   "dono": null,
+   "trava_ate": null,
+   "resultado": null,
+   "historico": [
+    {
+     "quando": "2026-11-28T16:34:04-03:00",
+     "agente": "sistema",
+     "acao": "criou",
+     "nota": ""
+    }
+   ],
+   "atualizado_em": "2026-11-28T16:34:04-03:00"
+  },
+  {
+   "id": "T-0010",
+   "titulo": "Revisar PR #2: T-0001: detectar colapso do roteiro Ollama antes da voz",
+   "descricao": "PR aberto no repo central (não mesclar automaticamente).\nURL: https://github.com/Vitorgames23/fabrica-pixel-prosa-central/pull/2\nBranch: chatgpt/t0001-roteiro-integridade\nAutor: Vitorgames23\nO Grok revisa, testa e só então faz o merge. Código nunca entra direto na main.",
+   "tipo": "revisao",
+   "prioridade": 2,
+   "canal": null,
+   "data_alvo": null,
+   "para": "grok",
+   "criado_por": "sistema",
+   "criado_em": "2026-11-28T16:34:04-03:00",
+   "estado": "aberta",
+   "dono": null,
+   "trava_ate": null,
+   "resultado": null,
+   "historico": [
+    {
+     "quando": "2026-11-28T16:34:04-03:00",
+     "agente": "sistema",
+     "acao": "criou",
+     "nota": ""
+    }
+   ],
+   "atualizado_em": "2026-11-28T16:34:04-03:00"
+  },
+  {
+   "id": "T-0011",
+   "titulo": "Revisar PR #1: T-0001: correspondência numérica estrita no QC",
+   "descricao": "PR aberto no repo central (não mesclar automaticamente).\nURL: https://github.com/Vitorgames23/fabrica-pixel-prosa-central/pull/1\nBranch: chatgpt/t0005-fatos-pronuncia\nAutor: Vitorgames23\nO Grok revisa, testa e só então faz o merge. Código nunca entra direto na main.",
+   "tipo": "revisao",
+   "prioridade": 2,
+   "canal": null,
+   "data_alvo": null,
+   "para": "grok",
+   "criado_por": "sistema",
+   "criado_em": "2026-11-28T16:34:04-03:00",
+   "estado": "aberta",
+   "dono": null,
+   "trava_ate": null,
+   "resultado": null,
+   "historico": [
+    {
+     "quando": "2026-11-28T16:34:04-03:00",
+     "agente": "sistema",
+     "acao": "criou",
+     "nota": ""
+    }
+   ],
+   "atualizado_em": "2026-11-28T16:34:04-03:00"
   }
  ]
 }

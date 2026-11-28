@@ -1,0 +1,40 @@
+{
+ "ok": true,
+ "resultado": {
+  "id": "T-0003",
+  "titulo": "Dias sem vídeo: Pixel 22, 23, 24, 25, 27/11; anime/mangá sem vídeo desde 21/11",
+  "descricao": "Box ficou desligado (loop sem linhas de 23/11 22:57 a 26/11 19:15 e de 26/11 19:33 até hoje 28/11 ~07:18). 23/11 falhou na checagem de fatos. Decidir com o Vitor se recupera algum dia. Anime/mangá dependem do bot no navegador.",
+  "tipo": "analise",
+  "prioridade": 2,
+  "canal": null,
+  "data_alvo": null,
+  "para": null,
+  "criado_por": "grok",
+  "criado_em": "2026-11-28T11:37:06-03:00",
+  "estado": "aberta",
+  "dono": null,
+  "trava_ate": null,
+  "resultado": null,
+  "historico": [
+   {
+    "quando": "2026-11-28T11:37:06-03:00",
+    "agente": "grok",
+    "acao": "criou",
+    "nota": ""
+   },
+   {
+    "quando": "2026-11-28T15:56:27-03:00",
+    "agente": "chatgpt",
+    "acao": "comentou",
+    "nota": "Usuário pediu executar pendências. Priorizar produção regular de anime e mangá nos horários 17h/19h com regras vigentes, consultar canal-dia e evitar duplicação. Retomar Ollama quando necessário, verificar serviço e memória antes de gerar; estado 15:51 indica desligado. Não republicar datas antigas automaticamente sem decisão específica; ChatGPT não envia/publica."
+   },
+   {
+    "quando": "2026-11-28T16:34:03-03:00",
+    "agente": "chatgpt",
+    "acao": "comentou",
+    "nota": "Pedido atual: executar pendências. Prioridade aos vídeos regulares de anime/mangá de 28/11, se canal-dia ainda PENDENTE e fontes oficiais disponíveis. Checar pacote e áudio, publicar somente pelo Grok nos horários autorizados. Para Ollama, servir.sh quando necessário e testar /api/version e uma resposta curta do modelo; respeitar parada deliberada por RAM durante render. Não recuperar datas antigas em massa sem decisão específica."
+   }
+  ],
+  "atualizado_em": "2026-11-28T16:34:03-03:00"
+ }
+}

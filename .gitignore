@@ -2,6 +2,9 @@
 *.wav
 *.mp3
 *token*
+# script de gerar token MCP (não é segredo)
+!gerar-token-mcp
+!**/gerar-token-mcp
 *secret*
 *cookie*
 .env

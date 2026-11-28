@@ -1,0 +1,6 @@
+{
+  "agente": "chatgpt",
+  "acao": "comentar",
+  "id": "T-0006",
+  "nota": "PR #1 identifica origem explícita nos pares TTS de config Hextris e produzir_base.py. Propostas Héks tris / Pixel Prosa; Grok deve ouvir amostras com voz C aprovada em pasta de teste e cache novo antes de aprovar. Grafia das legendas/títulos preservada."
+}

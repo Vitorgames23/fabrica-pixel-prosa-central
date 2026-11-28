@@ -13,7 +13,23 @@ export PIPER_VOZ_PTBR=$FERRAMENTAS/piper-voices/pt_BR-faber-medium.onnx
 export APPIMAGE_EXTRACT_AND_RUN=1
 # Só libfuse portátil — nunca synfig/freecad/etc
 export LD_LIBRARY_PATH=$FERRAMENTAS/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
-export PATH=$FERRAMENTAS/bin:$FERRAMENTAS/node-portable/bin:$NPM_CONFIG_PREFIX/bin:$CARGO_HOME/bin:$FERRAMENTAS/pyenv/bin:$JAVA_HOME/bin:$FERRAMENTAS/jadx:$FERRAMENTAS/cmake/bin:$FERRAMENTAS/haxe:$PATH
+
+# Ferramentas novas no disco raiz (28/11/2026). /home/box e /workspace
+# compartilham o mesmo disco cheio; binários grandes desta rodada ficam em /opt/tools
+# e pacotes apt em /. Podem sumir num reset do box; a cópia portátil em ~/tools permanece.
+export PIXEL_PROSA_OPT_TOOLS=/opt/tools
+
+# Android SDK já instalado — entra no PATH (adb, apksigner, sdkmanager, zipalign, aapt)
+if [ -d "$ANDROID_HOME/build-tools" ]; then
+  _bt=$(ls -1 "$ANDROID_HOME/build-tools" 2>/dev/null | sort -V | tail -1)
+  [ -n "$_bt" ] && export ANDROID_BUILD_TOOLS="$ANDROID_HOME/build-tools/$_bt"
+fi
+if [ -d "$ANDROID_HOME/ndk" ]; then
+  _ndk=$(ls -1 "$ANDROID_HOME/ndk" 2>/dev/null | sort -V | tail -1)
+  [ -n "$_ndk" ] && export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$_ndk"
+fi
+
+export PATH=$FERRAMENTAS/bin:/opt/tools/bin:/opt/tools/npm-global/bin:$FERRAMENTAS/node-portable/bin:$NPM_CONFIG_PREFIX/bin:$CARGO_HOME/bin:$FERRAMENTAS/pyenv/bin:$JAVA_HOME/bin:$FERRAMENTAS/jadx/jadx/bin:$FERRAMENTAS/cmake/bin:$FERRAMENTAS/haxe${ANDROID_HOME:+:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin}${ANDROID_BUILD_TOOLS:+:$ANDROID_BUILD_TOOLS}:$PATH
 
 # Godot addons / CC0 assets / JS engines (referência para projetos)
 export GODOT_ADDONS=$FERRAMENTAS/godot-addons

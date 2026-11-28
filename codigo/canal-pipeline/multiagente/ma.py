@@ -64,6 +64,41 @@ def redigir(txt):
     return txt
 
 
+# 28/11/2026: o repositório GitHub é PÚBLICO. Vídeos de temas bloqueados (Roblox, GTA 6) que ficaram privados
+# não podem aparecer no que é exportado (estado/, painel). Sem IDs aqui: filtra pelo tema.
+_BLOQ_PUBLICO = re.compile(
+    r"(?i)\broblox\b|\bgta[\s_-]*(6|vi)\b|grand\s+theft\s+auto[\s:_-]*(6|vi)\b")
+
+
+def tema_bloqueado_publico(txt):
+    return bool(_BLOQ_PUBLICO.search(txt or ""))
+
+
+def limpar_estado_publico(nome, txt):
+    """Tira do estado exportado ao repositório público as entradas de vídeo de tema bloqueado."""
+    import json as _json
+    if not isinstance(txt, str):
+        return txt
+    if nome.endswith(".json"):
+        try:
+            d = _json.loads(txt)
+        except Exception:
+            return txt
+        if isinstance(d, dict) and isinstance(d.get("videos"), list):
+            ant = len(d["videos"])
+            d["videos"] = [v for v in d["videos"] if not tema_bloqueado_publico(_json.dumps(v, ensure_ascii=False))]
+            if len(d["videos"]) != ant:
+                return _json.dumps(d, ensure_ascii=False, indent=1) + "\n"
+        return txt
+    txt = re.sub(r"\(\s*[A-Za-z0-9_-]{11}\s+GTA 6,\s*[A-Za-z0-9_-]{11}\s+Roblox\s*\)", "(GTA 6 e Roblox)", txt)
+    saida = []
+    for l in txt.splitlines():
+        if tema_bloqueado_publico(l) and (l.lstrip().startswith("|") or re.search(r"videoId=|shorts/|watch\?v=", l)):
+            continue
+        saida.append(l)
+    return "\n".join(saida) + ("\n" if txt.endswith("\n") else "")
+
+
 def agora():
     return datetime.now().astimezone().isoformat(timespec="seconds")
 

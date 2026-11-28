@@ -97,6 +97,11 @@ def main() -> int:
         print("uso: yt-publicar --perfil pixel|anime|manga --video ID_OU_URL [--titulo T] [--comentario C] [--dry-run]")
         return 2
     vid = video_id(raw)
+    # lista SÓ da caixa (fora do repositório público): vídeos privados que nunca podem ser publicados
+    _lp = Path("/home/box/.config/pixel-prosa/privados-ficam-privados.txt")
+    if _lp.is_file() and vid in {l.split("#")[0].strip() for l in _lp.read_text(encoding="utf-8").splitlines()}:
+        print("BLOQUEADO — este vídeo está na lista de privados que ficam privados (GTA 6/Roblox):", vid)
+        return 1
 
     yt = servico(perfil)
     ch = yt.channels().list(part="id,snippet", mine=True).execute()

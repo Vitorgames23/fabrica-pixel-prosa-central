@@ -285,7 +285,7 @@ def exportar():
     e.mkdir(exist_ok=True)
     for nome, src in ESTADO.items():
         if src.exists():
-            (e / nome).write_text(ma.redigir(src.read_text(encoding="utf-8", errors="replace")), encoding="utf-8")
+            (e / nome).write_text(ma.limpar_estado_publico(nome, ma.redigir(src.read_text(encoding="utf-8", errors="replace"))), encoding="utf-8")
     st = ma.status_fabrica()
     (e / "status.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
     mdir = CLONE / "multiagente"

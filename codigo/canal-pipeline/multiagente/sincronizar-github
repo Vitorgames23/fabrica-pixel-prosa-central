@@ -132,7 +132,14 @@ def copiar_extras():
     # Painel Netlify (sem .netlify local, stamps, logs)
     app = Path("/workspace/fabrica-app")
     skip = {".netlify", ".git", "node_modules"}
-    skip_files = {".sync-stamp", ".sync.lock", ".deploy-bloqueado", ".deploy-stamp", ".site-id"}
+    skip_files = {".sync-stamp", ".sync.lock", ".deploy-bloqueado", ".deploy-stamp", ".site-id",
+                  "upd-celular-pagina-inteira-412.png"}  # 28/11: print antigo com títulos de agenda de GTA 6/Roblox
+    refs_painel = set()
+    for jf in (app / "data").glob("*.json") if app.is_dir() else []:
+        try:
+            refs_painel |= set(re.findall(r'"(data/[^"]+\.(?:jpg|jpeg|png))"', ma.limpar_estado_publico(jf.name, jf.read_text(encoding="utf-8"))))
+        except Exception:
+            pass
     if app.is_dir():
         for src in app.rglob("*"):
             if not src.is_file() or src.is_symlink():
@@ -142,6 +149,19 @@ def copiar_extras():
             if src.name in skip_files or src.suffix == ".log":
                 continue
             rel = src.relative_to(app)
+            if rel.parts[:1] == ("data",) and src.suffix.lower() in {".jpg", ".jpeg", ".png"} and rel.as_posix() not in refs_painel:
+                continue  # 28/11/2026: thumb órfã (ex.: de vídeo bloqueado que saiu do histórico) não vai ao repo público
+            if rel.as_posix() == "data/historico.json":
+                # 28/11/2026: repo público — sem vídeo de tema bloqueado no histórico do painel
+                dst = CLONE / "netlify/fabrica-app" / rel
+                novo = ma.limpar_estado_publico("historico.json", src.read_text(encoding="utf-8"))
+                if not dst.exists() or dst.read_text(encoding="utf-8") != novo:
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    dst.write_text(novo, encoding="utf-8")
+                    n += 1
+                continue
+            if rel.as_posix() == "data/ultimo.json" and ma.tema_bloqueado_publico(src.read_text(encoding="utf-8")):
+                continue
             n += _copiar_arquivo(src, CLONE / "netlify/fabrica-app" / rel)
     return n
 
@@ -194,7 +214,7 @@ def exportar():
     e = CLONE / "estado"; e.mkdir(exist_ok=True)
     for nome, src in ESTADO.items():
         if src.exists():
-            (e / nome).write_text(ma.redigir(src.read_text(encoding="utf-8", errors="replace")), encoding="utf-8")
+            (e / nome).write_text(ma.limpar_estado_publico(nome, ma.redigir(src.read_text(encoding="utf-8", errors="replace"))), encoding="utf-8")
     st = ma.status_fabrica()
     (e / "status.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
     m = CLONE / "multiagente"; m.mkdir(exist_ok=True)

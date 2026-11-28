@@ -211,6 +211,9 @@ def montar_historico(hist_text: str) -> dict:
             continue
         vids[url] = {"data": str(v.get("data") or ""), "tipo": v.get("tipo") or "short",
                      "titulo": v.get("titulo") or "", "url": url, "thumb_src": v.get("thumb") or ""}
+    # 28/11/2026: painel/repo público não mostra vídeo de tema bloqueado (Roblox, GTA 6) que ficou privado
+    _bloq = re.compile(r"(?i)\broblox\b|\bgta[\s_-]*(6|vi)\b|grand\s+theft\s+auto[\s:_-]*(6|vi)\b")
+    vids = {k: v for k, v in vids.items() if not _bloq.search(v.get("titulo") or "")}
     ordem = sorted(vids.values(), key=lambda v: v["data"], reverse=True)
     out, longo = [], None
     for i, v in enumerate(ordem[:7]):

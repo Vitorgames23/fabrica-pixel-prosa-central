@@ -1,0 +1,104 @@
+# Envia um vídeo para um canal SOMENTE como PRIVADO. Nunca publica.
+# Tornar PÚBLICO fica exclusivamente com o Grok (canal-dia / YouTube Studio) depois da conferência.
+# Bloqueios (regras.json): roblox, gta6, faisca, freefire. Recusa privacidade != private.
+# Padrão dry_run=true: só valida. Para enviar de verdade: -f dry_run=false
+# Fonte do vídeo: arquivo no repo (arquivo) OU asset de release (release_tag + asset).
+name: canal-enviar-privado
+run-name: canal-enviar-privado ${{ inputs.canal }} (dry_run=${{ inputs.dry_run }})
+on:
+  workflow_dispatch:
+    inputs:
+      canal:
+        description: "Canal de destino"
+        type: choice
+        required: true
+        options: [pixel, anime, manga]
+      titulo:
+        description: "Título (máx 100 caracteres)"
+        type: string
+        required: true
+      descricao:
+        description: "Descrição"
+        type: string
+        default: ""
+      tags:
+        description: "Tags separadas por vírgula"
+        type: string
+        default: ""
+      arquivo:
+        description: "Caminho do vídeo DENTRO do repo (ex.: videos/teste.mp4). Vazio se usar release."
+        type: string
+        default: ""
+      release_tag:
+        description: "Tag da release com o vídeo (alternativa a 'arquivo')"
+        type: string
+        default: ""
+      asset:
+        description: "Nome do asset na release"
+        type: string
+        default: ""
+      privacidade:
+        description: "Só 'private' é aceito (qualquer outro valor é recusado)"
+        type: string
+        default: "private"
+      dry_run:
+        description: "true = só valida (não usa credencial nem envia). false = envia como PRIVADO."
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: canal-enviar-privado
+  cancel-in-progress: false
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CANAL: ${{ inputs.canal }}
+      TITULO: ${{ inputs.titulo }}
+      DESCRICAO: ${{ inputs.descricao }}
+      TAGS: ${{ inputs.tags }}
+      ARQUIVO: ${{ inputs.arquivo }}
+      RELEASE_TAG: ${{ inputs.release_tag }}
+      ASSET: ${{ inputs.asset }}
+      PRIVACIDADE: ${{ inputs.privacidade }}
+      DRY_RUN: ${{ inputs.dry_run }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Recusar privacidade diferente de private (antes de tudo)
+        run: |
+          set +x
+          p=$(printf '%s' "$PRIVACIDADE" | tr 'A-Z' 'a-z' | tr -d ' ')
+          if [ "$p" != "private" ]; then
+            echo "::error::RECUSADO: só 'private' é permitido. Tornar público é só pelo Grok (canal-dia)."; exit 2
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar bibliotecas do Google
+        run: pip install --quiet google-api-python-client google-auth
+      - name: Baixar asset da release (se pedido)
+        if: inputs.release_tag != '' && inputs.arquivo == ''
+        run: |
+          set +x
+          [ -n "$ASSET" ] || { echo "::error::informe 'asset'"; exit 2; }
+          case "$ASSET$RELEASE_TAG" in */*|*..*) echo "::error::nome inválido"; exit 2;; esac
+          mkdir -p /tmp/entrada
+          gh release download "$RELEASE_TAG" --pattern "$ASSET" --dir /tmp/entrada --repo "$GITHUB_REPOSITORY"
+          echo "ARQUIVO=/tmp/entrada/$ASSET" >> "$GITHUB_ENV"
+      - name: Validar e (se não for dry-run) enviar como PRIVADO
+        env:
+          YOUTUBE_TOKEN_PIXEL: ${{ secrets.YOUTUBE_TOKEN_PIXEL }}
+          YOUTUBE_TOKEN_ANIME: ${{ secrets.YOUTUBE_TOKEN_ANIME }}
+          YOUTUBE_TOKEN_MANGA: ${{ secrets.YOUTUBE_TOKEN_MANGA }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+        run: |
+          set +x
+          [ -n "$ARQUIVO" ] || { echo "::error::informe 'arquivo' (no repo) ou release_tag+asset"; exit 2; }
+          flags=""
+          [ "$DRY_RUN" = "true" ] && flags="--dry-run"
+          python .github/scripts/yt_canal.py enviar --canal "$CANAL" --arquivo "$ARQUIVO" --titulo "$TITULO" \
+            --descricao "$DESCRICAO" --tags "$TAGS" --privacidade "$PRIVACIDADE" \
+            --origem "$RELEASE_TAG $ASSET" $flags

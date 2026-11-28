@@ -1,0 +1,44 @@
+# Publica netlify/fabrica-app no painel da fábrica (site 0ad9b747-5f3f-4277-be48-de9b21b07dd1).
+# Disparo: Actions > netlify-deploy > Run workflow, ou `gh workflow run netlify-deploy`.
+# Aviso: em 15/11 a conta Netlify bateu o limite de créditos de deploy; se falhar com
+# "credit usage exceeded", é o limite do plano (não é bug). Evite deploys repetidos.
+name: netlify-deploy
+on:
+  workflow_dispatch:
+    inputs:
+      producao:
+        description: "true = produção (--prod); false = deploy de rascunho (preview)"
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: netlify-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NETLIFY_SITE_ID: 0ad9b747-5f3f-4277-be48-de9b21b07dd1
+      PRODUCAO: ${{ inputs.producao }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Conferir pasta
+        run: |
+          test -f netlify/fabrica-app/index.html || { echo "::error::netlify/fabrica-app/index.html não existe"; exit 1; }
+      - name: Deploy
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        run: |
+          set +x
+          [ -n "$NETLIFY_AUTH_TOKEN" ] || { echo "::error::secret NETLIFY_AUTH_TOKEN ausente"; exit 1; }
+          echo "::add-mask::$NETLIFY_AUTH_TOKEN"
+          flag=""
+          [ "$PRODUCAO" = "true" ] && flag="--prod"
+          npx --yes netlify-cli@latest deploy --dir netlify/fabrica-app --site "$NETLIFY_SITE_ID" $flag \
+            --message "deploy via GitHub Actions run ${GITHUB_RUN_ID}" --no-build 2>&1 | sed -E 's/(nf[cp]_|eyJ)[A-Za-z0-9._-]+/***/g'
+          exit ${PIPESTATUS[0]}

@@ -1,0 +1,77 @@
+# Lê estatísticas, últimos vídeos e comentários recentes dos canais (SÓ LEITURA).
+# Disparo: Actions > canal-ler > Run workflow, ou `gh workflow run canal-ler -f canal=pixel`.
+# Resultado: artefato + commit em estado/canais/<canal>.json (e .md). Nenhum segredo vai para log/arquivo.
+name: canal-ler
+run-name: canal-ler ${{ inputs.canal || 'todos (agendado)' }}
+on:
+  workflow_dispatch:
+    inputs:
+      canal:
+        description: "Canal (pixel=@Pixel-Prosa, anime=Vitor Games, manga=Vitormax tv, todos)"
+        type: choice
+        required: true
+        default: todos
+        options: [pixel, anime, manga, todos]
+      videos:
+        description: "Quantos vídeos recentes (máx 50)"
+        type: string
+        default: "20"
+      comentarios:
+        description: "Quantos comentários recentes (máx 100)"
+        type: string
+        default: "50"
+  schedule:
+    - cron: "17 9 * * *"   # todo dia 06:17 (America/Sao_Paulo) = 09:17 UTC
+permissions:
+  contents: write
+concurrency:
+  group: canal-ler
+  cancel-in-progress: false
+jobs:
+  ler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CANAL: ${{ inputs.canal || 'todos' }}
+      VIDEOS: ${{ inputs.videos || '20' }}
+      COMENTARIOS: ${{ inputs.comentarios || '50' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar bibliotecas do Google
+        run: pip install --quiet google-api-python-client google-auth
+      - name: Ler canal(is)
+        env:
+          YOUTUBE_TOKEN_PIXEL: ${{ secrets.YOUTUBE_TOKEN_PIXEL }}
+          YOUTUBE_TOKEN_ANIME: ${{ secrets.YOUTUBE_TOKEN_ANIME }}
+          YOUTUBE_TOKEN_MANGA: ${{ secrets.YOUTUBE_TOKEN_MANGA }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+        run: |
+          set +x
+          case "$CANAL" in pixel|anime|manga|todos) ;; *) echo "::error::canal inválido"; exit 2;; esac
+          case "$VIDEOS$COMENTARIOS" in *[!0-9]*) echo "::error::videos/comentarios devem ser números"; exit 2;; esac
+          python .github/scripts/yt_canal.py ler --canal "$CANAL" --videos "$VIDEOS" --comentarios "$COMENTARIOS"
+      - name: Artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: canais-${{ github.run_id }}
+          path: |
+            estado/canais/*.json
+            estado/canais/*.md
+          retention-days: 30
+      - name: Commit em estado/canais
+        run: |
+          set +x
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add estado/canais/*.json estado/canais/*.md
+          if git diff --cached --quiet; then echo "sem mudanças"; exit 0; fi
+          git commit -m "canal-ler: estado dos canais ($CANAL) $(TZ=America/Sao_Paulo date +%Y-%m-%dT%H:%M:%S%z)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main -X theirs >/dev/null 2>&1 || true
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((i * 5))
+          done
+          echo "::error::não consegui dar push"; exit 1

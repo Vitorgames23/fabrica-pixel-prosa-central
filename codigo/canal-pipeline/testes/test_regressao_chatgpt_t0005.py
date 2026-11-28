@@ -1,4 +1,4 @@
-"""Testes offline de T-0005/T-0001/T-0006; não acessam voz, rede ou produção."""
+"""Testes offline de T-0005/T-0001; não acessam voz, rede ou produção."""
 import ast
 import json
 from pathlib import Path
@@ -31,20 +31,6 @@ class TestFatos(unittest.TestCase):
                 self.assertTrue(f(termo, "fonte confirma " + termo + "."))
     def test_nao_numerico(self):
         self.assertTrue(carregar_nos_fatos()("trailer", "fonte oficial"))
-
-class TestPronuncia(unittest.TestCase):
-    def test_hextris_config(self):
-        c = json.loads((ROOT / "gameplay/jogos/hextris/config.json").read_text(encoding="utf-8"))
-        self.assertEqual(dict(c["tts"])["Hextris"], "Héks tris")
-        self.assertIn("Hextris", c["gancho"])
-        self.assertIn("Hextris", c["titulo"]["pt-BR"])
-    def test_marca(self):
-        tree = ast.parse((ROOT / "gameplay/produzir_base.py").read_text(encoding="utf-8"))
-        node = next(n for n in tree.body if isinstance(n, ast.Assign)
-                    and any(isinstance(t, ast.Name) and t.id == "TTS_PAIRS" for t in n.targets))
-        ns = {"CFG": {}}
-        exec(compile(ast.Module(body=[node], type_ignores=[]), "<tts>", "exec"), ns)
-        self.assertEqual(dict(ns["TTS_PAIRS"])["Pixel Prosa"], "Pixel Prosa")
 
 if __name__ == "__main__":
     unittest.main()

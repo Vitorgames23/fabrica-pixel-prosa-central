@@ -14,6 +14,11 @@
 # 28/11/2026: pulso no log a cada volta (o log ficava mudo fora da janela ou com a fábrica ocupada;
 # após retomar o box isso parecia um loop morto). Se o relógio local atrasar/adiantar >120s em relação
 # ao Date HTTP, a janela 13h–22h usa a hora da rede — a decisão de produzir/enviar é a mesma de antes.
+# 28/11/2026 (canais de teste): Vitor Games (anime, produz a partir das 14h, posta 17h) e Vitormax tv (manga, produz a
+#     partir das 16h, posta 19h) agora também são produzidos AQUI, sem o bot no navegador: fabrica-canal --canal C
+#     (tema de trailer/PV OFICIAL recente, IA local, QC, envio PRIVADO pela API, canal-dia enviado). Até 2 tentativas/dia
+#     por canal (marcas <data>.producao-C-N, 30 min entre elas); PRONTO sem envio -> reenvia 1x/hora; TOKEN EXPIRADO vai
+#     para a fila-revisao do canal (nunca tenta autorizar sozinho). Roda em sequência (voz/Ollama pesam na RAM).
 # Parar: fabrica-autonoma --desligar (cria autonomo/DESLIGADO). Religar: renomear DESLIGADO + nohup deste script.
 set -uo pipefail
 export TZ=America/Sao_Paulo
@@ -42,7 +47,8 @@ log "agendador do box iniciado (pid $$): Pixel gameplay às ${HORA}h (ou ao acor
 
 ocupado() {
   pgrep -f "canal-pipeline/rodar.sh" >/dev/null 2>&1 || pgrep -f "canal-pipeline/etapas/" >/dev/null 2>&1 \
-    || pgrep -f "gameplay/(gravar|rodar-gameplay|jogos/.*/produzir)" >/dev/null 2>&1
+    || pgrep -f "gameplay/(gravar|rodar-gameplay|jogos/.*/produzir)" >/dev/null 2>&1 \
+    || pgrep -f "bin/fabrica-canal" >/dev/null 2>&1
 }
 
 # Se o relógio do box atrasar após um resume, date +%H mente e a janela 13h–22h é perdida.
@@ -92,13 +98,42 @@ while true; do
         log "envio $hoje exit $?"
       fi
     fi
+
+    # --- canais de teste (28/11/2026): anime 14h+, manga 16h+, até HORA_FIM; sequencial ---
+    for c in anime manga; do
+      ocupado && break
+      hc=14; [[ $c == manga ]] && hc=16
+      v="FABRICA_HORA_CANAL_${c^^}"; hc="${!v:-$hc}"
+      (( hora < hc )) && continue
+      "$DIA" estado --canal "$c" --data "$hoje" >/dev/null 2>&1; cec=$?
+      SC="/workspace/entrega/canal-$c/autonomo"; mkdir -p "$SC"
+      if [[ $cec -eq 1 ]]; then
+        n=0; for m in "$SC/${hoje}.producao-$c-"*; do [[ -f "$m" ]] && n=$((n+1)); done
+        ult=$(ls -t "$SC/${hoje}.producao-$c-"* 2>/dev/null | head -1)
+        if (( n < 2 )) && { [[ -z "$ult" ]] || (( $(date +%s) - $(stat -c %Y "$ult") > 1800 )); }; then
+          date --iso-8601=seconds >"$SC/${hoje}.producao-$c-$((n+1))"
+          log "$c $hoje PENDENTE — fabrica-canal (tentativa $((n+1))/2)"
+          "$ROOT/bin/fabrica-canal" --canal "$c" --data "$hoje" $([[ $n -ge 1 ]] && echo --novo-tema) >>"$SC/${hoje}.loop.log" 2>&1
+          log "fabrica-canal $c $hoje terminou com exit $? (ver $SC/${hoje}.log e fila-revisao.md)"
+        fi
+      elif [[ $cec -eq 3 ]]; then
+        marca="$SC/${hoje}.envio-$(date +%H)"
+        if [[ ! -f "$marca" ]]; then
+          date --iso-8601=seconds >"$marca"
+          log "$c $hoje PRONTO sem envio — tentando enviar"
+          "$ROOT/bin/fabrica-canal" --canal "$c" --data "$hoje" --pular-pipeline >>"$SC/${hoje}.loop.log" 2>&1
+          log "envio $c $hoje exit $?"
+        fi
+      fi
+    done
     pend=$("$DIA" pendentes --data "$hoje" 2>/dev/null | sed -n 's/^pendentes: //p')
     if [[ -n "$pend" && "$pend" != "nenhum" && "$pend" != "$ultimo_aviso" ]]; then
-      log "pendentes hoje: $pend (anime/mangá precisam do bot no navegador)"; ultimo_aviso="$pend"
+      log "pendentes hoje: $pend (anime/mangá: fabrica-canal produz sozinho; quem ficou pendente falhou ou ainda não chegou a vez)"; ultimo_aviso="$pend"
     fi
   fi
   oc=nao; ocupado && oc=sim
   "$DIA" estado --canal pixel --data "$hoje" >/dev/null 2>&1; pec=$?
-  log "pulso: $(date '+%F %T %Z') hoje=$hoje hora=$hora ocupado=$oc pixel=$pec (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
+  "$DIA" estado --canal anime --data "$hoje" >/dev/null 2>&1; aec=$?; "$DIA" estado --canal manga --data "$hoje" >/dev/null 2>&1; mec=$?
+  log "pulso: $(date '+%F %T %Z') hoje=$hoje hora=$hora ocupado=$oc pixel=$pec anime=$aec manga=$mec (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
   sleep 300
 done

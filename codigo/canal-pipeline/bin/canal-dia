@@ -65,6 +65,21 @@ def estado(c, data):
         if y.get("video_id") and ("public" in est and "privad" not in est):
             return 0, f"FEITO (publicar.json público: {pj.parent.name} {y.get('video_id')})"
     pv = fd / f"{data}.privado.json"
+    if not pv.is_file():
+        # 28/11/2026: yt-enviar já gravou youtube.video_id (privado) no publicar.json do dia, mas ninguém rodou
+        # `canal-dia enviado` (ex.: envio manual/outro executor) -> também é "ENVIADO PRIVADO" (4), nunca "PENDENTE".
+        for pj in sorted(saida.glob(f"{data}*/publicar.json")):
+            try:
+                y = (json.loads(pj.read_text(encoding="utf-8")).get("youtube") or {})
+            except Exception:
+                continue
+            if y.get("video_id") and "privad" in str(y.get("estado") or "").lower():
+                try:
+                    gravar(c, data, f"{data}.privado.json", {"video": y["video_id"], "url": y.get("url"), "pasta": str(pj.parent),
+                                                            "nota": "detectado pelo publicar.json (yt-enviar)"})
+                except Exception:
+                    pass
+                break
     if pv.is_file():
         try:
             d = json.loads(pv.read_text(encoding="utf-8"))

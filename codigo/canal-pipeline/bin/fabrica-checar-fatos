@@ -200,10 +200,13 @@ def metadados(url: str) -> dict:
     if url and not str(url).startswith("http"):
         url = f"https://www.youtube.com/watch?v={url}"
     last_err = ""
-    for tent in range(2):
+    # 28/11/2026: o cliente padrão do yt-dlp cai no bot-check do YouTube ("Sign in to confirm you're not a bot")
+    # depois de poucos pedidos; só METADADOS saem bem pelo cliente web_safari (sem baixar nada, sem cookies).
+    for tent in range(4):
+        extra = ["--extractor-args", "youtube:player_client=web_safari", "--ignore-no-formats-error"] if tent < 2 else []
         r = ytdlp([
             url, "--dump-json", "--no-download", "--skip-download",
-            "--no-warnings", "--no-playlist",
+            "--no-warnings", "--no-playlist", *extra,
         ], timeout=90)
         raw = (r.stdout or "").strip()
         if raw:
@@ -351,6 +354,53 @@ def frases_de(roteiro: Path) -> list[str]:
     return [l.strip() for l in txt.splitlines() if l.strip()]
 
 
+
+RE_EVOLUI = re.compile(
+    r"(?i)(.{0,80}?)\bevolu(?:iu|íram|iram|em|i|indo)\s+para\s+(.{1,80})$"
+)
+_STOP_EV = {"ae", "olha", "so", "só", "os", "as", "o", "a", "um", "uma", "de", "do", "da", "dos", "das",
+            "e", "ou", "para", "pra", "no", "na", "em", "com", "que", "se", "sua", "seu"}
+
+
+
+RE_ENTIDADE_FALA = re.compile(
+    r"\b((?:[AaOo]|[Aa]s|[Oo]s)\s+)?([A-ZÁÉÍÓÚÂÊÔÃÕ][\wÁÉÍÓÚÂÊÔÃÕç''.\-]*(?:\s+[A-ZÁÉÍÓÚÂÊÔÃÕ][\wÁÉÍÓÚÂÊÔÃÕç''.\-]*){0,4})\s+"
+    r"(?:anunciou|anunciaram|confirmou|confirmaram|revelou|revelaram|informou|informaram)\b"
+)
+
+
+def e_fala_fixa(fr: str) -> bool:
+    """Abertura honesta e avisos FIXOS do canal — não reescrever nem cortar."""
+    s = norm(fr)
+    return bool(s) and any(p in s for p in (
+        "sou a ia do pixel prosa",
+        "atrasou? foi o limite do bot",
+        "agora vem a parte que ninguém tá vendo",
+        "daqui pra frente é teoria minha",
+        "só teoria, hein",
+        "repito: ninguém confirmou nada disso",
+        "é só o meu palpite",
+    ))
+
+
+def evolucao_apoiada(esquerda: str, direita: str, fatos_n: str) -> bool:
+    """A afirmação 'X evoluiu para Y' só passa se os fatos tiverem a mesma relação."""
+    esq = re.sub(r"^(ae[.,!?]*\s+|olha só,?\s+)+", "", norm(esquerda), flags=re.I)
+    der = re.sub(r"[.!?]+$", "", norm(direita)).strip()
+    if not esq or not der:
+        return False
+    def toks(s: str) -> list[str]:
+        return [w for w in re.split(r"[^\wáéíóúâêôãõç]+", s) if len(w) >= 3 and w not in _STOP_EV]
+    te, td = toks(esq), toks(der)
+    if not te or not td:
+        return False
+    for m in re.finditer(r"evolu(?:iu|íram|iram|em|i|indo)\s+para", fatos_n):
+        janela = fatos_n[max(0, m.start() - 80): m.end() + 80]
+        if all(t in janela for t in te) and all(t in janela for t in td):
+            return True
+    return False
+
+
 def achar_flags(frases, fatos_n: str) -> list[dict]:
     flags = []
     for i, fr in enumerate(frases):
@@ -381,6 +431,23 @@ def achar_flags(frases, fatos_n: str) -> list[dict]:
                 if tipo == "numero" and termo.isdigit() and int(termo) <= 20 and re.search(r"\bsegundos?\b", fr, re.I):
                     continue
                 achados.append((tipo, termo))
+        # 28/11/2026: "X evoluiu para Y" só vale se a mesma relação estiver nos fatos
+        m_ev = RE_EVOLUI.search(fr.strip())
+        if m_ev and not evolucao_apoiada(m_ev.group(1), m_ev.group(2), fatos_n):
+            achados.append(("evolucao", fr.strip()[:120]))
+        # empresa/entidade que "anunciou/confirmou/revelou" sem estar nos fatos (ex.: "A Supercell anunciou")
+        m_en = RE_ENTIDADE_FALA.search(fr.strip())
+        if m_en:
+            ent = (m_en.group(2) or "").strip()
+            ent_n = norm(ent)
+            # ALLOW não vale aqui: "Supercell" é comum no canal, mas não pode "anunciar" um jogo que não é dela.
+            if ent_n and ent_n not in fatos_n:
+                parts = [p for p in re.split(r"[^\wáéíóúâêôãõ]+", ent_n) if len(p) >= 4]
+                if not (parts and all(p in fatos_n for p in parts)):
+                    achados.append(("nome", ent[:120]))
+        # fatos falam em (Nintendo) Switch 2, mas a frase afirma só "Nintendo Switch"
+        if re.search(r"\b(?:nintendo )?switch 2\b", fatos_n) and re.search(r"(?i)\bnintendo switch\b", fr) and not re.search(r"(?i)\b(?:nintendo )?switch\s*2\b", fr):
+            achados.append(("edicao", "Nintendo Switch"))
         # dedup termos
         visto = set()
         uniq = []
@@ -396,7 +463,7 @@ def achar_flags(frases, fatos_n: str) -> list[dict]:
                 "frase": fr,
                 "termos": [{"tipo": t, "termo": termo} for t, termo in uniq],
                 "ja_teoria": teoria,
-                "hard": any(t in ("blocklist", "edicao", "data", "ano", "outro_jogo", "nome") or (t == "numero" and termo.isdigit() and len(termo) >= 3) for t, termo in uniq),
+                "hard": any(t in ("blocklist", "edicao", "data", "ano", "outro_jogo", "nome", "evolucao") or (t == "numero" and termo.isdigit() and len(termo) >= 3) for t, termo in uniq),
             })
     return flags
 
@@ -486,6 +553,8 @@ def checar(args) -> int:
             i = next((k for k, fr in enumerate(frases) if termo and termo.lower() in fr.lower()), -1)
         if i < 0:
             continue
+        if e_fala_fixa(frases[i]):
+            continue
         ja = next((f for f in flags if f["i"] == i), None)
         item = {"tipo": "ia", "termo": ex.get("termo") or "afirmação", "motivo": ex.get("motivo")}
         if ja:
@@ -497,6 +566,8 @@ def checar(args) -> int:
     removidas = []
     if args.reescrever:
         for f in flags:
+            if e_fala_fixa(frases[f["i"]]):
+                continue
             # 21/11/2026: nome próprio/outro jogo sem apoio = entidade inventada -> corta a frase
             block = any(t.get("tipo") in ("blocklist", "nome", "outro_jogo") for t in f["termos"])
             if block:

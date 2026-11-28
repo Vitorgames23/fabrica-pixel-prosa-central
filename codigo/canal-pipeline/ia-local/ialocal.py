@@ -205,8 +205,8 @@ FIXOS = {
               "teoria": "", "aviso": "Lê sempre na versão oficial, que ajuda o autor."},
 }
 BLOCOS = {
-    "pixel": [("gancho", 8, "Escreva SÓ o gancho: 1 ou 2 falas curtas (máximo 8 palavras no total) que já entram no assunto com um achado ou pergunta. Comece com 'Ae.' ou 'Olha só'."),
-              ("fatos1", 95, "Escreva a PRIMEIRA parte dos FATOS com suas palavras (o que aconteceu no jogo/trailer). NÃO copie rótulos (Tema do dia, Jogo, Fonte oficial, Publicado em, URL, Duração, Song, Artist) nem datas ISO, créditos legais (ASCAP, Published by, Courtesy of) nem 'Últimas falas já escritas'. Depois da abertura, cada fala é sobre o jogo ou a teoria. Umas {n} palavras, uma por linha. Termine com 'Mas segura aí.'"),
+    "pixel": [("gancho", 8, "Escreva SÓ o gancho: 1 ou 2 falas curtas (máximo 8 palavras no total) que já entram no assunto com um achado ou pergunta, usando SÓ fatos confirmados. Comece com 'Ae.' ou 'Olha só'. NÃO afirme evolução ('X evoluiu para Y') nem invente nomes de empresa."),
+              ("fatos1", 95, "Escreva a PRIMEIRA parte dos FATOS com suas palavras (o que aconteceu no jogo/trailer). PROIBIDO dizer que um Pokémon evoluiu para outro ou que iniciais formam linha evolutiva, a menos que isso esteja explícito nos fatos. Nomes oficiais iguais aos dos fatos (Pokémon Company). NÃO copie rótulos (Tema do dia, Jogo, Fonte oficial, Publicado em, URL, Duração, Song, Artist) nem datas ISO, créditos legais (ASCAP, Published by, Courtesy of) nem 'Últimas falas já escritas'. Depois da abertura, cada fala é sobre o jogo ou a teoria. Umas {n} palavras, uma por linha. Termine com 'Mas segura aí.'"),
               ("fatos2", 95, "Escreva a SEGUNDA parte dos FATOS (outros detalhes dos fatos fornecidos, o que muda pra quem joga), umas {n} palavras, uma fala por linha. Comece com 'E não para por aí.' Não repita a primeira parte."),
               ("FIXO:teoria", 0, ""),
               ("teoria", 100, "Escreva a TEORIA (palpite seu, sem certeza: 'Eu acho que...', 'Será que...?'), seguindo os 5 passos: aponta o detalhe, o que parece, 'mas de perto...', a tese, empolgação. Umas {n} palavras, uma fala por linha. Não diga que é oficial."),
@@ -262,7 +262,10 @@ def roteiro(cid, tema, fatos="", tentativas=2):
     """monta o roteiro em blocos, com abertura honesta e avisos FIXOS (não dependem do modelo)."""
     fixos, blocos = FIXOS.get(cid, FIXOS["pixel"]), BLOCOS.get(cid, BLOCOS["pixel"])
     base = (f"Tema do vídeo de hoje: {tema}\nFatos confirmados (use só estes como fato):\n"
-            f"{fatos or '(nenhum fato extra: o que não for fato vira teoria/opinião)'}\n\n")
+            f"{fatos or '(nenhum fato extra: o que não for fato vira teoria/opinião)'}\n"
+            "Regras: copie nomes oficiais exatamente (ex.: Pokémon Company; nunca invente 'Poképany' nem troque letras). "
+            "Não afirme que um Pokémon evoluiu para outro, nem que iniciais formam uma linha evolutiva, "
+            "a menos que isso esteja explícito nos fatos. O que não estiver nos fatos só entra como teoria, depois do aviso.\n\n")
     partes, hist, total = [], [], 0.0
     blocos_corrompidos = []
     for nome, n, instr in blocos:

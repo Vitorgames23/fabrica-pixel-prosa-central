@@ -1,0 +1,264 @@
+#!/usr/bin/env bash
+# FÁBRICA AUTÔNOMA dos canais de teste (28/11/2026): Vitor Games (anime, 17h) e Vitormax tv (manga, 19h).
+# Roda no box, SEM o Grok Bot: escolhe tema (canal-escolher-tema, só trailers/PVs de canais OFICIAIS), coleta fatos
+# oficiais, escreve o roteiro com a IA local (Ollama), checa fatos, voz C, montagem, QA, qc-video, QC final,
+# e envia PRIVADO pela YouTube API (yt-enviar --perfil anime|manga). Nunca publica. Só imagens reais/oficiais.
+#
+#   fabrica-canal --canal anime|manga [--data AAAA-MM-DD] [--dry-run] [--so-preparar] [--pular-pipeline] [--forcar]
+#   --dry-run       tudo, menos o envio (yt-enviar --dry-run)
+#   --so-preparar   gera + valida + QC e marca PRONTO (canal-dia pronto); não envia
+#   --pular-pipeline  só pacote/QC/envio (pacote _trabalho já pronto)
+# Based on fabrica-autonoma (caminho "teoria" do Pixel). Baseado no mesmo padrão de checagens.
+set -euo pipefail
+export TZ=America/Sao_Paulo
+ROOT="/home/box/tools/canal-pipeline"
+PATH="/home/box/tools/bin:$ROOT/bin:/home/box/.local/bin:$PATH"
+PY="/home/box/canalenv/bin/python3"
+CHECA="$ROOT/bin/fabrica-checar-fatos"
+RODAR="/home/box/tools/bin/canal-rodar"
+YT="$ROOT/bin/yt-enviar"
+QC="$ROOT/bin/qc-video"
+CANAL=""; DATA=""; DRY=0; SO_PREPARAR=0; PULAR=0; FORCAR=0; NOVO=0
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --canal) CANAL="${2:?}"; shift 2 ;;
+    --data) DATA="${2:?}"; shift 2 ;;
+    --dry-run) DRY=1; shift ;;
+    --so-preparar) SO_PREPARAR=1; DRY=1; shift ;;
+    --pular-pipeline) PULAR=1; shift ;;
+    --forcar) FORCAR=1; shift ;;
+    --novo-tema) NOVO=1; shift ;;   # 2ª tentativa do dia: guarda o _trabalho que falhou (mv) e escolhe OUTRO trailer oficial
+    -h|--help) sed -n '2,12p' "$0" | sed 's/^# \?//'; exit 2 ;;
+    *) echo "argumento desconhecido: $1" >&2; exit 2 ;;
+  esac
+done
+[[ "$CANAL" == "anime" || "$CANAL" == "manga" ]] || { echo "use --canal anime|manga" >&2; exit 2; }
+HOJE="${DATA:-$(date +%F)}"
+SAIDA=$("$PY" -c "import json;print(json.load(open('$ROOT/perfis/$CANAL.json'))['saida'])")
+AUTO="$SAIDA/autonomo"; mkdir -p "$AUTO"
+LOG="$AUTO/${HOJE}.log"
+FILA="$AUTO/fila-revisao.md"
+AGENDA="$SAIDA/agenda.json"
+DIR="$SAIDA/$HOJE"; WORK="$DIR/_trabalho"; PJ="$DIR/publicar.json"
+log() { printf '[%s] %s\n' "$(date '+%F %T %Z')" "$*" | tee -a "$LOG"; }
+fila_add() {
+  [[ -f "$FILA" ]] || printf '# Fila de revisão — %s (fábrica-canal)\n\nEnvios PRIVADOS pela API. Nada é público por aqui.\n\n| Data | Tema | Resultado |\n|---|---|---|\n' "$CANAL" >"$FILA"
+  printf '| %s | %s | %s |\n' "$1" "$2" "$3" >>"$FILA"
+}
+exec 9>"$AUTO/${HOJE}.lock"
+flock -n 9 || { log "já existe um run de $CANAL $HOJE (trava). saio."; exit 0; }
+
+# regras do Vitor lidas antes de cada run
+[[ -s "$ROOT/regras.json" && -s "$ROOT/REGRAS-VITOR.md" ]] || { log "FALHA: sem regras do Vitor — não produzo"; exit 1; }
+"$PY" -c "import json,sys;json.load(open(sys.argv[1]))" "$ROOT/regras.json" || { log "FALHA: regras.json inválido"; exit 1; }
+log "regras do Vitor lidas: $(sha256sum "$ROOT/regras.json" | cut -c1-12)"
+export CANAL_REGRAS="$ROOT/regras.json" CANAL_DATA="$HOJE"
+
+# já saiu / já está pronto / já enviado privado?
+if [[ $FORCAR -eq 0 ]]; then
+  set +e; DIA_MSG=$("$ROOT/bin/canal-dia" estado --canal "$CANAL" --data "$HOJE" 2>&1); DIA_EC=$?; set -e
+  if [[ $DIA_EC -eq 0 || $DIA_EC -eq 4 ]]; then log "$DIA_MSG — não produzo outro vídeo"; exit 0; fi
+  if [[ $DIA_EC -eq 3 && $PULAR -eq 0 && $SO_PREPARAR -eq 0 ]]; then
+    log "$DIA_MSG — pacote já pronto: só envio"; PULAR=1
+  fi
+fi
+
+# tema do dia (agenda do canal; se não tem, escolhe sozinho)
+tema_do_dia() {
+  "$PY" - "$AGENDA" "$HOJE" <<'PY'
+import json, sys
+try:
+    ag = json.load(open(sys.argv[1], encoding="utf-8"))
+except Exception:
+    sys.exit(3)
+d = next((x for x in ag.get("dias", []) if x.get("data") == sys.argv[2] and x.get("url")), None)
+if not d:
+    sys.exit(3)
+for k in ("tema", "obra", "url", "canal_oficial"):
+    print(d.get(k) or "")
+PY
+}
+if [[ $NOVO -eq 1 && $PULAR -eq 0 ]]; then
+  [[ -d "$WORK" ]] && mv "$WORK" "$WORK.falhou-$(date +%H%M%S)"
+  log "--novo-tema: _trabalho anterior guardado; escolhendo outro trailer oficial"
+  "$ROOT/bin/canal-escolher-tema" --canal "$CANAL" --data "$HOJE" >>"$LOG" 2>&1 || { log "FALHA: sem outro tema elegível"; exit 1; }
+fi
+set +e; mapfile -t TI < <(tema_do_dia); set -e
+if [[ ${#TI[@]} -lt 4 ]]; then
+  log "sem tema para $CANAL $HOJE — canal-escolher-tema"
+  if ! "$ROOT/bin/canal-escolher-tema" --canal "$CANAL" --data "$HOJE" >>"$LOG" 2>&1; then
+    log "FALHA: nenhum tema elegível (trailer oficial recente) — não produzo"; fila_add "$HOJE" "?" "FALHA: sem tema elegível"; exit 1
+  fi
+  mapfile -t TI < <(tema_do_dia)
+fi
+TEMA="${TI[0]}"; JOGO="${TI[1]}"; URL="${TI[2]}"; CANAL_OF="${TI[3]}"
+log "=== fábrica-canal $CANAL $HOJE === tema: $TEMA | fonte: $URL ($CANAL_OF) dry-run=$DRY"
+if ! BLQ=$("$ROOT/bin/canal-bloqueio" texto "$TEMA $JOGO" --data "$HOJE"); then
+  log "FALHA: $BLQ — tema bloqueado"; fila_add "$HOJE" "$TEMA" "PULOU: tema bloqueado"; exit 1
+fi
+mkdir -p "$WORK"
+cp -p "$ROOT/REGRAS-VITOR.md" "$WORK/REGRAS-VITOR.md" 2>/dev/null || true
+export CANAL IA=local CANAL_TEMA="$TEMA" FABRICA_NO_PUBLICAR=1
+export CANAL_AGENDA="$AGENDA" CANAL_STATUS="$SAIDA/status.json" CANAL_PUBLICADOS="$SAIDA/publicados.json"
+
+if [[ $FORCAR -eq 0 && -f "$PJ" ]]; then
+  ja=$("$PY" -c "import json,sys;d=json.load(open(sys.argv[1]));print((d.get('youtube') or {}).get('video_id') or '')" "$PJ" || true)
+  if [[ -n "${ja:-}" ]]; then
+    log "já enviado (videoId=$ja)"; "$ROOT/bin/canal-dia" enviado --canal "$CANAL" --data "$HOJE" --video "$ja" --pasta "$DIR" >>"$LOG" 2>&1 || true; exit 0
+  fi
+fi
+
+rodar_etapa() {
+  local modo="$1" val="$2" t=1
+  while [[ $t -le 2 ]]; do
+    log "canal-rodar $modo $val (tentativa $t)"
+    set +e
+    IA=local CANAL="$CANAL" CANAL_TEMA="$TEMA" "$RODAR" --dir "$WORK" --canal "$CANAL" --ia local --query "$JOGO trailer oficial" ${URL:+--url "$URL"} "$modo" "$val" >>"$LOG" 2>&1
+    local ec=$?; set -e
+    [[ $ec -eq 0 ]] && return 0
+    log "canal-rodar $modo $val falhou (exit $ec)"
+    [[ $t -eq 1 ]] && sleep 20
+    t=$((t + 1))
+  done
+  return 1
+}
+# o YouTube bloqueia downloads em rajada ("Sign in to confirm you're not a bot"): espera e tenta de novo
+baixar_com_paciencia() {
+  local t=1
+  while [[ $t -le 5 ]]; do
+    mv -f "$WORK/.etapas/baixar.ok" "$WORK/.etapas/baixar.ok.tent-$t" 2>/dev/null || true
+    if rodar_etapa --only baixar; then return 0; fi
+    if ! grep -qi "not a bot\|sign in" "$WORK/.etapas/baixar.log" 2>/dev/null; then return 1; fi
+    log "YouTube pediu confirmação anti-bot — espero $((120 * t))s e tento de novo ($t/5)"
+    sleep $((120 * t)); t=$((t + 1))
+  done
+  return 1
+}
+garantir_h264() {
+  local src="$WORK/trailer/trailer.mp4" codec
+  [[ -s "$src" ]] || return 0
+  codec=$(/home/box/tools/bin/ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$src" 2>/dev/null || true)
+  case "$codec" in av1|av01|vp9)
+    log "trailer em $codec — transcodificando para H.264"
+    /home/box/tools/bin/ffmpeg -y -hide_banner -loglevel error -i "$src" -map 0:v:0 -map 0:a:0? -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -c:a aac -ac 2 -movflags +faststart "$WORK/trailer/trailer.h264.mp4" >>"$LOG" 2>&1 || return 1
+    mv -n "$src" "$WORK/trailer/trailer.original-$codec.mp4"; mv -f "$WORK/trailer/trailer.h264.mp4" "$src" ;;
+  esac
+  return 0
+}
+
+if [[ $PULAR -eq 0 ]]; then
+  log "coletando fatos oficiais"
+  # o YouTube limita pedidos em rajada (bot-check): se a coleta não trouxe a URL esperada, espera e repete
+  for tent in 1 2 3 4 5; do
+    mv -f "$WORK/fatos.txt" "$WORK/fatos.tent-$tent.txt" 2>/dev/null || true; mv -f "$WORK/fatos.json" "$WORK/fatos.tent-$tent.json" 2>/dev/null || true
+    "$CHECA" coletar --tema "$TEMA" --jogo "$JOGO" --out "$WORK/fatos.txt" ${URL:+--url "$URL"} >>"$LOG" 2>&1 || true
+    CH=$("$PY" -c "import json,sys;print(json.load(open(sys.argv[1])).get('canal') or '')" "$WORK/fatos.json" 2>/dev/null || true)
+    UR=$("$PY" -c "import json,sys;print(json.load(open(sys.argv[1])).get('url') or '')" "$WORK/fatos.json" 2>/dev/null || true)
+    EV=${URL##*v=}
+    if [[ -s "$WORK/fatos.txt" && "$UR" == *"$EV"* ]]; then break; fi
+    log "coleta não trouxe a fonte esperada (tentativa $tent/5) — espero $((90 * tent))s"
+    sleep $((90 * tent))
+  done
+  if [[ ! -s "$WORK/fatos.txt" || "$UR" != *"$EV"* ]]; then
+    log "FALHA: sem fatos oficiais da fonte escolhida"; fila_add "$HOJE" "$TEMA" "FALHA: coleta de fatos"; exit 1
+  fi
+  mv -f "$WORK/escolha.json" "$WORK/escolha.coleta.json" 2>/dev/null || true
+  "$PY" - "$WORK" <<'PY'
+import json,sys
+w=sys.argv[1]; f=json.load(open(w+"/fatos.json"))
+json.dump({"tema":f.get("tema"),"jogo":f.get("jogo"),"url":f.get("url"),"canal":f.get("canal"),"titulo_trailer":f.get("titulo")},open(w+"/escolha.json","w"),ensure_ascii=False,indent=1)
+PY
+  if [[ -n "$CANAL_OF" && "${CH,,}" != "${CANAL_OF,,}" ]]; then
+    log "FALHA: fonte não é do canal oficial esperado ('$CH' != '$CANAL_OF')"; fila_add "$HOJE" "$TEMA" "FALHA: fonte não oficial"; exit 1
+  fi
+  log "fatos ok (canal oficial: $CH)"
+  rodar_etapa --only pesquisar || { log "FALHA: etapa pesquisar"; fila_add "$HOJE" "$TEMA" "FALHA: pesquisar"; exit 1; }
+  baixar_com_paciencia || { log "FALHA: etapa baixar"; fila_add "$HOJE" "$TEMA" "FALHA: baixar trailer"; exit 1; }
+  garantir_h264 || { fila_add "$HOJE" "$TEMA" "FALHA: transcode"; exit 1; }
+  for et in cenas roteiro; do
+    rodar_etapa --only "$et" || { log "FALHA: etapa $et"; fila_add "$HOJE" "$TEMA" "FALHA: etapa $et"; exit 1; }
+  done
+  ROT="$WORK/roteiro.json"
+  [[ -f "$ROT" ]] || { log "FALHA: sem roteiro.json"; fila_add "$HOJE" "$TEMA" "FALHA: sem roteiro"; exit 1; }
+  log "checando fatos no roteiro"
+  set +e; "$CHECA" checar --fatos "$WORK/fatos.txt" --roteiro "$ROT" --reescrever >>"$LOG" 2>&1; ec=$?; set -e
+  if [[ $ec -ne 0 ]]; then log "FALHA: checagem de fatos reprovou — não envio"; fila_add "$HOJE" "$TEMA" "FALHA: checagem de fatos"; exit 1; fi
+  rodar_etapa --only voz || { log "FALHA: voz"; fila_add "$HOJE" "$TEMA" "FALHA: voz"; exit 1; }
+  rodar_etapa --only ajustar || { log "FALHA: ajustar"; fila_add "$HOJE" "$TEMA" "FALHA: ajustar"; exit 1; }
+  log "liberando memória do Ollama antes da montagem"
+  /home/box/tools/ollama/servir.sh parar >>"$LOG" 2>&1 || true
+  rodar_etapa --from arte || { log "FALHA: arte/montagem"; fila_add "$HOJE" "$TEMA" "FALHA: arte/montagem"; exit 1; }
+else
+  log "pulando pipeline"
+fi
+
+log "preparando pacote de publicação"
+set +e; "$ROOT/bin/fabrica-preparar-pacote" "$DIR" >>"$LOG" 2>&1; ec=$?; set -e
+[[ $ec -eq 0 ]] || { log "FALHA: preparar pacote"; fila_add "$HOJE" "$TEMA" "FALHA: preparar pacote"; exit 1; }
+NARR="$DIR/narracao_ptBR.txt"; [[ -f "$NARR" ]] || NARR="$WORK/narracao_ptBR.txt"
+VID="$DIR/short.mp4"; [[ -f "$VID" ]] || VID="$WORK/short_pt-BR.mp4"
+[[ -f "$VID" ]] || { log "FALHA: sem short.mp4"; fila_add "$HOJE" "$TEMA" "FALHA: sem short.mp4"; exit 1; }
+
+# regras fixas: abertura honesta + aviso de atraso + sem proibidos + crédito com link
+set +e
+regras_out=$("$PY" - "$DIR" "$NARR" "$TEMA" <<'PY'
+import json, re, sys
+from pathlib import Path
+pasta, texto_p, tema = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
+probs = []
+texto = texto_p.read_text(encoding="utf-8") if texto_p.is_file() else ""
+low = (texto + " " + tema).lower(); head = low[:800]
+if not re.search(r"\b(ia|bot)\b", head): probs.append("sem abertura honesta (IA/bot) no começo")
+if "limite" not in head: probs.append("sem aviso de atraso pelo limite do bot no começo")
+d = json.loads((pasta / "publicar.json").read_text(encoding="utf-8")) if (pasta / "publicar.json").is_file() else {}
+desc = " ".join(str(d.get(k) or "") for k in ("descricao_ptBR", "descricao_ptPT", "descricao_en", "descricao_es"))
+dpt = str(d.get("descricao_ptBR") or "").lower()
+if not re.search(r"\b(ia|bot)\b", dpt[:600]) or "limite" not in dpt[:600]: probs.append("descrição sem abertura honesta/aviso de limite")
+if not re.search(r"https?://", desc): probs.append("sem crédito/link da fonte na descrição")
+for t in ("faísca", "faisca", "free fire", "roblox", "anitube", "mangalivre", "union mangás", "animes online"):
+    if t in desc.lower() + " " + low: probs.append("termo proibido: " + t)
+if probs: print("REGRAS FALHOU: " + "; ".join(probs)); sys.exit(1)
+print("REGRAS ok: abertura honesta + aviso de atraso, sem termos proibidos, crédito com link")
+PY
+); ec=$?; set -e
+log "$regras_out"
+if [[ $ec -eq 0 ]]; then
+  set +e; blq=$("$ROOT/bin/canal-bloqueio" pacote "$DIR" --data "$HOJE"); ec=$?; set -e; log "$blq"
+fi
+[[ $ec -eq 0 ]] || { log "FALHA: regras fixas — não envio"; fila_add "$HOJE" "$TEMA" "FALHA: regras fixas"; exit 1; }
+
+log "rodando qc-video"
+set +e; "$QC" "$VID" --outdir "$DIR/qc-autonomo" >>"$LOG" 2>&1; ec=$?; set -e
+[[ $ec -eq 0 ]] || { log "FALHA: qc-video reprovou — não envio"; fila_add "$HOJE" "$TEMA" "FALHA: qc-video"; exit 1; }
+log "qc-video aprovado"
+log "QC final (fabrica-checar-fatos final)"
+set +e; "$CHECA" final --pasta "$DIR" >>"$LOG" 2>&1; ec=$?; set -e
+[[ $ec -eq 0 ]] || { log "FALHA: QC final reprovou (ver $DIR/qc-final.json)"; fila_add "$HOJE" "$TEMA" "FALHA: QC final"; exit 1; }
+log "QC final aprovado"
+
+if [[ $SO_PREPARAR -eq 1 ]]; then
+  "$ROOT/bin/canal-dia" pronto --canal "$CANAL" --data "$HOJE" --pasta "$DIR" --nota "gerado e validado, falta enviar" >>"$LOG" 2>&1 || true
+  log "PRONTO — pacote validado em $DIR, não enviado"; fila_add "$HOJE" "$TEMA" "PRONTO (não enviado) $DIR"; exit 0
+fi
+if [[ $DRY -eq 1 ]]; then
+  set +e; "$YT" "$DIR" --perfil "$CANAL" --dry-run >>"$LOG" 2>&1; ec=$?; set -e
+  [[ $ec -eq 0 ]] || { log "FALHA: yt-enviar --dry-run"; fila_add "$HOJE" "$TEMA" "FALHA: dry-run"; exit 1; }
+  log "DRY-RUN ok — não enviei"; fila_add "$HOJE" "$TEMA" "DRY-RUN ok"; exit 0
+fi
+"$ROOT/bin/canal-dia" pronto --canal "$CANAL" --data "$HOJE" --pasta "$DIR" --nota "validado; enviando" >>"$LOG" 2>&1 || true
+log "enviando PRIVADO via yt-enviar --perfil $CANAL"
+set +e; "$YT" "$DIR" --perfil "$CANAL" >>"$LOG" 2>&1; ec=$?; set -e
+if [[ $ec -ne 0 ]]; then
+  if grep -qi "invalid_grant\|expired or revoked\|RefreshError" "$LOG"; then
+    log "TOKEN EXPIRADO ($CANAL): reautorizar com /home/box/tools/yt-api-venv/bin/python /home/box/tools/yt-api/autorizar.py $CANAL"
+    fila_add "$HOJE" "$TEMA" "TOKEN EXPIRADO — reautorizar: autorizar.py $CANAL (pacote PRONTO em $DIR)"
+  else
+    fila_add "$HOJE" "$TEMA" "FALHA: yt-enviar (pacote PRONTO em $DIR)"
+  fi
+  log "FALHA: yt-enviar"; exit 1
+fi
+VID_ID=$("$PY" -c "import json,sys;d=json.load(open(sys.argv[1]));print((d.get('youtube') or {}).get('video_id') or '')" "$PJ" || true)
+log "enviado PRIVADO videoId=${VID_ID:-?}"
+[[ -n "${VID_ID:-}" ]] && "$ROOT/bin/canal-dia" enviado --canal "$CANAL" --data "$HOJE" --video "$VID_ID" --pasta "$DIR" >>"$LOG" 2>&1 || true
+fila_add "$HOJE" "$TEMA" "PRIVADO videoId=${VID_ID:-?} https://youtube.com/shorts/${VID_ID:-}"
+exit 0

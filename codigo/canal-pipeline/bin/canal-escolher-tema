@@ -1,0 +1,140 @@
+#!/home/box/canalenv/bin/python3
+"""Escolhe SOZINHO o tema do dia de Vitor Games (anime) e Vitormax tv (manga) — 28/11/2026.
+
+  canal-escolher-tema --canal anime|manga [--data AAAA-MM-DD] [--dry-run]
+
+Procura trailers/PVs só nos canais OFICIAIS da lista abaixo (yt-dlp, só metadados), exige vídeo recente
+(<= 150 dias), 25–200 s, passa na lista de bloqueio (Roblox/GTA 6/Faísca/Free Fire) e no anti-repetição
+(histórico + usados.json + canal-tema). Grava o dia em <saida>/agenda.json (com backup .bak) e imprime o tema.
+Exit 0 = escolhido; 1 = nada elegível. Nunca publica.
+"""
+from __future__ import annotations
+import argparse, json, os, re, subprocess, sys, shutil
+from datetime import datetime, date, timedelta
+from pathlib import Path
+
+ROOT = Path("/home/box/tools/canal-pipeline")
+YT = "/home/box/tools/bin/yt-dlp"
+CANAIS = {
+    "anime": [  # (nome oficial exato do canal, url da lista de vídeos)
+        ("Netflix Anime", "https://www.youtube.com/@NetflixAnime/videos"),
+        ("Crunchyroll", "https://www.youtube.com/@Crunchyroll/videos"),
+        ("TOHO animation チャンネル", "https://www.youtube.com/channel/UC14Yc2Qv92DMuyNRlHvpo2Q/videos"),
+    ],
+    "manga": [
+        ("MANGA Plus by SHUEISHA", "https://www.youtube.com/channel/UCvmV8bUB9ZAwHEo5_p2WXoA/videos"),
+        ("VIZ", "https://www.youtube.com/channel/UCV1da9peoqEwqr45bpTJsbQ/videos"),
+        ("WEBTOON", "https://www.youtube.com/channel/UCApPju22mAlKRO_JT4DODIg/videos"),
+        ("Tapas Media", "https://www.youtube.com/channel/UC5fFN2Fj5eADtwD5PP59hzg/videos"),
+        ("Yen Press", "https://www.youtube.com/channel/UC1bv5lVAYNGsgPqUvq2oy9g/videos"),
+    ],
+}
+OK_TITULO = re.compile(r"(?i)trailer|teaser|\bPV\b|manga video|promo")
+RUIM = re.compile(r"(?i)\bclip\b|dub\b|episode|recap|reaction|ending|opening|\bOP\b|\bED\b|livestream|behind|interview|cast|message|countdown|ranking")
+RUINDO = re.compile(r"(?i)\b(official|english dub|trailer|teaser|main|special|manga|video|vol\.? ?\d+|netflix anime|webtoon|tapas|viz|premieres?.*)\b")
+
+
+def sh(cmd, timeout=120):
+    return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+
+
+def obra_de(titulo: str) -> str:
+    partes = [p.strip() for p in re.split(r"[|│]|\s[-–—]\s", titulo) if p.strip()]
+    for p in partes:
+        if not re.fullmatch(r"(?i)(official|trailer|teaser|main trailer|netflix anime|crunchyroll|webtoon|viz|tapas|yen press|manga plus|[\w ]*(trailer|teaser)[\w ()\[\]]*)", p) and not OK_TITULO.fullmatch(p):
+            p = re.sub(r"(?i)\s*[\(\[].*?[\)\]]", "", p).strip()
+            p = re.sub(r"(?i)\b(official|manga|trailer|teaser|special|video|vol\.? ?\d+)\b", "", p).strip(" :-–—|")
+            if p:
+                return p[:70]
+    return re.sub(r"\s+", " ", titulo)[:70]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--canal", required=True, choices=list(CANAIS))
+    ap.add_argument("--data", default=datetime.now().strftime("%Y-%m-%d"))
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+    sys.path.insert(0, str(ROOT / "etapas"))
+    from perfil import carregar
+    perf = carregar(a.canal)
+    saida = Path(perf["saida"])
+    usados_p = saida / "usados.json"
+    usados = json.loads(usados_p.read_text(encoding="utf-8")) if usados_p.is_file() else {"urls": [], "obras": []}
+    hist = (saida / "historico.md").read_text(encoding="utf-8").lower() if (saida / "historico.md").is_file() else ""
+    hoje = date.fromisoformat(a.data)
+    cands = []
+    for nome, url in CANAIS[a.canal]:
+        r = sh([YT, url, "--flat-playlist", "--playlist-end", "25", "--dump-json", "--no-warnings"], 150)
+        for ln in r.stdout.splitlines():
+            try:
+                d = json.loads(ln)
+            except Exception:
+                continue
+            t = d.get("title") or ""
+            dur = d.get("duration") or 0
+            if not OK_TITULO.search(t) or RUIM.search(t) or not (25 <= dur <= 200):
+                continue
+            cands.append({"canal_oficial": nome, "titulo": t, "url": d.get("url") or f"https://www.youtube.com/watch?v={d.get('id')}"})
+    print(f"{a.canal}: {len(cands)} candidatos nos canais oficiais", file=sys.stderr)
+    for c in cands:
+        if c["url"] in usados["urls"]:
+            continue
+        obra = obra_de(c["titulo"])
+        if not obra or obra.lower() in [o.lower() for o in usados["obras"]] or obra.lower() in hist:
+            continue
+        b = sh([str(ROOT / "bin/canal-bloqueio"), "texto", f"{c['titulo']} {obra}", "--data", a.data])
+        if b.returncode != 0:
+            print("  bloqueado:", c["titulo"], file=sys.stderr); continue
+        tema_chk = sh([str(ROOT / "bin/canal-tema"), obra, "--canal", a.canal, "--data", a.data])
+        if tema_chk.returncode != 0:
+            print("  repetido:", obra, file=sys.stderr); continue
+        import time
+        meta = None
+        for tent in range(1, 4):   # o YouTube limita rajadas ("not a bot"): espaça e repete
+            time.sleep(1 * tent)
+            m = sh([YT, c["url"], "--extractor-args", "youtube:player_client=web_safari", "--ignore-no-formats-error", "--dump-json", "--no-download", "--no-warnings", "--no-playlist"], 90)
+            try:
+                meta = json.loads(m.stdout.splitlines()[0]); break
+            except Exception:
+                print(f"  metadados indisponíveis (tentativa {tent}/3) — espero", file=sys.stderr); time.sleep(45 * tent)
+        if not meta:
+            continue
+        ud = meta.get("upload_date") or ""
+        if not re.fullmatch(r"\d{8}", ud):
+            continue
+        dtv = date(int(ud[:4]), int(ud[4:6]), int(ud[6:]))
+        if (hoje - dtv).days > 150 or dtv > hoje:
+            print("  antigo:", c["titulo"], ud, file=sys.stderr); continue
+        canal_real = meta.get("channel") or meta.get("uploader") or ""
+        if canal_real.lower() != c["canal_oficial"].lower():
+            print("  canal não confere:", canal_real, file=sys.stderr); continue
+        desc = re.sub(r"https?://\S+", "", meta.get("description") or "").strip()
+        if len(desc) < 80:
+            print("  descrição oficial curta demais:", c["titulo"], file=sys.stderr); continue
+        # a descrição oficial precisa falar DA obra (senão a IA não teria fatos e inventaria)
+        import unicodedata
+        def nz(x): return re.sub(r"[^a-z0-9 ]+", " ", unicodedata.normalize("NFKD", x.lower()).encode("ascii", "ignore").decode())
+        palavras = [w for w in nz(obra).split() if len(w) >= 4 and w not in ("season", "part", "official", "trailer")] or nz(obra).split()
+        if not palavras or sum(1 for w in palavras if w in nz(desc)) < max(1, (len(palavras) + 1) // 2):
+            print("  descrição oficial não fala da obra:", obra, file=sys.stderr); continue
+        escolha = {"data": a.data, "tema": f"{obra} vale a pena? {'Review sem spoiler' if a.canal == 'anime' else 'Resumo sem spoiler'}",
+                   "jogo": obra, "obra": obra, "tipo": "teoria", "url": meta.get("webpage_url") or c["url"], "canal_oficial": canal_real,
+                   "titulo_video": meta.get("title"), "upload_date": ud, "escolhido_em": datetime.now().astimezone().isoformat(timespec="seconds")}
+        print(json.dumps(escolha, ensure_ascii=False))
+        if not a.dry_run:
+            ag_p = Path(perf["agenda"])
+            ag = json.loads(ag_p.read_text(encoding="utf-8")) if ag_p.is_file() else {"dias": []}
+            if ag_p.is_file():
+                shutil.copy2(ag_p, ag_p.with_name(ag_p.name + ".bak-" + datetime.now().strftime("%Y%m%d-%H%M%S")))
+            ag["dias"] = [d for d in ag.get("dias", []) if d.get("data") != a.data] + [escolha]
+            ag_p.write_text(json.dumps(ag, ensure_ascii=False, indent=1), encoding="utf-8")
+            usados["urls"].append(escolha["url"]); usados["obras"].append(obra)
+            usados_p.write_text(json.dumps(usados, ensure_ascii=False, indent=1), encoding="utf-8")
+        return 0
+    print("nenhum tema elegível", file=sys.stderr)
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

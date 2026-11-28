@@ -3,6 +3,11 @@ set -euo pipefail
 source /home/box/tools/canal-pipeline/lib.sh
 cd "$WORKDIR"
 # 15/11/2026: IA=local -> a IA local (Ollama) escreve o roteiro.json (Tinta sem o Grok Bot)
+# 28/11/2026: anime/manga -> roteiro por MODELO (fatos oficiais + sinopse traduzida); o 3B inventava fatos. Desligar: ROTEIRO_MODO=ia
+if [[ ! -f roteiro.json && "${IA:-}" == "local" && ( "${CANAL:-}" == "anime" || "${CANAL:-}" == "manga" ) && "${ROTEIRO_MODO:-modelo}" == "modelo" ]]; then
+  log "roteiro por modelo (fatos oficiais + sinopse traduzida pela IA local)..."
+  "$PYTHON" "$CANAL_ROOT/etapas/04c_roteiro_modelo.py" || { err "roteiro por modelo não gerou (sem sinopse oficial verificável)"; exit 2; }
+fi
 if [[ ! -f roteiro.json && "${IA:-}" == "local" ]]; then
   log "IA local: escrevendo roteiro.json (pode levar alguns minutos na CPU)..."
   "$PYTHON" "$CANAL_ROOT/etapas/04b_ia_local.py" roteiro || { err "IA local não conseguiu escrever o roteiro"; exit 2; }

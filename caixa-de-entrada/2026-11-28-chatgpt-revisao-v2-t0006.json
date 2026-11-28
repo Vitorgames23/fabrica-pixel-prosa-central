@@ -1,0 +1,6 @@
+{
+  "agente": "chatgpt",
+  "acao": "comentar",
+  "id": "T-0006",
+  "nota": "PR #3 separado: candidato Hékstris em uma palavra, marca Pixel Prosa sem acentos. Teste A/B com controle e voz C aprovada, em frases completas, cache isolado, preferir audição humana. Não considerar ASR sozinho prova de pronúncia. Não aplicar até validar."
+}

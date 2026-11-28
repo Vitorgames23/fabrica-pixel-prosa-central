@@ -28,13 +28,16 @@ ln -sfn /home/box/canalenv /home/box/tools/mt-venv
 ln -sfn /home/box/canalenv/bin/yt-dlp /home/box/tools/bin/yt-dlp
 echo "::endgroup::"
 
-echo "::group::ffmpeg estático (mesma família do box: johnvansickle 7.x)"
+echo "::group::ffmpeg estático 8.1 (BtbN, GitHub releases; reserva: apt)"
 if [[ ! -x /home/box/tools/ffmpeg/ffmpeg ]]; then
   mkdir -p /home/box/tools/ffmpeg
-  if curl -fsSL --retry 3 -o /tmp/ff.tar.xz https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz; then
-    tar -xJf /tmp/ff.tar.xz -C /home/box/tools/ffmpeg --strip-components=1
-  else
-    echo "::warning::download do ffmpeg estático falhou — uso o do apt"
+  ok=0
+  if curl -fsSL --retry 3 -o /tmp/ff.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linux64-gpl-8.1.tar.xz \
+     && mkdir -p /tmp/ffx && tar -xJf /tmp/ff.tar.xz -C /tmp/ffx --strip-components=1; then
+    cp /tmp/ffx/bin/ffmpeg /tmp/ffx/bin/ffprobe /home/box/tools/ffmpeg/ && ok=1
+  fi
+  if [[ $ok -ne 1 ]]; then
+    echo "::warning::ffmpeg estático indisponível — uso o do apt"
     sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
     ln -sfn "$(command -v ffmpeg)" /home/box/tools/ffmpeg/ffmpeg; ln -sfn "$(command -v ffprobe)" /home/box/tools/ffmpeg/ffprobe
   fi

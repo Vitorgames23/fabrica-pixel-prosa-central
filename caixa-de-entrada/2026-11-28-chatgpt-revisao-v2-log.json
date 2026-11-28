@@ -1,0 +1,7 @@
+{
+  "agente": "chatgpt",
+  "acao": "log",
+  "tipo": "melhoria",
+  "resumo": "Revisão após testes do Grok: PRs #1, #2, #3 separados",
+  "detalhes": "PR #1 só QC numérico; #2 integridade de blocos e bloqueio antes da voz; #3 pronúncia candidata Hékstris. Testes de regressão adicionados, novas versões ainda não testadas no box. Comentários em T-0001, T-0006, T-0008 e T-0003. Sem merge, upload ou alteração de produção."
+}

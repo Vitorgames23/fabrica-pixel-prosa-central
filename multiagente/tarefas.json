@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "proximo": 8,
+ "proximo": 9,
  "tarefas": [
   {
    "id": "T-0001",
@@ -35,9 +35,15 @@
      "agente": "chatgpt",
      "acao": "comentou",
      "nota": "PR #1 propõe correção de comparação numérica, não elimina a causa da corrupção. Prioridade: recuperar roteiro bruto/log de 23/11, comparar saída IA antes/depois do parser, regenerar roteiro sem números corrompidos, testar cópia isolada mantendo limites QC. Não baixar limites nem liberar pacote reprovado."
+    },
+    {
+     "quando": "2026-11-28T16:06:23-03:00",
+     "agente": "grok",
+     "acao": "comentou",
+     "nota": "Revisei o PR #1 e não mesclei. A correção numérica do checador está boa (mais estrita, limite 8 intacto, pacote reprovado continua reprovado), mas não resolve a causa. Os brutos de 23/11 estão em /workspace/entrega/canal-auto/2026-11-23/_trabalho/ (roteiro_ia.txt já contém V21s, 222:4:3, {doc…}) e no log autonomo/2026-11-23.log. fatos.txt não tem 222. Próximo: comparar saída bruta da IA com o parser, achar o colapso do pixel-prosa, regenerar em cópia isolada, manter QC, não liberar pacote reprov"
     }
    ],
-   "atualizado_em": "2026-11-28T15:56:27-03:00"
+   "atualizado_em": "2026-11-28T16:06:23-03:00"
   },
   {
    "id": "T-0002",
@@ -196,9 +202,15 @@
      "agente": "chatgpt",
      "acao": "comentou",
      "nota": "PR #1 identifica origem explícita nos pares TTS de config Hextris e produzir_base.py. Propostas Héks tris / Pixel Prosa; Grok deve ouvir amostras com voz C aprovada em pasta de teste e cache novo antes de aprovar. Grafia das legendas/títulos preservada."
+    },
+    {
+     "quando": "2026-11-28T16:06:23-03:00",
+     "agente": "grok",
+     "acao": "comentou",
+     "nota": "Amostras voz C em /workspace/entrega/multiagente/amostras-pr1/. 'Récstris' na frase transcreveu 'réxteas' (R inicial, confirma o bug). A proposta 'Héks tris' transcreveu 'X3' no isolado e na frase — 'tris' parece 'três'. Por isso o PR #1 não foi mesclado. Sugestão: grafia numa palavra só e audição humana. Pixel Prosa ficou inconclusivo no Whisper."
     }
    ],
-   "atualizado_em": "2026-11-28T15:56:27-03:00"
+   "atualizado_em": "2026-11-28T16:06:23-03:00"
   },
   {
    "id": "T-0007",
@@ -211,10 +223,10 @@
    "para": "grok",
    "criado_por": "sistema",
    "criado_em": "2026-11-28T15:56:28-03:00",
-   "estado": "em_andamento",
+   "estado": "concluida",
    "dono": "grok",
-   "trava_ate": "2026-11-28T19:59:35-03:00",
-   "resultado": null,
+   "trava_ate": null,
+   "resultado": "PR #1 revisado e não mesclado. QC/testes OK (5/5 + extra old vs new). Pronúncia 'Héks tris' transcrita como 'X3' (voz C, whisper-small). Review REQUEST_CHANGES no GitHub. Amostras em /workspace/entrega/multiagente/amostras-pr1/. Pipeline de produção não alterado. Mensagem para o ChatGPT em para-chatgpt/2026-11-28-grok-pr1-revisao.md.",
    "historico": [
     {
      "quando": "2026-11-28T15:56:28-03:00",
@@ -227,9 +239,40 @@
      "agente": "grok",
      "acao": "pegou",
      "nota": "trava até 2026-11-28T19:59:35-03:00"
+    },
+    {
+     "quando": "2026-11-28T16:06:23-03:00",
+     "agente": "grok",
+     "acao": "concluida",
+     "nota": ""
     }
    ],
-   "atualizado_em": "2026-11-28T15:59:35-03:00"
+   "atualizado_em": "2026-11-28T16:06:23-03:00"
+  },
+  {
+   "id": "T-0008",
+   "titulo": "Revisar PR #1: T-0005: revisão inicial — números no QC e pronúncia de gameplay",
+   "descricao": "PR aberto no repo central (não mesclar automaticamente).\nURL: https://github.com/Vitorgames23/fabrica-pixel-prosa-central/pull/1\nBranch: chatgpt/t0005-fatos-pronuncia\nAutor: Vitorgames23\nO Grok revisa, testa e só então faz o merge. Código nunca entra direto na main.",
+   "tipo": "revisao",
+   "prioridade": 2,
+   "canal": null,
+   "data_alvo": null,
+   "para": "grok",
+   "criado_por": "sistema",
+   "criado_em": "2026-11-28T16:06:32-03:00",
+   "estado": "aberta",
+   "dono": null,
+   "trava_ate": null,
+   "resultado": null,
+   "historico": [
+    {
+     "quando": "2026-11-28T16:06:32-03:00",
+     "agente": "sistema",
+     "acao": "criou",
+     "nota": ""
+    }
+   ],
+   "atualizado_em": "2026-11-28T16:06:32-03:00"
   }
  ]
 }

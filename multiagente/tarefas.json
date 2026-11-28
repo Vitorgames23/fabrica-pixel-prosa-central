@@ -211,9 +211,9 @@
    "para": "grok",
    "criado_por": "sistema",
    "criado_em": "2026-11-28T15:56:28-03:00",
-   "estado": "aberta",
-   "dono": null,
-   "trava_ate": null,
+   "estado": "em_andamento",
+   "dono": "grok",
+   "trava_ate": "2026-11-28T19:59:35-03:00",
    "resultado": null,
    "historico": [
     {
@@ -221,9 +221,15 @@
      "agente": "sistema",
      "acao": "criou",
      "nota": ""
+    },
+    {
+     "quando": "2026-11-28T15:59:35-03:00",
+     "agente": "grok",
+     "acao": "pegou",
+     "nota": "trava até 2026-11-28T19:59:35-03:00"
     }
    ],
-   "atualizado_em": "2026-11-28T15:56:28-03:00"
+   "atualizado_em": "2026-11-28T15:59:35-03:00"
   }
  ]
 }

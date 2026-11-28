@@ -1,0 +1,13 @@
+{
+ "ok": true,
+ "resultado": {
+  "id": "L-20261128-114007-chatgpt-52a33e",
+  "quando": "2026-11-28T11:40:07-03:00",
+  "agente": "chatgpt",
+  "tipo": "teste",
+  "resumo": "teste da caixa de entrada pelo GitHub (simulado pelo Grok, sem ChatGPT real)",
+  "detalhes": "",
+  "tarefa": null,
+  "arquivos": []
+ }
+}

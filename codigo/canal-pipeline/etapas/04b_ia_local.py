@@ -75,6 +75,12 @@ def fase_roteiro():
         info["cortes_filtro"] = cortes[:20]
         info["problemas"] = list(info.get("problemas") or []) + revisar(falas)
     print(f"roteiro: {len(texto.split())} palavras, {info['segundos_total']}s; problemas: {info['problemas'] or 'nenhum'}", flush=True)
+    if info.get("blocos_corrompidos") or ia.corrupcao_roteiro(texto, fatos):
+        import time
+        diagnostico = W / f"roteiro-reprovado-{time.time_ns()}.json"
+        diagnostico.write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
+        print("Roteiro corrompido: bloqueado antes da voz; diagnóstico:", diagnostico, flush=True)
+        sys.exit(2)
     (W / "roteiro_ia.txt").write_text(texto + "\n", encoding="utf-8")
     total = float(perf["dur_alvo"])
     rot = {

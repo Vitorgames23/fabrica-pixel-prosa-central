@@ -34,7 +34,7 @@ jobs:
           set +e
           [[ "$TRAILER" =~ ^https://(www\.)?(youtube\.com/watch\?v=|youtu\.be/)[A-Za-z0-9_-]{11}$ ]] || { echo "::error::URL inválida"; exit 2; }
           t0=$(date +%s)
-          timeout 300 yt-dlp --no-playlist -f "bv*[height<=1080]+ba/b" --merge-output-format mp4 -o /tmp/trailer.%(ext)s "$TRAILER" > /tmp/ytdlp.log 2>&1; ec=$?
+          timeout 300 yt-dlp --no-playlist -f "b[ext=mp4]/b" -o "/tmp/trailer.mp4" "$TRAILER" > /tmp/ytdlp.log 2>&1; ec=$?
           tail -n 15 /tmp/ytdlp.log
           ok=false; [[ $ec -eq 0 && -s /tmp/trailer.mp4 ]] && ok=true
           echo "ok=$ok" >> "$GITHUB_OUTPUT"; echo "seg=$(( $(date +%s) - t0 ))" >> "$GITHUB_OUTPUT"

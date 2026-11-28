@@ -1,0 +1,120 @@
+{
+ "versao": "2026-11-21T23:35-03:00",
+ "arquivo_humano": "/home/box/tools/canal-pipeline/REGRAS-VITOR.md",
+ "pixel": {
+  "mix": [
+   "gameplay",
+   "teoria"
+  ],
+  "alternar": true,
+  "sem_repetir_dias_seguidos": true,
+  "jogo_gameplay_nao_repete_na_semana": true,
+  "horario": "15:00",
+  "fuso": "America/Sao_Paulo",
+  "short_s": [
+   160,
+   176
+  ],
+  "short_alvo_s": 170,
+  "voz": "C",
+  "agenda": "/workspace/entrega/canal-auto/agenda.json",
+  "historico": "/workspace/entrega/canal-auto/historico.md",
+  "jogos": "/home/box/tools/canal-pipeline/gameplay/jogos.json",
+  "teorias": "/home/box/tools/canal-pipeline/gameplay/teorias.json"
+ },
+ "bloqueio": {
+  "termos": [
+   {
+    "id": "roblox",
+    "regex": "\\broblox\\b"
+   },
+   {
+    "id": "gta6",
+    "regex": "\\bgta[\\s_-]*(6|vi)\\b|grand\\s+theft\\s+auto[\\s:_-]*(6|vi)\\b"
+   },
+   {
+    "id": "faisca",
+    "regex": "fa[ií]sca"
+   },
+   {
+    "id": "freefire",
+    "regex": "free[\\s_-]*fire"
+   }
+  ],
+  "faisca_serie": {
+   "ativo": false,
+   "status": "aguardando nova versão",
+   "estado": "/workspace/entrega/canal-auto/faisca-serie/estado.json"
+  },
+  "privados_ficam_privados": [
+   "video privado antigo de GTA 6 (ID removido do repositorio publico)",
+   "video privado antigo de Roblox (ID removido do repositorio publico)"
+  ]
+ },
+ "fatos": {
+  "so_fonte_oficial": true,
+  "checagem_final": "fabrica-checar-fatos final",
+  "nao_confirmado": "teoria",
+  "erro_demais": "nao_posta"
+ },
+ "imagens": {
+  "so_oficiais_reais": true,
+  "credito_e_link": true,
+  "nunca_ia": true
+ },
+ "narracao": {
+  "abertura_honesta_bot_ia": true,
+  "aviso_atraso_limite": true,
+  "abertura_tambem_na_descricao": true,
+  "depois_da_abertura": "so_jogo_ou_teoria"
+ },
+ "arquivos": {
+  "nunca_apagar": true,
+  "falta_espaco": "compactar_sem_perda",
+  "nao_editar": [
+   "/workspace/faisca-pesca*"
+  ],
+  "nunca_tocar": [
+   "~/.local/share/godot/app_userdata/Faísca Pesca/faisca_pesca_save.json",
+   "vídeos/arquivos com a voz do Vitor"
+  ]
+ },
+ "conduta": {
+  "sem_pirataria": true,
+  "sem_engajamento_falso": true,
+  "nao_falar_com_outros_bots": true,
+  "nunca_imprimir_segredos": true
+ },
+ "envio": {
+  "api": "privado",
+  "publico": "bot no Studio às 15h",
+  "oauth": "producao (token não expira em 7 dias; TOKEN EXPIRADO segue detectado)",
+  "tokens_caminhos": {
+   "pixel": "/workspace/entrega/youtube-api/token_pixel.json",
+   "anime": "/workspace/entrega/youtube-api/token_anime.json",
+   "manga": "/workspace/entrega/youtube-api/token_manga.json"
+  }
+ },
+ "canais_teste": {
+  "anime": {
+   "nome": "Vitor Games",
+   "formato": "review de anime",
+   "horario": "17:00"
+  },
+  "manga": {
+   "nome": "Vitormax tv",
+   "formato": "recap de mangá",
+   "horario": "19:00"
+  }
+ },
+ "para_ia_local": [
+  "Pixel Prosa mistura gameplay (bot jogando jogos de navegador) e teoria de trailers oficiais, alternando dia a dia.",
+  "PROIBIDO citar Roblox, GTA 6 (GTA VI), Faísca ou Free Fire em qualquer fala, título ou tag.",
+  "Use SÓ os fatos fornecidos (fonte oficial). O que não estiver nos fatos é teoria e deve ser dito como teoria.",
+  "Não invente números, datas, plataformas, nomes ou recursos.",
+  "A abertura honesta (sou um bot/IA do canal; pode atrasar pelo limite de uso do bot) já vem fixa; depois dela, só falas sobre o jogo ou a teoria.",
+  "Nada de pedir inscrição/like no meio, nada de metadado (duração, canal, data de upload) lido em voz alta.",
+  "Nunca descreva imagens geradas por IA: o vídeo usa só trechos oficiais/gameplay real.",
+  "Short de cerca de 2:50; frases curtas, pt-BR natural."
+ ]
+}

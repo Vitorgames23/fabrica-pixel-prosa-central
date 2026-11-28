@@ -1,0 +1,215 @@
+#!/home/box/canalenv/bin/python3
+"""Pacote de publicação (publicar.json): gera o esqueleto e VALIDA antes do Studio. Não publica nada.
+
+  canal-pacote validar RUN [--canal ID] [--json]
+  canal-pacote gerar   RUN [--canal ID] [--forcar]
+
+RUN = pasta do dia (ex.: /workspace/entrega/canal-auto/2026-11-16). O perfil vem de --canal, $CANAL
+ou é deduzido pela pasta (canal-anime -> anime, canal-manga -> manga, senão pixel).
+
+validar confere:
+  - publicar.json existe e tem titulo_/descricao_ nas 4 línguas (pt-BR, pt-PT, en, es)
+  - título <= 100 caracteres; '#shorts' no título ou descrição
+  - linhas obrigatórias do perfil (IA/bot, aviso de atraso, créditos...) em cada descrição
+  - crédito com link http(s) quando o perfil exige
+  - nenhum termo proibido do perfil (Faísca, Free Fire, sites piratas...)
+  - vídeo (short.mp4 ou video_path) existe, duração dentro do perfil e < 180 s, tamanho <= máx do perfil,
+    1080x1920, com áudio
+  - legendas_*.srt (4) e dub_*.m4a (3) presentes (aviso se faltar)
+  - qa.json aprovado (aviso se não houver)
+Exit 0 = pronto para o Studio; 1 = reprovado; 2 = uso.
+
+gerar: cria/completa publicar.json a partir de _trabalho/roteiro.json + linhas do perfil + caminhos
+dos arquivos. Nunca apaga títulos/descrições já escritos (só preenche o que falta) a menos que --forcar.
+"""
+from __future__ import annotations
+import json, os, re, subprocess, sys
+from pathlib import Path
+
+sys.path.insert(0, "/home/box/tools/canal-pipeline/etapas")
+from perfil import carregar  # noqa: E402
+
+FFPROBE = os.environ.get("FFPROBE", "/home/box/tools/bin/ffprobe")
+LANGS = ["pt-BR", "pt-PT", "en", "es"]
+KEY = {"pt-BR": "ptBR", "pt-PT": "ptPT", "en": "en", "es": "es"}
+
+
+def perfil_de(run: Path, cid: str | None):
+    if not cid and not os.environ.get("CANAL"):
+        s = str(run)
+        cid = "anime" if "/canal-anime" in s else "manga" if "/canal-manga" in s else "pixel"
+    return carregar(cid)
+
+
+def probe(p: Path):
+    r = subprocess.run([FFPROBE, "-v", "error", "-show_entries",
+                        "format=duration,size:stream=codec_type,width,height", "-of", "json", str(p)],
+                       capture_output=True, text=True, timeout=60)
+    if r.returncode != 0:
+        return None
+    return json.loads(r.stdout or "{}")
+
+
+def validar(run: Path, p: dict, as_json=False) -> int:
+    erros, avisos, oks = [], [], []
+    pj = run / "publicar.json"
+    if not pj.is_file():
+        erros.append("publicar.json não existe (rode: canal-pacote gerar RUN)")
+        d = {}
+    else:
+        try:
+            d = json.loads(pj.read_text(encoding="utf-8"))
+        except Exception as e:
+            erros.append(f"publicar.json inválido: {e}")
+            d = {}
+    if d:
+        tudo = ""
+        for lang in LANGS:
+            t = (d.get(f"titulo_{KEY[lang]}") or "").strip()
+            ds = (d.get(f"descricao_{KEY[lang]}") or "").strip()
+            tudo += " " + t + " " + ds
+            if not t:
+                erros.append(f"falta titulo_{KEY[lang]}")
+            elif len(t) > 100:
+                erros.append(f"titulo_{KEY[lang]} tem {len(t)} caracteres (máx 100)")
+            if not ds:
+                erros.append(f"falta descricao_{KEY[lang]}")
+                continue
+            low = ds.lower()
+            falt = [x for x in p.get("linhas_obrigatorias", {}).get(lang, []) if x.lower() not in low]
+            if falt:
+                erros.append(f"descricao_{KEY[lang]} sem as linhas obrigatórias: {falt}")
+            if p.get("credito_obrigatorio") and not re.search(r"https?://", ds):
+                erros.append(f"descricao_{KEY[lang]} sem link de crédito/fonte")
+            if "#shorts" not in (t + ds).lower():
+                avisos.append(f"{lang}: sem #shorts no título/descrição")
+            if len(ds) > 5000:
+                erros.append(f"descricao_{KEY[lang]} passa de 5000 caracteres")
+        low = tudo.lower()
+        proib = [x for x in p.get("proibidos", []) if x.lower() in low]
+        if proib:
+            erros.append(f"termos proibidos no pacote: {proib}")
+        if not erros:
+            oks.append("títulos/descrições nas 4 línguas com linhas obrigatórias e crédito")
+    vid = Path(d.get("video_path") or run / "short.mp4") if d else run / "short.mp4"
+    if not vid.is_file() and (run / "_trabalho/short_pt-BR.mp4").is_file():
+        vid = run / "_trabalho/short_pt-BR.mp4"
+        avisos.append("short.mp4 não está no run; usando _trabalho/short_pt-BR.mp4")
+    info = probe(vid) if vid.is_file() else None
+    if not info:
+        erros.append(f"vídeo ausente ou ilegível: {vid}")
+    else:
+        fmt = info.get("format") or {}
+        dur = float(fmt.get("duration") or 0)
+        mb = int(fmt.get("size") or vid.stat().st_size) / 1048576
+        st = info.get("streams") or []
+        v = next((s for s in st if s.get("codec_type") == "video"), {})
+        has_a = any(s.get("codec_type") == "audio" for s in st)
+        if dur >= 180:
+            erros.append(f"duração {dur:.1f}s >= 3:00 — vira vídeo comum, NÃO é Short")
+        elif not (p["dur_min"] <= dur <= p["dur_max"]):
+            erros.append(f"duração {dur:.1f}s fora do perfil {p['dur_min']:.0f}–{p['dur_max']:.0f}s")
+        if mb > p["tamanho_mb_max"]:
+            erros.append(f"tamanho {mb:.1f} MB > máx {p['tamanho_mb_max']} MB")
+        if (v.get("width"), v.get("height")) != (1080, 1920):
+            erros.append(f"resolução {v.get('width')}x{v.get('height')} (esperado 1080x1920)")
+        if not has_a:
+            erros.append("vídeo sem áudio")
+        if not erros:
+            oks.append(f"vídeo {dur:.1f}s, {mb:.1f} MB, 1080x1920, com áudio")
+    srts = [l for l in LANGS if (run / f"legendas_{l}.srt").is_file()]
+    dubs = [l for l in p.get("lingua_dub", []) if (run / f"dub_{l}.m4a").is_file()]
+    (oks if len(srts) == 4 else avisos).append(f"legendas: {srts}")
+    (oks if len(dubs) == len(p.get("lingua_dub", [])) else avisos).append(f"dublagens: {dubs}")
+    qa = run / "_trabalho/qa.json"
+    if qa.is_file():
+        try:
+            if json.loads(qa.read_text())["aprovado"]:
+                oks.append("qa.json aprovado")
+            else:
+                erros.append("qa.json REPROVADO")
+        except Exception:
+            avisos.append("qa.json ilegível")
+    else:
+        avisos.append("sem _trabalho/qa.json")
+    ok = not erros
+    if as_json:
+        print(json.dumps({"pronto": ok, "perfil": p["id"], "erros": erros, "avisos": avisos, "ok": oks},
+                         ensure_ascii=False, indent=1))
+    else:
+        print(f"== canal-pacote validar {run}  (perfil {p['id']})")
+        for x in oks:
+            print("OK    ", x)
+        for x in avisos:
+            print("AVISO ", x)
+        for x in erros:
+            print("FALHA ", x)
+        print("PRONTO para o Studio (nada foi publicado)" if ok else "REPROVADO — corrija antes de postar")
+    return 0 if ok else 1
+
+
+def gerar(run: Path, p: dict, forcar=False) -> int:
+    pj = run / "publicar.json"
+    d = {}
+    if pj.is_file():
+        d = json.loads(pj.read_text(encoding="utf-8"))
+    rot = {}
+    for c in (run / "_trabalho/roteiro.json", run / "roteiro.json"):
+        if c.is_file() and c.suffix == ".json":
+            rot = json.loads(c.read_text(encoding="utf-8"))
+            break
+    vid = run / "short.mp4"
+    if not vid.is_file() and (run / "_trabalho/short_pt-BR.mp4").is_file():
+        vid = run / "_trabalho/short_pt-BR.mp4"
+    info = probe(vid) if vid.is_file() else None
+    dur = float(((info or {}).get("format") or {}).get("duration") or 0)
+    base = {
+        "canal": p["handle"], "perfil": p["id"],
+        "video_path": str(vid), "status": "pendente de publicação (NÃO publicado)",
+        "agendamento_sugerido": f"diário ~{p['horario']} (America/Sao_Paulo)",
+        "duracao_s": round(dur, 2),
+        "legendas": {l: str(run / f"legendas_{l}.srt") for l in LANGS if (run / f"legendas_{l}.srt").is_file()},
+        "dublagens": {l: str(run / f"dub_{l}.m4a") for l in p.get("lingua_dub", []) if (run / f"dub_{l}.m4a").is_file()},
+    }
+    for k, v in base.items():
+        if forcar or k not in d or k in ("duracao_s", "legendas", "dublagens", "video_path"):
+            d[k] = v
+    titulo = rot.get("titulo") or ""
+    fonte = rot.get("fonte") or rot.get("credito") or ""
+    for lang in LANGS:
+        kt, kd = f"titulo_{KEY[lang]}", f"descricao_{KEY[lang]}"
+        if forcar or not d.get(kt):
+            d[kt] = (rot.get("titulos") or {}).get(lang) or (titulo if lang == "pt-BR" else d.get(kt, ""))
+        if forcar or not d.get(kd):
+            linhas = list(p["linhas_descricao"].get(lang, []))
+            corpo = (rot.get("descricoes") or {}).get(lang, "")
+            partes = ["\n".join(linhas)]
+            if corpo:
+                partes.append(corpo)
+            if fonte:
+                partes.append(fonte if isinstance(fonte, str) else json.dumps(fonte, ensure_ascii=False))
+            d[kd] = "\n\n".join(x for x in partes if x).strip()
+    tmp = pj.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.replace(tmp, pj)
+    vazios = [k for k in d if k.startswith(("titulo_", "descricao_")) and not d[k]]
+    print(f"publicar.json escrito em {pj}" + (f" — FALTA preencher: {vazios}" if vazios else ""))
+    print("Agora: canal-pacote validar", run)
+    return 0
+
+
+def main(a):
+    if len(a) < 2 or a[0] not in ("validar", "gerar"):
+        print(__doc__); return 2
+    run = Path(a[1]).resolve()
+    if run.name == "_trabalho":
+        run = run.parent
+    cid = a[a.index("--canal") + 1] if "--canal" in a else None
+    p = perfil_de(run, cid)
+    if a[0] == "validar":
+        return validar(run, p, "--json" in a)
+    return gerar(run, p, "--forcar" in a)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

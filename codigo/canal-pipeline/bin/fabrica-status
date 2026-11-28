@@ -1,0 +1,367 @@
+#!/home/box/canalenv/bin/python3
+"""Escreve o status.json da Fábrica (painel /workspace/fabrica).
+Uso:
+  fabrica-status etapa NOME_PIPELINE ESTADO "mensagem"   # NOME do rodar.sh (pesquisar, voz, ...)
+  fabrica-status inicio --dir WORKDIR                   # zera para um run novo
+  fabrica-status fim [--ok|--erro "msg"]
+  fabrica-status reconstruir --run /workspace/entrega/canal-auto/AAAA-MM-DD   # marca pronto pelo que existe
+Atualização 15/11/2026:
+  - status.json ganha "eventos" (linha do tempo do run: hora, mesa, estado, msg; últimos 80)
+    e "erro" por mesa (motivo curto) -> o app pinta o robô de vermelho.
+  - FABRICA_DONE=1 (o canal-rodar exporta): grava/atualiza <run>/<mesa>.done.json com
+    estado pronto/trabalhando/erro, nota e, no erro, motivo + últimas linhas do log ($FABRICA_LOG).
+    Nunca sobrescreve o resumo/qualidade escritos pelo robô (subagente); só acrescenta "pipeline".
+  - FABRICA_NO_PUBLICAR=1 não dispara o fabrica-publicar (usado no smoke).
+  fabrica-status publicado short|longo URL "título" [--thumb arq.jpg] [--data AAAA-MM-DD]
+      registra um vídeo JÁ publicado em /workspace/entrega/canal-auto/publicados.json
+      (histórico dos 7 últimos + "último vídeo longo" no app). Não publica nada no YouTube.
+Arquivo: $CANAL_STATUS (padrão /workspace/entrega/canal-auto/status.json). Nunca derruba o pipeline.
+"""
+from __future__ import annotations
+import json, os, sys, tempfile
+from datetime import datetime
+from pathlib import Path
+
+STATUS = Path(os.environ.get("CANAL_STATUS", "/workspace/entrega/canal-auto/status.json"))
+FAB = [  # id, rotulo
+    ("pauta", "Pauta"), ("roteiro", "Roteiro"), ("narracao", "Narração"), ("cenas", "Cenas"),
+    ("montagem", "Montagem"), ("shorts", "Shorts"), ("thumbnail", "Thumbnail"), ("agenda", "Agenda"),
+]
+# etapa do rodar.sh -> etapa da fábrica
+MAPA = {
+    "pesquisar": "pauta", "roteiro": "roteiro", "voz": "narracao",
+    "baixar": "cenas", "cenas": "cenas", "arte": "cenas",
+    "musica": "montagem", "legendas": "montagem", "montar": "montagem", "dublar": "montagem",
+    "qa": "shorts", "thumbnail": "thumbnail", "agenda": "agenda",
+}
+SUB = {}
+for k, v in MAPA.items():
+    SUB.setdefault(v, []).append(k)
+MSG_TRAB = {
+    "pesquisar": "caçando trailers em alta...", "baixar": "baixando o trailer...",
+    "cenas": "achando os melhores cortes...", "roteiro": "checando o roteiro...",
+    "voz": "gerando a voz bloco a bloco...", "arte": "pegando frames oficiais do trailer...",
+    "musica": "compondo a trilha e os sfx...", "legendas": "escrevendo as legendas...",
+    "montar": "montando o Short...", "dublar": "dublando em 3 idiomas...",
+    "qa": "checando a qualidade...", "thumbnail": "desenhando a thumbnail...",
+    "agenda": "planejando a semana...",
+}
+
+def agora():
+    return datetime.now().astimezone().isoformat(timespec="seconds")
+
+def vazio():
+    return {
+        "canal": "@Pixel-Prosa", "data": datetime.now().strftime("%Y-%m-%d"), "titulo": "",
+        "estado_geral": "espera", "mensagem": "Fábrica em espera", "atualizado": agora(),
+        "run": "", "etapa_atual": None,
+        "etapas": [{"id": i, "nome": n, "estado": "espera", "mensagem": "", "progresso": 0, "subetapas": {}} for i, n in FAB],
+    }
+
+def ler():
+    try:
+        d = json.loads(STATUS.read_text(encoding="utf-8"))
+        if len(d.get("etapas", [])) == len(FAB):
+            return d
+    except Exception:
+        pass
+    return vazio()
+
+
+_MOTIVO = ["etapa"]
+
+
+def disparar_publicar():
+    """Dispara a cópia pública (PWA) em segundo plano. Nunca levanta exceção."""
+    if os.environ.get("FABRICA_NO_PUBLICAR") == "1":
+        return
+    try:
+        script = Path(__file__).resolve().parent / "fabrica-publicar"
+        if not script.is_file():
+            return
+        import subprocess
+        subprocess.Popen(
+            [str(script), "--motivo", _MOTIVO[0]],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            start_new_session=True,
+        )
+    except Exception:
+        pass
+
+def gravar(d):
+    d["atualizado"] = agora()
+    STATUS.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=str(STATUS.parent), prefix=".status.")
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, indent=2)
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, STATUS)
+    disparar_publicar()
+
+def run_dir(workdir: Path) -> Path:
+    return workdir.parent if workdir.name == "_trabalho" else workdir
+
+def titulo_de(workdir: Path) -> str:
+    for p in (workdir / "roteiro.json", run_dir(workdir) / "publicar.json"):
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+            t = d.get("titulo") or d.get("titulo_ptBR")
+            if t:
+                return t
+        except Exception:
+            pass
+    return ""
+
+def recalcular(d):
+    for e in d["etapas"]:
+        subs = SUB[e["id"]]
+        est = e.get("subetapas", {})
+        feitos = sum(1 for s in subs if est.get(s) == "pronto")
+        trab = [s for s in subs if est.get(s) == "trabalhando"]
+        erro = [s for s in subs if est.get(s) == "erro"]
+        prog = feitos / len(subs)
+        if trab:
+            prog += 0.5 / len(subs)
+        e["progresso"] = int(round(prog * 100))
+        if erro:
+            e["estado"] = "erro"
+        elif feitos == len(subs):
+            e["estado"] = "pronto"
+        elif trab or feitos:
+            e["estado"] = "trabalhando"
+        else:
+            e["estado"] = "espera"
+
+PERSONA = {"pauta": "Farelo", "roteiro": "Tinta", "narracao": "Eco", "cenas": "Lente",
+           "montagem": "Tesoura", "shorts": "Selo", "thumbnail": "Pincel", "agenda": "Ronda"}
+
+
+def evento(d, mesa, estado, msg, nome=""):
+    ev = d.setdefault("eventos", [])
+    ev.append({"hora": datetime.now().strftime("%H:%M:%S"), "mesa": mesa, "etapa": nome,
+               "estado": estado, "msg": (msg or "")[:120]})
+    del ev[:-80]
+
+
+def done_json(d, fab_e, nome, estado, msg):
+    """<run>/<mesa>.done.json com a nota do pipeline. Nunca derruba nada."""
+    try:
+        run = d.get("run") or ""
+        if not run or not Path(run).is_dir():
+            return
+        p = Path(run) / f"{fab_e['id']}.done.json"
+        try:
+            cur = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            cur = {}
+        pipe = cur.setdefault("pipeline", {})
+        item = {"estado": estado, "quando": agora(), "msg": msg}
+        if estado == "erro":
+            log = os.environ.get("FABRICA_LOG", "")
+            tail = []
+            if log and Path(log).is_file():
+                tail = [l.rstrip()[:200] for l in Path(log).read_text(encoding="utf-8", errors="replace").splitlines()[-8:]]
+            item.update(log=log, ultimas_linhas=tail)
+        pipe[nome] = item
+        cur.setdefault("etapa", fab_e["id"])
+        cur.setdefault("agente", PERSONA.get(fab_e["id"], ""))
+        cur["quando"] = agora()
+        if estado == "erro":
+            cur["estado"] = "erro"
+            cur["nota"] = f"erro em {nome}: {msg}"[:60]
+            cur["erro"] = {"etapa": nome, "motivo": msg, "log": item.get("log", "")}
+            if not cur.get("resumo") or cur.get("_auto"):
+                cur["_auto"] = True
+                cur["resumo"] = f"canal-rodar: {', '.join(k + '=' + v['estado'] for k, v in pipe.items())}"
+        else:
+            cur.pop("erro", None) if cur.get("estado") == "erro" else None
+            cur["estado"] = fab_e["estado"] if fab_e["estado"] in ("pronto", "trabalhando") else "trabalhando"
+            if not cur.get("resumo") or cur.get("_auto"):
+                cur["_auto"] = True
+                cur["resumo"] = f"canal-rodar: {', '.join(k + '=' + v['estado'] for k, v in pipe.items())}"
+                cur["nota"] = msg[:60] if msg else cur.get("nota", "")
+        cur.setdefault("qualidade", []); cur.setdefault("avisos", []); cur.setdefault("saidas", [])
+        fd, tmp = tempfile.mkstemp(dir=str(p.parent), prefix=".done.")
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(cur, f, ensure_ascii=False, indent=2)
+        os.chmod(tmp, 0o644)
+        os.replace(tmp, p)
+    except Exception as e:
+        print(f"[fabrica-status] aviso done.json: {e}", file=sys.stderr)
+
+
+def cmd_etapa(nome, estado, msg):
+    d = ler()
+    fab = MAPA.get(nome)
+    if not fab:
+        print("etapa desconhecida", nome, file=sys.stderr); return
+    e = next(x for x in d["etapas"] if x["id"] == fab)
+    e.setdefault("subetapas", {})[nome] = estado
+    if not msg:
+        msg = {"trabalhando": MSG_TRAB.get(nome, "trabalhando..."), "pronto": "pronto!", "erro": "deu ruim, ver log"}.get(estado, "")
+    e["mensagem"] = msg
+    recalcular(d)
+    if estado == "erro":
+        e["erro"] = f"{nome}: {msg}"[:120]
+    elif e["estado"] != "erro":
+        e.pop("erro", None)
+    evento(d, fab, estado, msg, nome)
+    if estado == "pronto" and e["estado"] != "pronto":
+        e["mensagem"] = "parte pronta, esperando a próxima..."
+    wd = os.environ.get("WORKDIR")
+    if wd:
+        d["run"] = str(run_dir(Path(wd)))
+        d["data"] = run_dir(Path(wd)).name if run_dir(Path(wd)).name[:2] == "20" else d["data"]
+        t = titulo_de(Path(wd))
+        if t:
+            d["titulo"] = t
+    if estado == "trabalhando":
+        d["etapa_atual"] = fab; d["estado_geral"] = "trabalhando"
+        d["mensagem"] = f"{e['nome']}: {msg}"
+    elif estado == "erro":
+        d["etapa_atual"] = fab; d["estado_geral"] = "erro"
+        d["mensagem"] = f"{e['nome']}: {msg}"
+    else:
+        d["mensagem"] = f"{e['nome']}: {msg}"
+    if all(x["estado"] == "pronto" for x in d["etapas"]):
+        d["estado_geral"] = "pronto"; d["etapa_atual"] = None
+        d["mensagem"] = "Short pronto! Falta só postar no YouTube Studio."
+    if os.environ.get("FABRICA_DONE") == "1":
+        done_json(d, e, nome, estado, msg)
+    gravar(d)
+
+def cmd_inicio(workdir):
+    d = vazio()
+    wd = Path(workdir)
+    rd = run_dir(wd)
+    d["run"] = str(rd)
+    if rd.name[:2] == "20":
+        d["data"] = rd.name
+    d["titulo"] = titulo_de(wd)
+    d["estado_geral"] = "trabalhando"; d["mensagem"] = "Fábrica ligada, começando..."
+    d["inicio"] = agora()
+    evento(d, "", "inicio", "Fábrica ligada")
+    # o que já tem .ok conta como pronto (retomada)
+    for nome in MAPA:
+        if (wd / ".etapas" / f"{nome}.ok").is_file():
+            fab = next(x for x in d["etapas"] if x["id"] == MAPA[nome])
+            fab["subetapas"][nome] = "pronto"
+    recalcular(d)
+    gravar(d)
+
+def cmd_fim(ok=True, msg=""):
+    d = ler()
+    if ok:
+        if all(x["estado"] == "pronto" for x in d["etapas"]):
+            d["estado_geral"] = "pronto"; d["mensagem"] = "Short pronto! Falta só postar no YouTube Studio."
+        else:
+            d["estado_geral"] = "espera"; d["mensagem"] = msg or "Fábrica em espera"
+        d["etapa_atual"] = None
+    else:
+        d["estado_geral"] = "erro"; d["mensagem"] = msg or "parou com erro"
+    d["fim"] = agora()
+    _MOTIVO[0] = "fim"
+    evento(d, "", "fim" if ok else "erro", d["mensagem"])
+    gravar(d)
+
+def cmd_reconstruir(run):
+    rd = Path(run)
+    wd = rd / "_trabalho"
+    d = vazio()
+    d["run"] = str(rd); d["data"] = rd.name; d["titulo"] = titulo_de(wd)
+    tem = lambda *ps: any((rd / p).exists() or (wd / p).exists() for p in ps)
+    prova = {
+        "pesquisar": tem("roteiro.md", "pesquisa.json"), "baixar": tem("trailer"),
+        "cenas": tem("trailer", "trailer/cenas.json"), "roteiro": tem("roteiro.md", "roteiro.json"),
+        "voz": tem("narracao_ptBR.mp3", "voz.mp3"), "arte": tem("ia"),
+        "musica": tem("musica.wav"), "legendas": tem("legendas_pt-BR.srt"),
+        "montar": tem("short.mp4", "short_pt-BR.mp4"), "dublar": tem("dub_en.mp3"),
+        "qa": tem("short.mp4", "qa.json"), "thumbnail": tem("thumb/thumb_1280x720.png"),
+        "agenda": Path("/workspace/entrega/canal-auto/agenda.json").is_file(),
+    }
+    for nome, ok in prova.items():
+        fab = next(x for x in d["etapas"] if x["id"] == MAPA[nome])
+        fab["subetapas"][nome] = "pronto" if ok else "espera"
+    recalcular(d)
+    for e in d["etapas"]:
+        e["mensagem"] = "pronto!" if e["estado"] == "pronto" else ""
+    cmd_d = d
+    if all(x["estado"] == "pronto" for x in d["etapas"]):
+        d["estado_geral"] = "pronto"; d["mensagem"] = "Short pronto! Falta só postar no YouTube Studio."
+    else:
+        d["estado_geral"] = "espera"; d["mensagem"] = "Fábrica em espera"
+    gravar(cmd_d)
+
+PUBLICADOS = Path(os.environ.get("CANAL_PUBLICADOS", "/workspace/entrega/canal-auto/publicados.json"))
+
+
+def cmd_publicado(a):
+    tipo, url, titulo = a[1], a[2], a[3] if len(a) > 3 else ""
+    if tipo not in ("short", "longo"):
+        print("tipo deve ser short ou longo", file=sys.stderr); return
+    try:
+        d = json.loads(PUBLICADOS.read_text(encoding="utf-8"))
+    except Exception:
+        d = {"videos": []}
+    estado = a[a.index("--estado") + 1] if "--estado" in a else "publico"
+    vid = a[a.index("--video-id") + 1] if "--video-id" in a else ""
+    antigo = next((v for v in d.get("videos", []) if v.get("url") == url or (vid and v.get("video_id") == vid)), {})
+    item = dict(antigo)
+    item.update({"data": a[a.index("--data") + 1] if "--data" in a else antigo.get("data") or datetime.now().strftime("%Y-%m-%d"),
+                 "tipo": tipo, "titulo": titulo or antigo.get("titulo", ""), "url": url, "estado": estado})
+    if vid:
+        item["video_id"] = vid
+    if "--thumb" in a:
+        item["thumb"] = str(Path(a[a.index("--thumb") + 1]).resolve())
+    d["videos"] = [v for v in d.get("videos", []) if v is not antigo] + [item]
+    fd, tmp = tempfile.mkstemp(dir=str(PUBLICADOS.parent), prefix=".pub.")
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, indent=1)
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, PUBLICADOS)
+    st = ler()
+    if estado == "enviado_privado":
+        evento(st, "", "publicado", f"{tipo} enviado (privado) pela API: {titulo}"[:120])
+    else:
+        evento(st, "", "publicado", f"{tipo} no ar: {titulo}"[:120])
+        _MOTIVO[0] = "publicado"
+    gravar(st)
+    print("registrado", tipo, url, estado)
+    # 15/11/2026: sempre se aprimorar — a IA local anota lições em segundo plano (nunca bloqueia)
+    if estado != "enviado_privado" and os.environ.get("IA_APRENDER", "1") != "0":
+        try:
+            import subprocess
+            subprocess.Popen(["nice", "-n", "19", "/home/box/tools/canal-pipeline/bin/ia-local-aprender",
+                              "--canal", os.environ.get("CANAL", "pixel")],
+                             stdout=open("/tmp/ia-local-aprender.log", "a"), stderr=subprocess.STDOUT,
+                             stdin=subprocess.DEVNULL, start_new_session=True)
+        except Exception:
+            pass
+
+
+def main(a):
+    try:
+        if not a:
+            print(__doc__); return
+        if a[0] == "etapa" and len(a) >= 3:
+            cmd_etapa(a[1], a[2], a[3] if len(a) > 3 else "")
+        elif a[0] == "inicio":
+            cmd_inicio(a[a.index("--dir") + 1] if "--dir" in a else os.environ.get("WORKDIR", "."))
+        elif a[0] == "fim":
+            if "--erro" in a:
+                i = a.index("--erro"); cmd_fim(False, a[i + 1] if len(a) > i + 1 else "")
+            else:
+                cmd_fim(True)
+        elif a[0] == "publicado" and len(a) >= 3:
+            cmd_publicado(a)
+        elif a[0] == "reconstruir":
+            cmd_reconstruir(a[a.index("--run") + 1])
+        else:
+            print(__doc__)
+    except Exception as e:  # status nunca derruba o pipeline
+        print(f"[fabrica-status] aviso: {e}", file=sys.stderr)
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

@@ -1,0 +1,114 @@
+#!/home/box/canalenv/bin/python3
+"""Anti-repetição de tema (Farelo/Ronda). Não publica nada.
+
+  canal-tema "Clash Royale: teoria do Rei" [--canal ID] [--data AAAA-MM-DD] [--dias 14] [--json]
+
+Compara o tema/jogo proposto com o histórico (historico.md + publicados.json) e com a agenda do canal:
+  - FALHA se tiver termo proibido do perfil (Faísca, Free Fire, sites piratas...)
+  - FALHA se o mesmo jogo/obra saiu no dia anterior ou no seguinte da data (sem jogo repetido em dias seguidos)
+  - FALHA se for quase o mesmo tema de um vídeo dos últimos N dias (similaridade de palavras >= 0,6)
+  - AVISO se o jogo apareceu nos últimos N dias (ok, mas varie o ângulo)
+Exit 0 = pode usar; 1 = repetido/proibido.
+"""
+from __future__ import annotations
+import json, re, sys, unicodedata
+from datetime import date, timedelta
+from pathlib import Path
+
+sys.path.insert(0, "/home/box/tools/canal-pipeline/etapas")
+from perfil import carregar  # noqa: E402
+
+JOGOS = ["minecraft", "roblox", "gta", "clash royale", "clash of clans", "brawl stars", "pokemon", "fortnite",
+         "free fire", "faisca", "zelda", "mario", "valorant", "league of legends", "genshin", "honkai", "among us",
+         "stumble guys", "subway surfers", "hollow knight", "silksong", "call of duty", "fifa", "ea fc", "2048"]
+PARE = set("o a os as de do da dos das e em no na nos nas um uma que pra para por com teoria the of and is são é "
+           "vai tem sobre como novo nova shorts".split())
+
+
+def norm(s):
+    s = unicodedata.normalize("NFKD", s.lower()).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9 ]+", " ", s)
+
+
+def jogo_de(s):
+    n = norm(s)
+    for j in JOGOS:
+        if j in n:
+            return j
+    m = re.match(r"\s*([^:\-—|]+)[:\-—|]", s)
+    return norm(m.group(1)).strip() if m else ""
+
+
+def toks(s):
+    return {w for w in norm(s).split() if w not in PARE and len(w) > 2}
+
+
+def eventos(p):
+    base = Path(p["saida"])
+    ev = []
+    try:
+        for ln in (base / "historico.md").read_text(encoding="utf-8").splitlines():
+            m = re.match(r"\|\s*(\d{4}-\d{2}-\d{2})\s*\|([^|]*)\|([^|]*)\|", ln)
+            if m:
+                ev.append((m.group(1), m.group(2) + " " + m.group(3), "historico"))
+    except Exception:
+        pass
+    try:
+        for v in json.loads((base / "publicados.json").read_text(encoding="utf-8")).get("videos", []):
+            ev.append((v.get("data", ""), v.get("titulo", ""), "publicado"))
+    except Exception:
+        pass
+    try:
+        for d in json.loads((base / "agenda.json").read_text(encoding="utf-8")).get("dias", []):
+            ev.append((d.get("data", ""), f"{d.get('jogo', '')}: {d.get('tema', '')}", "agenda"))
+    except Exception:
+        pass
+    return ev
+
+
+def main(a):
+    if not a or a[0].startswith("-"):
+        print(__doc__); return 2
+    tema = a[0]
+    opt = lambda n, d=None: a[a.index(n) + 1] if n in a else d
+    p = carregar(opt("--canal"))
+    dia = date.fromisoformat(opt("--data", date.today().isoformat()))
+    ndias = int(opt("--dias", "14"))
+    falhas, avisos = [], []
+    n = norm(tema)
+    proib = [x for x in p.get("proibidos", []) if norm(x) in n]
+    if proib:
+        falhas.append(f"termo proibido: {proib}")
+    jg, tk = jogo_de(tema), toks(tema)
+    for d, txt, fonte in eventos(p):
+        try:
+            dd = date.fromisoformat(d)
+        except ValueError:
+            continue
+        if dd == dia and fonte == "agenda":
+            continue  # a própria agenda do dia não conta como repetição
+        delta = (dia - dd).days
+        jo = jogo_de(txt)
+        if jg and jo == jg and abs(delta) == 1:
+            falhas.append(f"mesmo jogo/obra ({jg}) em dia seguido: {d} [{fonte}] {txt.strip()[:70]}")
+        elif 0 < delta <= ndias:
+            t2 = toks(txt)
+            sim = len(tk & t2) / max(1, len(tk | t2))
+            if sim >= 0.6:
+                falhas.append(f"tema quase igual ({sim:.2f}) a {d}: {txt.strip()[:70]}")
+            elif jg and jo == jg:
+                avisos.append(f"{jg} já saiu em {d} — varie o ângulo")
+    res = {"tema": tema, "jogo": jg, "perfil": p["id"], "ok": not falhas, "falhas": falhas, "avisos": sorted(set(avisos))}
+    if "--json" in a:
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+    else:
+        for x in res["avisos"]:
+            print("AVISO ", x)
+        for x in falhas:
+            print("FALHA ", x)
+        print("OK, tema liberado" if not falhas else "REPETIDO/PROIBIDO — escolha outro")
+    return 0 if not falhas else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

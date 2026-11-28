@@ -1,0 +1,164 @@
+#!/home/box/canalenv/bin/python3
+"""Sempre se aprimorar: depois de cada vídeo, a IA local olha o que aconteceu e anota lições curtas e datadas.
+
+  ia-local-aprender [--canal ID | --todos] [--dias 7] [--dry-run] [--forcar]
+
+Lê, por run recente: qa.json (o que reprovou), qc-video (avisos), duração/tamanho, tempo das etapas,
+título, se veio da IA local, e views/comentários quando houver em publicados.json/histórico.
+Pede ao modelo local até 3 lições (estilo, ganchos, títulos, temas, produção) e acrescenta em
+ia-local/conhecimento/aprendizados.md, seção "Aprendizados automáticos":
+  - sem duplicar (compara com as lições existentes), máx. 60 linhas automáticas (as antigas saem),
+  - backup antes de escrever (aprendizados.md.bak-AAAAmmdd-HHMMSS, guarda os 5 últimos),
+  - FILTRO DE REGRAS FIXAS: lição que fale de honestidade/IA/abertura, pirataria, engajamento, Faísca,
+    Free Fire, voz do Vitor, crédito/copyright ou "publicar" é descartada — essas regras só mudam à mão.
+Cada run é analisado uma vez (ia-local/.aprendidos.json), a menos que --forcar.
+Roda em segundo plano depois do 'fabrica-status publicado' (não bloqueia nada). Nada é publicado.
+"""
+from __future__ import annotations
+import fcntl, json, re, shutil, sys, time
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+ROOT = Path("/home/box/tools/canal-pipeline")
+sys.path.insert(0, str(ROOT / "ia-local"))
+sys.path.insert(0, str(ROOT / "etapas"))
+import ialocal as ia  # noqa: E402
+from perfil import carregar, ids  # noqa: E402
+
+import os
+AP = Path(os.environ.get("IA_APRENDIZADOS", str(ROOT / "ia-local/conhecimento/aprendizados.md")))
+FEITOS = Path(os.environ.get("IA_APRENDIDOS_JSON", str(ROOT / "ia-local/.aprendidos.json")))
+LOCK = Path("/tmp/ia-local-aprender.lock")
+MARCA = "## Aprendizados automáticos"
+MAX_AUTO = 60
+FIXAS = re.compile(r"honest|abertura|\bia\b|\bbot\b|intelig[eê]ncia artificial|pirat|scan|engaj|like|inscrit|"
+                   r"sorteio|fa[ií]sca|free ?fire|voz (real )?do vitor|cr[eé]dito|copyright|direitos|reivindica|"
+                   r"publicar|apagar|deletar|regra", re.I)
+
+
+def jl(p, d=None):
+    try:
+        return json.loads(Path(p).read_text(encoding="utf-8"))
+    except Exception:
+        return d
+
+
+def resumo_run(run: Path, pubs):
+    w = run / "_trabalho"
+    qa = jl(w / "qa.json", {}) or {}
+    qc = jl(w / "short_pt-BR_qc/qc.json", {}) or {}
+    qc = qc[0] if isinstance(qc, list) and qc else qc
+    rot = jl(w / "roteiro.json", {}) or {}
+    pj = jl(run / "publicar.json", {}) or {}
+    et = {}
+    for f in (w / ".etapas").glob("*.json") if (w / ".etapas").is_dir() else []:
+        j = jl(f, {})
+        if j.get("etapa"):
+            et[j["etapa"]] = j.get("duracao_s")
+    titulo = pj.get("titulo_ptBR") or rot.get("titulo") or ""
+    v = next((x for x in pubs if x.get("data") == run.name and x.get("tipo", "short") == "short"), {})
+    linhas = [f"Vídeo {run.name}: \"{titulo}\"",
+              f"- duração {qa.get('duracao_s', pj.get('duracao_s'))} s; QA {'aprovado' if qa.get('aprovado') else 'reprovado/sem QA'}"]
+    falhas = [c.get("item") + ": " + str(c.get("detalhe"))[:80] for c in qa.get("checks", []) if not c.get("ok")]
+    if falhas:
+        linhas.append("- QA reprovou: " + "; ".join(falhas))
+    avis = [str(x)[:80] for x in (qc.get("avisos") or [])][:3]
+    if avis:
+        linhas.append("- avisos do QC visual: " + "; ".join(avis))
+    if et:
+        lent = sorted(et.items(), key=lambda kv: -(kv[1] or 0))[:3]
+        linhas.append("- etapas mais lentas: " + ", ".join(f"{k} {s}s" for k, s in lent))
+    if rot.get("ia_local"):
+        linhas.append(f"- roteiro feito pela IA local: problemas {rot['ia_local'].get('problemas')}")
+    if rot.get("texto_narracao"):
+        linhas.append("- começo da narração: " + rot["texto_narracao"][:160])
+    if v.get("views") is not None:
+        linhas.append(f"- views: {v.get('views')}; comentários: {v.get('comentarios', '?')}")
+    return "\n".join(linhas)
+
+
+def ler_auto(txt):
+    if MARCA not in txt:
+        txt = txt.rstrip() + "\n\n" + MARCA + "\n"
+    cab, auto = txt.split(MARCA, 1)
+    linhas = [l for l in auto.splitlines() if l.startswith("- ")]
+    coment = [l for l in auto.splitlines() if l.startswith("<!--") or l.startswith("     ")]
+    return cab, linhas, coment
+
+
+def parecido(a, b):
+    ta = set(re.findall(r"\w{4,}", a.lower()))
+    tb = set(re.findall(r"\w{4,}", b.lower()))
+    return len(ta & tb) / max(1, len(ta | tb)) >= 0.5
+
+
+def main(a):
+    if "-h" in a:
+        print(__doc__); return 0
+    opt = lambda n, d=None: a[a.index(n) + 1] if n in a else d
+    perf = ids() if "--todos" in a else [opt("--canal", "pixel")]
+    dias = int(opt("--dias", "7"))
+    lk = open(LOCK, "w")
+    try:
+        fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        print("outro ia-local-aprender já está rodando"); return 0
+    feitos = jl(FEITOS, {}) or {}
+    novos_total = []
+    for cid in perf:
+        p = carregar(cid)
+        base = Path(p["saida"])
+        if not base.is_dir():
+            continue
+        pubs = (jl(base / "publicados.json", {}) or {}).get("videos", [])
+        lim = (date.today() - timedelta(days=dias)).isoformat()
+        runs = [r for r in sorted(base.glob("20*-*-*")) if r.is_dir() and r.name >= lim
+                and ("--forcar" in a or f"{cid}/{r.name}" not in feitos)]
+        if not runs:
+            print(f"{cid}: nada novo para analisar")
+            continue
+        material = "\n\n".join(resumo_run(r, pubs) for r in runs)
+        cab, auto, _ = ler_auto(AP.read_text(encoding="utf-8"))
+        pedido = ("Analise como um editor de verdade o que aconteceu nestes vídeos recentes e escreva até 3 LIÇÕES curtas "
+                  "(máx. 25 palavras cada), práticas, sobre ESTILO de fala, GANCHOS, TÍTULOS, ESCOLHA DE TEMAS ou PRODUÇÃO "
+                  "(tempo, duração, tamanho). Não fale de regras do canal. Não repita lições já existentes.\n\n"
+                  f"Lições já existentes:\n{chr(10).join(auto[-15:]) or '(nenhuma)'}\n\nDados:\n{material}\n\n"
+                  'Responda JSON {"licoes":["...","..."]}')
+        try:
+            txt, meta = ia.chat(pedido, "livre", cid, json_mode=True, temperatura=0.4, max_tokens=400)
+        except SystemExit as e:
+            print(f"{cid}: IA local indisponível ({e})"); continue
+        d = ia.json_de(txt) or {}
+        lic = [str(x).strip().rstrip(".") + "." for x in (d.get("licoes") or []) if isinstance(x, str) and 15 < len(x) < 260]
+        hoje = date.today().isoformat()
+        aceitas = []
+        for l in lic[:3]:
+            if FIXAS.search(l):
+                print(f"{cid}: descartada (regra fixa): {l}")
+                continue
+            if any(parecido(l, x) for x in auto + aceitas):
+                print(f"{cid}: descartada (repetida): {l}")
+                continue
+            aceitas.append(l)
+        novas = [f"- {hoje} [{cid}] {l}" for l in aceitas]
+        print(f"{cid}: {len(runs)} run(s), {meta['segundos']}s, {len(novas)} lição(ões) nova(s)")
+        for n in novas:
+            print("   ", n)
+        if novas and "--dry-run" not in a:
+            AP_bak = AP.with_name(AP.name + datetime.now().strftime(".bak-%Y%m%d-%H%M%S"))
+            shutil.copy2(AP, AP_bak)
+            for old in sorted(AP.parent.glob(AP.name + ".bak-*"))[:-5]:
+                old.unlink()
+            cab, auto, coment = ler_auto(AP.read_text(encoding="utf-8"))
+            auto = (auto + novas)[-MAX_AUTO:]
+            AP.write_text(cab.rstrip() + "\n\n" + MARCA + "\n" + "\n".join(coment + auto) + "\n", encoding="utf-8")
+            novos_total += novas
+        if "--dry-run" not in a:
+            for r in runs:
+                feitos[f"{cid}/{r.name}"] = hoje
+            FEITOS.write_text(json.dumps(feitos, indent=1), encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

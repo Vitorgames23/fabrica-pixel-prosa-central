@@ -1,0 +1,8 @@
+# Fila de revisão — fábrica autônoma (@Pixel-Prosa)
+
+Envios **PRIVADOS** pela YouTube API, para o Vitor revisar. Nada é público por aqui.
+
+| Data | Tema | Resultado |
+|---|---|---|
+| 2026-11-23 | Teoria: os Pikachu novos de Pokémon Winds e Waves e o segredo do vento e das ondas | FALHA: checagem de fatos (não enviado) |
+| 2026-11-26 | gameplay snake | PRIVADO videoId=fcOy4ovyC98 https://youtube.com/shorts/fcOy4ovyC98 — falta só trocar para Público (rotina do bot) |

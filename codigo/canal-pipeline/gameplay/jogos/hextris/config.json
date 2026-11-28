@@ -1,0 +1,144 @@
+{
+ "id": "hextris",
+ "titulo_tela": "IA JOGA HEXTRIS",
+ "gancho": "Ae. Hoje é Hextris, o hexágono que gira e junta cor.",
+ "tts": [
+  [
+   "Hextris",
+   "Récstris"
+  ],
+  [
+   "GPL",
+   "gê pê éle"
+  ]
+ ],
+ "curta": 150,
+ "marcos": [
+  100,
+  200,
+  300,
+  500,
+  750,
+  1000,
+  1500,
+  2000,
+  3000,
+  5000
+ ],
+ "numeros_ok": [],
+ "curtas": [
+  "Já era. {pts}. Começo ruim.",
+  "De novo. {sc}. Calma. Eu ajustei o giro.",
+  "Ó. {pts}. Tá melhorando, véi."
+ ],
+ "hooks": [
+  "Gira, gira.",
+  "Olha a cor.",
+  "Segura aí.",
+  "Junta três.",
+  "E não para por aí.",
+  "Ó o ritmo.",
+  "Tá rápido agora.",
+  "Pera, pera...",
+  "Olha isso.",
+  "Quase.",
+  "Boa.",
+  "Cê é louco.",
+  "Bora, bora.",
+  "Estourou."
+ ],
+ "niveis": {
+  "MELHORANDO": "Agora eu procuro o lado mais baixo.",
+  "LIGADA": "Agora eu procuro a mesma cor pra estourar.",
+  "FOCADA": "Nível focado. Cor igual, lado baixo e giro curto."
+ },
+ "capitulos_nivel": {
+  "MELHORANDO": "Lado mais baixo",
+  "LIGADA": "Juntando cores",
+  "FOCADA": "Nível focado"
+ },
+ "fim_frase": "Joguei de verdade, giro por giro, sem imagem inventada.",
+ "titulo": {
+  "pt-BR": "IA JOGA Hextris de verdade (recorde {high} pontos)",
+  "pt-PT": "IA JOGA Hextris a sério (recorde {high} pontos)",
+  "en": "An AI PLAYS Hextris for real (high score {high})",
+  "es": "Una IA JUEGA Hextris de verdad (récord {high} puntos)"
+ },
+ "titulo_short": {
+  "pt-BR": "IA JOGA Hextris (recorde {high}) #shorts",
+  "pt-PT": "IA JOGA Hextris (recorde {high}) #shorts",
+  "en": "An AI PLAYS Hextris (high score {high}) #shorts",
+  "es": "Una IA JUEGA Hextris (récord {high}) #shorts"
+ },
+ "descricao_jogo": {
+  "pt-BR": "A IA do Pixel Prosa jogou Hextris de verdade, girando o hexágono na mesma velocidade do teclado. Foram {n} tentativas e o recorde do dia foi {high} pontos. No começo o bot girava meio no chute; depois passou a procurar a mesma cor para estourar os blocos.",
+  "pt-PT": "A IA do Pixel Prosa jogou Hextris a sério, a girar o hexágono à mesma velocidade do teclado. Foram {n} tentativas e o recorde do dia foi {high} pontos. No início o bot girava um pouco à sorte; depois passou a procurar a mesma cor para rebentar os blocos.",
+  "en": "The Pixel Prosa AI actually played Hextris, rotating the hexagon at keyboard speed. There were {n} attempts and the high score of the day was {high} points. At first the bot rotated half at random; then it started looking for matching colors to clear the blocks.",
+  "es": "La IA de Pixel Prosa jugó Hextris de verdad, girando el hexágono a la velocidad del teclado. Fueron {n} intentos y el récord del día fue {high} puntos. Al principio el bot giraba medio al azar; después empezó a buscar el mismo color para reventar los bloques."
+ },
+ "credito_linhas": {
+  "pt-BR": [
+   "Jogo: Hextris, do Hextris team (licença GPL-3.0).",
+   "Código-fonte e licença: https://github.com/Hextris/hextris",
+   "Cópia usada aqui: original sem anúncio/analytics e sem enviar placar para servidor (mudança permitida pela GPL)."
+  ],
+  "pt-PT": [
+   "Jogo: Hextris, da Hextris team (licença GPL-3.0).",
+   "Código-fonte e licença: https://github.com/Hextris/hextris",
+   "Cópia usada aqui: original sem anúncios/analytics e sem enviar pontuação para servidor (alteração permitida pela GPL)."
+  ],
+  "en": [
+   "Game: Hextris by the Hextris team (GPL-3.0 license).",
+   "Source code and license: https://github.com/Hextris/hextris",
+   "Copy used here: the original without ads/analytics and without sending scores to a server (change allowed by the GPL)."
+  ],
+  "es": [
+   "Juego: Hextris, del Hextris team (licencia GPL-3.0).",
+   "Código fuente y licencia: https://github.com/Hextris/hextris",
+   "Copia usada aquí: el original sin anuncios/analytics y sin enviar la puntuación a un servidor (cambio permitido por la GPL)."
+  ]
+ },
+ "hashtags": "#hextris #puzzle #gameplay #ia #inteligenciaartificial #pixelprosa",
+ "credito": {
+  "nome": "Hextris",
+  "autor": "Hextris team",
+  "licenca": "GPL-3.0",
+  "url": "https://github.com/Hextris/hextris",
+  "origem": "Jogo open source GPL-3.0; cópia sem anúncio/analytics e sem envio de placar; bot do Pixel Prosa."
+ },
+ "trad": {
+  "pt-PT": {
+   "Tá rápido": "Está rápido",
+   "Estourou": "Rebentou",
+   "estourar": "rebentar"
+  },
+  "en": {
+   "Ae. Hoje é Hextris, o hexágono que gira e junta cor.": "Hey. Today it's Hextris, the spinning color-matching hexagon.",
+   "Calma. Eu ajustei o giro.": "Easy. I adjusted the rotation.",
+   "Gira, gira.": "Spin, spin.",
+   "Olha a cor.": "Watch the color.",
+   "Junta três.": "Match three.",
+   "Tá rápido agora.": "It's fast now.",
+   "Estourou.": "Cleared.",
+   "Agora eu procuro o lado mais baixo.": "Now I look for the lowest side.",
+   "Agora eu procuro a mesma cor pra estourar.": "Now I look for the same color to clear.",
+   "Nível focado. Cor igual, lado baixo e giro curto.": "Focused mode. Same color, low side, short spin.",
+   "Joguei de verdade, giro por giro, sem imagem inventada.": "I actually played, spin by spin, no made-up images.",
+   "Eu ajustei o giro.": "I adjusted the rotation."
+  },
+  "es": {
+   "Ae. Hoje é Hextris, o hexágono que gira e junta cor.": "Eh. Hoy toca Hextris, el hexágono que gira y junta colores.",
+   "Calma. Eu ajustei o giro.": "Calma. Ajusté el giro.",
+   "Gira, gira.": "Gira, gira.",
+   "Olha a cor.": "Mira el color.",
+   "Junta três.": "Junta tres.",
+   "Tá rápido agora.": "Ahora va rápido.",
+   "Estourou.": "Reventó.",
+   "Agora eu procuro o lado mais baixo.": "Ahora busco el lado más bajo.",
+   "Agora eu procuro a mesma cor pra estourar.": "Ahora busco el mismo color para reventar.",
+   "Nível focado. Cor igual, lado baixo e giro curto.": "Nivel enfocado. Mismo color, lado bajo y giro corto.",
+   "Joguei de verdade, giro por giro, sem imagem inventada.": "Jugué de verdad, giro por giro, sin imágenes inventadas.",
+   "Eu ajustei o giro.": "Ajusté el giro."
+  }
+ }
+}

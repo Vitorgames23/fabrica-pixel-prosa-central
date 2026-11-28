@@ -1,0 +1,13 @@
+{
+ "status": "aguardando nova versão",
+ "ativo": false,
+ "nota": "GANCHO DESLIGADO (Vitor, 21/11/2026 23:28 BRT: a versão nova do Faísca ainda está sendo feita). Nada de Faísca na agenda nem gravação até ligar. Plano quando ligar: série LONGA (8–10+ min) Parte 1, 2, 3... até zerar, usando a build mais nova existente (sem editar/rebuildar código), numa CÓPIA com XDG_DATA_HOME isolado (save próprio da série, NUNCA o do Vitor em ~/.local/share/godot/app_userdata/Faísca Pesca/). Zerou -> zerado=true e o Faísca volta ao bloqueio sozinho. Para ligar: definir versao_jogo/fonte_build, ativo=true, status='ativo', colocar as datas em datas_permitidas e criar gameplay/faisca/rodar-faisca (o despacho do rodar-gameplay já chama esse script em dia tipo 'faisca').",
+ "versao_jogo": null,
+ "fonte_build": null,
+ "xdg_data_home": "/workspace/entrega/canal-auto/faisca-serie/xdg-data",
+ "save_copia": null,
+ "parte_atual": 1,
+ "zerado": false,
+ "datas_permitidas": [],
+ "partes": []
+}

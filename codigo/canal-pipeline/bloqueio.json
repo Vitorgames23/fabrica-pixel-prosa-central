@@ -1,0 +1,27 @@
+{
+  "nota": "SUBSTITUÍDO por regras.json (seção 'bloqueio') em 21/11/2026 23:35 BRT. Mantido só como histórico; canal-bloqueio lê regras.json.",
+  "termos": [
+    {
+      "id": "roblox",
+      "regex": "\\broblox\\b"
+    },
+    {
+      "id": "gta6",
+      "regex": "\\bgta[\\s_-]*(6|vi)\\b|grand\\s+theft\\s+auto[\\s:_-]*(6|vi)\\b"
+    },
+    {
+      "id": "faisca",
+      "regex": "fa[ií]sca"
+    },
+    {
+      "id": "freefire",
+      "regex": "free[\\s_-]*fire"
+    }
+  ],
+  "faisca_serie": {
+    "ativo": false,
+    "status": "aguardando nova versão",
+    "estado": "/workspace/entrega/canal-auto/faisca-serie/estado.json",
+    "nota": "Desligado. Quando ligado: Faísca só liberado nas datas da série (estado.json datas_permitidas) enquanto zerado=false e ativo=true nos dois arquivos."
+  }
+}

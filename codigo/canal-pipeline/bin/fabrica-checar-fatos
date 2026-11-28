@@ -1,0 +1,706 @@
+#!/home/box/canalenv/bin/python3
+"""Coleta fatos oficiais e confere o roteiro antes da voz/envio.
+
+  fabrica-checar-fatos coletar --tema T --jogo J --out DIR/fatos.txt [--url URL] [--query Q]
+  fabrica-checar-fatos checar  --fatos DIR/fatos.txt --roteiro DIR/roteiro.json [--reescrever]
+  fabrica-checar-fatos final   --pasta PASTA_DO_DIA [--fatos F] [--max-leves 3]
+
+Atualização 21/11/2026: nomes próprios sem apoio nos fatos, outro jogo citado como fato,
+fonte velha para tema de "novidade/semana" (gate duro) e limite de frases suspeitas no total.
+`final` = QC FINAL antes de postar: compara narração + SRT finais com a lista de fatos,
+confere metadado lido em voz alta, sincronia das legendas com o áudio final, títulos en/es
+traduzidos, descrições sem português no lugar de en/es e arte de IA. Grave ou leves demais =
+exit 2 (NÃO postar nesse dia). Grava PASTA/qc-final.json.
+
+Coleta (barata): busca yt-dlp só de metadados, escolhe o canal mais oficial e grava
+fatos.txt + fatos.json + escolha.json (ao lado). Não baixa vídeo.
+Checagem: confronta nomes de jogo/edição, datas, números e nomes próprios com o
+arquivo de fatos; blocklist de jogos inventados (ex.: Minecraft Dungeons como
+novidade). Uma passagem curta na IA local ajuda a achar afirmações extras.
+Frases marcada são reescritas como teoria explícita. Se sobrar flag demais,
+sai com código 2 (não enviar). Código 0 = ok (talvez reescrito), 1 = uso/erro.
+Nada é publicado.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+
+YTDLP = os.environ.get("YTDLP", "/home/box/tools/bin/yt-dlp")
+ROOT = Path("/home/box/tools/canal-pipeline")
+MAX_HARD = int(os.environ.get("FABRICA_FATOS_MAX_FLAGS", "5"))
+
+# canais/uploader que costumam ser a fonte oficial, por jogo/tema
+OFICIAIS = [
+    (r"gta|grand theft", ["rockstar games", "rockstar"]),
+    (r"minecraft", ["minecraft", "mojang", "mojang studios", "xbox", "minecraft java"]),
+    (r"roblox", ["roblox", "roblox official"]),
+    (r"clash royale", ["clash royale", "supercell"]),
+    (r"pok[eé]mon", ["pokémon", "pokemon", "the pokémon company", "nintendo"]),
+    (r"brawl", ["brawl stars", "supercell"]),
+]
+
+# edições/jogos que a IA local já inventou como "novidade"; só valem se estiverem nos fatos
+BLOCKLIST = [
+    "Minecraft Dungeons", "Minecraft: Dungeons", "Minecraft Legends", "Minecraft Earth",
+    "Minecraft Story Mode", "Minecraft: Story Mode", "Minecraft Education",
+    "GTA 7", "GTA VII", "GTA V Remastered", "GTA 5 Remastered", "GTA VI leaked",
+    "Free Fire", "Garena Free Fire", "Faísca", "Faisca",
+]
+
+ALLOW = {
+    "vitor", "pixel", "prosa", "pixel prosa", "ia", "bot", "youtube", "short", "shorts",
+    "trailer", "teaser", "oficial", "official", "teoria", "jogo", "vídeo", "video",
+    "canal", "descrição", "descricao", "fonte", "crédito", "credito", "comenta",
+    "segunda", "terça", "terca", "quarta", "quinta", "sexta", "sábado", "sabado",
+    "domingo", "janeiro", "fevereiro", "março", "marco", "abril", "maio", "junho",
+    "julho", "agosto", "setembro", "outubro", "novembro", "dezembro",
+    "minecraft", "roblox", "pokémon", "pokemon", "supercell", "mojang", "rockstar",
+    "nintendo", "xbox", "microsoft",
+}
+
+MES = r"(janeiro|fevereiro|mar[cç]o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)"
+RE_ANO = re.compile(r"\b((?:19|20)\d{2})\b")
+RE_DATA = re.compile(rf"\b(\d{{1,2}}[/\-.]\d{{1,2}}(?:[/\-.](?:19|20)?\d{{2}})?)|\b(\d{{1,2}}\s+de\s+{MES}(?:\s+de\s+(?:19|20)\d{{2}})?)|\b({MES}\s+de\s+(?:19|20)\d{{2}})\b", re.I)
+RE_VER = re.compile(r"\b(v?\d+\.\d+(?:\.\d+)*)\b", re.I)
+RE_NUM = re.compile(r"\b(\d{2,})\b")
+RE_EDICAO = re.compile(
+    r"\b((?:[Mm]inecraft|[Rr]oblox|GTA|[Gg]rand [Tt]heft [Aa]uto|[Pp]ok[eéÉ]mon|[Cc]lash [Rr]oyale|[Bb]rawl [Ss]tars)"
+    r"(?:\s*[:\-–]\s*|\s+)(?:[A-ZÁÉÍÓÚÂÊÔÃÕ][\wÁÉÍÓÚÂÊÔÃÕ'+]*|\d+)"
+    r"(?:\s+[A-ZÁÉÍÓÚÂÊÔÃÕ][\wÁÉÍÓÚÂÊÔÃÕ'+]*){0,3})"
+)
+RE_TEORIA = re.compile(
+    r"\b(teoria|ningu[eé]m confirmou|n[aã]o (?:est[aá] |foi )?confirmad|pode ser|"
+    r"talvez|eu acho|imagina se|e se (?:for|isso)|n[aã]o [eé] fato|"
+    r"isso [eé] (?:s[oó] )?teoria|n[aã]o oficial)\b",
+    re.I,
+)
+
+
+MAX_TOTAL = int(os.environ.get("FABRICA_FATOS_MAX_SUSPEITAS", "8"))
+RE_NOVIDADE = re.compile(r"(?i)\b(semana|novo|nova|novidade|novidades|drop|update|atualiza[cç][aã]o|bombando|"
+                         r"lan[cç]amento|revelad[oa]|chegou|chegando|este m[eê]s|hoje)\b")
+JOGOS_CONHECIDOS = ["Minecraft", "Roblox", "GTA", "Grand Theft Auto", "Pokémon", "Pokemon", "Clash Royale",
+                    "Clash of Clans", "Brawl Stars", "Fortnite", "Free Fire", "Subway Surfers", "Valorant",
+                    "League of Legends", "Zelda", "Mario", "Sonic", "Call of Duty", "Among Us", "Genshin"]
+# palavras que costumam vir com maiúscula no meio da frase e não são "nome próprio" a checar
+COMUNS_MAIUSC = {
+    "eu", "ia", "bot", "vitor", "pixel", "prosa", "youtube", "shorts", "short", "brasil", "deus", "ae", "bora",
+    "teoria", "trailer", "comenta", "atenção", "repito", "será", "mas", "e", "ou", "o", "a", "os", "as", "um",
+    "uma", "só", "isso", "aí", "olha", "segura", "agora", "ninguém", "pergunta", "quer", "deixa", "tema",
+    "android", "ios", "windows", "pc", "xbox", "playstation", "nintendo", "switch", "steam", "google", "play",
+    "rockstar", "mojang", "supercell", "microsoft", "temporada", "season", "capítulo", "episódio",
+    "trailer", "teaser", "update", "drop", "live", "oficial", "official",
+}
+RE_NOME = re.compile(r"(?<![.!?:]\s)(?<!^)\b([A-ZÁÉÍÓÚÂÊÔÃÕ][a-záéíóúâêôãõç]{2,}(?:\s+(?:de|do|da|dos|das)?\s*[A-ZÁÉÍÓÚÂÊÔÃÕ][a-záéíóúâêôãõç]{2,}){0,3})")
+
+
+def nomes_proprios(fr: str) -> list[str]:
+    """Nomes com maiúscula no MEIO da frase (não a 1ª palavra), fora da lista de comuns."""
+    out = []
+    corpo = fr.strip()
+    # pula a 1ª palavra da frase e as que vêm depois de . ! ? :
+    for m in RE_NOME.finditer(corpo):
+        ini = m.start()
+        antes = corpo[:ini].rstrip()
+        if not antes or antes[-1] in ".!?:\"'“—-(":
+            continue
+        termo = m.group(1).strip()
+        pal = [w for w in re.split(r"\s+", termo) if w.lower() not in ("de", "do", "da", "dos", "das")]
+        if all(w.lower() in COMUNS_MAIUSC for w in pal):
+            continue
+        out.append(termo)
+    return out
+
+
+def fonte_velha(fatos: str, tema: str, limite_dias: int = 400) -> str:
+    """Tema de novidade/semana com vídeo-fonte antigo = o vídeo vai falar de coisa velha como nova."""
+    m = re.search(r"Publicado em:\s*(\d{4}-\d{2}-\d{2})", fatos or "")
+    if not m or not RE_NOVIDADE.search(tema or ""):
+        return ""
+    try:
+        d = datetime.strptime(m.group(1), "%Y-%m-%d")
+    except ValueError:
+        return ""
+    dias = (datetime.now() - d).days
+    if dias > limite_dias:
+        return f"fonte de {m.group(1)} ({dias} dias) para um tema de novidade/semana: '{tema[:80]}'"
+    return ""
+
+
+def tema_de_fatos(fatos: str) -> tuple[str, str]:
+    t = re.search(r"^Tema do dia:\s*(.+)$", fatos or "", re.M)
+    j = re.search(r"^Jogo:\s*(.+)$", fatos or "", re.M)
+    return (t.group(1).strip() if t else ""), (j.group(1).strip() if j else "")
+
+
+def agora():
+    return datetime.now().astimezone().isoformat(timespec="seconds")
+
+
+def norm(s: str) -> str:
+    return re.sub(r"\s+", " ", (s or "").strip().lower())
+
+
+def nos_fatos(termo: str, fatos_n: str) -> bool:
+    t = norm(termo)
+    if not t or t in ALLOW:
+        return True
+    if t in fatos_n:
+        return True
+    # tokens longos: todos presentes
+    parts = [p for p in re.split(r"[^\wáéíóúâêôãõ]+", t) if len(p) >= 4 and p not in ALLOW]
+    if parts and all(p in fatos_n for p in parts):
+        return True
+    return False
+
+
+def ytdlp(args, timeout=120):
+    r = subprocess.run([YTDLP, *args], capture_output=True, text=True, timeout=timeout)
+    return r
+
+
+def buscar(query: str, n=5):
+    r = ytdlp([
+        f"ytsearch{n}:{query}", "--dump-json", "--no-download", "--skip-download",
+        "--no-warnings", "--flat-playlist", "--ignore-no-formats-error",
+    ], timeout=150)
+    itens = []
+    for line in (r.stdout or "").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            d = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        vid = d.get("id")
+        itens.append({
+            "id": vid,
+            "title": d.get("title") or "",
+            "url": d.get("url") or (f"https://www.youtube.com/watch?v={vid}" if vid else ""),
+            "channel": d.get("channel") or d.get("uploader") or "",
+            "duration": d.get("duration"),
+            "upload_date": d.get("upload_date") or d.get("release_date") or "",
+        })
+    return itens, (r.stderr or "")[-400:]
+
+
+def metadados(url: str) -> dict:
+    if url and not str(url).startswith("http"):
+        url = f"https://www.youtube.com/watch?v={url}"
+    last_err = ""
+    for tent in range(2):
+        r = ytdlp([
+            url, "--dump-json", "--no-download", "--skip-download",
+            "--no-warnings", "--no-playlist",
+        ], timeout=90)
+        raw = (r.stdout or "").strip()
+        if raw:
+            try:
+                return json.loads(raw.splitlines()[0])
+            except json.JSONDecodeError as e:
+                last_err = str(e)
+        last_err = (r.stderr or last_err or f"exit {r.returncode}")[-300:]
+    print(f"AVISO metadados incompletos: {last_err}", file=sys.stderr)
+    return {}
+
+
+def canais_preferidos(jogo: str, tema: str):
+    blob = f"{jogo} {tema}".lower()
+    for pat, chans in OFICIAIS:
+        if re.search(pat, blob, re.I):
+            return [c.lower() for c in chans]
+    return []
+
+
+def escolher(itens, preferidos):
+    def score(it):
+        ch = (it.get("channel") or "").lower()
+        tit = (it.get("title") or "").lower()
+        s = 0
+        if any(p in ch for p in preferidos):
+            s += 100
+        if "official" in tit or "oficial" in tit:
+            s += 20
+        if "trailer" in tit or "teaser" in tit or "gameplay" in tit:
+            s += 10
+        if "fan" in tit or "mod " in tit or "leak" in tit:
+            s -= 30
+        return s
+    if not itens:
+        return None
+    return sorted(itens, key=score, reverse=True)[0]
+
+
+def limpar_desc(desc: str, n=1800) -> str:
+    desc = re.sub(r"https?://\S+", "", desc or "")
+    linhas = []
+    for l in desc.splitlines():
+        l = l.strip()
+        if not l or l.startswith("#") or l.lower().startswith("subscribe"):
+            continue
+        linhas.append(l)
+    return "\n".join(linhas)[:n]
+
+
+def coletar(args) -> int:
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    jogo, tema = args.jogo or "", args.tema or ""
+    query = args.query or " ".join(x for x in [jogo, "trailer oficial"] if x).strip()
+    preferidos = canais_preferidos(jogo, tema)
+    escolhido = None
+    meta = {}
+    if args.url:
+        meta = metadados(args.url)
+        if meta:
+            escolhido = {
+                "id": meta.get("id"),
+                "title": meta.get("title") or "",
+                "url": meta.get("webpage_url") or args.url,
+                "channel": meta.get("channel") or meta.get("uploader") or "",
+                "duration": meta.get("duration"),
+                "upload_date": meta.get("upload_date") or "",
+            }
+    itens = []
+    err = ""
+    if not escolhido:
+        itens, err = buscar(query, n=5)
+        escolhido = escolher(itens, preferidos)
+        if escolhido and escolhido.get("url"):
+            meta = metadados(escolhido["url"]) or {}
+            if meta:
+                escolhido.update({
+                    "title": meta.get("title") or escolhido["title"],
+                    "channel": meta.get("channel") or meta.get("uploader") or escolhido["channel"],
+                    "duration": meta.get("duration") or escolhido.get("duration"),
+                    "upload_date": meta.get("upload_date") or escolhido.get("upload_date"),
+                    "url": meta.get("webpage_url") or escolhido["url"],
+                })
+    if not escolhido:
+        print(f"coleta FALHOU: nenhum resultado para {query!r} ({err})", file=sys.stderr)
+        return 2
+
+    desc = limpar_desc(meta.get("description") or "")
+    data = escolhido.get("upload_date") or ""
+    if re.fullmatch(r"\d{8}", str(data)):
+        data = f"{data[0:4]}-{data[4:6]}-{data[6:8]}"
+    dur = escolhido.get("duration")
+    linhas = [
+        f"Tema do dia: {tema}",
+        f"Jogo: {jogo}" if jogo else "",
+        f"Fonte oficial: {escolhido.get('title')} — {escolhido.get('channel')}",
+        f"URL: {escolhido.get('url')}",
+        f"Publicado em: {data}" if data else "",
+        f"Duração do vídeo-fonte: {dur}s" if dur else "",
+        "Fatos extraídos da descrição/metadados oficiais (use SÓ isto; o que não estiver aqui é teoria):",
+        desc or "(sem descrição; use somente título, canal, data e URL acima)",
+    ]
+    texto = "\n".join(l for l in linhas if l).strip() + "\n"
+    out.write_text(texto, encoding="utf-8")
+    blob = {
+        "quando": agora(),
+        "tema": tema,
+        "jogo": jogo,
+        "query": query,
+        "url": escolhido.get("url"),
+        "titulo": escolhido.get("title"),
+        "canal": escolhido.get("channel"),
+        "upload_date": data,
+        "duration": dur,
+        "fatos_path": str(out),
+        "candidatos": itens[:5],
+    }
+    (out.with_suffix(".json")).write_text(json.dumps(blob, ensure_ascii=False, indent=1), encoding="utf-8")
+    # escolha.json no mesmo WORKDIR, se ainda não existir
+    esc = out.parent / "escolha.json"
+    if not esc.is_file():
+        esc.write_text(json.dumps({
+            "tema": tema,
+            "jogo": jogo,
+            "url": escolhido.get("url"),
+            "canal": escolhido.get("channel"),
+            "titulo_trailer": escolhido.get("title"),
+            "motivo": "Fonte oficial coletada automaticamente (metadados yt-dlp) para a fábrica autônoma.",
+        }, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"fatos ok: {escolhido.get('title')} ({escolhido.get('channel')}) -> {out}")
+    print(f"url: {escolhido.get('url')}")
+    return 0 if (desc or escolhido.get("title")) else 2
+
+
+def frases_de(roteiro: Path) -> list[str]:
+    if roteiro.suffix.lower() == ".json":
+        d = json.loads(roteiro.read_text(encoding="utf-8"))
+        falas = d.get("falas") or []
+        if falas:
+            return [str(x).strip() for x in falas if str(x).strip()]
+        txt = d.get("texto_narracao") or ""
+        return [l.strip() for l in re.split(r"(?<=[.!?])\s+", txt) if l.strip()]
+    txt = roteiro.read_text(encoding="utf-8")
+    return [l.strip() for l in txt.splitlines() if l.strip()]
+
+
+def achar_flags(frases, fatos_n: str) -> list[dict]:
+    flags = []
+    for i, fr in enumerate(frases):
+        teoria = bool(RE_TEORIA.search(fr))
+        achados = []
+        for nome in BLOCKLIST:
+            if re.search(re.escape(nome), fr, re.I) and not nos_fatos(nome, fatos_n):
+                achados.append(("blocklist", nome))
+        # 21/11/2026: outro jogo citado (não é o do dia nem está nos fatos)
+        for jg in JOGOS_CONHECIDOS:
+            if re.search(r"\b" + re.escape(jg) + r"\b", fr, re.I) and not nos_fatos(jg, fatos_n):
+                achados.append(("outro_jogo", jg))
+        # 21/11/2026: nome próprio sem apoio nos fatos (ex.: "Espelho Evoluído" inventado)
+        for nm in nomes_proprios(fr):
+            if not nos_fatos(nm, fatos_n):
+                achados.append(("nome", nm))
+        for rx, tipo in ((RE_EDICAO, "edicao"), (RE_DATA, "data"), (RE_ANO, "ano"), (RE_VER, "versao"), (RE_NUM, "numero")):
+            for m in rx.finditer(fr):
+                termo = next((g for g in m.groups() if g), m.group(0))
+                if not termo:
+                    continue
+                # anos/números de 1 dígito já filtrados; ignore anos dentro de URL
+                if tipo == "numero" and (RE_ANO.fullmatch(termo) or RE_VER.fullmatch(termo)):
+                    continue
+                if nos_fatos(termo, fatos_n):
+                    continue
+                # números pequenos de estrutura (10 s, 20 s) — ignore 10-20 se a frase fala de segundos
+                if tipo == "numero" and termo.isdigit() and int(termo) <= 20 and re.search(r"\bsegundos?\b", fr, re.I):
+                    continue
+                achados.append((tipo, termo))
+        # dedup termos
+        visto = set()
+        uniq = []
+        for t, termo in achados:
+            k = (t, norm(termo))
+            if k in visto:
+                continue
+            visto.add(k)
+            uniq.append((t, termo))
+        if uniq:
+            flags.append({
+                "i": i,
+                "frase": fr,
+                "termos": [{"tipo": t, "termo": termo} for t, termo in uniq],
+                "ja_teoria": teoria,
+                "hard": any(t in ("blocklist", "edicao", "data", "ano", "outro_jogo", "nome") or (t == "numero" and termo.isdigit() and len(termo) >= 3) for t, termo in uniq),
+            })
+    return flags
+
+
+def passagem_ia(frases, fatos: str) -> list[dict]:
+    """Passagem curta e barata; se o Ollama falhar, ignora."""
+    try:
+        sys.path.insert(0, str(ROOT / "ia-local"))
+        import ialocal as ia  # type: ignore
+    except Exception as e:
+        print(f"AVISO passagem IA indisponível: {e}", file=sys.stderr)
+        return []
+    trecho = "\n".join(f"{i+1}. {fr}" for i, fr in enumerate(frases))[:3500]
+    prompt = (
+        "Fatos permitidos (é PROIBIDO afirmar qualquer nome de jogo, edição, data, número "
+        "ou nome próprio que não esteja aqui):\n"
+        f"{fatos[:2000]}\n\nRoteiro numerado:\n{trecho}\n\n"
+        "Responda SÓ um JSON: {\"flags\":[{\"n\":1,\"termo\":\"...\",\"motivo\":\"...\"}]}. "
+        "Inclua só afirmações apresentadas como fato e que não estejam nos fatos. "
+        "Se estiver tudo apoiado nos fatos, flags=[]."
+    )
+    try:
+        txt, _m = ia.chat(prompt, "livre", "pixel", json_mode=True, temperatura=0.1, max_tokens=400)
+        data = ia.json_de(txt) or {}
+        return data.get("flags") or []
+    except Exception as e:
+        print(f"AVISO passagem IA falhou (sigo com a checagem simples): {e}", file=sys.stderr)
+        return []
+
+
+def reescrever_como_teoria(frase: str) -> str:
+    if RE_TEORIA.search(frase):
+        return frase
+    f = frase[0].lower() + frase[1:] if frase and frase[0].isupper() and (len(frase) == 1 or not frase[1].isupper()) else frase
+    return "Isso é teoria, ninguém confirmou: " + f
+
+
+def salvar_roteiro(path: Path, frases: list[str], flags_info: dict):
+    texto = "\n".join(frases)
+    if path.suffix.lower() == ".json":
+        d = json.loads(path.read_text(encoding="utf-8"))
+        d["falas"] = frases
+        d["texto_narracao"] = " ".join(frases)
+        d.setdefault("ia_local", {})["checagem_fatos"] = flags_info
+        tmp = path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+        os.replace(tmp, path)
+        lado = path.parent / "roteiro_ia.txt"
+        if lado.is_file() or True:
+            lado.write_text(texto + "\n", encoding="utf-8")
+    else:
+        path.write_text(texto + "\n", encoding="utf-8")
+
+
+def checar(args) -> int:
+    fatos_p = Path(args.fatos)
+    rot_p = Path(args.roteiro)
+    if not fatos_p.is_file():
+        print("sem fatos.txt — não envio", file=sys.stderr)
+        return 2
+    if not rot_p.is_file():
+        print(f"sem roteiro: {rot_p}", file=sys.stderr)
+        return 2
+    fatos = fatos_p.read_text(encoding="utf-8")
+    fatos_n = norm(fatos)
+    if len(fatos_n) < 40:
+        print("fatos.txt curto demais — não envio", file=sys.stderr)
+        return 2
+    frases = frases_de(rot_p)
+    tema_f, _jogo_f = tema_de_fatos(fatos)
+    velha = fonte_velha(fatos, tema_f)
+    if velha:
+        print(f"checagem REPROVADA — {velha}. Escolha uma fonte oficial recente ou mude o tema.")
+        (rot_p.parent / "checagem-fatos.json").write_text(json.dumps(
+            {"quando": agora(), "reprovado": "fonte_velha", "motivo": velha}, ensure_ascii=False, indent=1), encoding="utf-8")
+        return 2
+    flags = achar_flags(frases, fatos_n)
+    extra = passagem_ia(frases, fatos) if os.environ.get("FABRICA_FATOS_SEM_IA") != "1" else []
+    for ex in extra:
+        try:
+            i = int(ex.get("n", 0)) - 1
+        except (TypeError, ValueError):
+            i = -1
+        if i < 0 or i >= len(frases):
+            # tenta casar pela substring
+            termo = str(ex.get("termo") or "")
+            i = next((k for k, fr in enumerate(frases) if termo and termo.lower() in fr.lower()), -1)
+        if i < 0:
+            continue
+        ja = next((f for f in flags if f["i"] == i), None)
+        item = {"tipo": "ia", "termo": ex.get("termo") or "afirmação", "motivo": ex.get("motivo")}
+        if ja:
+            ja["termos"].append(item)
+            ja["hard"] = True
+        else:
+            flags.append({"i": i, "frase": frases[i], "termos": [item], "ja_teoria": bool(RE_TEORIA.search(frases[i])), "hard": True})
+    reescritas = []
+    removidas = []
+    if args.reescrever:
+        for f in flags:
+            # 21/11/2026: nome próprio/outro jogo sem apoio = entidade inventada -> corta a frase
+            block = any(t.get("tipo") in ("blocklist", "nome", "outro_jogo") for t in f["termos"])
+            if block:
+                frases[f["i"]] = ""
+                f["removida"] = True
+                removidas.append(f["i"])
+                continue
+            if f.get("ja_teoria"):
+                continue
+            nova = reescrever_como_teoria(frases[f["i"]])
+            if nova != frases[f["i"]]:
+                frases[f["i"]] = nova
+                f["reescrita"] = nova
+                reescritas.append(f["i"])
+        frases[:] = [x for x in frases if x.strip()]
+    # reconta no texto já reescrito/limpo: blocklist residual ou fato ainda sem rótulo
+    remaining = achar_flags(frases, fatos_n) if args.reescrever else flags
+    hard = [f for f in remaining if f.get("hard") and not f.get("ja_teoria")]
+    info = {
+        "quando": agora(),
+        "flags": flags,
+        "reescritas": reescritas,
+        "removidas": removidas if args.reescrever else [],
+        "hard_restantes": len(hard),
+        "max": MAX_HARD,
+    }
+    salvar = rot_p.parent / "checagem-fatos.json"
+    salvar.write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
+    if args.reescrever and (reescritas or removidas):
+        salvar_roteiro(rot_p, frases, {"hard_restantes": len(hard), "reescritas": len(reescritas), "removidas": len(removidas)})
+        print(f"reescritas {len(reescritas)} frase(s) como teoria; removidas {len(removidas)} (blocklist)")
+    print(f"checagem: {len(flags)} flag(s), {len(hard)} hard restante(s) (limite {MAX_HARD})")
+    for f in flags:
+        termos = ", ".join(f"{t['tipo']}:{t['termo']}" for t in f["termos"])
+        print(f"  [{f['i']}] {termos} :: {f['frase'][:140]}")
+    if len(hard) > MAX_HARD:
+        print("checagem REPROVADA — flags demais, não enviar")
+        return 2
+    # 21/11/2026: mesmo virando teoria, roteiro com suspeita demais = IA inventando; não posta
+    n_susp = len({f["i"] for f in flags if f.get("hard")})
+    if n_susp > MAX_TOTAL:
+        print(f"checagem REPROVADA — {n_susp} frase(s) com afirmação sem apoio (limite {MAX_TOTAL}); refaça o roteiro")
+        return 2
+    return 0
+
+
+# ----------------------------- QC FINAL (21/11/2026) -----------------------------
+PT_NO_EN = re.compile(r"(?i)(clipes curtos|v[ií]deo oficial usados|sem o [áa]udio original|enquanto o vitor trampa|"
+                      r"\btrampa\b|trapa[cç]a|\btramps?\b|\bcuidando do canal\b)")
+
+
+def _ffdur(v: Path) -> float | None:
+    try:
+        r = subprocess.run(["/home/box/tools/bin/ffprobe", "-v", "error", "-show_entries", "format=duration",
+                            "-of", "csv=p=0", str(v)], capture_output=True, text=True, timeout=30)
+        return float(r.stdout.strip())
+    except Exception:
+        return None
+
+
+def _toks(s: str) -> list[str]:
+    import unicodedata
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
+    return re.findall(r"[a-z0-9]+", s)
+
+
+def final(args) -> int:
+    sys.path.insert(0, str(ROOT / "etapas"))
+    from roteiro_regras import e_metadado, titulo_no_idioma  # type: ignore
+    import legendas_srt as LS  # type: ignore
+    run = Path(args.pasta).resolve()
+    if run.name == "_trabalho":
+        run = run.parent
+    work = run / "_trabalho"
+    graves, leves = [], []
+    # gameplay (21/11/2026): pasta pacote-short/pacote-longo de um run de gameplay; a narração do
+    # pacote é o próprio SRT; fatos de gameplay são conferidos por gameplay/checar-narracao.py
+    gameplay = run.name.startswith("pacote-") and (run.parent / "work" / "analise.json").is_file()
+    fatos_p = Path(args.fatos) if args.fatos else (work / "fatos.txt")
+    fatos = fatos_p.read_text(encoding="utf-8") if fatos_p.is_file() else ""
+    narr_p = next((p for p in (run / "narracao_ptBR.txt", work / "narracao_ptBR.txt") if p.is_file()), None)
+    narr = [l.strip() for l in narr_p.read_text(encoding="utf-8").splitlines() if l.strip()] if narr_p else []
+    if gameplay and not narr and (run / "legendas_pt-BR.srt").is_file():
+        narr = [c[2] for c in LS.ler_srt(run / "legendas_pt-BR.srt")]
+    if not narr:
+        graves.append("sem narracao_ptBR.txt final")
+    # 1) metadado lido em voz alta
+    metas = [l for l in narr if e_metadado(l)]
+    if metas:
+        graves.append(f"narração lê metadado cru ({len(metas)} linha(s)): '{metas[0][:70]}'")
+    # 2) fatos: só dá para comparar se houver lista de fatos (fábrica autônoma); rotina do bot pode não ter
+    if fatos:
+        tema_f, _j = tema_de_fatos(fatos)
+        velha = fonte_velha(fatos, tema_f)
+        if velha:
+            graves.append(velha)
+        fl = achar_flags(narr, norm(fatos))
+        soltas = [f for f in fl if f.get("hard") and not f.get("ja_teoria")]
+        if len(soltas) > MAX_HARD:
+            graves.append(f"{len(soltas)} afirmação(ões) como FATO sem apoio nos fatos (ex.: '{soltas[0]['frase'][:70]}')")
+        elif soltas:
+            leves += [f"fato sem apoio: '{f['frase'][:70]}' ({', '.join(t['termo'] for t in f['termos'])})" for f in soltas]
+        n_susp = len({f["i"] for f in fl if f.get("hard")})
+        if n_susp > MAX_TOTAL:
+            graves.append(f"{n_susp} frases com afirmações sem apoio (mesmo como teoria) — roteiro inventado demais")
+    elif gameplay:
+        gc = run.parent / "work" / "checagem-narracao.json"
+        if gc.is_file():
+            try:
+                g = json.loads(gc.read_text(encoding="utf-8"))
+                if not g.get("ok"):
+                    graves.append("narração de gameplay reprovada: " + "; ".join(g.get("problemas", [])[:2]))
+            except Exception:
+                pass
+        else:
+            leves.append("gameplay sem checagem-narracao.json (rode gameplay/checar-narracao.py)")
+    else:
+        leves.append("sem fatos.txt — QC de fatos limitado (conferir manualmente com a fonte oficial)")
+    # 3) legendas: existe, sincroniza com o áudio final e bate com a narração
+    vid = next((p for p in (run / "short.mp4", work / "short_pt-BR.mp4", run / "longo.mp4") if p.is_file()), None)
+    dur = _ffdur(vid) if vid else None
+    srt = run / "legendas_pt-BR.srt"
+    if not srt.is_file():
+        graves.append("sem legendas_pt-BR.srt")
+    else:
+        for pr in LS.checar_srt(srt, work if work.is_dir() else None, dur):
+            graves.append(f"legenda pt-BR: {pr}")
+        st = _toks(" ".join(c[2] for c in LS.ler_srt(srt)))
+        nt = _toks(" ".join(narr))
+        if nt:
+            cobre = len(set(nt) & set(st)) / max(1, len(set(nt)))
+            if cobre < 0.85:
+                graves.append(f"legenda pt-BR não bate com a narração final (cobre {cobre:.0%} das palavras)")
+            for m in metas[:1]:
+                pass
+        if any(e_metadado(c[2]) for c in LS.ler_srt(srt)):
+            graves.append("legenda mostra metadado cru")
+    for lang in ("pt-PT", "en", "es"):
+        sp = run / f"legendas_{lang}.srt"
+        if sp.is_file():
+            for pr in LS.checar_srt(sp, None, dur):
+                leves.append(f"legenda {lang}: {pr}")
+    # 4) pacote: títulos/descrições nos idiomas certos
+    pj = run / "publicar.json"
+    if pj.is_file():
+        d = json.loads(pj.read_text(encoding="utf-8"))
+        for k, lang in (("en", "en"), ("es", "es")):
+            t = d.get(f"titulo_{k}")
+            if t and not titulo_no_idioma(t, lang):
+                graves.append(f"título {k} não traduzido: '{t[:60]}'")
+            if t and t.strip() == (d.get("titulo_ptBR") or "").strip():
+                graves.append(f"título {k} igual ao pt-BR")
+            desc = d.get(f"descricao_{k}") or ""
+            m = PT_NO_EN.search(desc)
+            if m:
+                leves.append(f"descrição {k} com português/erro de tradução: '{m.group(0)}'")
+        m = re.search(r"(?i)trapa[cç]a", d.get("descricao_ptPT") or "")
+        if m:
+            leves.append("descrição pt-PT com 'trapaça' (tradução errada de 'trampa')")
+    else:
+        leves.append("sem publicar.json")
+    # 5) imagens: só oficiais/reais
+    rj = work / "roteiro.json"
+    if rj.is_file():
+        try:
+            r = json.loads(rj.read_text(encoding="utf-8"))
+        except Exception:
+            r = {}
+        ia = [str(c.get("png")) for c in (r.get("cenas") or []) if "ia/" in str(c.get("png") or "")]
+        if ia:
+            graves.append(f"{len(ia)} cena(s) com imagem gerada por IA ({ia[0]}) — só imagens oficiais/reais")
+    max_leves = args.max_leves
+    ok = not graves and len(leves) <= max_leves
+    info = {"quando": agora(), "pasta": str(run), "ok": ok, "graves": graves, "leves": leves,
+            "max_leves": max_leves, "video": str(vid) if vid else None, "duracao_s": dur}
+    (run / "qc-final.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"QC FINAL {'APROVADO' if ok else 'REPROVADO — não postar hoje'}: {len(graves)} grave(s), {len(leves)} leve(s) (máx {max_leves})")
+    for g in graves:
+        print("  GRAVE:", g)
+    for l in leves:
+        print("  leve:", l)
+    return 0 if ok else 2
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("coletar")
+    c.add_argument("--tema", required=True)
+    c.add_argument("--jogo", default="")
+    c.add_argument("--out", required=True)
+    c.add_argument("--url", default="")
+    c.add_argument("--query", default="")
+    k = sub.add_parser("checar")
+    k.add_argument("--fatos", required=True)
+    k.add_argument("--roteiro", required=True)
+    k.add_argument("--reescrever", action="store_true")
+    fq = sub.add_parser("final")
+    fq.add_argument("--pasta", required=True)
+    fq.add_argument("--fatos", default="")
+    fq.add_argument("--max-leves", type=int, default=int(os.environ.get("FABRICA_FINAL_MAX_LEVES", "3")))
+    args = p.parse_args()
+    if args.cmd == "coletar":
+        return coletar(args)
+    if args.cmd == "final":
+        return final(args)
+    return checar(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

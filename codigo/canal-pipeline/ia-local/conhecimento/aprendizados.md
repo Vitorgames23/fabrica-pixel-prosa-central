@@ -1,0 +1,12 @@
+# Aprendizados (autoanálise 15/11/2026 + dados do canal)
+
+- O formato que funciona: teoria de trailer com abertura honesta, "é só teoria" e pergunta final. Short de teoria do Minecraft (14/11) fez ~1.100 views em 1 dia num canal de 12 inscritos.
+- Título específico vence título vago: o mesmo episódio teve 4 views com título vago e 122 com "Iron Pickaxe and a Giant Mine".
+- Short puxa o canal; vídeo longo sozinho quase não anda.
+- Número concreto e gancho curto funcionam (ex.: "42K por segundo").
+- Antes de afirmar algo (status, data, anúncio), confira a fonte. Se não tem certeza, diga que é teoria ou não diga.
+- Comentário fixado convidando a teoria do público gera conversa de verdade (sem engajamento falso).
+
+## Aprendizados automáticos
+<!-- bin/ia-local-aprender acrescenta aqui lições curtas e datadas (estilo, ganchos, títulos, temas, produção).
+     Nunca mexe nas Regras fixas do MANUAL.md. Limite: 60 linhas; as mais antigas saem primeiro. -->

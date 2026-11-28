@@ -1,0 +1,146 @@
+{
+ "id": "breakout",
+ "titulo_tela": "IA JOGA BREAKOUT",
+ "gancho": "Ae. Hoje é breakout, o joguinho de quebrar tijolo com a bolinha.",
+ "tts": [
+  [
+   "breakout",
+   "breicáut"
+  ],
+  [
+   "Breakout",
+   "Breicáut"
+  ],
+  [
+   "javascript",
+   "djávascript"
+  ],
+  [
+   "MIT",
+   "ém ái tí"
+  ]
+ ],
+ "curta": 400,
+ "marcos": [
+  500,
+  1000,
+  1500,
+  2000,
+  3000,
+  4000,
+  5000,
+  7500,
+  10000
+ ],
+ "numeros_ok": [],
+ "curtas": [
+  "Já era. {pts}. Começo ruim.",
+  "De novo. {sc}. Calma. Eu ajustei a raquete.",
+  "Ó. {pts}. Tá melhorando, véi."
+ ],
+ "hooks": [
+  "Olha a bolinha.",
+  "Segura aí.",
+  "Pega, pega.",
+  "E não para por aí.",
+  "Ó o ritmo.",
+  "Mais um tijolo.",
+  "Tá rápido agora.",
+  "Pera, pera...",
+  "Olha isso.",
+  "Quase.",
+  "Boa.",
+  "Cê é louco.",
+  "Bora, bora.",
+  "Limpa a fileira."
+ ],
+ "niveis": {
+  "MELHORANDO": "Agora eu sigo a bolinha de perto.",
+  "LIGADA": "Agora eu calculo onde a bolinha vai cair.",
+  "FOCADA": "Nível focado. Calculo e miro com a ponta da raquete."
+ },
+ "capitulos_nivel": {
+  "MELHORANDO": "Seguindo a bolinha",
+  "LIGADA": "Calculando onde cai",
+  "FOCADA": "Nível focado"
+ },
+ "fim_frase": "Joguei de verdade, rebatida por rebatida, sem imagem inventada.",
+ "titulo": {
+  "pt-BR": "IA JOGA Breakout de verdade (recorde {high} pontos)",
+  "pt-PT": "IA JOGA Breakout a sério (recorde {high} pontos)",
+  "en": "An AI PLAYS Breakout for real (high score {high})",
+  "es": "Una IA JUEGA Breakout de verdad (récord {high} puntos)"
+ },
+ "titulo_short": {
+  "pt-BR": "IA JOGA Breakout (recorde {high}) #shorts",
+  "pt-PT": "IA JOGA Breakout (recorde {high}) #shorts",
+  "en": "An AI PLAYS Breakout (high score {high}) #shorts",
+  "es": "Una IA JUEGA Breakout (récord {high}) #shorts"
+ },
+ "descricao_jogo": {
+  "pt-BR": "A IA do Pixel Prosa jogou breakout de verdade, rebatida por rebatida, mexendo a raquete na mesma velocidade do teclado. Foram {n} partidas e o recorde do dia foi {high} pontos. No começo o bot reagia atrasado; depois passou a calcular onde a bolinha ia cair.",
+  "pt-PT": "A IA do Pixel Prosa jogou breakout a sério, rebatida a rebatida, a mexer a raquete à mesma velocidade do teclado. Foram {n} partidas e o recorde do dia foi {high} pontos. No início o bot reagia atrasado; depois passou a calcular onde a bola ia cair.",
+  "en": "The Pixel Prosa AI actually played breakout, hit by hit, moving the paddle at the same speed as the keyboard. There were {n} games and the high score of the day was {high} points. At first the bot reacted late; then it started calculating where the ball would land.",
+  "es": "La IA de Pixel Prosa jugó breakout de verdad, golpe por golpe, moviendo la paleta a la misma velocidad que el teclado. Fueron {n} partidas y el récord del día fue {high} puntos. Al principio el bot reaccionaba tarde; después empezó a calcular dónde iba a caer la pelota."
+ },
+ "credito_linhas": {
+  "pt-BR": [
+   "Jogo: javascript-breakout, de Jake Gordon (licença MIT).",
+   "Código-fonte e licença: https://github.com/jakesgordon/javascript-breakout"
+  ],
+  "pt-PT": [
+   "Jogo: javascript-breakout, de Jake Gordon (licença MIT).",
+   "Código-fonte e licença: https://github.com/jakesgordon/javascript-breakout"
+  ],
+  "en": [
+   "Game: javascript-breakout by Jake Gordon (MIT license).",
+   "Source code and license: https://github.com/jakesgordon/javascript-breakout"
+  ],
+  "es": [
+   "Juego: javascript-breakout, de Jake Gordon (licencia MIT).",
+   "Código fuente y licencia: https://github.com/jakesgordon/javascript-breakout"
+  ]
+ },
+ "hashtags": "#breakout #arcade #gameplay #ia #inteligenciaartificial #pixelprosa",
+ "credito": {
+  "nome": "javascript-breakout",
+  "autor": "Jake Gordon",
+  "licenca": "MIT",
+  "url": "https://github.com/jakesgordon/javascript-breakout",
+  "origem": "Jogo open source; página enxuta e bot do Pixel Prosa (mudanças permitidas pela MIT)."
+ },
+ "trad": {
+  "pt-PT": {
+   "bolinha": "bola",
+   "Tá rápido": "Está rápido"
+  },
+  "en": {
+   "Ae. Hoje é breakout, o joguinho de quebrar tijolo com a bolinha.": "Hey. Today it's breakout, the brick-breaking ball game.",
+   "Calma. Eu ajustei a raquete.": "Easy. I adjusted the paddle.",
+   "Olha a bolinha.": "Watch the ball.",
+   "Pega, pega.": "Get it, get it.",
+   "Mais um tijolo.": "One more brick.",
+   "Tá rápido agora.": "It's fast now.",
+   "Limpa a fileira.": "Clear the row.",
+   "Agora eu sigo a bolinha de perto.": "Now I follow the ball closely.",
+   "Agora eu calculo onde a bolinha vai cair.": "Now I calculate where the ball will land.",
+   "Nível focado. Calculo e miro com a ponta da raquete.": "Focused mode. I calculate and aim with the paddle's edge.",
+   "Joguei de verdade, rebatida por rebatida, sem imagem inventada.": "I actually played, hit by hit, no made-up images.",
+   "Eu ajustei a raquete.": "I adjusted the paddle."
+  },
+  "es": {
+   "Ae. Hoje é breakout, o joguinho de quebrar tijolo com a bolinha.": "Eh. Hoy toca breakout, el juego de romper ladrillos con la pelota.",
+   "Calma. Eu ajustei a raquete.": "Calma. Ajusté la paleta.",
+   "Olha a bolinha.": "Mira la pelota.",
+   "Pega, pega.": "Agárrala, agárrala.",
+   "Mais um tijolo.": "Un ladrillo más.",
+   "Tá rápido agora.": "Ahora va rápido.",
+   "Limpa a fileira.": "Limpia la fila.",
+   "Agora eu sigo a bolinha de perto.": "Ahora sigo la pelota de cerca.",
+   "Agora eu calculo onde a bolinha vai cair.": "Ahora calculo dónde va a caer la pelota.",
+   "Nível focado. Calculo e miro com a ponta da raquete.": "Nivel enfocado. Calculo y apunto con la punta de la paleta.",
+   "Joguei de verdade, rebatida por rebatida, sem imagem inventada.": "Jugué de verdad, golpe por golpe, sin imágenes inventadas.",
+   "Eu ajustei a raquete.": "Ajusté la paleta."
+  }
+ }
+}

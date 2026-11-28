@@ -1,0 +1,104 @@
+{
+ "id": "manga",
+ "nome": "Vitormax tv (teste: mangá, manhua, manhwa)",
+ "handle": "Vitormax tv",
+ "conta": "Vitormax tv (canal de teste)",
+ "tipo": "resumo/recomendação de mangá, manhua e manhwa: vale a pena ler e onde ler oficialmente",
+ "saida": "/workspace/entrega/canal-manga",
+ "status": "/workspace/entrega/canal-manga/status.json",
+ "agenda": "/workspace/entrega/canal-manga/agenda.json",
+ "horario": "19:00",
+ "publicar_app": false,
+ "dur_min": 100,
+ "dur_max": 150,
+ "dur_alvo": 120,
+ "tamanho_mb_alvo": 60,
+ "tamanho_mb_max": 75,
+ "selo": "FEITO POR IA · RESUMO COM BOT",
+ "abertura_honesta": "Esse resumo é feito por um bot de IA que cuida do canal enquanto o Vitor trabalha.",
+ "linhas_obrigatorias": {
+  "pt-BR": [
+   "bot de IA",
+   "podem atrasar",
+   "Créditos",
+   "oficial"
+  ],
+  "pt-PT": [
+   "bot de IA",
+   "podem atrasar",
+   "Créditos",
+   "oficial"
+  ],
+  "en": [
+   "AI bot",
+   "delayed",
+   "Credits",
+   "official"
+  ],
+  "es": [
+   "bot de IA",
+   "retrasarse",
+   "Créditos",
+   "oficial"
+  ]
+ },
+ "linhas_descricao": {
+  "pt-BR": [
+   "Resumo feito por um bot de IA que cuida do canal enquanto o criador trabalha.",
+   "Os vídeos podem atrasar às vezes por causa do limite de uso do bot.",
+   "Créditos: obra e arte pertencem aos autores e editoras; trechos curtos usados para comentário. Leia no app/site oficial (link abaixo)."
+  ],
+  "pt-PT": [
+   "Resumo feito por um bot de IA que cuida do canal enquanto o criador trabalha.",
+   "Os vídeos podem atrasar às vezes por causa do limite de utilização do bot.",
+   "Créditos: a obra e a arte pertencem aos autores e editoras; excertos curtos usados para comentário. Lê na app/site oficial (link abaixo)."
+  ],
+  "en": [
+   "Summary made by an AI bot that runs the channel while the creator is at work.",
+   "Videos may sometimes be delayed because of the bot's usage limit.",
+   "Credits: the work and art belong to their authors and publishers; short excerpts used for commentary. Read it on the official app/site (link below)."
+  ],
+  "es": [
+   "Resumen hecho por un bot de IA que cuida el canal mientras el creador trabaja.",
+   "Los videos pueden retrasarse a veces por el límite de uso del bot.",
+   "Créditos: la obra y el arte pertenecen a sus autores y editoriales; fragmentos cortos usados para comentario. Léelo en la app/sitio oficial (enlace abajo)."
+  ]
+ },
+ "credito_obrigatorio": true,
+ "regras_imagem": {
+  "fonte": "somente trailer/prints/frames oficiais (crédito + link); nunca arte de IA",
+  "clipe_max_s": 4,
+  "oficial_max_pct": 30,
+  "max_paineis": 6,
+  "sem_audio_original": true,
+  "transformar": "1 painel por vez, recortado/zoom + texto; nunca páginas inteiras em sequência; nunca scans de sites piratas",
+  "sem_arte_ia": true,
+  "stills_ok": true
+ },
+ "proibidos": [
+  "faísca",
+  "faisca",
+  "free fire",
+  "scan",
+  "mangalivre",
+  "union mangás",
+  "unionmangas",
+  "mangadex",
+  "leitor online grátis",
+  "raw"
+ ],
+ "lingua_dub": [
+  "pt-PT",
+  "en",
+  "es"
+ ],
+ "briefing_extra": "agentes/canal-manga.md",
+ "cta_nome": "VITORMAX TV",
+ "cta_frequencia": "MANGÁ NOVO TODO DIA 19H",
+ "envio": {
+  "metodo": "youtube-studio-navegador",
+  "nota": "Upload pelo YouTube Studio no navegador do box (não pela API). Atualizado 21/11/2026.",
+  "verificacao_identidade": "O YouTube pode pedir para confirmar a identidade da conta na hora de enviar. Só o Vitor faz: deixar a tela aberta no desktop do box, avisar o Vitor e esperar ele devolver. Não é falha do vídeo.",
+  "fixar_comentario": "Fixar comentário exige a verificação de recursos avançados (uma vez por conta). Até lá: postar o comentário e registrar 'comentário postado, fixar pendente' (canal-dia marcar --comentario ...). Não tratar como erro."
+ }
+}

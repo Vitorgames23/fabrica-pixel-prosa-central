@@ -1,0 +1,142 @@
+{
+ "id": "snake",
+ "titulo_tela": "IA JOGA A COBRINHA",
+ "gancho": "Ae. Hoje é o jogo da cobrinha.",
+ "tts": [
+  [
+   "JavaScript",
+   "Djávascript"
+  ],
+  [
+   "Gillespie",
+   "Guilléspi"
+  ],
+  [
+   "MIT",
+   "ém ái tí"
+  ]
+ ],
+ "curta": 10,
+ "marcos": [
+  10,
+  20,
+  30,
+  40,
+  50,
+  75,
+  100,
+  150,
+  200
+ ],
+ "numeros_ok": [],
+ "curtas": [
+  "Já era. {pts}. Começo ruim.",
+  "De novo. {sc}. Calma. Eu ajustei o caminho.",
+  "Ó. {pts}. Tá melhorando, véi."
+ ],
+ "hooks": [
+  "Olha a comida.",
+  "Segura aí.",
+  "Cresceu.",
+  "E não para por aí.",
+  "Ó o ritmo.",
+  "Cuidado com o rabo.",
+  "Tá grande agora.",
+  "Pera, pera...",
+  "Olha isso.",
+  "Quase.",
+  "Boa.",
+  "Cê é louco.",
+  "Bora, bora.",
+  "Curva fechada."
+ ],
+ "niveis": {
+  "MELHORANDO": "Agora eu desvio antes de bater.",
+  "LIGADA": "Agora eu calculo o caminho mais curto até a comida.",
+  "FOCADA": "Nível focado. Só vou se sobrar espaço pra cobra."
+ },
+ "capitulos_nivel": {
+  "MELHORANDO": "Desviando antes de bater",
+  "LIGADA": "Caminho mais curto",
+  "FOCADA": "Nível focado"
+ },
+ "fim_frase": "Joguei de verdade, passo por passo, sem imagem inventada.",
+ "titulo": {
+  "pt-BR": "IA JOGA a cobrinha de verdade (recorde {high} pontos)",
+  "pt-PT": "IA JOGA a cobrinha a sério (recorde {high} pontos)",
+  "en": "An AI PLAYS Snake for real (high score {high})",
+  "es": "Una IA JUEGA a la serpiente de verdad (récord {high} puntos)"
+ },
+ "titulo_short": {
+  "pt-BR": "IA JOGA a cobrinha (recorde {high}) #shorts",
+  "pt-PT": "IA JOGA a cobrinha (recorde {high}) #shorts",
+  "en": "An AI PLAYS Snake (high score {high}) #shorts",
+  "es": "Una IA JUEGA a la serpiente (récord {high}) #shorts"
+ },
+ "descricao_jogo": {
+  "pt-BR": "A IA do Pixel Prosa jogou o jogo da cobrinha de verdade, passo por passo. Cada comida vale um ponto. Foram {n} tentativas e o recorde do dia foi {high} pontos. No começo o bot ia reto na comida e batia; depois passou a calcular o caminho e a guardar espaço para o corpo.",
+  "pt-PT": "A IA do Pixel Prosa jogou o jogo da cobra a sério, passo a passo. Cada comida vale um ponto. Foram {n} tentativas e o recorde do dia foi {high} pontos. No início o bot ia direto à comida e batia; depois passou a calcular o caminho e a guardar espaço para o corpo.",
+  "en": "The Pixel Prosa AI actually played Snake, step by step. Each piece of food is one point. There were {n} attempts and the high score of the day was {high} points. At first the bot went straight for the food and crashed; then it started planning the path and saving room for its body.",
+  "es": "La IA de Pixel Prosa jugó a la serpiente de verdad, paso a paso. Cada comida vale un punto. Fueron {n} intentos y el récord del día fue {high} puntos. Al principio el bot iba directo a la comida y chocaba; después empezó a calcular el camino y a guardar espacio para el cuerpo."
+ },
+ "credito_linhas": {
+  "pt-BR": [
+   "Jogo: JavaScript-Snake, de Patrick Gillespie (licença MIT).",
+   "Código-fonte e licença: https://github.com/patorjk/JavaScript-Snake"
+  ],
+  "pt-PT": [
+   "Jogo: JavaScript-Snake, de Patrick Gillespie (licença MIT).",
+   "Código-fonte e licença: https://github.com/patorjk/JavaScript-Snake"
+  ],
+  "en": [
+   "Game: JavaScript-Snake by Patrick Gillespie (MIT license).",
+   "Source code and license: https://github.com/patorjk/JavaScript-Snake"
+  ],
+  "es": [
+   "Juego: JavaScript-Snake, de Patrick Gillespie (licencia MIT).",
+   "Código fuente y licencia: https://github.com/patorjk/JavaScript-Snake"
+  ]
+ },
+ "hashtags": "#snake #cobrinha #gameplay #ia #inteligenciaartificial #pixelprosa",
+ "credito": {
+  "nome": "JavaScript-Snake",
+  "autor": "Patrick Gillespie (patorjk)",
+  "licenca": "MIT",
+  "url": "https://github.com/patorjk/JavaScript-Snake",
+  "origem": "Jogo open source; página enxuta (modo IA oficial do jogo) e bot do Pixel Prosa."
+ },
+ "trad": {
+  "pt-PT": {
+   "cobrinha": "cobra",
+   "Tá grande": "Está grande"
+  },
+  "en": {
+   "Ae. Hoje é o jogo da cobrinha.": "Hey. Today it's the Snake game.",
+   "Calma. Eu ajustei o caminho.": "Easy. I adjusted the path.",
+   "Olha a comida.": "Look at the food.",
+   "Cresceu.": "It grew.",
+   "Cuidado com o rabo.": "Watch the tail.",
+   "Tá grande agora.": "It's big now.",
+   "Curva fechada.": "Tight turn.",
+   "Agora eu desvio antes de bater.": "Now I dodge before crashing.",
+   "Agora eu calculo o caminho mais curto até a comida.": "Now I calculate the shortest path to the food.",
+   "Nível focado. Só vou se sobrar espaço pra cobra.": "Focused mode. I only go if there's room left for the snake.",
+   "Joguei de verdade, passo por passo, sem imagem inventada.": "I actually played, step by step, no made-up images.",
+   "Eu ajustei o caminho.": "I adjusted the path."
+  },
+  "es": {
+   "Ae. Hoje é o jogo da cobrinha.": "Eh. Hoy toca el juego de la serpiente.",
+   "Calma. Eu ajustei o caminho.": "Calma. Ajusté el camino.",
+   "Olha a comida.": "Mira la comida.",
+   "Cresceu.": "Creció.",
+   "Cuidado com o rabo.": "Cuidado con la cola.",
+   "Tá grande agora.": "Ahora está grande.",
+   "Curva fechada.": "Curva cerrada.",
+   "Agora eu desvio antes de bater.": "Ahora esquivo antes de chocar.",
+   "Agora eu calculo o caminho mais curto até a comida.": "Ahora calculo el camino más corto hasta la comida.",
+   "Nível focado. Só vou se sobrar espaço pra cobra.": "Nivel enfocado. Solo voy si queda espacio para la serpiente.",
+   "Joguei de verdade, passo por passo, sem imagem inventada.": "Jugué de verdad, paso a paso, sin imágenes inventadas.",
+   "Eu ajustei o caminho.": "Ajusté el camino."
+  }
+ }
+}

@@ -1,0 +1,150 @@
+{
+ "id": "2048",
+ "titulo_tela": "IA JOGA 2048",
+ "gancho": "Ae. Hoje é 2048, o joguinho de juntar números.",
+ "tts": [
+  [
+   "2048",
+   "dois mil e quarenta e oito"
+  ],
+  [
+   "Cirulli",
+   "Tchirúli"
+  ],
+  [
+   "MIT",
+   "ém ái tí"
+  ]
+ ],
+ "curta": 1500,
+ "marcos": [
+  1000,
+  2000,
+  5000,
+  10000,
+  15000,
+  20000,
+  30000,
+  40000,
+  50000
+ ],
+ "curtas": [
+  "Já era. {pts}. Começo ruim.",
+  "De novo. {sc}. Calma. Eu ajustei a estratégia.",
+  "Ó. {pts}. Tá melhorando, véi."
+ ],
+ "hooks": [
+  "Junta, junta.",
+  "Segura o canto.",
+  "Segura aí.",
+  "Olha o tabuleiro.",
+  "E não para por aí.",
+  "Ó o ritmo.",
+  "Tá apertado agora.",
+  "Pera, pera...",
+  "Olha isso.",
+  "Quase travou.",
+  "Boa.",
+  "Cê é louco.",
+  "Bora, bora.",
+  "Peça grande no canto."
+ ],
+ "niveis": {
+  "MELHORANDO": "Agora eu penso uma jogada antes de mexer.",
+  "LIGADA": "Agora eu calculo duas jogadas pra frente.",
+  "FOCADA": "Nível focado. Três jogadas pra frente."
+ },
+ "capitulos_nivel": {
+  "MELHORANDO": "Pensando uma jogada",
+  "LIGADA": "Calculando duas jogadas",
+  "FOCADA": "Nível focado"
+ },
+ "fim_frase": "Joguei de verdade, jogada por jogada, sem imagem inventada.",
+ "titulo": {
+  "pt-BR": "IA JOGA 2048 de verdade (recorde {high} pontos)",
+  "pt-PT": "IA JOGA 2048 a sério (recorde {high} pontos)",
+  "en": "An AI PLAYS 2048 for real (high score {high})",
+  "es": "Una IA JUEGA 2048 de verdad (récord {high} puntos)"
+ },
+ "titulo_short": {
+  "pt-BR": "IA JOGA 2048 (recorde {high}) #shorts",
+  "pt-PT": "IA JOGA 2048 (recorde {high}) #shorts",
+  "en": "An AI PLAYS 2048 (high score {high}) #shorts",
+  "es": "Una IA JUEGA 2048 (récord {high}) #shorts"
+ },
+ "descricao_jogo": {
+  "pt-BR": "A IA do Pixel Prosa jogou 2048 de verdade, jogada por jogada. Foram {n} tentativas e o recorde do dia foi {high} pontos. Nas primeiras o bot jogava meio no chute; depois passou a calcular as próximas jogadas.",
+  "pt-PT": "A IA do Pixel Prosa jogou 2048 a sério, jogada a jogada. Foram {n} tentativas e o recorde do dia foi {high} pontos. Nas primeiras o bot jogava um pouco à sorte; depois passou a calcular as próximas jogadas.",
+  "en": "The Pixel Prosa AI actually played 2048, move by move. There were {n} attempts and the high score of the day was {high} points. In the first games the bot played half at random; then it started calculating the next moves.",
+  "es": "La IA de Pixel Prosa jugó 2048 de verdad, jugada por jugada. Fueron {n} intentos y el récord del día fue {high} puntos. En las primeras partidas el bot jugaba medio al azar; después empezó a calcular las próximas jugadas."
+ },
+ "credito_linhas": {
+  "pt-BR": [
+   "Jogo: 2048, de Gabriele Cirulli (licença MIT).",
+   "Código-fonte e licença: https://github.com/gabrielecirulli/2048",
+   "Baseado em 1024 (Veewo Studio) e conceitualmente parecido com Threes (Asher Vollmer)."
+  ],
+  "pt-PT": [
+   "Jogo: 2048, de Gabriele Cirulli (licença MIT).",
+   "Código-fonte e licença: https://github.com/gabrielecirulli/2048",
+   "Baseado em 1024 (Veewo Studio) e conceptualmente parecido com Threes (Asher Vollmer)."
+  ],
+  "en": [
+   "Game: 2048 by Gabriele Cirulli (MIT license).",
+   "Source code and license: https://github.com/gabrielecirulli/2048",
+   "Based on 1024 by Veewo Studio and conceptually similar to Threes by Asher Vollmer."
+  ],
+  "es": [
+   "Juego: 2048, de Gabriele Cirulli (licencia MIT).",
+   "Código fuente y licencia: https://github.com/gabrielecirulli/2048",
+   "Basado en 1024 (Veewo Studio) y conceptualmente parecido a Threes (Asher Vollmer)."
+  ]
+ },
+ "hashtags": "#2048 #puzzle #gameplay #ia #inteligenciaartificial #pixelprosa",
+ "credito": {
+  "nome": "2048",
+  "autor": "Gabriele Cirulli",
+  "licenca": "MIT",
+  "url": "https://github.com/gabrielecirulli/2048",
+  "origem": "Jogo open source; página enxuta e bot do Pixel Prosa (mudanças permitidas pela MIT)."
+ },
+ "trad": {
+  "pt-PT": {
+   "Tá apertado": "Está apertado",
+   "Junta, junta.": "Junta, junta."
+  },
+  "en": {
+   "Ae. Hoje é 2048, o joguinho de juntar números.": "Hey. Today it's 2048, the number-merging game.",
+   "Calma. Eu ajustei a estratégia.": "Easy. I adjusted the strategy.",
+   "Junta, junta.": "Merge, merge.",
+   "Segura o canto.": "Hold the corner.",
+   "Olha o tabuleiro.": "Look at the board.",
+   "Tá apertado agora.": "It's tight now.",
+   "Quase travou.": "It almost locked up.",
+   "Peça grande no canto.": "Big tile in the corner.",
+   "Agora eu penso uma jogada antes de mexer.": "Now I think one move ahead before moving.",
+   "Agora eu calculo duas jogadas pra frente.": "Now I calculate two moves ahead.",
+   "Nível focado. Três jogadas pra frente.": "Focused mode. Three moves ahead.",
+   "Joguei de verdade, jogada por jogada, sem imagem inventada.": "I actually played, move by move, no made-up images.",
+   "Eu ajustei a estratégia.": "I adjusted the strategy."
+  },
+  "es": {
+   "Ae. Hoje é 2048, o joguinho de juntar números.": "Eh. Hoy toca 2048, el juego de juntar números.",
+   "Calma. Eu ajustei a estratégia.": "Calma. Ajusté la estrategia.",
+   "Junta, junta.": "Junta, junta.",
+   "Segura o canto.": "Aguanta la esquina.",
+   "Olha o tabuleiro.": "Mira el tablero.",
+   "Tá apertado agora.": "Ahora está apretado.",
+   "Quase travou.": "Casi se bloquea.",
+   "Peça grande no canto.": "Ficha grande en la esquina.",
+   "Agora eu penso uma jogada antes de mexer.": "Ahora pienso una jugada antes de mover.",
+   "Agora eu calculo duas jogadas pra frente.": "Ahora calculo dos jugadas por delante.",
+   "Nível focado. Três jogadas pra frente.": "Nivel enfocado. Tres jugadas por delante.",
+   "Joguei de verdade, jogada por jogada, sem imagem inventada.": "Jugué de verdad, jugada por jugada, sin imágenes inventadas.",
+   "Eu ajustei a estratégia.": "Ajusté la estrategia."
+  }
+ },
+ "numeros_ok": [
+  2048
+ ]
+}

@@ -1,0 +1,107 @@
+#!/home/box/canalenv/bin/python3
+"""Junta short.mp4, legendas, dublagens, narracao e publicar.json na pasta do dia.
+Uso: fabrica-preparar-pacote PASTA_DO_DIA
+Não publica nada.
+"""
+from __future__ import annotations
+import json, os, shutil, sys
+from pathlib import Path
+
+ROOT = Path("/home/box/tools/canal-pipeline")
+
+
+def srt_ts(s):
+    s = max(0.0, float(s))
+    h = int(s // 3600)
+    m = int((s % 3600) // 60)
+    sec = s % 60
+    return f"{h:02d}:{m:02d}:{sec:06.3f}".replace(".", ",")
+
+
+def link_or_copy(src: Path, dst: Path):
+    if not src.is_file() or dst.exists():
+        return
+    try:
+        os.link(src, dst)
+    except OSError:
+        shutil.copy2(src, dst)
+
+
+def main(run: Path) -> int:
+    if run.name == "_trabalho":
+        run = run.parent
+    work = run / "_trabalho"
+    rot = {}
+    if (work / "roteiro.json").is_file():
+        rot = json.loads((work / "roteiro.json").read_text(encoding="utf-8"))
+    falas = [x.strip() for x in (rot.get("falas") or []) if str(x).strip()]
+    if falas:
+        txt = "\n".join(falas) + "\n"
+        (run / "narracao_ptBR.txt").write_text(txt, encoding="utf-8")
+        (work / "narracao_ptBR.txt").write_text(txt, encoding="utf-8")
+    subs = rot.get("subs") or []
+    trad = rot.get("traducoes") or {}
+    # 21/11/2026: SRT pelo ÁUDIO FINAL (palavras.json do whisper), não pelo plano do roteiro
+    sys.path.insert(0, str(ROOT / "etapas"))
+    import legendas_srt as LS
+    if falas or subs:
+        cs = LS.cues(work, falas or [s[2] for s in subs if isinstance(s, (list, tuple)) and len(s) > 2], subs, trad)
+        fonte = cs.pop("_fonte", "?")
+        for lang, lista in cs.items():
+            if not lista:
+                continue
+            LS.escrever(run / f"legendas_{lang}.srt", lista)
+            LS.escrever(work / f"legendas_{lang}.srt", lista)
+            print(f"legendas_{lang}.srt ({len(lista)} cues; fonte: {fonte})")
+    src = next((p for p in (work / "short_pt-BR.mp4", work / "short.mp4", run / "short.mp4") if p.is_file()), None)
+    if src and not (run / "short.mp4").exists():
+        link_or_copy(src, run / "short.mp4")
+        print(f"short.mp4 <- {src}")
+    for p in list(work.glob("dub_*.m4a")) + list(work.glob("dub_*.mp3")):
+        link_or_copy(p, run / p.name)
+    # publicar.json
+    import subprocess
+    r = subprocess.run([str(ROOT / "bin/canal-pacote"), "gerar", str(run), "--canal", os.environ.get("CANAL", "pixel")],
+                       text=True, capture_output=True)
+    sys.stdout.write(r.stdout or "")
+    sys.stderr.write(r.stderr or "")
+    pj = run / "publicar.json"
+    if pj.is_file():
+        d = json.loads(pj.read_text(encoding="utf-8"))
+        base = (d.get("titulo_ptBR") or "").strip() or (rot.get("titulo") or "Teoria gamer")
+        if "#shorts" not in base.lower():
+            base = (base + " #shorts").strip()
+        if len(base) > 100:
+            base = base[:92].rstrip() + " #shorts"
+        d["titulo_ptBR"] = base
+        import sys as _s
+        _s.path.insert(0, "/home/box/tools/canal-pipeline/etapas")
+        from roteiro_regras import titulo_no_idioma
+        tit = (rot.get("titulos") or {})
+        mapa = {"ptPT": "pt-PT", "en": "en", "es": "es"}
+        for k, lang in mapa.items():
+            cand = (d.get(f"titulo_{k}") or tit.get(lang) or tit.get(k) or "").strip()
+            if cand and titulo_no_idioma(cand, lang):
+                d[f"titulo_{k}"] = cand if cand.endswith("#shorts") or "#shorts" in cand.lower() else (cand + " #shorts")
+            else:
+                # não publica título em português no lugar de en/es
+                d.pop(f"titulo_{k}", None)
+                print(f"título {k}: omitido (idioma inválido ou ausente)")
+        # garante video_path apontando para um arquivo que existe
+        vid = Path(d.get("video_path") or run / "short.mp4")
+        if not vid.is_file():
+            alt = run / "short.mp4"
+            if alt.is_file():
+                d["video_path"] = str(alt)
+        tmp = pj.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+        os.replace(tmp, pj)
+        print("títulos:", {k: d.get(k) for k in d if k.startswith("titulo_")})
+    return 0 if (run / "short.mp4").is_file() or (work / "short_pt-BR.mp4").is_file() else 1
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print(__doc__)
+        sys.exit(2)
+    sys.exit(main(Path(sys.argv[1]).resolve()))

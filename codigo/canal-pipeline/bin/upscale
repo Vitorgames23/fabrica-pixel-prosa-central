@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Upscale de imagem. Tenta upscayl-ncnn (GPU/Vulkan); se falhar, usa magick Lanczos.
+# Uso: upscale entrada.png saida.png [escala=4] [modelo=upscayl-lite-4x|digital-art-4x]
+set -euo pipefail
+IN=${1:?uso: upscale entrada.png saida.png [escala] [modelo]}
+OUT=${2:?}
+SCALE=${3:-4}
+MODEL_NAME=${4:-upscayl-lite-4x}
+BIN=/home/box/tools/upscayl/cli/upscayl-bin
+MODELS=/home/box/tools/upscayl/cli/models
+MAGICK=${MAGICK:-/home/box/tools/bin/magick}
+mkdir -p "$(dirname "$OUT")"
+T0=$(date +%s.%N)
+if [[ -x "$BIN" ]]; then
+  if "$BIN" -i "$IN" -o "$OUT" -m "$MODELS" -n "$MODEL_NAME" -s "$SCALE" -g -1 -f png 2>/tmp/upscayl-last.err; then
+    T1=$(date +%s.%N)
+    echo "[upscale] upscayl $MODEL_NAME ${SCALE}x ok em $(python3 -c "print(round($T1-$T0,2))")s -> $OUT"
+    exit 0
+  fi
+  echo "[upscale] upscayl falhou (provável falta de Vulkan/GPU). Caindo para magick Lanczos." >&2
+  cat /tmp/upscayl-last.err >&2 || true
+fi
+# fallback CPU: Lanczos
+PCT=$((SCALE * 100))
+"$MAGICK" "$IN" -filter Lanczos -resize "${PCT}%" "$OUT"
+T1=$(date +%s.%N)
+echo "[upscale] magick Lanczos ${SCALE}x ok em $(python3 -c "print(round($T1-$T0,2))")s -> $OUT"

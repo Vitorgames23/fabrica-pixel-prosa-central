@@ -1,0 +1,37 @@
+{
+  "titulo": "O segredo que ninguém OUVIU no Minecraft",
+  "tema": "teoria de trailer",
+  "idioma": "pt-BR",
+  "total_s": 48.0,
+  "texto_narracao": "Ae. Olha isso, mano. Todo mundo viu o zumbi congelado. Pera, pera... escuta isso. O cristal de gelo faz som. O gelo novo faz som. A jukebox agora tem playlist. Tudo nesse drop faz barulho, cara. E olha... um bloco secreto na Cidade Ancestral. Com um rosto... um rosto cantando. Onde o Warden caça pelo som! Ué, isso não é à toa. Minha teoria. Só uma teoria, hein? O jogo está montando... está contando a história do som. O povo daquela cidade cantava. Qual é a sua teoria?",
+  "cenas": [
+    {
+      "a": 0.0, "b": 3.7, "kind": "img",
+      "png": "ia/g_01.png",
+      "prompt": "dark icy minecraft-like cave entrance, cyan glow, cinematic, no text, no logo",
+      "z": "in",
+      "head": ["AE, OLHA ISSO"],
+      "hc": ["#FFFFFF", "#9FE8FF"]
+    },
+    {
+      "a": 3.7, "b": 8.0, "kind": "tr",
+      "src": 90.0, "play": 1.8, "cx": 0.5,
+      "head": ["ZUMBI CONGELADO", "🧊"],
+      "hc": ["#9FE8FF", "#FFFFFF"]
+    }
+  ],
+  "subs": [
+    [0.0, 3.5, "Ae. Olha isso, mano."],
+    [3.5, 7.8, "Todo mundo viu o zumbi congelado."]
+  ],
+  "traducoes": {
+    "pt-PT": ["Eh. Olha isto, pá!", "Toda a gente viu o zombie congelado."],
+    "en": ["Yo. Look at this, bro.", "Everyone saw the frozen zombie."],
+    "es": ["Ey. Mira esto, bro.", "Todos vieron al zombi congelado."]
+  },
+  "credito_trailer": {
+    "titulo": "Minecraft LIVE",
+    "url": "https://www.youtube.com/watch?v=XXXX",
+    "canal": "Minecraft"
+  }
+}

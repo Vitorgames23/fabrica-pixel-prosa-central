@@ -1,0 +1,146 @@
+#!/home/box/canalenv/bin/python3
+"""Controle "já saiu o vídeo de hoje?" dos 3 canais (21/11/2026). Evita postar 2x.
+
+  canal-dia estado   [--canal pixel|anime|manga] [--data AAAA-MM-DD]
+        exit 0 = FEITO (público; não produzir de novo) · 1 = PENDENTE · 3 = PRONTO (pacote do dia
+        validado esperando envio; enviar esse, não gerar outro) · 4 = ENVIADO PRIVADO pelo box
+        (a rotina do bot SÓ troca para Público no Studio e roda `canal-dia marcar`)
+  canal-dia enviado  --canal C [--data D] --video ID --pasta DIR   # o box subiu PRIVADO pela API
+  canal-dia marcar   --canal C [--data D] --video URL_OU_ID [--nota "texto"] [--comentario ESTADO]
+        grava <saida>/.feito/<data>.json (chamar logo depois de publicar). ESTADO do comentário:
+        "fixado" · "comentário postado, fixar pendente" (padrão se o YouTube pedir verificação) · "sem comentário"
+  canal-dia pronto   --canal C [--data D] --pasta DIR [--nota "texto"]
+        grava <saida>/.feito/<data>.pronto.json (pacote gerado+validado, ainda não enviado)
+  canal-dia pendentes [--data D]   # lista canais cujo horário já passou e não saiu nada
+
+FEITO quando existe qualquer um: .feito/<data>.json · linha do <data> no historico.md com
+"publicado" · (pixel) publicar.json de uma pasta <data>* com youtube.estado público.
+Envio PRIVADO da fábrica autônoma NÃO conta como feito (ainda falta revisão/público).
+Nada aqui publica, apaga ou manda mensagem.
+"""
+from __future__ import annotations
+import argparse, json, os, re, sys
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+TZ = ZoneInfo("America/Sao_Paulo")
+PERFIS = Path("/home/box/tools/canal-pipeline/perfis")
+SAIDA_PADRAO = {"pixel": "/workspace/entrega/canal-auto", "anime": "/workspace/entrega/canal-anime",
+                "manga": "/workspace/entrega/canal-manga"}
+HORA_PADRAO = {"pixel": "15:00", "anime": "17:00", "manga": "19:00"}
+
+
+def perfil(c):
+    p = PERFIS / f"{c}.json"
+    d = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
+    return Path(d.get("saida") or SAIDA_PADRAO[c]), d.get("horario") or HORA_PADRAO[c]
+
+
+def hoje():
+    return datetime.now(TZ).strftime("%Y-%m-%d")
+
+
+def estado(c, data):
+    saida, _h = perfil(c)
+    fd = saida / ".feito"
+    f = fd / f"{data}.json"
+    if f.is_file():
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            d = {}
+        return 0, f"FEITO (.feito: {d.get('video') or '?'})"
+    h = saida / "historico.md"
+    if h.is_file():
+        for ln in h.read_text(encoding="utf-8").splitlines():
+            if data in ln[:30] and re.search(r"(?i)\bpublicad", ln):
+                return 0, f"FEITO (historico.md: {ln.strip()[:140]})"
+    for pj in sorted(saida.glob(f"{data}*/publicar.json")):
+        try:
+            y = (json.loads(pj.read_text(encoding="utf-8")).get("youtube") or {})
+        except Exception:
+            continue
+        est = str(y.get("estado") or "").lower()
+        if y.get("video_id") and ("public" in est and "privad" not in est):
+            return 0, f"FEITO (publicar.json público: {pj.parent.name} {y.get('video_id')})"
+    pv = fd / f"{data}.privado.json"
+    if pv.is_file():
+        try:
+            d = json.loads(pv.read_text(encoding="utf-8"))
+        except Exception:
+            d = {}
+        v = d.get('video') or '?'
+        return 4, (f"ENVIADO PRIVADO pelo box (videoId={v}). ÚNICO passo do bot: abrir "
+                   f"https://studio.youtube.com/video/{v}/edit -> Visibilidade: Público -> Salvar; fixar comentário "
+                   f"se der; depois: canal-dia marcar --canal {c} --data {data} --video https://youtube.com/shorts/{v}")
+    p = fd / f"{data}.pronto.json"
+    if p.is_file():
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            d = {}
+        return 3, f"PRONTO (pacote validado esperando envio: {d.get('pasta') or '?'})"
+    return 1, "PENDENTE"
+
+
+def gravar(c, data, nome, dados):
+    saida, _h = perfil(c)
+    fd = saida / ".feito"
+    fd.mkdir(parents=True, exist_ok=True)
+    dados = {"canal": c, "data": data, "quando": datetime.now(TZ).isoformat(timespec="seconds"), **dados}
+    p = fd / nome
+    tmp = p.with_suffix(".tmp")
+    tmp.write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.replace(tmp, p)
+    return p
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("cmd", choices=["estado", "marcar", "pronto", "enviado", "pendentes"])
+    ap.add_argument("--canal", default=os.environ.get("CANAL", "pixel"), choices=list(SAIDA_PADRAO))
+    ap.add_argument("--data", default="")
+    ap.add_argument("--video", default="")
+    ap.add_argument("--pasta", default="")
+    ap.add_argument("--nota", default="")
+    ap.add_argument("--comentario", default="")
+    a = ap.parse_args()
+    data = a.data or hoje()
+    if a.cmd == "estado":
+        ec, msg = estado(a.canal, data)
+        print(f"{a.canal} {data}: {msg}")
+        return ec
+    if a.cmd == "marcar":
+        if not a.video:
+            print("--video obrigatório", file=sys.stderr)
+            return 2
+        p = gravar(a.canal, data, f"{data}.json", {"video": a.video, "nota": a.nota, "comentario": a.comentario or None})
+        print(f"marcado FEITO: {p}")
+        return 0
+    if a.cmd == "enviado":
+        if not a.video:
+            print("--video obrigatório", file=sys.stderr); return 2
+        url = a.video if a.video.startswith("http") else f"https://youtube.com/shorts/{a.video}"
+        p = gravar(a.canal, data, f"{data}.privado.json", {"video": a.video, "url": url, "pasta": a.pasta, "nota": a.nota})
+        print(f"marcado ENVIADO PRIVADO: {p}")
+        return 0
+    if a.cmd == "pronto":
+        p = gravar(a.canal, data, f"{data}.pronto.json", {"pasta": a.pasta, "nota": a.nota})
+        print(f"marcado PRONTO: {p}")
+        return 0
+    agora = datetime.now(TZ)
+    pend = []
+    for c in SAIDA_PADRAO:
+        _s, hh = perfil(c)
+        ec, msg = estado(c, data)
+        passou = data < agora.strftime("%Y-%m-%d") or agora.strftime("%H:%M") >= hh
+        print(f"{c:6} {hh}  {msg}{'' if passou else '  (horário ainda não chegou)'}")
+        if ec in (1, 3) and passou:
+            pend.append(c)
+    print("pendentes:", " ".join(pend) or "nenhum")
+    return 0 if not pend else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

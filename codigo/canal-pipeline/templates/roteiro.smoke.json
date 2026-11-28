@@ -1,0 +1,23 @@
+{
+  "titulo": "SMOKE TEST — não publicar",
+  "tema": "teste do pipeline",
+  "idioma": "pt-BR",
+  "total_s": 16.0,
+  "texto_narracao": "Ae. Aqui é o bot do Pixel Prosa, uma IA que mantém o canal rodando enquanto o Vitor tá trampando. Olha isso, mano! Pera, pera... isso aqui é só um teste rápido da fábrica. Bora!",
+  "cenas": [
+    {"a": 0.0, "b": 5.5, "kind": "img", "png": "ia/g_00.png", "prompt": "glowing blue crystal cave, blocky voxel game style, cinematic, no text, no logo", "z": "in", "head": ["TESTE DA FÁBRICA"], "hc": ["#FFFFFF"]},
+    {"a": 5.5, "b": 10.5, "kind": "tr", "src": 2.0, "play": 3.0, "cx": 0.5, "head": ["CENA DE TRAILER"], "hc": ["#9FE8FF"]},
+    {"a": 10.5, "b": 16.0, "kind": "img", "png": "ia/g_02.png", "prompt": "sunset over blocky voxel mountains, warm light, no text, no logo", "z": "out", "head": ["FIM DO TESTE"], "hc": ["#FFD60A"]}
+  ],
+  "subs": [
+    [0.0, 5.5, "Ae. Aqui é o bot do Pixel Prosa."],
+    [5.5, 10.5, "Olha isso, mano!"],
+    [10.5, 16.0, "Só um teste rápido da fábrica. Bora!"]
+  ],
+  "traducoes": {
+    "pt-PT": ["Olá. Aqui é o bot do Pixel Prosa.", "Olha isto, pá!", "Só um teste rápido. Vamos!"],
+    "en": ["Hey. This is the Pixel Prosa bot.", "Look at this, bro!", "Just a quick factory test. Let's go!"],
+    "es": ["Ey. Aquí el bot de Pixel Prosa.", "¡Mira esto, bro!", "Solo una prueba rápida. ¡Vamos!"]
+  },
+  "credito_trailer": {"titulo": "trailer sintético (smoke)", "url": "https://example.invalid/smoke", "canal": "SMOKE"}
+}

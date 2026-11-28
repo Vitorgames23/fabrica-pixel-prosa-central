@@ -1,0 +1,102 @@
+#!/home/box/canalenv/bin/python3
+"""Lista de bloqueio do @Pixel-Prosa (Roblox, GTA 6, Faísca, Free Fire).
+
+  canal-bloqueio texto "frase ..." [--data AAAA-MM-DD]   # exit 1 se bate em termo bloqueado
+  canal-bloqueio pacote PASTA [--data AAAA-MM-DD]        # título/descrições/tags/roteiro/narração/legendas
+  canal-bloqueio faisca-ok --data AAAA-MM-DD             # exit 0 se a exceção única de Faísca vale nessa data
+
+Faísca: gancho da SÉRIE longa (bloqueio.json -> faisca_serie -> estado.json), hoje DESLIGADO ("aguardando nova
+versão"). Ligado, libera Faísca só nas datas da série enquanto zerado=false; zerou -> bloqueado de novo.
+Roblox e GTA 6: nunca têm exceção.
+"""
+from __future__ import annotations
+import json, os, re, sys
+from datetime import datetime
+from pathlib import Path
+
+CFG = Path(os.environ.get("CANAL_BLOQUEIO", "/home/box/tools/canal-pipeline/bloqueio.json"))
+
+
+REGRAS = Path(os.environ.get("CANAL_REGRAS", "/home/box/tools/canal-pipeline/regras.json"))
+
+
+def cfg():
+    """Lê a seção 'bloqueio' do regras.json (arquivo único de regras do Vitor); fallback: bloqueio.json."""
+    if REGRAS.is_file():
+        return json.loads(REGRAS.read_text(encoding="utf-8"))["bloqueio"]
+    return json.loads(CFG.read_text(encoding="utf-8"))
+
+
+def faisca_ok(data: str | None, c=None) -> bool:
+    """Gancho da série do Faísca (DESLIGADO: aguardando nova versão). Só libera se ativo nos 2 arquivos,
+    a data estiver em datas_permitidas e a série não tiver zerado."""
+    c = c or cfg()
+    f = c.get("faisca_serie") or {}
+    if not (f.get("ativo") and data):
+        return False
+    try:
+        e = json.loads(Path(f["estado"]).read_text(encoding="utf-8"))
+    except Exception:
+        return False
+    return bool(e.get("ativo")) and not e.get("zerado") and any(str(data).startswith(d) for d in e.get("datas_permitidas", []))
+
+
+def achar(texto: str, data: str | None = None):
+    c = cfg()
+    ok_f = faisca_ok(data, c)
+    out = []
+    for t in c["termos"]:
+        if t["id"] in ("faisca",) and ok_f:
+            continue
+        m = re.search(t["regex"], texto, re.I)
+        if m:
+            out.append(f"{t['id']} ('{m.group(0)}')")
+    return out
+
+
+def textos_pacote(pasta: Path):
+    fs = []
+    for base in [pasta, pasta.parent / "work", pasta / "_trabalho"]:
+        if not base.is_dir():
+            continue
+        for pat in ("publicar.json", "metadados*.json", "narracao*.txt", "legendas_*.srt", "roteiro.json", "roteiro_ia.txt",
+                    "titulos*.json", "tags*.txt"):
+            fs += sorted(base.glob(pat))
+    return fs
+
+
+def main(a):
+    if not a or a[0] in ("-h", "--help"):
+        print(__doc__); return 2
+    data = a[a.index("--data") + 1] if "--data" in a else None
+    cmd = a[0]
+    if cmd == "faisca-ok":
+        return 0 if faisca_ok(data) else 1
+    if cmd == "consumir":
+        print("série do Faísca é controlada pelo estado.json (zerado=true encerra); nada a fazer aqui"); return 0
+    if cmd == "texto":
+        hits = achar(" ".join(x for x in a[1:] if x != "--data" and x != data), data)
+    elif cmd == "pacote":
+        pasta = Path(a[1]).resolve()
+        if pasta.name == "_trabalho":
+            pasta = pasta.parent
+        data = data or re.match(r"\d{4}-\d\d-\d\d", pasta.name if re.match(r"\d{4}", pasta.name) else pasta.parent.name or "x") and \
+            re.match(r"\d{4}-\d\d-\d\d", pasta.name if re.match(r"\d{4}", pasta.name) else pasta.parent.name).group(0)
+        hits = []
+        for f in textos_pacote(pasta):
+            try:
+                t = f.read_text(encoding="utf-8", errors="ignore")
+            except OSError:
+                continue
+            for h in achar(t, data):
+                hits.append(f"{f.name}: {h}")
+    else:
+        print(__doc__); return 2
+    if hits:
+        print("BLOQUEIO: termo proibido — " + "; ".join(hits[:8])); return 1
+    print("bloqueio ok (sem Roblox/GTA 6/Faísca/Free Fire" + (" — exceção única de Faísca vale hoje" if faisca_ok(data) else "") + ")")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

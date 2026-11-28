@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+source /home/box/tools/canal-pipeline/lib.sh
+exec "$PYTHON" /home/box/tools/canal-pipeline/etapas/20_longo.py "$@"

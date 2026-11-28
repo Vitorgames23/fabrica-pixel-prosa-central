@@ -1,0 +1,45 @@
+{
+  "videos": [
+    {
+      "data": "",
+      "tipo": "short",
+      "titulo": "IA JOGA o dinossauro do Chrome (recorde 4911) #shorts",
+      "url": "https://youtube.com/shorts/cyMJaG36v9M",
+      "thumb": "data/hist-0.jpg"
+    },
+    {
+      "data": "",
+      "tipo": "short",
+      "titulo": "IA JOGA a cobrinha (recorde 40) #shorts",
+      "url": "https://youtube.com/shorts/fcOy4ovyC98",
+      "thumb": "data/hist-1.jpg"
+    },
+    {
+      "data": "",
+      "tipo": "short",
+      "titulo": "IA JOGA Hextris (recorde 2593) #shorts",
+      "url": "https://youtube.com/shorts/TGlDofBbCEc",
+      "thumb": "data/hist-2.jpg"
+    },
+    {
+      "data": "2026-11-21",
+      "tipo": "longo",
+      "titulo": "IA JOGA o dinossauro do Chrome (recorde 4911 pontos)",
+      "url": "https://www.youtube.com/watch?v=zruvbuEIF44",
+      "thumb": "data/hist-3.jpg"
+    },
+    {
+      "data": "2026-11-15",
+      "tipo": "short",
+      "titulo": "Clash Royale: o REI vai enfrentar ELE MESMO? 🪞👑 (teoria) #shorts",
+      "url": "https://youtube.com/shorts/GbcF_sNmz-I",
+      "thumb": ""
+    }
+  ],
+  "ultimo_longo": {
+    "data": "2026-11-21",
+    "titulo": "IA JOGA o dinossauro do Chrome (recorde 4911 pontos)",
+    "url": "https://www.youtube.com/watch?v=zruvbuEIF44",
+    "thumb": "data/ultimo-longo.jpg"
+  }
+}

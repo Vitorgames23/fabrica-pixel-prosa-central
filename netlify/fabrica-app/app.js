@@ -1,0 +1,234 @@
+// Pixel Prosa – Fábrica (PWA, só leitura). Lê data/status.json, agenda.json e ultimo.json a cada 30 s.
+(() => {
+  const ETAPAS = [
+    ["pauta", "Pauta", "#3b82f6", "Farelo", "farejando o tema…"],
+    ["roteiro", "Roteiro", "#a855f7", "Tinta", "esperando a pauta…"],
+    ["narracao", "Narração", "#ec4899", "Eco", "esperando o roteiro…"],
+    ["cenas", "Cenas", "#f97316", "Lente", "esperando o trailer…"],
+    ["montagem", "Montagem", "#06b6d4", "Tesoura", "esperando voz e cenas…"],
+    ["shorts", "Shorts", "#84cc16", "Selo", "esperando o Short…"],
+    ["thumbnail", "Thumbnail", "#ef4444", "Pincel", "esperando o QA…"],
+    ["agenda", "Agenda", "#14b8a6", "Ronda", "esperando o fechamento…"],
+  ];
+  const CAT_COR = { "Teoria de trailer": "#f97316", "Minecraft": "#84cc16", "Roblox": "#ef4444", "Jogo de celular": "#06b6d4" };
+  const BASE = "data/";
+  const POLL_MS = 30000;
+  const notasDone = {};
+  const $ = (s) => document.querySelector(s);
+  const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const meta = (id) => ETAPAS.find((x) => x[0] === id) || [id, id, "#94a3b8", id, "esperando…"];
+  const PUBLIC_VIDEO = /^(https:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\/\S+)$/i;
+
+  const mesas = $("#mesas"), lista = $("#etapas-lista");
+  ETAPAS.forEach(([id, nome, cor, persona, idle], i) => {
+    const m = document.createElement("div");
+    m.className = "mesa espera"; m.id = "m-" + id;
+    m.innerHTML = `<div class="balao">…</div>
+      <div class="cena"><span class="sprite robo" style="background-image:url(assets/robo_${id}.png)"></span>
+      <span class="sprite movel"></span><span class="sprite selo"></span></div>
+      <div class="ident"><span class="persona">${esc(persona)}</span><span class="badge-ia" title="inteligência artificial própria desta mesa">IA própria</span></div>
+      <div class="tag" style="background:${cor}">${i + 1} · ${nome}</div>
+      <div class="nota">${esc(idle)}</div>
+      <div class="barra"><i style="background-color:${cor}"></i></div><div class="pct">0%</div>`;
+    mesas.appendChild(m);
+    const l = document.createElement("div");
+    l.id = "l-" + id; l.className = "espera";
+    l.innerHTML = `<span class="bola"></span><span class="lab"><b>${esc(persona)}</b><i class="badge-ia">IA</i><small>${i + 1}. ${esc(nome)}</small></span><span class="st">—</span>`;
+    lista.appendChild(l);
+  });
+
+  document.querySelectorAll("nav a").forEach((a) => {
+    a.addEventListener("click", () => {
+      document.querySelectorAll("nav a").forEach((x) => x.classList.toggle("ativo", x === a));
+    });
+  });
+
+  function linhaNota(e) {
+    const idle = meta(e.id)[4];
+    if (e.estado === "pronto") return e.nota || notasDone[e.id] || e.mensagem || "pronto!";
+    if (e.estado === "erro") return "⚠ " + (e.erro || e.mensagem || "deu ruim");
+    if (e.estado === "trabalhando") return e.mensagem || "trabalhando…";
+    return idle;
+  }
+
+  function moverVitor(alvo, texto) {
+    const v = $("#vitor"), chao = document.querySelector(".chao");
+    $("#vitor-balao").textContent = texto;
+    v.classList.toggle("parado", !alvo);
+    if (!alvo) { v.style.left = ""; v.style.top = ""; v.style.bottom = ""; return; }
+    const r = alvo.getBoundingClientRect(), c = chao.getBoundingClientRect();
+    v.classList.add("parado");
+    v.style.left = "0px";
+    v.style.top = Math.max(4, r.top - c.top + 16) + "px";
+    v.style.bottom = "auto";
+  }
+
+  function render(st) {
+    const etapas = st.etapas || [];
+    let soma = 0;
+    etapas.forEach((e) => {
+      const m = document.getElementById("m-" + e.id); if (!m) return;
+      if (e.nota) notasDone[e.id] = e.nota;
+      m.className = "mesa " + (e.estado || "espera") + (e.id === st.etapa_atual ? " ativa" : "");
+      const nota = linhaNota(e);
+      const bol = e.estado === "pronto" ? nota : e.estado === "erro" ? (e.mensagem || "erro") : (e.mensagem || nota);
+      m.querySelector(".balao").textContent = bol;
+      m.querySelector(".balao").title = bol;
+      const elNota = m.querySelector(".nota");
+      elNota.textContent = nota;
+      elNota.title = nota;
+      const p = Math.max(0, Math.min(100, e.progresso || 0));
+      m.querySelector(".barra i").style.width = p + "%";
+      m.querySelector(".pct").textContent = p + "%";
+      const l = document.getElementById("l-" + e.id);
+      l.className = e.estado || "espera";
+      l.querySelector(".st").textContent = e.estado === "pronto" ? "✔" : e.estado === "erro" ? "⚠" : p ? p + "%" : "—";
+      l.title = e.estado === "erro" ? (e.erro || e.mensagem || "erro") : "";
+      soma += p;
+    });
+    const geral = etapas.length ? Math.round(soma / etapas.length) : 0;
+    $("#barra-geral").style.width = geral + "%";
+    const est = st.estado_geral || "espera";
+    const chip = $("#chip");
+    chip.className = "chip " + est;
+    chip.textContent = { espera: "Fábrica em espera", trabalhando: "Trabalhando…", pronto: "Tudo pronto ✔", erro: "Parou com erro" }[est] || est;
+    $("#msg-geral").textContent = `${geral}% · ${st.mensagem || ""}`;
+    $("#sub").textContent = `${st.data || ""}${st.titulo ? " · " + st.titulo : ""}`;
+    $("#atualizado").textContent = st.atualizado ? "atualizado " + new Date(st.atualizado).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo" }) + " BRT" : "";
+    const atual = st.etapa_atual && document.getElementById("m-" + st.etapa_atual);
+    if (est === "pronto") moverVitor(null, "Short pronto! 🚀");
+    else if (est === "erro") moverVitor(atual, "eita, deu ruim aqui…");
+    else if (atual) moverVitor(atual, "de olho: " + meta(st.etapa_atual)[3] + " 👀");
+    else moverVitor(null, "Fábrica em espera ☕");
+    renderLinha(st);
+  }
+
+  const EST_ICON = { inicio: "🟢", trabalhando: "⚙️", pronto: "✅", erro: "🟥", fim: "🏁", publicado: "📺", espera: "⏸" };
+  function hojeBRT() {
+    return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+  }
+  function renderLinha(st) {
+    const ol = $("#linha-lista"); ol.innerHTML = "";
+    const evs = (st.eventos || []).slice(-25).reverse();
+    evs.forEach((ev) => {
+      const li = document.createElement("li");
+      li.className = "ev " + (ev.estado || "");
+      const quem = ev.mesa ? meta(ev.mesa)[3] : "Fábrica";
+      li.innerHTML = `<span class="hora">${esc(ev.hora || "")}</span><span class="ico">${EST_ICON[ev.estado] || "•"}</span>
+        <span class="txt"><b>${esc(quem)}</b> ${esc(ev.msg || ev.estado || "")}</span>`;
+      ol.appendChild(li);
+    });
+    if (!evs.length) ol.innerHTML = `<li class="muted">${st.data === hojeBRT() ? "run de hoje ainda sem eventos" : "o run de hoje ainda não começou (último: " + esc(st.data || "—") + ")"}</li>`;
+  }
+
+  function renderContagem() {
+    const el = $("#contagem"); if (!el) return;
+    const agora = new Date();
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "America/Sao_Paulo", hour12: false,
+      year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" })
+      .formatToParts(agora).map((x) => [x.type, x.value]));
+    const segAgora = (+p.hour % 24) * 3600 + (+p.minute) * 60 + (+p.second);
+    let falta = 15 * 3600 - segAgora;
+    if (falta <= -3600) falta += 86400;          // depois das 16h: conta para amanhã
+    if (falta <= 0) { el.textContent = "⏱ rotina das 15:00 rodando agora"; el.className = "contagem agora"; return; }
+    const h = Math.floor(falta / 3600), m = Math.floor((falta % 3600) / 60), s = falta % 60;
+    el.textContent = `⏱ próximo Short às 15:00 · faltam ${h ? h + "h " : ""}${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+    el.className = "contagem" + (falta < 900 ? " quase" : "");
+  }
+
+  function thumbOk(t) { return t && !/^https?:/i.test(t) && !t.includes(".."); }
+  function renderHist(h) {
+    const ol = $("#hist-lista"); ol.innerHTML = "";
+    (h.videos || []).slice(0, 7).forEach((v) => {
+      const link = PUBLIC_VIDEO.test(v.url || "") ? v.url : "";
+      const li = document.createElement("li");
+      const p = String(v.data || "").split("-");
+      li.innerHTML = `${thumbOk(v.thumb) ? `<img src="${esc(v.thumb)}" alt="">` : '<span class="semthumb"></span>'}
+        <div><span class="tipo ${v.tipo === "longo" ? "longo" : "short"}">${v.tipo === "longo" ? "LONGO" : "SHORT"}</span>
+        <small class="muted">${esc(p[2] || "")}/${esc(p[1] || "")}</small>
+        <div class="t">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(v.titulo)}</a>` : esc(v.titulo)}</div></div>`;
+      ol.appendChild(li);
+    });
+    if (!ol.children.length) ol.innerHTML = '<li class="muted">nada publicado ainda</li>';
+    const L = h.ultimo_longo;
+    if (L) {
+      $("#longo-titulo").textContent = L.titulo || "—";
+      const link = PUBLIC_VIDEO.test(L.url || "") ? L.url : "";
+      $("#longo-info").innerHTML = link ? `${esc(L.data || "")} · <a href="${esc(link)}" target="_blank" rel="noopener">${esc(link.replace(/^https:\/\//, ""))}</a>` : esc(L.data || "");
+      const a = $("#longo-link"); if (link) a.href = link; else a.removeAttribute("href");
+      const img = $("#longo-thumb");
+      if (thumbOk(L.thumb)) { img.onerror = () => { img.style.display = "none"; }; img.onload = () => { img.style.display = "block"; }; img.src = L.thumb + "?t=" + Date.now(); img.alt = L.titulo || ""; }
+    } else {
+      $("#longo-titulo").textContent = "nenhum vídeo longo ainda";
+    }
+  }
+
+  async function getJSON(url) {
+    const r = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }
+
+  function renderAgenda(ag) {
+    const ol = $("#agenda-lista"); ol.innerHTML = "";
+    (ag.dias || []).slice(0, 7).forEach((d) => {
+      const parts = String(d.data || "").split("-");
+      const dd = parts[2] || "—", mm = parts[1] || "—";
+      const li = document.createElement("li");
+      li.innerHTML = `<div class="dia">${esc(dd)}/${esc(mm)}<small>${esc((d.dia_semana || "").slice(0, 3))} ${esc(d.horario || "")}</small></div>
+        <div><span class="cat" style="background:${CAT_COR[d.categoria] || "#94a3b8"}">${esc(d.categoria)}</span><div>${esc(d.tema)}</div></div>`;
+      ol.appendChild(li);
+    });
+    if (!ol.children.length) ol.innerHTML = '<li class="muted">sem agenda ainda</li>';
+  }
+
+  function renderUltimo(u) {
+    if (!u) return;
+    $("#ult-titulo").textContent = u.titulo || "—";
+    const link = PUBLIC_VIDEO.test(u.url || "") ? u.url : "";
+    const data = u.data || "";
+    $("#ult-info").innerHTML = link
+      ? `${esc(data)}${data ? " · " : ""}<a href="${esc(link)}" target="_blank" rel="noopener">${esc(link.replace(/^https:\/\//, ""))}</a>`
+      : esc(data || "");
+    const a = $("#ult-link");
+    if (link) { a.href = link; a.removeAttribute("aria-disabled"); }
+    else { a.removeAttribute("href"); }
+    const img = $("#ult-thumb");
+    if (u.thumb && !/^https?:/i.test(u.thumb) && !u.thumb.includes("..")) {
+      img.onerror = () => { img.style.display = "none"; };
+      img.onload = () => { img.style.display = "block"; };
+      img.src = u.thumb + (u.thumb.includes("?") ? "&" : "?") + "t=" + Date.now();
+      img.alt = u.titulo || "thumbnail";
+    }
+  }
+
+  let online = true;
+  async function tick() {
+    try {
+      const st = await getJSON(BASE + "status.json");
+      render(st);
+      online = true;
+      $("#conexao").textContent = "ao vivo · a cada 30 s";
+    } catch (e) {
+      online = false;
+      $("#conexao").textContent = "offline · mostrando o último cache";
+    }
+    try { renderAgenda(await getJSON(BASE + "agenda.json")); } catch (e) { /* sem agenda */ }
+    try { renderUltimo(await getJSON(BASE + "ultimo.json")); } catch (e) { /* sem último */ }
+    try { renderHist(await getJSON(BASE + "historico.json")); } catch (e) { /* sem histórico */ }
+    try {
+      const notas = await getJSON(BASE + "notas.json");
+      Object.assign(notasDone, notas || {});
+    } catch (e) { /* sem notas */ }
+  }
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(() => { /* offline shell opcional */ });
+  }
+
+  window.addEventListener("resize", () => tick());
+  tick();
+  setInterval(tick, POLL_MS);
+  renderContagem();
+  setInterval(renderContagem, 1000);
+})();

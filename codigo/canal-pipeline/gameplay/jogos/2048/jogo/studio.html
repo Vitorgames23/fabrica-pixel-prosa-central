@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Pixel Prosa — 2048 de Gabriele Cirulli</title>
+<link rel="stylesheet" href="studio.css"></head>
+<body>
+  <div id="hud">
+    <div class="hud-left">
+      <div class="brand">PIXEL PROSA</div>
+      <div class="tag">IA jogando de verdade · não é imagem gerada</div>
+      <div class="jogo-nome">2048 de Gabriele Cirulli · licença MIT</div>
+    </div>
+    <div class="hud-mid"><div id="st-pontos">00000</div><div class="lbl">PONTOS</div></div>
+    <div class="hud-right">
+      <div><span class="k">TENTATIVA</span> <span id="st-tentativa">1</span></div>
+      <div><span class="k">RECORDE</span> <span id="st-recorde">0</span></div>
+      <div><span class="k">NÍVEL</span> <span id="st-nivel">APRENDIZ</span></div>
+    </div>
+  </div>
+  <div id="stage"><iframe id="game" src="game/pixel.html" width="900" height="840" scrolling="no"></iframe></div>
+  <script src="bot_comum.js"></script>
+  <script src="bot.js"></script>
+</body></html>

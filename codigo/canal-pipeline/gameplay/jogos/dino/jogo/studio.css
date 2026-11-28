@@ -1,0 +1,131 @@
+@font-face {
+  font-family: 'Luckiest Guy';
+  src: url('LuckiestGuy-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Montserrat';
+  src: url('Montserrat-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+}
+html, body.studio {
+  margin: 0;
+  padding: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #f3f3f3;
+  cursor: none !important;
+  color: #222;
+}
+body.studio * { cursor: none !important; }
+#messageBox { display: none !important; visibility: hidden !important; }
+/* some Chrome translate UI */
+.goog-te-banner-frame, .skiptranslate, iframe.goog-te-banner-frame,
+#goog-gt-tt, .goog-tooltip, .goog-text-highlight { display: none !important; }
+
+#hud {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 64px 0 64px;
+  box-sizing: border-box;
+  z-index: 10;
+  background: linear-gradient(#f3f3f3 80%, rgba(243,243,243,0));
+}
+.brand {
+  font-family: 'Luckiest Guy', sans-serif;
+  font-size: 64px;
+  color: #111;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+.tag {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: #444;
+  margin-top: 8px;
+}
+.hud-mid { text-align: center; }
+#st-pontos {
+  font-family: 'Luckiest Guy', sans-serif;
+  font-size: 120px;
+  color: #111;
+  line-height: 0.9;
+}
+.hud-mid .lbl {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 6px;
+  color: #555;
+}
+.hud-right {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  text-align: right;
+  line-height: 1.45;
+  min-width: 420px;
+}
+.hud-right .k { color: #666; font-size: 18px; letter-spacing: 2px; }
+#stage {
+  position: absolute;
+  left: 0; right: 0;
+  top: 260px;
+  height: 720px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+body.studio .interstitial-wrapper {
+  position: relative !important;
+  width: 600px !important;
+  height: 150px !important;
+  max-width: 600px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  transform: scale(3);
+  transform-origin: center center;
+}
+body.studio .runner-container,
+body.studio.arcade-mode .runner-container {
+  position: relative !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: auto !important;
+  width: 600px !important;
+  height: 150px !important;
+  max-width: 600px !important;
+  overflow: hidden !important;
+  transform: none !important;
+}
+body.studio .runner-canvas,
+body.studio.arcade-mode .runner-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none !important;
+}
+body.studio .controller { display: none !important; }
+#foot {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  color: #555;
+  z-index: 10;
+}

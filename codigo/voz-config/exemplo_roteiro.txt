@@ -1,0 +1,28 @@
+# Roteiro original de ~20 s — teoria de trailer, estilo fala real
+# Uso: colar o bloco PLAIN na TTS (edge-tts / voz do Vitor).
+# Alvo: 20 segundos, ~46 palavras, 110–140 wpm com pausas.
+# Não narrar o trailer; só comentar o que se vê. Não publicar daqui automaticamente.
+
+# --- PLAIN (preferir este) ---
+Ae... olha isso, mano.
+Pera, pera... isso aqui no canto, ninguém repara.
+Ó o símbolo em cima da porta.
+Por que eles mostraram essa porta duas vezes?
+Não é à toa.
+Eu acho que o boss tá atrás disso.
+Bora, bora... que isso vai ficar louco.
+
+# --- SSML opcional (se a engine aceitar) ---
+# <speak>
+#   <p>Ae... olha isso, mano.</p>
+#   <break time="350ms"/>
+#   <p>Pera, pera... isso aqui no canto, ninguém repara.</p>
+#   <break time="400ms"/>
+#   <p>Ó o símbolo em cima da porta.</p>
+#   <break time="350ms"/>
+#   <p>Por que eles mostraram essa porta duas vezes?</p>
+#   <break time="300ms"/>
+#   <p>Não é à toa. Eu acho que o boss tá atrás disso.</p>
+#   <break time="250ms"/>
+#   <p>Bora, bora... que isso vai ficar louco.</p>
+# </speak>

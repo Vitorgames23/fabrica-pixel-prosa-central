@@ -1,0 +1,3 @@
+#!/bin/bash
+# Uso: voz-ptbr "texto" saida.wav   (voz offline Piper pt-BR faber)
+echo "$1" | /home/box/tools/pyenv/bin/piper -m /home/box/tools/piper-voices/pt_BR-faber-medium.onnx -f "${2:-voz.wav}"

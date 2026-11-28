@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Sincronizador GitHub multiagente — a cada 5 min, SEM o Grok Bot.
+# Não substitui o loop de produção. Não executa código da caixa de entrada.
+# Em conflito de git: aborta, registra, nunca faz force-push.
+set -uo pipefail
+export TZ=America/Sao_Paulo
+export PATH="/home/box/tools/bin:/home/box/tools/canal-pipeline/bin:/home/box/.local/bin:/usr/bin:/bin:$PATH"
+DIR="/workspace/entrega/canal-auto/multiagente-sync"
+CICLO="/home/box/tools/canal-pipeline/multiagente/sincronizar-github-ciclo"
+LOG="$DIR/loop.log"
+PIDF="$DIR/loop.pid"
+INTERVAL="${FABRICA_SYNC_INTERVAL:-300}"
+BACKOFF_MAX="${FABRICA_SYNC_BACKOFF_MAX:-1800}"
+mkdir -p "$DIR"
+log() { printf '[%s] %s\n' "$(date '+%F %T %Z')" "$*" >>"$LOG"; }
+
+if [[ -f "$PIDF" ]]; then
+  old=$(cat "$PIDF" 2>/dev/null || true)
+  if [[ -n "${old:-}" && "$old" != "$$" ]] && kill -0 "$old" 2>/dev/null; then
+    echo "sincronizador GitHub já está rodando (pid $old)"
+    exit 0
+  fi
+fi
+[[ -f "$DIR/DESLIGADO" ]] && { echo "DESLIGADO presente — não inicio"; exit 0; }
+echo $$ >"$PIDF"
+trap 'rm -f "$PIDF"' EXIT
+log "sincronizador GitHub iniciado (pid $$), intervalo ${INTERVAL}s"
+
+falhas=0
+while true; do
+  [[ -f "$DIR/DESLIGADO" ]] && { log "DESLIGADO presente — encerrando"; exit 0; }
+  "$CICLO"; ec=$?
+  if [[ $ec -eq 0 ]]; then
+    falhas=0
+    log "ciclo ok"
+    sleep "$INTERVAL"
+  else
+    falhas=$((falhas + 1))
+    # backoff: 60, 120, 240... até BACKOFF_MAX; conflito (4) espera o intervalo normal
+    if [[ $ec -eq 4 ]]; then
+      espera="$INTERVAL"
+    else
+      espera=$((60 * (2 ** (falhas - 1))))
+      if [[ $espera -gt $BACKOFF_MAX ]]; then espera=$BACKOFF_MAX; fi
+    fi
+    log "ciclo exit $ec — falha #$falhas, nova tentativa em ${espera}s"
+    sleep "$espera"
+  fi
+done

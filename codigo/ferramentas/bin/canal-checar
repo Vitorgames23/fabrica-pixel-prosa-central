@@ -1,0 +1,2 @@
+#!/bin/bash
+exec /home/box/tools/canal-pipeline/checar.sh "$@"

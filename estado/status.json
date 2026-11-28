@@ -1,18 +1,18 @@
 {
- "quando": "2026-11-28T16:34:04-03:00",
+ "quando": "2026-11-28T16:39:06-03:00",
  "data": "2026-11-28",
  "loop": {
   "pid": "209364",
   "rodando": true,
   "ultimas_linhas": [
-   "[2026-11-28 15:50:07 -03] pulso: 2026-11-28 15:50:07 -03 hoje=2026-11-28 hora=15 ocupado=nao pixel=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 15:55:07 -03] pulso: 2026-11-28 15:55:07 -03 hoje=2026-11-28 hora=15 ocupado=nao pixel=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 16:00:07 -03] pulso: 2026-11-28 16:00:07 -03 hoje=2026-11-28 hora=16 ocupado=nao pixel=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 16:05:07 -03] pulso: 2026-11-28 16:05:07 -03 hoje=2026-11-28 hora=16 ocupado=nao pixel=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 16:10:07 -03] pulso: 2026-11-28 16:10:07 -03 hoje=2026-11-28 hora=16 ocupado=nao pixel=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 16:22:30 -03] pulso: 2026-11-28 16:22:30 -03 hoje=2026-11-28 hora=16 ocupado=nao pixel=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 16:27:30 -03] pulso: 2026-11-28 16:27:30 -03 hoje=2026-11-28 hora=16 ocupado=nao pixel=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
-   "[2026-11-28 16:32:31 -03] pulso: 2026-11-28 16:32:31 -03 hoje=2026-11-28 hora=16 ocupado=nao pixel=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
+   "[2026-11-28 16:32:31 -03] pulso: 2026-11-28 16:32:31 -03 hoje=2026-11-28 hora=16 ocupado=nao pixel=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
+   "[2026-11-28 16:37:31 -03] pulso: 2026-11-28 16:37:31 -03 hoje=2026-11-28 hora=16 ocupado=nao pixel=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
   ]
  },
  "desligado": false,

@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "proximo": 6,
+ "proximo": 7,
  "tarefas": [
   {
    "id": "T-0001",
@@ -23,9 +23,15 @@
      "agente": "grok",
      "acao": "criou",
      "nota": ""
+    },
+    {
+     "quando": "2026-11-28T15:30:27-03:00",
+     "agente": "grok",
+     "acao": "comentou",
+     "nota": "28/11: Hextris de hoje saiu público (TGlDofBbCEc, FEITO). T-0001 segue prioritária — a teoria pode voltar à agenda e o checador ainda falha com números corrompidos (ex.: 222:4:3)."
     }
    ],
-   "atualizado_em": "2026-11-28T11:37:06-03:00"
+   "atualizado_em": "2026-11-28T15:30:27-03:00"
   },
   {
    "id": "T-0002",
@@ -144,6 +150,31 @@
     }
    ],
    "atualizado_em": "2026-11-28T15:15:36-03:00"
+  },
+  {
+   "id": "T-0006",
+   "titulo": "Corrigir pronúncia da narração: 'Récstris' (Hextris) e 'Píxel Prósa' (Pixel Prosa)",
+   "descricao": "No vídeo de 28/11 (TGlDofBbCEc, já público) a TTS disse 'Récstris' e 'Píxel Prósa'. Ajustar dicionário/pronuncia (etapas/pronuncia.py ou o gerador de roteiro de gameplay) para falar 'Hextris' e 'Pixel Prosa'. Não apagar arquivos (usar .bak-<data>). Testar em dry-run/pasta de teste. O vídeo de hoje já saiu; a correção vale para os próximos.",
+   "tipo": "bug",
+   "prioridade": 2,
+   "canal": "pixel",
+   "data_alvo": null,
+   "para": null,
+   "criado_por": "grok",
+   "criado_em": "2026-11-28T15:30:27-03:00",
+   "estado": "aberta",
+   "dono": null,
+   "trava_ate": null,
+   "resultado": null,
+   "historico": [
+    {
+     "quando": "2026-11-28T15:30:27-03:00",
+     "agente": "grok",
+     "acao": "criou",
+     "nota": ""
+    }
+   ],
+   "atualizado_em": "2026-11-28T15:30:27-03:00"
   }
  ]
 }

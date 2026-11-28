@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Gera (ou completa) os tokens do MCP por agente em /home/box/tools/multiagente-segredos/mcp_tokens.json (chmod 600).
+# NUNCA imprime o token. Para ver/copiar (só o Vitor, na hora de configurar o ChatGPT):
+#   python3 -c "import json;print(json.load(open('/home/box/tools/multiagente-segredos/mcp_tokens.json'))['chatgpt'])"
+# Trocar o token de um agente: gerar-token-mcp --trocar chatgpt   (o antigo para de funcionar ao reiniciar o servidor)
+set -euo pipefail
+D=/home/box/tools/multiagente-segredos; F=$D/mcp_tokens.json
+mkdir -p "$D"; chmod 700 "$D"; umask 077
+python3 - "$F" "${1:-}" "${2:-}" <<'PY'
+import json, os, secrets, sys, shutil, time
+f, op, ag = sys.argv[1:4]
+d = json.load(open(f)) if os.path.exists(f) else {}
+if op == "--trocar" and ag:
+    if os.path.exists(f):
+        shutil.copy2(f, f + ".bak-" + time.strftime("%Y%m%d-%H%M%S"))
+    d[ag] = secrets.token_urlsafe(40)
+for a in ("chatgpt", "grok", "ollama"):
+    d.setdefault(a, secrets.token_urlsafe(40))
+tmp = f + ".tmp"; open(tmp, "w").write(json.dumps(d)); os.chmod(tmp, 0o600); os.replace(tmp, f)
+print("tokens prontos para:", ", ".join(sorted(d)), "(arquivo chmod 600; valores não exibidos)")
+PY

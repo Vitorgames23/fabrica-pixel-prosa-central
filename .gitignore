@@ -1,0 +1,11 @@
+*.mp4
+*.wav
+*.mp3
+*token*
+*secret*
+*cookie*
+.env
+*.pem
+*.key
+__pycache__/
+*.bak-*

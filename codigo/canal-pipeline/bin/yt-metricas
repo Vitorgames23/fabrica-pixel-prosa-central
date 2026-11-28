@@ -1,0 +1,42 @@
+#!/home/box/tools/yt-api-venv/bin/python
+"""Atualiza views/likes/comentários dos vídeos do publicados.json pela YouTube Data API (1 unidade por 50 vídeos).
+Só LEITURA. Usado pelo ia-local-aprender (aprender com números reais) e pelo canal-relatorio.
+
+  yt-metricas [--perfil pixel|anime|manga] [--dry-run]
+"""
+import json, os, re, sys
+from datetime import datetime
+from pathlib import Path
+
+sys.argv += []
+a = sys.argv[1:]
+perfil = a[a.index("--perfil") + 1] if "--perfil" in a else "pixel"
+SAIDA = {"pixel": "/workspace/entrega/canal-auto", "anime": "/workspace/entrega/canal-anime", "manga": "/workspace/entrega/canal-manga"}
+PUB = Path(SAIDA[perfil]) / "publicados.json"
+import importlib.machinery, importlib.util
+_l = importlib.machinery.SourceFileLoader("yt_enviar", "/home/box/tools/canal-pipeline/bin/yt-enviar")
+_s = importlib.util.spec_from_loader("yt_enviar", _l); ye = importlib.util.module_from_spec(_s); _l.exec_module(ye)
+
+d = json.loads(PUB.read_text(encoding="utf-8"))
+ids = {}
+for v in d.get("videos", []):
+    m = re.search(r"(?:shorts/|youtu\.be/|v=)([\w-]{11})", v.get("url", ""))
+    if m:
+        ids[m.group(1)] = v
+if not ids:
+    print("nenhum vídeo com URL"); sys.exit(0)
+yt = ye.servico(perfil)
+lst = list(ids)
+agora = datetime.now().astimezone().isoformat(timespec="seconds")
+for i in range(0, len(lst), 50):
+    r = yt.videos().list(part="statistics,status", id=",".join(lst[i:i + 50])).execute()
+    for it in r.get("items", []):
+        st, v = it.get("statistics", {}), ids[it["id"]]
+        v["views"] = int(st.get("viewCount", 0)); v["likes"] = int(st.get("likeCount", 0))
+        v["comentarios"] = int(st.get("commentCount", 0)); v["privacidade"] = it.get("status", {}).get("privacyStatus")
+        v["metricas_em"] = agora
+        print(f"{v.get('data')} {v['views']:>6} views {v['likes']:>4} likes {v['comentarios']:>3} coment.  {v.get('titulo', '')[:60]}")
+if "--dry-run" not in a:
+    tmp = PUB.with_suffix(".json.tmp"); tmp.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.chmod(tmp, 0o644); os.replace(tmp, PUB)
+    print("publicados.json atualizado")

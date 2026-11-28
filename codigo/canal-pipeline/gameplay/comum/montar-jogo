@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Monta jogos/ID/jogo/ a partir do repositório baixado (cópia, nunca apaga nada).
+# Uso: montar-jogo ID REPO_DIR "NOME" "LICENÇA" ROTULO SRC W H
+set -euo pipefail
+GP=/home/box/tools/canal-pipeline/gameplay
+ID=$1; REPO=$2; NOME=$3; LIC=$4; ROT=$5; SRC=$6; W=$7; H=$8
+J="$GP/jogos/$ID/jogo"
+mkdir -p "$J/game"
+(cd "$REPO" && tar --exclude=.git -cf - .) | (cd "$J/game" && tar -xf -)
+cp -a "$GP/comum/studio.css" "$GP/comum/bot_comum.js" "$J/"
+ln -sfn /home/box/tools/fonts/LuckiestGuy-Regular.ttf "$J/LuckiestGuy-Regular.ttf"
+ln -sfn /home/box/tools/fonts/Montserrat-VariableFont_wght.ttf "$J/Montserrat-VariableFont_wght.ttf"
+for f in LICENSE LICENSE.txt LICENSE.md; do [[ -f "$REPO/$f" ]] && cp -a "$REPO/$f" "$J/LICENSE-jogo"; done
+sed -e "s|__NOME__|$NOME|g" -e "s|__LICENCA__|$LIC|g" -e "s|__ROTULO__|$ROT|g" -e "s|__SRC__|$SRC|g" -e "s|__W__|$W|g" -e "s|__H__|$H|g" \
+  "$GP/comum/studio-modelo.html" >"$J/studio.html"
+echo "ok $J"

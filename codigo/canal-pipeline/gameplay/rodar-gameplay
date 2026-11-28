@@ -1,0 +1,240 @@
+#!/usr/bin/env bash
+# Caminho GAMEPLAY do Pixel Prosa (21/11/2026): o bot joga de verdade um jogo de navegador com licença
+# ok (jogos.json), grava no box (Xvfb+Chrome+ffmpeg), narra SÓ o que aconteceu (eventos), monta Short
+# 2:40–2:55 (+ longo opcional) e confere tudo. NÃO envia nada — no fim marca o dia como PRONTO.
+#
+# Uso:
+#   rodar-gameplay [--jogo ID] [--data AAAA-MM-DD] [--dur 620] [--forcar] [--de PASSO]
+#     --jogo   id do jogos.json (padrão: o da agenda.json do dia; senão o 1º com adaptador pronto)
+#     --dur    segundos de gravação (620 ≈ longo de 10 min; mínimo útil ~200 para o Short)
+#     --de     retoma: gravar | produzir | conferir   (pula a gravação se já existe tmp/bruto.mp4)
+#     --forcar ignora o canal-dia (vídeo extra pedido pelo Vitor)
+#     --enviar  no fim sobe o Short PRIVADO pela API (yt-enviar) e marca ENVIADO no canal-dia
+#     --dry-run com --enviar: roda o yt-enviar --dry-run (valida o pacote, NÃO sobe nada)
+#     --de enviar  só tenta o envio de um pacote PRONTO (ex.: token tinha expirado)
+# Saída: /workspace/entrega/canal-auto/<data>-<id>/  (short.mp4, longo.mp4, srt/, pacote-short/, pacote-longo/)
+# Envio depois (bot): yt-enviar <run>/pacote-short --perfil pixel  -> Studio: Público + fixar comentário
+#                     canal-dia marcar --canal pixel --video URL [--comentario "comentário postado, fixar pendente"]
+set -uo pipefail
+export TZ=America/Sao_Paulo
+GP="/home/box/tools/canal-pipeline/gameplay"
+BIN="/home/box/tools/canal-pipeline/bin"
+SAIDA="${GAMEPLAY_SAIDA:-/workspace/entrega/canal-auto}"   # GAMEPLAY_SAIDA=/pasta/teste para testes
+PY=/home/box/canalenv/bin/python3
+JOGO=""; DATA=""; DUR=620; FORCAR=0; DE="gravar"; ENVIAR=0; DRY=0
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --jogo) JOGO="$2"; shift 2 ;;
+    --data) DATA="$2"; shift 2 ;;
+    --dur) DUR="$2"; shift 2 ;;
+    --forcar) FORCAR=1; shift ;;
+    --de) DE="$2"; shift 2 ;;
+    --so-preparar) shift ;;
+    --enviar) ENVIAR=1; shift ;;
+    --dry-run) DRY=1; shift ;;   # compatível com a fábrica autônoma (aqui nunca envia)
+    -h|--help) sed -n '2,16p' "$0" | sed 's/^# \?//'; exit 0 ;;
+    *) echo "argumento desconhecido: $1" >&2; exit 2 ;;
+  esac
+done
+DATA="${DATA:-$(date +%F)}"
+log() { printf '[%s] %s\n' "$(date '+%F %T %Z')" "$*"; }
+
+# 21/11/2026: REGRAS DO VITOR (arquivo único) — lidas antes de cada run; sem elas não roda
+RJ="/home/box/tools/canal-pipeline/regras.json"
+if ! "$PY" -c "import json,sys;json.load(open(sys.argv[1]))" "$RJ" 2>/dev/null; then log "FALHA: regras.json ausente/inválido ($RJ)"; exit 2; fi
+log "regras do Vitor lidas: $(sha256sum "$RJ" | cut -c1-12) (/home/box/tools/canal-pipeline/REGRAS-VITOR.md)"
+export CANAL_REGRAS="$RJ" CANAL_DATA="$DATA"
+
+# 21/11/2026 (23:22): DESPACHO pelo tipo do dia na agenda.json — gameplay (aqui) | teoria (fábrica de
+# trailers/teorias) | faisca (exceção única, gameplay do Faísca numa cópia isolada). O fabrica-autonoma-loop
+# chama sempre este script; o tipo decide o caminho. --jogo força gameplay.
+if [[ -z "$JOGO" ]]; then
+  TIPO=$("$PY" - "$SAIDA/agenda.json" "$DATA" <<'PY'
+import json, sys
+try:
+    d = next((x for x in json.load(open(sys.argv[1])).get("dias", []) if x.get("data") == sys.argv[2]), {})
+except Exception:
+    d = {}
+print(d.get("tipo") or ("gameplay" if d.get("jogo_id") or d.get("categoria") == "Gameplay" else ""))
+PY
+)
+  case "$TIPO" in
+    teoria)
+      if [[ "${FABRICA_DESPACHO:-0}" == "1" ]]; then log "FALHA: despacho em laço (teoria chamada pela fábrica)"; exit 2; fi
+      A=(--data "$DATA")
+      if [[ $ENVIAR -eq 1 && $DRY -eq 1 ]]; then A+=(--dry-run)
+      elif [[ $ENVIAR -eq 0 ]]; then A+=(--so-preparar); fi
+      [[ "$DE" == "enviar" ]] && A+=(--pular-pipeline)
+      [[ $FORCAR -eq 1 ]] && A+=(--forcar)
+      log "dia $DATA é TEORIA — fabrica-autonoma ${A[*]}"
+      FABRICA_SAIDA="$SAIDA" FABRICA_DESPACHO=1 exec "$BIN/fabrica-autonoma" "${A[@]}"
+      ;;
+    faisca)
+      if [[ ! -x "$GP/faisca/rodar-faisca" ]]; then log "FALHA: dia $DATA é FAÍSCA mas $GP/faisca/rodar-faisca não existe"; exit 2; fi
+      log "dia $DATA é FAÍSCA (exceção única) — faisca/rodar-faisca"
+      A=(--data "$DATA"); [[ $ENVIAR -eq 1 ]] && A+=(--enviar); [[ $DRY -eq 1 ]] && A+=(--dry-run)
+      [[ $FORCAR -eq 1 ]] && A+=(--forcar); [[ "$DE" != "gravar" ]] && A+=(--de "$DE")
+      GAMEPLAY_SAIDA="$SAIDA" exec "$GP/faisca/rodar-faisca" "${A[@]}"
+      ;;
+  esac
+fi
+FILA="$SAIDA/autonomo/fila-revisao.md"
+fila() {  # data | tema | resultado  (fila de revisão do Vitor/bot)
+  mkdir -p "$(dirname "$FILA")"
+  [[ -f "$FILA" ]] || printf '# Fila de revisão — fábrica (@Pixel-Prosa)\n\n| Data | Tema | Resultado |\n|---|---|---|\n' >"$FILA"
+  printf '| %s | %s | %s |\n' "$DATA" "gameplay ${JOGO:-?}" "$1" >>"$FILA"
+}
+
+[[ "${GAMEPLAY_TESTE:-0}" == "1" ]] && FORCAR=1
+if [[ $FORCAR -eq 0 ]]; then
+  msg=$("$BIN/canal-dia" estado --canal pixel --data "$DATA"); ec=$?
+  if [[ $ec -eq 0 || $ec -eq 4 ]]; then log "$msg — não gravo outro"; exit 0; fi
+  if [[ $ec -eq 3 && "$DE" != "enviar" ]]; then
+    if [[ $ENVIAR -eq 1 ]]; then log "$msg — só falta enviar"; DE="enviar"; else log "$msg — não gravo outro"; exit 0; fi
+  fi
+fi
+
+if [[ -z "$JOGO" ]]; then
+  JOGO=$("$PY" - "$SAIDA/agenda.json" "$DATA" "$GP/jogos.json" <<'PY'
+import json, sys
+ag, data, cat = sys.argv[1:4]
+try:
+    d = next((x for x in json.load(open(ag)).get("dias", []) if x.get("data") == data), {})
+except Exception:
+    d = {}
+j = d.get("jogo_id") or ""
+if not j:
+    j = next((g["id"] for g in json.load(open(cat))["jogos"] if g.get("adaptador") == "pronto" and g.get("licenca_ok")), "")
+print(j)
+PY
+)
+fi
+INFO=$("$PY" -c "import json,sys;g=next((g for g in json.load(open(sys.argv[1]))['jogos'] if g['id']==sys.argv[2]),None);print('' if not g else ('%s|%s|%s'%(g.get('licenca_ok'),g.get('adaptador'),g.get('pasta',''))))" "$GP/jogos.json" "$JOGO")
+IFS='|' read -r LOK ADAP PASTA <<<"$INFO"
+if [[ "$LOK" != "True" ]]; then log "FALHA: jogo '$JOGO' não está no jogos.json com licença ok"; exit 2; fi
+# 21/11: "em teste" só roda com GAMEPLAY_TESTE=1 (dry-run de validação de um jogo novo)
+if [[ "$ADAP" == "em teste" && "${GAMEPLAY_TESTE:-0}" == "1" && -f "$GP/$PASTA/produzir.py" ]]; then :
+elif [[ "$ADAP" != "pronto" || ! -f "$GP/$PASTA/produzir.py" ]]; then
+  log "FALHA: jogo '$JOGO' ainda sem adaptador pronto (bot.js/studio.html/produzir.py) — ver $GP/LEIA-ME.md"; exit 2
+fi
+
+RUN="$SAIDA/$DATA-$JOGO"
+mkdir -p "$RUN/work" "$RUN/tmp" "$RUN/audio" "$RUN/srt"
+exec 9>"$RUN/work/.lock"
+flock -n 9 || { log "já tem um rodar-gameplay neste run"; exit 3; }
+export GAMEPLAY_RUN="$RUN"
+LOG="$RUN/work/rodar-gameplay.log"
+log "run $RUN (jogo $JOGO, gravação ${DUR}s)" | tee -a "$LOG"
+
+# disco: não começa com menos de 3 GB
+AV=$(df -Pk "$SAIDA" | awk 'NR==2{print $4}')
+(( AV < 3000000 )) && { log "FALHA: disco livre < 3 GB"; exit 4; }
+
+[[ -d "$RUN/jogo" ]] || cp -a "$GP/$PASTA/jogo" "$RUN/jogo"
+
+if [[ "$DE" == "gravar" ]]; then
+  if [[ -s "$RUN/tmp/bruto.mp4" ]]; then
+    log "já existe tmp/bruto.mp4 — reaproveito (use outra data/pasta para regravar)" | tee -a "$LOG"
+  else
+    log "gravando..." | tee -a "$LOG"
+    "$PY" "$GP/gravar.py" "$DUR" "$RUN/tmp/bruto.mp4" >>"$LOG" 2>&1 || { log "FALHA: gravação (ver $LOG)"; exit 1; }
+  fi
+  DE="produzir"
+fi
+if [[ "$DE" == "produzir" ]]; then
+  # Ollama não é usado aqui; se estiver ligado, libera RAM antes da montagem
+  pgrep -f "/home/box/tools/ollama/bin/ollama serve" >/dev/null 2>&1 && /home/box/tools/ollama/servir.sh parar >/dev/null 2>&1
+  log "produzindo (roteiro dos eventos, voz, legendas, longo, Short, metadados, QA)..." | tee -a "$LOG"
+  # GAMEPLAY_PASSOS="meta qa" refaz só legendas/metadados/QA sem re-renderizar (21/11/2026)
+  for passo in ${GAMEPLAY_PASSOS:-tudo}; do
+    "$PY" "$GP/$PASTA/produzir.py" "$passo" >>"$LOG" 2>&1 || { log "FALHA: produzir.py $passo (ver $LOG)"; exit 1; }
+  done
+  /home/box/canalenv/bin/python3 "$GP/thumb.py" "$RUN" >>"$LOG" 2>&1 || log "AVISO: thumb falhou (envio segue sem thumb)"
+  # pacotes de envio (hardlink, sem duplicar espaço)
+  "$PY" - "$RUN" <<'PY' >>"$LOG" 2>&1
+import json, os, shutil, sys
+from pathlib import Path
+run = Path(sys.argv[1]); pj = json.loads((run / "publicar.json").read_text(encoding="utf-8"))
+def lk(src, dst):
+    import time
+    src, dst = Path(src), Path(dst)
+    if not src.is_file():
+        return
+    if dst.exists():
+        if os.path.samefile(src, dst):
+            return
+        # nunca apaga: a versão antiga do pacote fica guardada ao lado
+        dst.rename(dst.with_name(f"{dst.stem}.anterior-{time.strftime('%Y%m%d-%H%M%S')}{dst.suffix}"))
+    try: os.link(src, dst)
+    except OSError: shutil.copy2(src, dst)
+for nome, base, vid in (("pacote-longo", pj, run / "longo.mp4"), ("pacote-short", pj.get("short") or {}, run / "short.mp4")):
+    if not vid.is_file() or not base:
+        continue
+    d = run / nome; d.mkdir(exist_ok=True)
+    lk(vid, d / vid.name)
+    if (run / "thumb").is_dir():
+        (d / "thumb").mkdir(exist_ok=True)
+        for t in (run / "thumb").iterdir():
+            if t.is_file():
+                lk(t, d / "thumb" / t.name)
+    leg = {}
+    for lang, src in (base.get("legendas") or {}).items():
+        lk(src, d / f"legendas_{lang}.srt"); leg[lang] = str(d / f"legendas_{lang}.srt")
+    out = {k: v for k, v in pj.items() if k not in ("short", "youtube")}
+    out.update({k: v for k, v in base.items() if k.startswith(("titulo_", "descricao_"))})
+    out.update({"video_path": str(d / vid.name), "legendas": leg, "tipo": "short" if nome == "pacote-short" else "longo",
+                "status": "pronto, NÃO enviado"})
+    (d / "publicar.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("pacote", d)
+PY
+  DE="conferir"
+fi
+if [[ "$DE" == "conferir" ]]; then
+  log "conferindo narração contra os eventos reais + QC final..." | tee -a "$LOG"
+  "$PY" "$GP/checar-narracao.py" "$RUN" | tee -a "$LOG"; c1=${PIPESTATUS[0]}
+  "$PY" "$BIN/fabrica-checar-fatos" final --pasta "$RUN/pacote-short" | tee -a "$LOG"; c2=${PIPESTATUS[0]}
+  c3=0  # 21/11: legenda en/es com português sobrando reprova
+  if [[ -s "$RUN/work/legendas_sobras_pt.json" ]] && ! grep -qx '{}' "$RUN/work/legendas_sobras_pt.json"; then
+    log "REPROVADO: português sobrando nas legendas en/es: $(tr -d '\n' <"$RUN/work/legendas_sobras_pt.json")" | tee -a "$LOG"; c3=1
+  fi
+  if [[ $c1 -ne 0 || $c2 -ne 0 || $c3 -ne 0 ]]; then
+    log "REPROVADO — não postar hoje (ver work/checagem-narracao.json e pacote-short/qc-final.json)" | tee -a "$LOG"; exit 2
+  fi
+  if [[ "${GAMEPLAY_TESTE:-0}" == "1" ]]; then
+    log "TESTE: aprovado (não marquei o dia)" | tee -a "$LOG"
+    [[ $ENVIAR -eq 1 && $DRY -eq 1 ]] || exit 0
+  else
+  "$BIN/canal-dia" pronto --canal pixel --data "$DATA" --pasta "$RUN/pacote-short" --nota "gameplay $JOGO: gerado e conferido, falta enviar" | tee -a "$LOG"
+  log "PRONTO: $RUN/pacote-short (Short) e $RUN/pacote-longo (longo)." | tee -a "$LOG"
+  fi
+  [[ $ENVIAR -eq 1 ]] && DE="enviar" || fila "PRONTO (não enviado) $RUN/pacote-short"
+fi
+if [[ "$DE" == "enviar" ]]; then
+  if [[ "${GAMEPLAY_TESTE:-0}" == "1" && $DRY -eq 0 ]]; then log "TESTE sem --dry-run: não envio"; exit 0; fi
+  PK="$RUN/pacote-short"
+  [[ -f "$PK/publicar.json" ]] || { log "FALHA: sem $PK/publicar.json"; exit 1; }
+  YT=/home/box/tools/canal-pipeline/bin/yt-enviar
+  OUT="$RUN/work/yt-enviar-$(date +%H%M%S).log"
+  if [[ $DRY -eq 1 ]]; then
+    "$YT" "$PK" --perfil pixel --dry-run >"$OUT" 2>&1; ec=$?
+    log "yt-enviar --dry-run exit $ec (nada enviado; ver $OUT)" | tee -a "$LOG"
+    [[ "${GAMEPLAY_TESTE:-0}" == "1" ]] || fila "DRY-RUN exit $ec (não enviado)"
+    exit $ec
+  fi
+  log "enviando PRIVADO pela API (yt-enviar)..." | tee -a "$LOG"
+  "$YT" "$PK" --perfil pixel >"$OUT" 2>&1; ec=$?
+  if [[ $ec -ne 0 ]]; then
+    if grep -qiE "invalid_grant|RefreshError|expired|revoked|sem token" "$OUT"; then
+      log "FALHA: TOKEN do YouTube expirado/revogado (app em Produção: só expira se revogado, senha trocada ou 6 meses sem uso)" | tee -a "$LOG"
+      fila "**TOKEN EXPIRADO** — Vitor precisa reautorizar: /home/box/tools/yt-api-venv/bin/python /home/box/tools/yt-api/autorizar.py pixel. Pacote PRONTO em $PK (o loop tenta de novo de hora em hora)"
+    else
+      log "FALHA: yt-enviar exit $ec (ver $OUT)" | tee -a "$LOG"
+      fila "FALHA no envio (exit $ec, ver $OUT). Pacote PRONTO em $PK"
+    fi
+    exit 5
+  fi
+  VID=$(/home/box/canalenv/bin/python3 -c "import json,sys;print((json.load(open(sys.argv[1])).get('youtube') or {}).get('video_id') or '')" "$PK/publicar.json")
+  "$BIN/canal-dia" enviado --canal pixel --data "$DATA" --video "${VID:-?}" --pasta "$PK" --nota "gameplay $JOGO" | tee -a "$LOG"
+  fila "PRIVADO videoId=${VID:-?} https://youtube.com/shorts/${VID} — falta só trocar para Público (rotina do bot)"
+  log "ENVIADO PRIVADO videoId=${VID:-?}" | tee -a "$LOG"
+fi

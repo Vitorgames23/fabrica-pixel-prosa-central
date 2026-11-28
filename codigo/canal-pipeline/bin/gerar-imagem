@@ -1,0 +1,92 @@
+#!/home/box/canalenv/bin/python3
+"""Gera uma imagem vertical (1080x1920) com SDXS-512-0.9 em CPU, 1 passo.
+Uso: gerar-imagem "prompt" saida.png [--largura 1080] [--altura 1920] [--seed N]
+"""
+from __future__ import annotations
+import argparse, os, sys, time
+from pathlib import Path
+
+os.environ.setdefault("HF_HOME", "/home/box/tools/hf-cache")
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
+os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
+os.environ.setdefault("DIFFUSERS_OFFLINE", "1")
+
+MODEL = os.environ.get("SDXS_MODEL", "/home/box/models/sdxs-512-0.9")
+
+def parse():
+    p = argparse.ArgumentParser(description="Geração local de imagem vertical (SDXS CPU)")
+    p.add_argument("prompt")
+    p.add_argument("saida")
+    p.add_argument("--largura", type=int, default=1080)
+    p.add_argument("--altura", type=int, default=1920)
+    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--gen-largura", type=int, default=512, help="largura nativa do modelo")
+    p.add_argument("--gen-altura", type=int, default=896, help="altura nativa (~9:16)")
+    return p.parse_args()
+
+def to_vertical(img, w, h):
+    from PIL import Image, ImageFilter
+    # fundo desfocado cobrindo o quadro + foto centralizada (fit na largura)
+    bg = img.resize((w, h), Image.LANCZOS).filter(ImageFilter.GaussianBlur(28))
+    scale = w / img.width
+    nw, nh = w, int(img.height * scale)
+    fg = img.resize((nw, max(1, nh)), Image.LANCZOS)
+    if nh >= h:
+        top = (nh - h) // 2
+        return fg.crop((0, top, w, top + h))
+    canvas = bg.convert("RGB")
+    canvas.paste(fg, (0, (h - nh) // 2))
+    return canvas
+
+def main():
+    args = parse()
+    if not Path(MODEL).is_dir():
+        sys.exit(f"modelo não encontrado: {MODEL}")
+    t0 = time.perf_counter()
+    import torch
+    from diffusers import StableDiffusionPipeline
+
+    print(f"[gerar-imagem] carregando {MODEL} (CPU, float32)...", flush=True)
+    t_load0 = time.perf_counter()
+    pipe = StableDiffusionPipeline.from_pretrained(
+        MODEL,
+        torch_dtype=torch.float32,
+        safety_checker=None,
+        local_files_only=True,
+    )
+    pipe.to("cpu")
+    if hasattr(pipe, "enable_attention_slicing"):
+        pipe.enable_attention_slicing()
+    t_load = time.perf_counter() - t_load0
+    print(f"[gerar-imagem] modelo pronto em {t_load:.1f}s", flush=True)
+
+    t_inf0 = time.perf_counter()
+    gen = torch.Generator(device="cpu").manual_seed(args.seed)
+    out = pipe(
+        args.prompt,
+        num_inference_steps=1,
+        guidance_scale=0.0,
+        width=args.gen_largura,
+        height=args.gen_altura,
+        generator=gen,
+    )
+    img = out.images[0]
+    t_inf = time.perf_counter() - t_inf0
+    print(f"[gerar-imagem] inferência {args.gen_largura}x{args.gen_altura} em {t_inf:.1f}s", flush=True)
+
+    t_up0 = time.perf_counter()
+    final = to_vertical(img, args.largura, args.altura)
+    saida = Path(args.saida)
+    saida.parent.mkdir(parents=True, exist_ok=True)
+    final.save(saida, format="PNG")
+    t_up = time.perf_counter() - t_up0
+    total = time.perf_counter() - t0
+    kb = saida.stat().st_size / 1024
+    print(
+        f"[gerar-imagem] ok {saida} {final.size[0]}x{final.size[1]} {kb:.0f}KB | "
+        f"carga={t_load:.1f}s infer={t_inf:.1f}s ajuste={t_up:.1f}s total={total:.1f}s",
+        flush=True,
+    )
+
+if __name__ == "__main__":
+    main()

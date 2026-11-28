@@ -1,0 +1,552 @@
+#!/home/box/canalenv/bin/python3
+"""QC visual e de áudio pré-entrega. Não publica nada.
+
+Uso:
+  qc-video VIDEO [VIDEO...] [--outdir DIR] [--estrito|--relaxado]
+  qc-video --auto-teste
+
+Extrai frames em vários pontos, monta uma folha de contato, e confere:
+  - arquivo legível (moov/índice; ffprobe com duração)
+  - faixa de vídeo e de áudio
+  - telas pretas (ffmpeg blackdetect)
+  - silêncio (ffmpeg silencedetect)
+  - volume quase mudo (volumedetect)
+  - frames de abertura claros demais (possível tela de erro/carregamento)
+  - frames quase pretos ou congelados (pouca variação)
+
+O cursor, o zoom cortando o jogo e a tela de erro sutil exigem
+olhar a folha de contato — um editor de verdade assiste antes de entregar.
+No modo padrão, falhas claras reprovam; suspeitas só avisam.
+--estrito trata avisos fortes como falha. --relaxado só reprova arquivo ilegível/mudo.
+
+Saídas em --outdir (padrão: <pasta_do_vídeo>/<stem>_qc/):
+  qc.json, qc.md, frames/tXXXXs.png, folha_contato.jpg
+Exit 0 = aprovado (avisos ok), 1 = reprovado, 2 = uso.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from datetime import datetime
+from pathlib import Path
+
+FFMPEG = os.environ.get("FFMPEG", "/home/box/tools/bin/ffmpeg")
+FFPROBE = os.environ.get("FFPROBE", "/home/box/tools/bin/ffprobe")
+
+
+def agora():
+    return datetime.now().astimezone().isoformat(timespec="seconds")
+
+
+def run(cmd, timeout=180):
+    return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+
+
+def probe(path: Path):
+    r = run([
+        FFPROBE, "-v", "error", "-show_entries",
+        "format=duration,size,format_name,bit_rate:stream=codec_type,codec_name,width,height,avg_frame_rate,nb_frames",
+        "-of", "json", str(path),
+    ], timeout=60)
+    if r.returncode != 0:
+        return None, (r.stderr or r.stdout or "ffprobe falhou").strip()[:400]
+    try:
+        return json.loads(r.stdout or "{}"), ""
+    except json.JSONDecodeError:
+        return None, "ffprobe não devolveu JSON"
+
+
+def parse_black(stderr: str):
+    ev = []
+    for m in re.finditer(
+        r"black_start:([\d.]+)\s+black_end:([\d.]+)\s+black_duration:([\d.]+)",
+        stderr,
+    ):
+        ev.append({"inicio": float(m.group(1)), "fim": float(m.group(2)), "duracao": float(m.group(3))})
+    return ev
+
+
+def parse_silence(stderr: str):
+    ev = []
+    starts = []
+    for line in stderr.splitlines():
+        if "silence_start:" in line:
+            try:
+                starts.append(float(line.split("silence_start:")[1].split()[0]))
+            except (ValueError, IndexError):
+                pass
+        elif "silence_end:" in line:
+            try:
+                rest = line.split("silence_end:")[1]
+                end = float(rest.split("|")[0].split()[0] if "|" in rest else rest.split()[0])
+                dur = None
+                if "silence_duration:" in line:
+                    dur = float(line.split("silence_duration:")[1].split()[0])
+                ini = starts.pop(0) if starts else (end - dur if dur is not None else None)
+                if ini is not None:
+                    ev.append({"inicio": ini, "fim": end, "duracao": dur if dur is not None else end - ini})
+            except (ValueError, IndexError):
+                pass
+    return ev
+
+
+def volume(path: Path):
+    r = run([FFMPEG, "-hide_banner", "-i", str(path), "-af", "volumedetect", "-f", "null", "-"], timeout=180)
+    out = (r.stderr or "") + (r.stdout or "")
+    mean = maxv = None
+    for line in out.splitlines():
+        if "mean_volume:" in line:
+            try:
+                mean = float(line.split("mean_volume:")[1].split("dB")[0].strip())
+            except ValueError:
+                pass
+        if "max_volume:" in line:
+            try:
+                maxv = float(line.split("max_volume:")[1].split("dB")[0].strip())
+            except ValueError:
+                pass
+    return mean, maxv, out
+
+
+def detect_filters(path: Path):
+    r = run([
+        FFMPEG, "-hide_banner", "-i", str(path),
+        "-af", "silencedetect=noise=-35dB:d=0.7",
+        "-vf", "blackdetect=d=0.4:pix_th=0.12",
+        "-f", "null", "-",
+    ], timeout=240)
+    err = (r.stderr or "") + (r.stdout or "")
+    return parse_black(err), parse_silence(err)
+
+
+def pontos_amostra(dur: float):
+    # abertura (erro de site/carregamento costuma estar aqui), meio e fim
+    base = [0.15, 0.6, 1.2, 2.5]
+    fracs = [0.1, 0.25, 0.5, 0.75, 0.9]
+    pts = [t for t in base if t < max(0.2, dur - 0.05)]
+    pts += [max(0.0, min(dur - 0.08, dur * f)) for f in fracs]
+    if dur > 0.2:
+        pts.append(max(0.0, dur - 0.12))
+    # únicos, ordenados, com folga de 0.12 s
+    out = []
+    for t in sorted(pts):
+        t = round(float(t), 2)
+        if t < 0:
+            continue
+        if not out or abs(t - out[-1]) >= 0.12:
+            out.append(min(t, max(0.0, dur - 0.04)))
+    return out or [0.0]
+
+
+def extrair_frame(src: Path, t: float, dest: Path):
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    # -ss depois de -i é mais fiel ao ponto (abertura de erro, etc.)
+    r = run([
+        FFMPEG, "-hide_banner", "-loglevel", "error",
+        "-i", str(src), "-ss", f"{t:.3f}", "-frames:v", "1",
+        "-q:v", "3", "-y", str(dest),
+    ], timeout=60)
+    return dest.is_file() and dest.stat().st_size > 200 and r.returncode == 0
+
+
+def analisar_frame(path: Path) -> dict:
+    from PIL import Image
+    import numpy as np
+
+    im = Image.open(path).convert("RGB")
+    arr = np.asarray(im, dtype=np.float32)
+    h, w, _ = arr.shape
+    luma = 0.2126 * arr[:, :, 0] + 0.7152 * arr[:, :, 1] + 0.0722 * arr[:, :, 2]
+    mean = float(luma.mean())
+    std = float(luma.std())
+    mx = np.max(arr, axis=2)
+    mn = np.min(arr, axis=2)
+    sat = float((mx - mn).mean())
+    flags = []
+    # tela preta / fade
+    if mean < 18 and std < 12:
+        flags.append("quase_preto")
+    # página de erro do Chrome / tela de loading clara (caso 2048 v1)
+    if mean > 210 and sat < 22:
+        flags.append("claro_possivel_erro")
+    elif mean > 230 and std < 18:
+        flags.append("claro_possivel_erro")
+    # frame morto (uma cor só)
+    if std < 6 and 18 <= mean <= 210:
+        flags.append("pouca_variacao")
+    # barras pretas grossas (corte/letterbox exagerado)
+    borda = int(max(4, min(h, w) * 0.04))
+    top = float(luma[:borda, :].mean())
+    bot = float(luma[-borda:, :].mean())
+    left = float(luma[:, :borda].mean())
+    right = float(luma[:, -borda:].mean())
+    if top < 16 and bot < 16 and mean > 40:
+        flags.append("barras_horizontais")
+    if left < 16 and right < 16 and mean > 40:
+        flags.append("barras_verticais")
+    return {
+        "largura": w, "altura": h, "luma_media": round(mean, 1),
+        "luma_std": round(std, 1), "saturacao": round(float(sat), 1),
+        "flags": flags,
+    }
+
+
+def folha_contato(frames: list, dest: Path, cols=4):
+    from PIL import Image, ImageDraw, ImageFont
+
+    if not frames:
+        return False
+    thumbs = []
+    tw = 320
+    for fr in frames:
+        im = Image.open(fr["arquivo"]).convert("RGB")
+        ratio = tw / im.width
+        th = max(1, int(im.height * ratio))
+        im = im.resize((tw, th), Image.Resampling.LANCZOS)
+        thumbs.append((im, fr))
+    th = max(t[0].height for t in thumbs)
+    rows = (len(thumbs) + cols - 1) // cols
+    pad, cap = 8, 22
+    sheet = Image.new("RGB", (cols * (tw + pad) + pad, rows * (th + cap + pad) + pad), (20, 20, 22))
+    draw = ImageDraw.Draw(sheet)
+    try:
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 14)
+    except OSError:
+        font = ImageFont.load_default()
+    for i, (im, fr) in enumerate(thumbs):
+        r, c = divmod(i, cols)
+        x = pad + c * (tw + pad)
+        y = pad + r * (th + cap + pad)
+        canvas = Image.new("RGB", (tw, th), (0, 0, 0))
+        canvas.paste(im, (0, (th - im.height) // 2))
+        # avisa visualmente frames suspeitos
+        if fr.get("flags"):
+            border = Image.new("RGB", (tw, th), (180, 40, 40))
+            border.paste(canvas, (4, 4))
+            # shrink to keep border
+            inner = canvas.resize((tw - 8, th - 8), Image.Resampling.LANCZOS)
+            border.paste(inner, (4, 4))
+            canvas = border
+        sheet.paste(canvas, (x, y))
+        label = f"t={fr['t']:.2f}s"
+        if fr.get("flags"):
+            label += "  " + ",".join(fr["flags"])
+        draw.text((x, y + th + 2), label[:48], fill=(240, 220, 80) if fr.get("flags") else (230, 230, 230), font=font)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(dest, quality=88)
+    return dest.is_file()
+
+
+class Relatorio:
+    def __init__(self):
+        self.checks = []
+        self.avisos = []
+
+    def add(self, nome, ok, detalhe, aviso=False):
+        self.checks.append({"item": nome, "ok": bool(ok), "detalhe": detalhe, "aviso": bool(aviso)})
+        if aviso:
+            self.avisos.append(f"{nome}: {detalhe}")
+
+    def reprovado(self, estrito: bool, relaxado: bool):
+        if relaxado:
+            graves = {"arquivo", "legivel", "tem_video", "tem_audio", "audio_nao_mudo"}
+            return any((not c["ok"] and not c["aviso"] and c["item"] in graves) for c in self.checks)
+        if estrito:
+            return any(not c["ok"] for c in self.checks)
+        return any((not c["ok"] and not c["aviso"]) for c in self.checks)
+
+
+def inspecionar(path: Path, outdir: Path, estrito=False, relaxado=False) -> dict:
+    rel = Relatorio()
+    path = path.resolve()
+    frames_dir = outdir / "frames"
+    frames_dir.mkdir(parents=True, exist_ok=True)
+
+    if not path.is_file():
+        rel.add("arquivo", False, f"não existe: {path}")
+        return fechar(path, outdir, rel, 0, [], [], estrito, relaxado)
+    size = path.stat().st_size
+    rel.add("arquivo", size > 1024, f"{size/1024/1024:.2f} MB" if size else "0 bytes (segmento vazio?)")
+    if size <= 1024:
+        return fechar(path, outdir, rel, 0, [], [], estrito, relaxado)
+
+    info, err = probe(path)
+    if not info:
+        rel.add("legivel", False, f"sem índice/moov ou ffprobe falhou: {err}")
+        return fechar(path, outdir, rel, 0, [], [], estrito, relaxado)
+
+    fmt = info.get("format") or {}
+    dur = float(fmt.get("duration") or 0)
+    fmt_name = fmt.get("format_name") or ""
+    rel.add("legivel", dur > 0.2, f"duração {dur:.2f}s, formato {fmt_name}" if dur else "duração ausente (mp4 sem moov?)")
+    streams = info.get("streams") or []
+    vs = next((s for s in streams if s.get("codec_type") == "video"), None) or {}
+    aus = next((s for s in streams if s.get("codec_type") == "audio"), None)
+    w, h = int(vs.get("width") or 0), int(vs.get("height") or 0)
+    rel.add("tem_video", bool(vs and w and h), f"{vs.get('codec_name') or '—'} {w}x{h}" if vs else "sem vídeo")
+    rel.add("tem_audio", bool(aus), (aus or {}).get("codec_name") or "sem faixa de áudio")
+
+    if dur > 0.2 and vs:
+        blacks, silences = detect_filters(path)
+        # pretos: ignora fade final de até 1,6 s
+        mid_black = [b for b in blacks if not (b["fim"] >= dur - 1.65 and b["duracao"] <= 1.7)]
+        long_black = [b for b in mid_black if b["duracao"] >= 2.0]
+        open_black = [b for b in blacks if b["inicio"] <= 0.15 and b["duracao"] >= 1.2]
+        tot_b = sum(b["duracao"] for b in mid_black)
+        if open_black:
+            rel.add("abertura_nao_preta", False, f"tela preta nos primeiros {open_black[0]['duracao']:.1f}s")
+        else:
+            rel.add("abertura_nao_preta", True, "abertura sem tela preta longa")
+        if long_black or tot_b > max(3.0, dur * 0.15):
+            rel.add(
+                "sem_tela_preta_longa", False,
+                f"{len(long_black)} trecho(s) ≥2s; total {tot_b:.1f}s (exceto fade final)",
+            )
+        else:
+            rel.add("sem_tela_preta_longa", True, f"{len(blacks)} detecção(ões), {tot_b:.1f}s no meio (ok)")
+
+        if aus:
+            long_sil = [s for s in silences if s["duracao"] >= 3.0 and s["inicio"] > 0.3 and s["fim"] < dur - 1.0]
+            open_sil = [s for s in silences if s["inicio"] <= 0.15 and s["duracao"] >= 2.5]
+            tot_s = sum(s["duracao"] for s in silences)
+            if open_sil:
+                rel.add("abertura_com_audio", False, f"silêncio de {open_sil[0]['duracao']:.1f}s no começo")
+            else:
+                rel.add("abertura_com_audio", True, "abertura com áudio")
+            if long_sil or (dur > 2 and tot_s > dur * 0.45):
+                rel.add(
+                    "sem_silencio_longo", False,
+                    f"{len(long_sil)} trecho(s) ≥3s; silêncio total {tot_s:.1f}s",
+                )
+            else:
+                rel.add("sem_silencio_longo", True, f"{len(silences)} pausa(s), total {tot_s:.1f}s")
+            mean, maxv, _ = volume(path)
+            ok_vol = maxv is not None and maxv > -35
+            rel.add("audio_nao_mudo", ok_vol, f"mean={mean} dB max={maxv} dB")
+        else:
+            blacks, silences = blacks, []
+            mean = maxv = None
+            rel.add("audio_nao_mudo", False, "sem faixa de áudio")
+    else:
+        blacks, silences, mean, maxv = [], [], None, None
+
+    frames_meta = []
+    if dur > 0.2 and vs:
+        for t in pontos_amostra(dur):
+            fn = frames_dir / f"t{t:07.2f}s.png".replace(".", "p", 1)
+            # t0000p15s.png is ugly; use t-00-00.15.png
+            fn = frames_dir / f"t{int(t):04d}_{int(round((t%1)*100)):02d}.png"
+            okf = extrair_frame(path, t, fn)
+            item = {"t": t, "arquivo": str(fn) if okf else None, "flags": []}
+            if not okf:
+                rel.add("frame_extraido", False, f"falhou em t={t:.2f}s", aviso=True)
+                continue
+            try:
+                an = analisar_frame(fn)
+                item.update(an)
+            except Exception as e:
+                item["flags"] = [f"analise_falhou:{e}"]
+            frames_meta.append(item)
+
+        # flags de imagem: na abertura são mais graves
+        claros = [f for f in frames_meta if "claro_possivel_erro" in f.get("flags", [])]
+        pretos = [f for f in frames_meta if "quase_preto" in f.get("flags", [])]
+        claros_abre = [f for f in claros if f["t"] <= 3.0]
+        if claros_abre:
+            rel.add(
+                "abertura_sem_tela_de_erro", False,
+                f"frame claro/cinza em t={claros_abre[0]['t']:.2f}s (possível página de erro ou loading) — OLHE a folha de contato",
+            )
+        elif claros:
+            rel.add(
+                "abertura_sem_tela_de_erro", True,
+                f"ok na abertura; {len(claros)} frame(s) claro(s) depois (aviso)",
+                aviso=True,
+            )
+        else:
+            rel.add("abertura_sem_tela_de_erro", True, "nenhum frame claro demais no estilo tela de erro")
+        if pretos and not any(c["item"] == "abertura_nao_preta" and not c["ok"] for c in rel.checks):
+            # só avisa se o blackdetect não pegou
+            midp = [f for f in pretos if 0.4 < f["t"] < dur - 1.5]
+            if midp:
+                rel.add("frames_nao_pretos", False, f"frame quase preto em t={midp[0]['t']:.2f}s", aviso=True)
+            else:
+                rel.add("frames_nao_pretos", True, "ok")
+        else:
+            rel.add("frames_nao_pretos", True, "ok")
+
+        # revisão humana obrigatória (nunca “ok” automático para cursor/corte)
+        folha = outdir / "folha_contato.jpg"
+        try:
+            folha_contato(frames_meta, folha)
+            rel.add(
+                "revisao_visual_obrigatoria", True,
+                f"OLHE {folha.name} antes de entregar: cursor, zoom cortando o jogo, UI por cima, site de erro",
+                aviso=True,
+            )
+        except Exception as e:
+            rel.add("revisao_visual_obrigatoria", False, f"não montou a folha de contato: {e}", aviso=True)
+
+    return fechar(path, outdir, rel, dur, frames_meta, blacks if dur else [], estrito, relaxado, silences if dur else [], mean, maxv)
+
+
+def fechar(path, outdir, rel: Relatorio, dur, frames, blacks, estrito, relaxado, silences=None, mean=None, maxv=None):
+    aprovado = not rel.reprovado(estrito, relaxado)
+    # resumo curto
+    falhas = [c["item"] for c in rel.checks if not c["ok"] and not c["aviso"]]
+    avisos = [c["item"] for c in rel.checks if (not c["ok"] and c["aviso"]) or (c["aviso"] and c["item"] == "revisao_visual_obrigatoria")]
+    if aprovado and falhas:
+        resumo = "aprovado com ressalvas: " + ", ".join(falhas)
+    elif aprovado:
+        resumo = "aprovado (ainda assim olhe a folha de contato)"
+    else:
+        resumo = "REPROVADO: " + ", ".join(falhas) if falhas else "reprovado"
+    folha = outdir / "folha_contato.jpg"
+    doc = {
+        "arquivo": str(path),
+        "aprovado": aprovado,
+        "resumo": resumo,
+        "duracao_s": round(float(dur or 0), 2),
+        "quando": agora(),
+        "modo": "estrito" if estrito else ("relaxado" if relaxado else "padrao"),
+        "checks": rel.checks,
+        "avisos": rel.avisos,
+        "blackdetect": blacks or [],
+        "silencedetect": silences or [],
+        "volume": {"mean_db": mean, "max_db": maxv},
+        "frames": frames,
+        "folha_de_contato": str(folha) if folha.is_file() else None,
+    }
+    outdir.mkdir(parents=True, exist_ok=True)
+    (outdir / "qc.json").write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    lines = [
+        f"# QC visual {'APROVADO' if aprovado else 'REPROVADO'}",
+        "",
+        f"- arquivo: `{path}`",
+        f"- duração: {dur:.2f}s" if dur else "- duração: n/d",
+        f"- quando: {doc['quando']}",
+        f"- resumo: {resumo}",
+        "",
+        "## Checks",
+    ]
+    for c in rel.checks:
+        mark = "x" if c["ok"] else " "
+        tag = " (aviso)" if c["aviso"] else ""
+        lines.append(f"- [{mark}] {c['item']}{tag}: {c['detalhe']}")
+    lines += [
+        "",
+        "## Revisão de editor (obrigatória)",
+        "Um editor de verdade **assiste** ou no mínimo percorre a folha de contato antes de entregar.",
+        "O automático NÃO pega sozinho: cursor por cima da peça, zoom cortando o tabuleiro, site de erro curto, UI tampando o jogo.",
+        f"- folha de contato: `{folha}`" if folha.is_file() else "- folha de contato: não gerada",
+        f"- frames: `{outdir / 'frames'}`",
+        "",
+        "Nada foi publicado.",
+        "",
+    ]
+    (outdir / "qc.md").write_text("\n".join(lines), encoding="utf-8")
+    return doc
+
+
+def auto_teste() -> int:
+    """Gera 3 amostras sintéticas e confere se o detector reage certo."""
+    tmp = Path(tempfile.mkdtemp(prefix="qc-video-autoteste-"))
+    ffmpeg = FFMPEG
+    black = tmp / "preto_mudo.mp4"
+    okv = tmp / "ok_colorido.mp4"
+    branco = tmp / "branco_erro.mp4"
+    # 2s preto silencioso
+    r1 = run([
+        ffmpeg, "-hide_banner", "-loglevel", "error", "-y",
+        "-f", "lavfi", "-i", "color=black:s=640x360:d=2:r=25",
+        "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo:d=2",
+        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "64k",
+        "-shortest", "-movflags", "+faststart", str(black),
+    ], timeout=30)
+    # 2s colorbars + seno
+    r2 = run([
+        ffmpeg, "-hide_banner", "-loglevel", "error", "-y",
+        "-f", "lavfi", "-i", "smptebars=s=640x360:d=2:r=25",
+        "-f", "lavfi", "-i", "sine=frequency=440:duration=2:sample_rate=44100",
+        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "64k",
+        "-shortest", "-movflags", "+faststart", str(okv),
+    ], timeout=30)
+    # 2s quase branco (página de erro) + seno
+    r3 = run([
+        ffmpeg, "-hide_banner", "-loglevel", "error", "-y",
+        "-f", "lavfi", "-i", "color=0xF2F2F2:s=640x360:d=2:r=25",
+        "-f", "lavfi", "-i", "sine=frequency=440:duration=2:sample_rate=44100",
+        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "64k",
+        "-shortest", "-movflags", "+faststart", str(branco),
+    ], timeout=30)
+    if any(r.returncode != 0 for r in (r1, r2, r3)):
+        print("FALHA auto-teste: não gerou as amostras sintéticas", file=sys.stderr)
+        return 1
+
+    d1 = inspecionar(black, tmp / "qc_preto", relaxado=False)
+    d2 = inspecionar(okv, tmp / "qc_ok")
+    d3 = inspecionar(branco, tmp / "qc_branco")
+
+    espera_preto_falha = (not d1["aprovado"]) and any(
+        c["item"] in {"abertura_nao_preta", "sem_tela_preta_longa", "audio_nao_mudo", "abertura_com_audio"} and not c["ok"]
+        for c in d1["checks"]
+    )
+    espera_ok = d2["aprovado"] and not any(
+        "claro_possivel_erro" in (f.get("flags") or []) for f in d2.get("frames") or []
+    )
+    espera_branco = any(
+        c["item"] == "abertura_sem_tela_de_erro" and not c["ok"] for c in d3["checks"]
+    ) or any("claro_possivel_erro" in (f.get("flags") or []) for f in d3.get("frames") or [])
+
+    print("auto-teste preto_mudo:", "REPROVOU (certo)" if espera_preto_falha else "FALHOU O DETECTOR", "—", d1["resumo"])
+    print("auto-teste ok_colorido:", "APROVOU (certo)" if espera_ok else "FALHOU O DETECTOR", "—", d2["resumo"])
+    print("auto-teste branco_erro:", "DETECTOU tela clara (certo)" if espera_branco else "FALHOU O DETECTOR", "—", d3["resumo"])
+    # não apaga /tmp de propósito: útil se falhar. o checar.sh pode limpar.
+    print("amostras em", tmp)
+    return 0 if (espera_preto_falha and espera_ok and espera_branco) else 1
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("videos", nargs="*", type=Path, help="vídeo(s) para inspecionar")
+    p.add_argument("--outdir", type=Path, help="pasta de saída (um vídeo) ou pasta-mãe (vários)")
+    p.add_argument("--estrito", action="store_true", help="avisos fortes também reprovam")
+    p.add_argument("--relaxado", action="store_true", help="só reprova ilegível/mudo/sem faixa")
+    p.add_argument("--auto-teste", action="store_true", help="testa o detector com amostras sintéticas")
+    p.add_argument("--anexo", action="store_true", help="alias silencioso (usado pelo 11_qa.py)")
+    args = p.parse_args(argv)
+
+    if args.auto_teste:
+        return auto_teste()
+    if not args.videos:
+        p.print_help()
+        return 2
+
+    nfail = 0
+    varios = len(args.videos) > 1
+    for vid in args.videos:
+        if args.outdir:
+            out = args.outdir / f"{vid.stem}_qc" if varios else args.outdir
+        else:
+            out = vid.resolve().parent / f"{vid.stem}_qc"
+        try:
+            doc = inspecionar(vid, out, estrito=args.estrito, relaxado=args.relaxado)
+        except Exception as e:
+            print(f"ERRO {vid}: {e}", file=sys.stderr)
+            nfail += 1
+            continue
+        marca = "OK " if doc["aprovado"] else "FALHA"
+        print(f"{marca} {vid}: {doc['resumo']}")
+        print(f"     relatório: {out / 'qc.md'}")
+        if not doc["aprovado"]:
+            nfail += 1
+    return 1 if nfail else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

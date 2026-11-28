@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Espelha a fábrica (código higienizado + estado + quadro/diário) no repo PRIVADO do GitHub, nos dois sentidos.
+
+  sincronizar-github [--sem-push] [--repo Vitorgames23/fabrica-pixel-prosa-central] [--clone DIR]
+
+Sentido GitHub -> fábrica: arquivos *.json em caixa-de-entrada/ (escritos pelo ChatGPT/Vitor) viram ações no quadro
+  (nova_tarefa, pegar, concluir, liberar, bloquear, comentar, log, lembrar, changelog). Agente aceito pelo repo:
+  só "chatgpt" ou "vitor" (grok/ollama escrevem direto no box). Processado -> caixa-de-entrada/processados/ (git mv,
+  nada é apagado), com o resultado gravado em caixa-de-entrada/resultados/<arquivo>.resultado.json.
+Sentido fábrica -> GitHub: codigo/ (canal-pipeline sem .bak, cache, jogos de terceiros, segredos), estado/ (agenda,
+  histórico, fila, publicados, faísca-série, status), multiagente/ (tarefas.json, log.jsonl, memoria.md, CHANGELOG.md).
+Antes de QUALQUER push: gitleaks + varredura própria; achou algo -> NÃO faz push.
+"""
+import fnmatch, json, os, re, shutil, subprocess, sys
+from pathlib import Path
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+import ma  # noqa: E402
+
+a = sys.argv[1:]
+REPO = a[a.index("--repo") + 1] if "--repo" in a else "Vitorgames23/fabrica-pixel-prosa-central"
+CLONE = Path(a[a.index("--clone") + 1] if "--clone" in a else "/home/box/tools/fabrica-central-repo")
+PUSH = "--sem-push" not in a
+EXCLUIR = ["*.bak-*", "*.anterior-*", "__pycache__", "*.pyc", "*/jogos/*/jogo/*", "*.out", "*.jpg", "*.jpeg", "*.png",
+           "*.mp4", "*.wav", "*.mp3", "*.onnx", "*.pth", "*token*", "*secret*", "*cookie*", "*.env", "*.pem", "*.key",
+           "fabrica-netlify.site-id", "multiagente/dados", "testes/ia_vertical_preview.jpg"]
+ESTADO = {"agenda.json": ma.CANAL_AUTO / "agenda.json", "historico.md": ma.CANAL_AUTO / "historico.md",
+          "fila-revisao.md": ma.CANAL_AUTO / "autonomo/fila-revisao.md", "publicados.json": ma.CANAL_AUTO / "publicados.json",
+          "faisca-serie.json": ma.CANAL_AUTO / "faisca-serie/estado.json", "LEIA-ME-autonomo.md": ma.CANAL_AUTO / "autonomo/LEIA-ME.md"}
+SCAN = re.compile(r"ya29\.[\w.-]{20,}|1//[\w.-]{30,}|gh[opsur]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|GOCSPX-[\w-]{10,}|AIza[\w-]{30,}|"
+                  r"-----BEGIN [A-Z ]*PRIVATE KEY|\"refresh_token\"\s*:\s*\"[^\"]{8,}|\"client_secret\"\s*:\s*\"[^\"]{8,}")
+
+
+def sh(*c, cwd=CLONE, check=True):
+    r = subprocess.run(list(c), cwd=cwd, capture_output=True, text=True)
+    if check and r.returncode:
+        raise SystemExit(f"falhou: {' '.join(c)}\n{r.stderr[-1500:]}")
+    return r
+
+
+def excluido(rel):
+    return any(fnmatch.fnmatch(rel, p) or fnmatch.fnmatch(os.path.basename(rel), p) or f"/{p}/" in f"/{rel}/" for p in EXCLUIR)
+
+
+def copiar_codigo():
+    dst = CLONE / "codigo/canal-pipeline"
+    n = 0
+    for p in sorted(ma.ROOT.rglob("*")):
+        rel = str(p.relative_to(ma.ROOT))
+        if excluido(rel) or not p.is_file() or p.is_symlink() and not p.resolve().is_file():
+            continue
+        if p.stat().st_size > 2_000_000:
+            continue
+        t = dst / rel
+        t.parent.mkdir(parents=True, exist_ok=True)
+        if not t.exists() or t.read_bytes() != p.read_bytes():
+            shutil.copy2(p, t)
+        n += 1
+    return n
+
+
+def processar_caixa():
+    cx = CLONE / "caixa-de-entrada"
+    (cx / "processados").mkdir(parents=True, exist_ok=True); (cx / "resultados").mkdir(parents=True, exist_ok=True)
+    feitos = []
+    for f in sorted(cx.glob("*.json")):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+            ag = d.get("agente", "chatgpt")
+            if ag not in ("chatgpt", "vitor"):
+                raise ValueError("pelo repo só entram ações de chatgpt ou vitor")
+            ac = d.get("acao")
+            if ac == "nova_tarefa":
+                r = ma.adicionar_tarefa(ag, d["titulo"], d.get("descricao", ""), d.get("tipo", "outro"), d.get("prioridade", 3),
+                                        d.get("canal"), d.get("data_alvo"), d.get("para"))
+            elif ac == "pegar":
+                r = ma.pegar_tarefa(ag, d["id"], d.get("horas", 4))
+            elif ac == "concluir":
+                r = ma.concluir_tarefa(ag, d["id"], d.get("resultado", ""), d.get("nota", ""))
+            elif ac == "liberar":
+                r = ma.liberar_tarefa(ag, d["id"], d.get("nota", ""))
+            elif ac == "bloquear":
+                r = ma.bloquear_tarefa(ag, d["id"], d.get("nota", ""))
+            elif ac == "comentar":
+                r = ma.comentar_tarefa(ag, d["id"], d.get("nota", ""))
+            elif ac == "log":
+                r = ma.registrar(ag, d.get("tipo", "nota"), d["resumo"], d.get("detalhes", ""), d.get("tarefa"))
+            elif ac == "lembrar":
+                ma.lembrar(ag, d["texto"], d.get("secao", "Aprendizados")); r = "ok"
+            elif ac == "changelog":
+                ma.changelog(ag, d["texto"]); r = "ok"
+            else:
+                raise ValueError(f"acao desconhecida: {ac}")
+            res = {"ok": True, "resultado": r}
+        except Exception as ex:
+            res = {"ok": False, "erro": str(ex)}
+            ma.registrar("sistema", "erro", f"caixa-de-entrada {f.name}: {ex}")
+        (cx / "resultados" / (f.name + ".resultado.json")).write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+        sh("git", "mv", "-k", str(f.relative_to(CLONE)), str((cx / "processados" / f.name).relative_to(CLONE)), check=False)
+        if f.exists():  # não estava versionado ainda
+            f.rename(cx / "processados" / f.name)
+        feitos.append((f.name, res["ok"]))
+    return feitos
+
+
+def exportar():
+    e = CLONE / "estado"; e.mkdir(exist_ok=True)
+    for nome, src in ESTADO.items():
+        if src.exists():
+            (e / nome).write_text(ma.redigir(src.read_text(encoding="utf-8", errors="replace")), encoding="utf-8")
+    st = ma.status_fabrica()
+    (e / "status.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+    m = CLONE / "multiagente"; m.mkdir(exist_ok=True)
+    for src in (ma.TAREFAS, ma.LOG, ma.MEMORIA, ma.CHANGELOG):
+        if src.exists():
+            (m / src.name).write_text(ma.redigir(src.read_text(encoding="utf-8")), encoding="utf-8")
+    for doc in ("PROTOCOLO.md", "PARA-O-CHATGPT.md", "LEIA-ME.md"):
+        if (ma.MA / doc).exists():
+            shutil.copy2(ma.MA / doc, CLONE / doc if doc != "LEIA-ME.md" else m / doc)
+    if (ma.MA / "PARA-O-CHATGPT.md").exists():
+        shutil.copy2(ma.MA / "PARA-O-CHATGPT.md", CLONE / "README.md")
+
+
+def varrer():
+    achados = []
+    for p in CLONE.rglob("*"):
+        if ".git" in p.parts or not p.is_file():
+            continue
+        if re.search(r"(?i)token_(pixel|anime|manga)\.json$|client_secret.*\.json$|mcp_tokens|cookies?\.(txt|json|sqlite)$", p.name):
+            achados.append(f"arquivo proibido: {p}")
+            continue
+        try:
+            if SCAN.search(p.read_text(encoding="utf-8", errors="ignore")):
+                achados.append(f"padrão de segredo em {p}")
+        except Exception:
+            pass
+    gl = shutil.which("gitleaks") or "/home/box/tools/bin/gitleaks"
+    if os.path.exists(gl):
+        r = subprocess.run([gl, "dir", str(CLONE), "--no-banner", "--redact", "-l", "error", "--exit-code", "7"],
+                           capture_output=True, text=True)
+        if r.returncode == 7:
+            achados.append("gitleaks encontrou possíveis segredos (rode: gitleaks dir " + str(CLONE) + " --redact -v)")
+        elif r.returncode not in (0,):
+            achados.append(f"gitleaks falhou (exit {r.returncode}) — por segurança, sem push")
+    else:
+        achados.append("gitleaks ausente — por segurança, sem push")
+    return achados
+
+
+def main():
+    if not (CLONE / ".git").exists():
+        raise SystemExit(f"sem clone em {CLONE} (gh repo clone {REPO} {CLONE})")
+    if PUSH:
+        sh("git", "pull", "--rebase", "--autostash", "-q", check=False)
+    cx = processar_caixa()
+    n = copiar_codigo()
+    exportar()
+    achados = varrer()
+    if achados:
+        print("SEGREDO/RISCO ENCONTRADO — nada foi enviado:\n  " + "\n  ".join(achados)); ma.registrar("sistema", "erro", "sync GitHub bloqueado pela varredura", "\n".join(achados)); return 3
+    sh("git", "add", "-A")
+    if sh("git", "diff", "--cached", "--quiet", check=False).returncode == 0:
+        print(f"sem mudanças (código: {n} arquivos; caixa: {cx})"); return 0
+    sh("git", "-c", "user.name=Grok Bot (fabrica)", "-c", "user.email=Vitorgames23@users.noreply.github.com", "commit", "-q", "-m",
+       f"sync fábrica {ma.agora()} (caixa: {len(cx)} ação(ões))")
+    if PUSH:
+        sh("git", "push", "-q", "origin", "HEAD")
+    print(f"sincronizado: código {n} arquivos, caixa {cx}, push={'sim' if PUSH else 'não'}")
+    ma.registrar("sistema", "nota", f"sync GitHub ok (caixa {len(cx)}, push={PUSH})")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

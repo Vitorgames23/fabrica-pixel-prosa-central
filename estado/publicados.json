@@ -1,0 +1,97 @@
+{
+ "_sobre": "Registro dos vídeos publicados (lido pela Fábrica/app). Acrescente com: fabrica-status publicado short|longo URL \"título\" [--thumb arquivo.jpg] [--data AAAA-MM-DD]",
+ "videos": [
+  {
+   "data": "2026-11-14",
+   "tipo": "short",
+   "titulo": "O segredo que ninguém OUVIU no Minecraft ❄️🔊 (teoria) #shorts",
+   "url": "https://youtube.com/shorts/F2qZqHWmhEQ",
+   "thumb": "/workspace/entrega/canal-auto/2026-11-14/thumb/thumb_1280x720.jpg",
+   "views": 1107,
+   "likes": 24,
+   "comentarios": 2,
+   "privacidade": "public",
+   "metricas_em": "2026-11-15T17:11:18-03:00"
+  },
+  {
+   "data": "2026-11-15",
+   "tipo": "longo",
+   "titulo": "IA zerou o 2048 com a estratégia do canto (20.868 pontos)",
+   "url": "https://youtu.be/EUHvUew-lZs",
+   "thumb": "/workspace/entrega/2048/thumb/thumb_1280x720.jpg",
+   "views": 2,
+   "likes": 0,
+   "comentarios": 0,
+   "privacidade": "public",
+   "metricas_em": "2026-11-15T17:11:18-03:00"
+  },
+  {
+   "data": "2026-11-15",
+   "tipo": "short",
+   "titulo": "IA zerou o 2048 na estratégia do canto #shorts",
+   "url": "https://youtube.com/shorts/8zk-n9sULno",
+   "thumb": "/workspace/entrega/2048/thumb/thumb_1280x720.jpg",
+   "views": 181,
+   "likes": 3,
+   "comentarios": 0,
+   "privacidade": "public",
+   "metricas_em": "2026-11-15T17:11:18-03:00"
+  },
+  {
+   "data": "2026-11-15",
+   "tipo": "short",
+   "titulo": "Clash Royale: o REI vai enfrentar ELE MESMO? 🪞👑 (teoria) #shorts",
+   "url": "https://youtube.com/shorts/GbcF_sNmz-I",
+   "views": 64,
+   "likes": 1,
+   "comentarios": 1,
+   "privacidade": "public",
+   "metricas_em": "2026-11-15T17:11:18-03:00"
+  },
+  {
+   "data": "2026-11-16",
+   "tipo": "short",
+   "titulo": "Teoria: os detalhes escondidos nos trailers de GTA 6 #shorts",
+   "url": "https://youtube.com/shorts/8NDREbhUFRQ",
+   "estado": "enviado_privado",
+   "video_id": "8NDREbhUFRQ",
+   "thumb": "/workspace/entrega/canal-auto/2026-11-16/thumb/thumb_1280x720.jpg"
+  },
+  {
+   "data": "2026-11-18",
+   "tipo": "short",
+   "titulo": "(teoria) Novidades no Roblox: O próximo tipo de jogo pode ser um jogo dentro de jogo #shorts",
+   "url": "https://youtube.com/shorts/9tQtveIknIQ",
+   "estado": "enviado_privado",
+   "video_id": "9tQtveIknIQ",
+   "thumb": "/workspace/entrega/canal-auto/2026-11-18/thumb/thumb_1280x720.jpg"
+  },
+  {
+   "data": "2026-11-21",
+   "tipo": "longo",
+   "titulo": "IA JOGA o dinossauro do Chrome (recorde 4911 pontos)",
+   "url": "https://www.youtube.com/watch?v=zruvbuEIF44",
+   "estado": "enviado_privado",
+   "video_id": "zruvbuEIF44",
+   "thumb": "/workspace/entrega/canal-auto/2026-11-21-dino/pacote-longo/thumb/thumb_1280x720.jpg"
+  },
+  {
+   "data": "pacote-short",
+   "tipo": "short",
+   "titulo": "IA JOGA o dinossauro do Chrome (recorde 4911) #shorts",
+   "url": "https://youtube.com/shorts/cyMJaG36v9M",
+   "estado": "enviado_privado",
+   "video_id": "cyMJaG36v9M",
+   "thumb": "/workspace/entrega/canal-auto/2026-11-21-dino/pacote-short/thumb/thumb_1280x720.jpg"
+  },
+  {
+   "data": "pacote-short",
+   "tipo": "short",
+   "titulo": "IA JOGA a cobrinha (recorde 40) #shorts",
+   "url": "https://youtube.com/shorts/fcOy4ovyC98",
+   "estado": "enviado_privado",
+   "video_id": "fcOy4ovyC98",
+   "thumb": "/workspace/entrega/canal-auto/2026-11-26-snake/pacote-short/thumb/thumb_1280x720.jpg"
+  }
+ ]
+}

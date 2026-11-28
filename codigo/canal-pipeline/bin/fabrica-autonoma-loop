@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# AGENDADOR DO BOX — fábrica 100% automática, SEM o Grok Bot (atualizado 21/11/2026).
+# Não há cron/systemd de usuário nesta máquina: este loop (nohup) + gancho no ~/.profile fazem o papel.
+# A cada 5 min:
+#  1) Pixel de HOJE PENDENTE e hora >= FABRICA_HORA (padrão 13h) -> rodar-gameplay --enviar (DESPACHA pelo tipo do dia:
+#     teoria -> fabrica-autonoma; gameplay -> abaixo; faisca -> gancho desligado). Gameplay:
+#     escolhe o jogo da agenda (jogos com licença ok), grava o bot jogando (Xvfb/Chrome headless),
+#     narração por modelo a partir dos eventos reais + portão de fatos, voz C, legendas 4 idiomas,
+#     Short + longo, qc-video, QC final e envio PRIVADO pela API (yt-enviar). 1 tentativa de produção/dia.
+#  2) Pixel PRONTO mas não enviado (ex.: token expirado) -> tenta só o envio de novo, 1x por hora.
+#  3) ENVIADO PRIVADO -> nada: a rotina das 15h do bot só troca para Público (1 passo) e marca FEITO.
+#  4) agenda sem o dia -> agenda-gameplay. Anime/mangá: só anota pendentes (envio pelo Studio = bot).
+# Recuperação: se o box estava desligado às 13h, roda quando acordar (até FABRICA_HORA_FIM, 22h).
+# Parar: fabrica-autonoma --desligar (cria autonomo/DESLIGADO). Religar: renomear DESLIGADO + nohup deste script.
+set -uo pipefail
+export TZ=America/Sao_Paulo
+export PATH="/home/box/tools/bin:/home/box/tools/canal-pipeline/bin:/home/box/.local/bin:/usr/bin:/bin:$PATH"
+AUTO="/workspace/entrega/canal-auto/autonomo"
+ROOT="/home/box/tools/canal-pipeline"
+GPR="$ROOT/gameplay/rodar-gameplay"
+DIA="$ROOT/bin/canal-dia"
+HORA="${FABRICA_HORA:-${RECUPERAR_HORA:-13}}"
+HORA_FIM="${FABRICA_HORA_FIM:-${RECUPERAR_HORA_FIM:-22}}"
+mkdir -p "$AUTO"
+LOG="$AUTO/loop.log"
+PIDF="$AUTO/loop.pid"
+log() { printf '[%s] %s\n' "$(date '+%F %T %Z')" "$*" >>"$LOG"; }
+
+if [[ -f "$PIDF" ]]; then
+  old=$(cat "$PIDF" 2>/dev/null || true)
+  if [[ -n "${old:-}" && "$old" != "$$" ]] && kill -0 "$old" 2>/dev/null; then echo "loop já está rodando (pid $old)"; exit 0; fi
+fi
+[[ -f "$AUTO/DESLIGADO" ]] && { echo "DESLIGADO presente — não inicio"; exit 0; }
+echo $$ >"$PIDF"
+trap 'rm -f "$PIDF"' EXIT
+# 21/11/2026: regras do Vitor (arquivo único). Cada run (rodar-gameplay / fabrica-autonoma) relê e registra.
+[[ -s "$ROOT/regras.json" ]] && log "regras do Vitor: $ROOT/REGRAS-VITOR.md ($(sha256sum "$ROOT/regras.json" | cut -c1-12)) — Pixel = gameplay + teoria alternando; rodar-gameplay despacha pelo tipo do dia"
+log "agendador do box iniciado (pid $$): Pixel gameplay às ${HORA}h (ou ao acordar, até ${HORA_FIM}h), envio PRIVADO pela API."
+
+ocupado() {
+  pgrep -f "canal-pipeline/rodar.sh" >/dev/null 2>&1 || pgrep -f "canal-pipeline/etapas/" >/dev/null 2>&1 \
+    || pgrep -f "gameplay/(gravar|rodar-gameplay|jogos/.*/produzir)" >/dev/null 2>&1
+}
+
+ultimo_aviso=""
+while true; do
+  [[ -f "$AUTO/DESLIGADO" ]] && { log "DESLIGADO presente — encerrando"; exit 0; }
+  hoje=$(date +%F); hora=$((10#$(date +%H)))
+  if (( hora >= HORA && hora <= HORA_FIM )) && ! ocupado; then
+    "$DIA" estado --canal pixel --data "$hoje" >/dev/null 2>&1; ec=$?
+    if ! /home/box/canalenv/bin/python3 -c "import json,sys;d=json.load(open('/workspace/entrega/canal-auto/agenda.json'));sys.exit(0 if any(x.get('data')==sys.argv[1] and x.get('jogo_id') for x in d.get('dias',[])) else 1)" "$hoje" 2>/dev/null; then
+      log "agenda sem gameplay para $hoje — agenda-gameplay"
+      "$ROOT/gameplay/agenda-gameplay" --inicio "$hoje" --dias 7 >>"$LOG" 2>&1 || true
+    fi
+    if [[ $ec -eq 1 && ! -f "$AUTO/${hoje}.producao" ]]; then
+      date --iso-8601=seconds >"$AUTO/${hoje}.producao"   # 1 produção por dia, mesmo se falhar
+      log "Pixel $hoje PENDENTE — canal-gameplay --enviar"
+      "$GPR" --enviar --data "$hoje" >>"$AUTO/${hoje}.log" 2>&1
+      log "canal-gameplay $hoje terminou com exit $? (ver $AUTO/${hoje}.log e fila-revisao.md)"
+    elif [[ $ec -eq 3 ]]; then
+      marca="$AUTO/${hoje}.envio-$(date +%H)"
+      if [[ ! -f "$marca" ]]; then
+        date --iso-8601=seconds >"$marca"
+        log "Pixel $hoje PRONTO sem envio — tentando enviar"
+        "$GPR" --enviar --de enviar --data "$hoje" >>"$AUTO/${hoje}.log" 2>&1
+        log "envio $hoje exit $?"
+      fi
+    fi
+    pend=$("$DIA" pendentes --data "$hoje" 2>/dev/null | sed -n 's/^pendentes: //p')
+    if [[ -n "$pend" && "$pend" != "nenhum" && "$pend" != "$ultimo_aviso" ]]; then
+      log "pendentes hoje: $pend (anime/mangá precisam do bot no navegador)"; ultimo_aviso="$pend"
+    fi
+  fi
+  sleep 300
+done

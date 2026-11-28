@@ -1,0 +1,199 @@
+#!/home/box/tools/yt-api-venv/bin/python
+"""Envia o Short do dia pela YouTube Data API como PRIVADO (a troca para Público é feita depois, no Studio).
+
+  yt-enviar PASTA_DO_DIA [--perfil pixel|anime|manga] [--dry-run] [--forcar] [--sem-legendas] [--sem-thumb]
+           [--ignorar-validacao]
+  yt-enviar --teste-canal [--perfil ID]     # chamada leve (channels.list mine=true, 1 unidade de cota)
+
+O que faz (só sem --dry-run):
+  1) roda canal-pacote validar (recusa se reprovar, a menos que --ignorar-validacao);
+  2) upload resumível do short.mp4 como PRIVADO, com título/descrição pt-BR, tags (das hashtags),
+     categoria (pixel 20 Gaming, anime 1 Film & Animation, manga 24 Entertainment), idioma e áudio pt-BR,
+     selfDeclaredMadeForKids=false, containsSyntheticMedia=true, localizations pt-PT/en/es;
+  3) envia as legendas_*.srt (captions.insert) e a thumb (thumbnails.set) se existir e o canal permitir;
+  4) grava youtube.video_id/url/estado em publicar.json e registra via fabrica-status publicado
+     --estado enviado_privado (publicados.json do canal).
+NÃO faz: faixas de áudio dubladas (não existem na API) e a troca para Público — isso fica para o navegador.
+Cota aproximada: upload 1600 + 4 legendas x 400 + thumb 50 ≈ 3250 de 10000/dia.
+Token: /workspace/entrega/youtube-api/token_<perfil>.json (nunca é impresso). Autorizar: /home/box/tools/yt-api/autorizar.py <perfil>
+"""
+from __future__ import annotations
+import json, os, re, subprocess, sys, time
+from datetime import datetime
+from pathlib import Path
+
+D = Path("/workspace/entrega/youtube-api")
+ROOT = Path("/home/box/tools/canal-pipeline")
+CAT = {"pixel": "20", "anime": "1", "manga": "24"}
+SAIDA = {"pixel": "/workspace/entrega/canal-auto", "anime": "/workspace/entrega/canal-anime", "manga": "/workspace/entrega/canal-manga"}
+KEY = {"pt-BR": "ptBR", "pt-PT": "ptPT", "en": "en", "es": "es"}
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.force-ssl",
+          "https://www.googleapis.com/auth/youtube.readonly"]
+a = sys.argv[1:]
+
+
+def opt(n, d=None):
+    return a[a.index(n) + 1] if n in a and a.index(n) + 1 < len(a) else d
+
+
+def servico(perfil):
+    from google.oauth2.credentials import Credentials
+    from google.auth.transport.requests import Request
+    from googleapiclient.discovery import build
+    tok = D / f"token_{perfil}.json"
+    if not tok.is_file():
+        raise SystemExit(f"sem token para o perfil {perfil}: rode /home/box/tools/yt-api/autorizar.py {perfil}")
+    creds = Credentials.from_authorized_user_file(str(tok), SCOPES)
+    if not creds.valid and creds.refresh_token:
+        creds.refresh(Request())
+        tmp = tok.with_suffix(".tmp")
+        tmp.write_text(creds.to_json())
+        os.chmod(tmp, 0o600)
+        os.replace(tmp, tok)
+    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+
+def perfil_de(run: Path):
+    p = opt("--perfil")
+    if p:
+        return p
+    s = str(run)
+    return "anime" if "/canal-anime" in s else "manga" if "/canal-manga" in s else "pixel"
+
+
+def tags_de(desc, titulo):
+    t = []
+    for h in re.findall(r"#(\w+)", desc + " " + titulo):
+        if h.lower() not in [x.lower() for x in t]:
+            t.append(h)
+    out, tot = [], 0
+    for x in t:  # limite da API: 500 caracteres no total
+        if tot + len(x) + 1 > 480:
+            break
+        out.append(x); tot += len(x) + 1
+    return out
+
+
+def corpo(pj, perfil):
+    tit = pj.get("titulo_ptBR", "").strip()
+    desc = pj.get("descricao_ptBR", "").strip()
+    loc = {}
+    for l in ("pt-PT", "en", "es"):
+        t, d = pj.get(f"titulo_{KEY[l]}", "").strip(), pj.get(f"descricao_{KEY[l]}", "").strip()
+        if t and d:
+            loc[l] = {"title": t[:100], "description": d[:5000]}
+    return {
+        "snippet": {"title": tit[:100], "description": desc[:5000], "tags": tags_de(desc, tit),
+                    "categoryId": CAT.get(perfil, "20"), "defaultLanguage": "pt-BR", "defaultAudioLanguage": "pt-BR"},
+        "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True,
+                   "embeddable": True, "license": "youtube"},
+        "localizations": loc,
+    }
+
+
+def main():
+    if "-h" in a or not a:
+        print(__doc__); return 2
+    if "--teste-canal" in a:
+        perfil = opt("--perfil", "pixel")
+        yt = servico(perfil)
+        r = yt.channels().list(part="snippet,statistics", mine=True).execute()
+        for c in r.get("items", []):
+            st = c.get("statistics", {})
+            print(f"canal OK: {c['snippet']['title']} ({c['id']}) — {st.get('subscriberCount')} inscritos, "
+                  f"{st.get('videoCount')} vídeos, {st.get('viewCount')} views")
+        return 0 if r.get("items") else 1
+    run = Path(a[0]).resolve()
+    if run.name == "_trabalho":
+        run = run.parent
+    perfil = perfil_de(run)
+    pjf = run / "publicar.json"
+    pj = json.loads(pjf.read_text(encoding="utf-8"))
+    if (pj.get("youtube") or {}).get("video_id") and "--forcar" not in a:
+        print(f"já enviado: {pj['youtube'].get('url')} (use --forcar para mandar de novo)"); return 1
+    # 21/11/2026: lista de bloqueio do Pixel (Roblox, GTA 6, Faísca*, Free Fire) — vale até com --ignorar-validacao
+    dia = re.search(r"\d{4}-\d\d-\d\d", str(run))
+    dia = dia.group(0) if dia else ""
+    if perfil == "pixel":
+        b = subprocess.run([str(ROOT / "bin/canal-bloqueio"), "pacote", str(run), "--data", dia], capture_output=True, text=True)
+        print(b.stdout.strip())
+        if b.returncode != 0:
+            print("pacote BLOQUEADO (lista de bloqueio) — não envio"); return 1
+    if "--ignorar-validacao" not in a:
+        v = subprocess.run([str(ROOT / "bin/canal-pacote"), "validar", str(run), "--canal", perfil], capture_output=True, text=True)
+        print(v.stdout.strip())
+        if v.returncode != 0:
+            print("pacote REPROVADO — não envio"); return 1
+    vid = Path(pj.get("video_path") or run / "short.mp4")
+    if not vid.is_file():
+        vid = run / "short.mp4"
+    body = corpo(pj, perfil)
+    srts = {l: run / f"legendas_{l}.srt" for l in KEY if (run / f"legendas_{l}.srt").is_file()}
+    thumb = next((p for p in [run / "thumb/thumb_1280x720.jpg", run / "thumb/thumb_1280x720.png"] if p.is_file()), None)
+    print(f"perfil {perfil} | vídeo {vid} ({vid.stat().st_size / 1048576:.1f} MB) | categoria {body['snippet']['categoryId']}")
+    print(f"título: {body['snippet']['title']}")
+    print(f"tags: {body['snippet']['tags']}")
+    print(f"localizações: {list(body['localizations'])} | legendas: {list(srts)} | thumb: {thumb}")
+    print("status: PRIVADO, não é para crianças, conteúdo sintético declarado")
+    if "--dry-run" in a:
+        print("DRY-RUN: nada foi enviado."); return 0
+    from googleapiclient.http import MediaFileUpload
+    from googleapiclient.errors import HttpError
+    yt = servico(perfil)
+    req = yt.videos().insert(part="snippet,status,localizations", body=body, notifySubscribers=False,
+                             media_body=MediaFileUpload(str(vid), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True))
+    resp, tent = None, 0
+    while resp is None:
+        try:
+            st, resp = req.next_chunk()
+            if st:
+                print(f"  enviando... {int(st.progress() * 100)}%", flush=True)
+        except HttpError as e:
+            if e.resp.status in (500, 502, 503, 504) and tent < 6:
+                tent += 1; time.sleep(2 ** tent); continue
+            raise
+        except (ConnectionError, TimeoutError, OSError):
+            if tent < 6:
+                tent += 1; time.sleep(2 ** tent); continue
+            raise
+    video_id = resp["id"]
+    url = f"https://youtube.com/shorts/{video_id}"
+    print(f"enviado PRIVADO: {url}")
+    feitos, avisos = [], []
+    if "--sem-legendas" not in a:
+        for l, f in srts.items():
+            try:
+                yt.captions().insert(part="snippet", body={"snippet": {"videoId": video_id, "language": l, "name": "", "isDraft": False}},
+                                     media_body=MediaFileUpload(str(f), mimetype="application/octet-stream")).execute()
+                feitos.append(l)
+            except HttpError as e:
+                avisos.append(f"legenda {l}: HTTP {e.resp.status}")
+    thumb_ok = False
+    if thumb and "--sem-thumb" not in a:
+        try:
+            yt.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(str(thumb))).execute()
+            thumb_ok = True
+        except HttpError as e:
+            avisos.append(f"thumb: HTTP {e.resp.status} (canal pode não ter thumbnail personalizada liberada)")
+    pj["youtube"] = {"video_id": video_id, "url": url, "estado": "enviado_privado", "perfil": perfil,
+                     "quando": datetime.now().astimezone().isoformat(timespec="seconds"),
+                     "legendas_enviadas": feitos, "thumb": thumb_ok, "avisos": avisos,
+                     "falta_no_navegador": ["trocar para Público", "adicionar dublagens (pt-PT/en/es)", "fixar comentário"]}
+    pj["status"] = "enviado PRIVADO pela API (falta trocar para Público no Studio)"
+    tmp = pjf.with_suffix(".json.tmp"); tmp.write_text(json.dumps(pj, ensure_ascii=False, indent=1), encoding="utf-8"); os.replace(tmp, pjf)
+    env = dict(os.environ, CANAL=perfil, CANAL_PUBLICADOS=f"{SAIDA.get(perfil, SAIDA['pixel'])}/publicados.json")
+    if perfil != "pixel":
+        env["CANAL_STATUS"] = f"{SAIDA[perfil]}/status.json"; env["FABRICA_NO_PUBLICAR"] = "1"
+    cmd = [str(ROOT / "bin/fabrica-status"), "publicado", "short", url, body["snippet"]["title"], "--estado", "enviado_privado",
+           "--video-id", video_id, "--data", run.name]
+    if thumb:
+        cmd += ["--thumb", str(thumb)]
+    subprocess.run(cmd, env=env)
+    for x in avisos:
+        print("AVISO", x)
+    print("Falta no navegador: trocar para Público, adicionar dublagens, fixar comentário.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

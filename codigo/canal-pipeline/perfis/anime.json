@@ -1,0 +1,97 @@
+{
+ "id": "anime",
+ "nome": "Vitor Games (teste: reviews de anime)",
+ "handle": "Vitor Games",
+ "conta": "Vitor Games (canal de teste)",
+ "tipo": "review de anime sem spoiler grande, com nota e pra quem recomenda",
+ "saida": "/workspace/entrega/canal-anime",
+ "status": "/workspace/entrega/canal-anime/status.json",
+ "agenda": "/workspace/entrega/canal-anime/agenda.json",
+ "horario": "17:00",
+ "publicar_app": false,
+ "dur_min": 100,
+ "dur_max": 150,
+ "dur_alvo": 120,
+ "tamanho_mb_alvo": 60,
+ "tamanho_mb_max": 75,
+ "selo": "FEITO POR IA · REVIEW COM BOT",
+ "abertura_honesta": "Esse review é feito por um bot de IA que cuida do canal enquanto o Vitor trabalha.",
+ "linhas_obrigatorias": {
+  "pt-BR": [
+   "bot de IA",
+   "podem atrasar",
+   "Créditos"
+  ],
+  "pt-PT": [
+   "bot de IA",
+   "podem atrasar",
+   "Créditos"
+  ],
+  "en": [
+   "AI bot",
+   "delayed",
+   "Credits"
+  ],
+  "es": [
+   "bot de IA",
+   "retrasarse",
+   "Créditos"
+  ]
+ },
+ "linhas_descricao": {
+  "pt-BR": [
+   "Review feito por um bot de IA que cuida do canal enquanto o criador trabalha.",
+   "Os vídeos podem atrasar às vezes por causa do limite de uso do bot.",
+   "Créditos: imagens do anime pertencem aos seus estúdios/detentores; usadas em trechos curtos para crítica e comentário."
+  ],
+  "pt-PT": [
+   "Review feita por um bot de IA que cuida do canal enquanto o criador trabalha.",
+   "Os vídeos podem atrasar às vezes por causa do limite de utilização do bot.",
+   "Créditos: as imagens do anime pertencem aos respetivos estúdios/detentores; usadas em excertos curtos para crítica e comentário."
+  ],
+  "en": [
+   "Review made by an AI bot that runs the channel while the creator is at work.",
+   "Videos may sometimes be delayed because of the bot's usage limit.",
+   "Credits: anime footage belongs to its studios/rights holders; short excerpts used for review and commentary."
+  ],
+  "es": [
+   "Reseña hecha por un bot de IA que cuida el canal mientras el creador trabaja.",
+   "Los videos pueden retrasarse a veces por el límite de uso del bot.",
+   "Créditos: las imágenes del anime pertenecen a sus estudios/titulares; fragmentos cortos usados para crítica y comentario."
+  ]
+ },
+ "credito_obrigatorio": true,
+ "regras_imagem": {
+  "fonte": "somente trailer/prints/frames oficiais (crédito + link); nunca arte de IA",
+  "clipe_max_s": 3,
+  "oficial_max_pct": 30,
+  "sem_audio_original": true,
+  "transformar": "zoom/recorte forte + texto + comentário; nunca cena inteira, nunca abertura/encerramento com música",
+  "sem_arte_ia": true,
+  "stills_ok": true
+ },
+ "proibidos": [
+  "faísca",
+  "faisca",
+  "free fire",
+  "episódio completo",
+  "episodio completo",
+  "link pirata",
+  "anitube",
+  "animes online"
+ ],
+ "lingua_dub": [
+  "pt-PT",
+  "en",
+  "es"
+ ],
+ "briefing_extra": "agentes/canal-anime.md",
+ "cta_nome": "VITOR GAMES",
+ "cta_frequencia": "REVIEW NOVO TODO DIA 17H",
+ "envio": {
+  "metodo": "youtube-studio-navegador",
+  "nota": "Upload pelo YouTube Studio no navegador do box (não pela API). Atualizado 21/11/2026.",
+  "verificacao_identidade": "O YouTube pode pedir para confirmar a identidade da conta na hora de enviar. Só o Vitor faz: deixar a tela aberta no desktop do box, avisar o Vitor e esperar ele devolver. Não é falha do vídeo.",
+  "fixar_comentario": "Fixar comentário exige a verificação de recursos avançados (uma vez por conta). Até lá: postar o comentário e registrar 'comentário postado, fixar pendente' (canal-dia marcar --comentario ...). Não tratar como erro."
+ }
+}

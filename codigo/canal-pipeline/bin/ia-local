@@ -1,0 +1,79 @@
+#!/home/box/canalenv/bin/python3
+"""IA LOCAL da Fábrica (Ollama + modelo 'pixel-prosa' = qwen2.5:3b + MANUAL.md). Roda sem internet e sem o Grok Bot.
+
+  ia-local status
+  ia-local roteiro  --canal pixel|anime|manga --tema "..." [--fatos ARQ|"texto"] [--saida ARQ] [--json]
+  ia-local pauta    --canal ID [--n 3]
+  ia-local titulo   --canal ID --roteiro ARQ [--credito "Trailer: ... https://..."]   -> JSON títulos/descrições 4 línguas
+  ia-local traduzir --para pt-PT|en|es --entrada ARQ (uma fala por linha ou JSON lista)
+  ia-local perguntar "texto livre" [--canal ID]
+
+A cada chamada injeta: briefing do canal, tarefa, aprendizados (ia-local/conhecimento/aprendizados.md) e histórico.
+Liga o Ollama sozinho se estiver desligado (/home/box/tools/ollama/servir.sh). Nada é publicado.
+"""
+import json, sys
+from pathlib import Path
+sys.path.insert(0, "/home/box/tools/canal-pipeline/ia-local")
+import ialocal as ia  # noqa: E402
+from perfil import carregar  # noqa: E402
+
+a = sys.argv[1:]
+
+
+def opt(n, d=None):
+    return a[a.index(n) + 1] if n in a and a.index(n) + 1 < len(a) else d
+
+
+def arq_ou_texto(v):
+    import os
+    if v and len(v) < 4096 and "\n" not in v and os.path.exists(v):
+        with open(v, encoding="utf-8") as f:
+            return f.read()
+    return v or ""
+
+
+cmd = a[0] if a else "-h"
+if cmd in ("-h", "--help", "help") or "--help" in a or "-h" in a:
+    print(__doc__); sys.exit(0)
+cid = opt("--canal", "pixel")
+if cmd == "status":
+    v = ia.ligado()
+    print(f"Ollama: {'ligado v' + v if v else 'desligado'} | modelo: {ia.MODELO}")
+    sys.exit(0 if v else 1)
+elif cmd == "roteiro":
+    texto, info = ia.roteiro(cid, opt("--tema", ""), arq_ou_texto(opt("--fatos")))
+    if opt("--saida"):
+        Path(opt("--saida")).write_text(texto + "\n", encoding="utf-8")
+    if "--json" in a:
+        print(json.dumps({"texto": texto, **info}, ensure_ascii=False, indent=1))
+    else:
+        print(texto)
+        print(f"\n[ia-local] {len(texto.split())} palavras, {info['segundos_total']}s, "
+              f"{'ok' if info['ok'] else 'problemas: ' + '; '.join(info['problemas'])}", file=sys.stderr)
+    sys.exit(0 if info["ok"] else 1)
+elif cmd == "pauta":
+    txt, m = ia.chat(f"Proponha {opt('--n', '3')} temas.", "pauta", cid, json_mode=True)
+    print(json.dumps(ia.json_de(txt), ensure_ascii=False, indent=1)); print(m, file=sys.stderr)
+elif cmd == "titulo":
+    rot = arq_ou_texto(opt("--roteiro"))
+    txt, m = ia.chat("Roteiro do vídeo:\n" + rot, "titulo", cid, json_mode=True, temperatura=0.5)
+    d = ia.json_de(txt) or {}
+    p = carregar(cid)
+    cred = opt("--credito", "")
+    desc = {}
+    for l in ia.LANGS:
+        partes = ["\n".join(p["linhas_descricao"][l]), (d.get("resumos") or {}).get(l, ""), cred, d.get("hashtags", "#shorts")]
+        desc[l] = "\n\n".join(x for x in partes if x)
+    print(json.dumps({"titulos": d.get("titulos", {}), "descricoes": desc}, ensure_ascii=False, indent=1)); print(m, file=sys.stderr)
+elif cmd == "traduzir":
+    raw = arq_ou_texto(opt("--entrada"))
+    try:
+        falas = json.loads(raw)
+    except Exception:
+        falas = [x for x in raw.splitlines() if x.strip()]
+    print(json.dumps(ia.traduzir(falas, opt("--para", "en")), ensure_ascii=False, indent=1))
+elif cmd == "perguntar":
+    txt, m = ia.chat(a[1] if len(a) > 1 else "", "livre", cid)
+    print(txt); print(m, file=sys.stderr)
+else:
+    print(__doc__); sys.exit(2)

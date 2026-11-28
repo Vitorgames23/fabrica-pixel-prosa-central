@@ -1,0 +1,208 @@
+#!/home/box/xttsenv/bin/python
+"""Voz C "natural" (atualização 15/11/2026). NÃO altera nada em voz-vitor/: só importa
+gerar.py (OpenVoice) como biblioteca.
+
+Diferenças para gerar.sh (modo "classico"):
+  - divide o texto em frases e gera cada uma no edge-tts (Antonio) com leve variação
+    de rate/pitch por frase (exclamação um pouco mais rápida/alta, pergunta sobe no fim);
+  - pausas curtas naturais entre frases (ponto ~300 ms, reticências ~430 ms, ? ~330 ms);
+  - nada de fim cortado: rabo de 140 ms + fade-out de 30 ms em cada frase, fade-in 8 ms;
+  - junta tudo e passa UMA vez no OpenVoice (timbre igual em todas as frases);
+  - cadeia final: highpass, de-esser, EQ (corta lama 250 Hz, presença 3 kHz),
+    compressor suave, loudnorm -16 LUFS (voz), limiter -1.5 dBTP.
+Se qualquer frase falhar no edge-tts (rede), cai no gerar.sh clássico inteiro.
+
+Uso: voz-natural "texto" saida.mp3   [--json info.json]
+"""
+from __future__ import annotations
+import importlib.util, json, os, random, re, subprocess, sys, tempfile, time
+from pathlib import Path
+import numpy as np
+import soundfile as sf
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'etapas'))
+from pronuncia import para_tts, VERSAO as PRONUNCIA_VER  # noqa: E402
+
+VOZ_DIR = Path("/workspace/entrega/voz-vitor")
+EDGE_TTS = os.environ.get("EDGE_TTS", "/home/box/dubenv/bin/edge-tts")
+FFMPEG = os.environ.get("FFMPEG", "/home/box/tools/bin/ffmpeg")
+SR = 24000
+BASE_RATE = int(os.environ.get("VOZ_BASE_RATE", "-5"))
+
+POST = (
+    "highpass=f=75,afftdn=nr=5:nf=-30,adeclick,"
+    "deesser=i=0.6:m=0.6:f=0.45:s=o,"
+    "equalizer=f=250:width_type=q:width=1.0:g=-2,"
+    "equalizer=f=3200:width_type=q:width=1.0:g=1.5,"
+    "equalizer=f=7000:width_type=q:width=0.9:g=-3,"
+    "lowpass=f=10000,"
+    "acompressor=threshold=-20dB:ratio=2.2:attack=8:release=120:makeup=2,"
+    "loudnorm=I=-16:TP=-1.5:LRA=9,"
+    "alimiter=limit=0.84:level=false"
+)
+
+
+def gerar_mod():
+    spec = importlib.util.spec_from_file_location("gerar_voz_c", VOZ_DIR / "gerar.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def frases(texto: str) -> list[str]:
+    t = re.sub(r"\s+", " ", texto.strip())
+    partes = re.findall(r".+?(?:\.\.\.|…|[.!?]+|$)(?=\s|$)", t)
+    out = [p.strip() for p in partes if p.strip()]
+    # junta frases muito curtas (1 palavra) com a seguinte para não picotar demais
+    res: list[str] = []
+    for p in out:
+        if res and len(res[-1].split()) <= 1 and res[-1].endswith(",") :
+            res[-1] = res[-1] + " " + p
+        else:
+            res.append(p)
+    return res or [t]
+
+
+def prosodia(p: str, i: int, rng: random.Random):
+    rate = BASE_RATE + rng.choice([-3, -2, -1, 0, 1, 2])
+    pitch = rng.choice([-3, -2, -1, 0, 0, 1, 2])
+    if p.endswith("!"):
+        rate += 3; pitch += 3
+    elif p.endswith("?"):
+        pitch += 2
+    elif p.endswith(("...", "…")):
+        rate -= 3; pitch -= 1
+    rate = max(-10, min(8, rate))
+    return f"{rate:+d}%", f"{pitch:+d}Hz"
+
+
+def pausa(p: str, rng: random.Random) -> float:
+    if p.endswith(("...", "…")):
+        b = 0.43
+    elif p.endswith("?"):
+        b = 0.33
+    elif p.endswith("!"):
+        b = 0.26
+    else:
+        b = 0.30
+    return max(0.15, b + rng.uniform(-0.05, 0.05))
+
+
+def tts(texto, rate, pitch, wav: Path, tries=4):
+    mp3 = wav.with_suffix(".mp3")
+    last = ""
+    for k in range(1, tries + 1):
+        r = subprocess.run([EDGE_TTS, "--voice", "pt-BR-AntonioNeural", f"--rate={rate}", f"--pitch={pitch}",
+                            "--text", texto, "--write-media", str(mp3)], capture_output=True, text=True, timeout=90)
+        if r.returncode == 0 and mp3.is_file() and mp3.stat().st_size > 500:
+            break
+        last = (r.stderr or "")[-300:]
+        time.sleep(2 * k)
+    else:
+        raise RuntimeError("edge-tts falhou: " + last)
+    subprocess.run([FFMPEG, "-v", "error", "-y", "-i", str(mp3), "-ar", str(SR), "-ac", "1", str(wav)], check=True)
+    y, _ = sf.read(str(wav), dtype="float32")
+    return y
+
+
+def apara(y: np.ndarray, thr=0.01, cab=0.04, rabo=0.14) -> np.ndarray:
+    idx = np.where(np.abs(y) > thr)[0]
+    if not len(idx):
+        return y
+    a = max(0, idx[0] - int(cab * SR)); b = min(len(y), idx[-1] + int(rabo * SR))
+    y = y[a:b].copy()
+    fi, fo = int(0.008 * SR), int(0.03 * SR)
+    y[:fi] *= np.linspace(0, 1, fi)
+    y[-fo:] *= np.linspace(1, 0, fo)
+    return y
+
+
+def classico(texto, saida):
+    r = subprocess.run([str(VOZ_DIR / "gerar.sh"), texto, str(saida)])
+    return r.returncode
+
+
+def gerar(texto: str, saida: Path, seed: int = 7) -> dict:
+    t0 = time.time()
+    rng = random.Random(seed)
+    fs = frases(texto)
+    info = {"modo": "natural", "frases": []}
+    with tempfile.TemporaryDirectory(prefix="voz-natural-") as td:
+        td = Path(td)
+        pedacos = []
+        for i, p in enumerate(fs):
+            rate, pitch = prosodia(p, i, rng)
+            falado = para_tts(p)
+            y = apara(tts(falado, rate, pitch, td / f"f{i:02d}.wav"))
+            gap = pausa(p, rng) if i < len(fs) - 1 else 0.0
+            pedacos.append(y)
+            if gap:
+                pedacos.append(np.zeros(int(gap * SR), np.float32))
+            info["frases"].append({"t": p, "t_tts": falado, "rate": rate, "pitch": pitch,
+                                   "pausa_s": round(gap, 2), "dur_s": round(len(y) / SR, 2)})
+        pre, pos = 0.12, 0.20
+        cru = np.concatenate([np.zeros(int(pre * SR), np.float32)] + pedacos + [np.zeros(int(pos * SR), np.float32)])
+        info["pre_roll_s"] = pre
+        info["pronuncia"] = PRONUNCIA_VER
+        src = td / "antonio_frases.wav"; sf.write(str(src), cru, SR)
+        conv = td / "ov.wav"
+        g = gerar_mod()
+        refs = [p for p in g.DEFAULT_REFS if Path(p).is_file()]
+        g.openvoice_convert(src, refs, conv)
+        y, sr = sf.read(str(conv), dtype="float32")
+        if y.ndim > 1:
+            y = y.mean(1)
+        pre = td / "pre.wav"; sf.write(str(pre), y, sr)
+        pos = td / "pos.wav"
+        subprocess.run([FFMPEG, "-v", "error", "-y", "-i", str(pre), "-af", POST, "-ar", str(SR), "-ac", "1", str(pos)], check=True)
+        y, _ = sf.read(str(pos), dtype="float32")
+        y = apara(y, thr=0.012, cab=0.08, rabo=0.18)
+        fin = td / "fin.wav"; sf.write(str(fin), y, SR)
+        saida.parent.mkdir(parents=True, exist_ok=True)
+        if saida.suffix.lower() == ".wav":
+            subprocess.run([FFMPEG, "-v", "error", "-y", "-i", str(fin), str(saida)], check=True)
+        else:
+            subprocess.run([FFMPEG, "-v", "error", "-y", "-i", str(fin), "-codec:a", "libmp3lame", "-q:a", "2", str(saida)], check=True)
+    # tempos de frase no áudio FINAL (depois do apara): escala o eixo do concat
+    dur_final = len(y) / SR
+    # eixo do concat: pre + sum(dur+pausa) + pos; o apara corta silêncio nas pontas
+    eixo, cur = [], float(info.get("pre_roll_s") or 0.12)
+    for fr in info["frases"]:
+        eixo.append((cur, cur + fr["dur_s"]))
+        cur += fr["dur_s"] + float(fr.get("pausa_s") or 0)
+    cur += 0.20
+    # silêncio cortado no começo/fim do apara final ~ proporcional; ancora no começo efetivo
+    # se o concat era maior que o final, comprime; nunca inverte ordem
+    escala = dur_final / max(0.01, cur)
+    for fr, (a, b) in zip(info["frases"], eixo):
+        fr["a"] = round(a * escala, 3)
+        fr["b"] = round(min(dur_final, b * escala), 3)
+    info.update(out=str(saida), dur_s=round(dur_final, 2), total_s=round(time.time() - t0, 1), n_frases=len(fs))
+    # lado a lado da voz, para o alinhamento das legendas (grafia original, não a fonética)
+    lado = saida.with_name("voz.frases.json")
+    lado.write_text(json.dumps({"frases": info["frases"], "dur_s": info["dur_s"],
+                                 "pronuncia": info.get("pronuncia")}, ensure_ascii=False, indent=2), encoding="utf-8")
+    return info
+
+
+def main(a):
+    if len(a) < 2:
+        print(__doc__); return 2
+    texto, saida = a[0], Path(a[1])
+    js = Path(a[a.index("--json") + 1]) if "--json" in a else None
+    try:
+        info = gerar(texto, saida)
+    except Exception as e:  # rede/OpenVoice: cai no clássico
+        print(f"[voz-natural] falhou ({e}); usando gerar.sh clássico", file=sys.stderr)
+        rc = classico(texto, saida)
+        info = {"modo": "classico-fallback", "erro": str(e)[:300], "out": str(saida), "rc": rc}
+        if rc != 0:
+            return rc
+    if js:
+        js.write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"OK {info.get('out')} modo={info.get('modo')} dur={info.get('dur_s')}s total={info.get('total_s')}s")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

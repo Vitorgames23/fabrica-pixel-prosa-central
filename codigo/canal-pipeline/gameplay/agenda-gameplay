@@ -1,0 +1,121 @@
+#!/home/box/canalenv/bin/python3
+"""Agenda do Pixel Prosa = MISTURA gameplay + teoria (21/11/2026 23:22, pedido do Vitor).
+  agenda-gameplay [--inicio AAAA-MM-DD] [--dias 7] [--saida arquivo]
+Escreve /workspace/entrega/canal-auto/agenda.json (backup .bak-<ts> do anterior; nunca apaga).
+- Dias ALTERNAM (ancorado em tipos_inicio do jogos.json, padrão 2026-11-22 = gameplay):
+  gameplay / teoria / gameplay / teoria ...
+- gameplay: rodízio dos jogos com licenca_ok e adaptador "pronto" (ordem "rodizio" do jogos.json), 1 jogo por
+  dia de gameplay, sem repetir jogo dentro da semana (≥4 jogos prontos).
+- teoria: temas de gameplay/teorias.json (trailer de canal OFICIAL com url + canal_oficial), sem repetir tema
+  em dias seguidos nem tema que já saiu no historico.md; lista de bloqueio (canal-bloqueio: Roblox, GTA 6,
+  Faísca, Free Fire) aplicada na escolha.
+- Faísca: gancho da série (canal-auto/faisca-serie/estado.json) — só entra se ativo=true (hoje: DESLIGADO,
+  "aguardando nova versão").
+O fabrica-autonoma-loop chama rodar-gameplay, que despacha pelo campo "tipo" do dia.
+"""
+import json, re, shutil, subprocess, sys, time, unicodedata
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+GP = Path("/home/box/tools/canal-pipeline/gameplay")
+BLQ = "/home/box/tools/canal-pipeline/bin/canal-bloqueio"
+SERIE = Path("/workspace/entrega/canal-auto/faisca-serie/estado.json")
+HIST = Path("/workspace/entrega/canal-auto/historico.md")
+a = sys.argv[1:]
+ini = a[a.index("--inicio") + 1] if "--inicio" in a else (date.today() + timedelta(days=1)).isoformat()
+dias = int(a[a.index("--dias") + 1]) if "--dias" in a else 7
+saida = Path(a[a.index("--saida") + 1]) if "--saida" in a else Path("/workspace/entrega/canal-auto/agenda.json")
+cat = json.loads((GP / "jogos.json").read_text(encoding="utf-8"))
+prontos = [g for g in cat["jogos"] if g.get("licenca_ok") and g.get("adaptador") == "pronto"]
+if not prontos:
+    sys.exit("nenhum jogo com adaptador pronto")
+SEM = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
+d0 = datetime.strptime(ini, "%Y-%m-%d").date()
+anc = datetime.strptime(cat.get("tipos_inicio", "2026-11-22"), "%Y-%m-%d").date()
+ordem = [i for i in cat.get("rodizio", []) if any(g["id"] == i for g in prontos)] + \
+        [g["id"] for g in prontos if g["id"] not in cat.get("rodizio", [])]
+por_id = {g["id"]: g for g in prontos}
+
+
+def norm(t):
+    return unicodedata.normalize("NFKD", t.lower()).encode("ascii", "ignore").decode()
+
+
+def bloqueado(txt, d):
+    return subprocess.run([BLQ, "texto", txt, "--data", d], capture_output=True).returncode != 0
+
+
+hist = norm(HIST.read_text(encoding="utf-8")) if HIST.is_file() else ""
+temas = [t for t in json.loads((GP / "teorias.json").read_text(encoding="utf-8"))["temas"]
+         if norm(t["jogo"]) not in hist and t["url"].split("=")[-1].lower() not in hist]
+try:
+    serie = json.loads(SERIE.read_text(encoding="utf-8"))
+except Exception:
+    serie = {}
+faisca_on = bool(serie.get("ativo")) and not serie.get("zerado")
+
+lista, ult_tema, usados = [], None, set()
+for i in range(dias):
+    d = d0 + timedelta(days=i)
+    n = (d - anc).days
+    base = {"data": d.isoformat(), "dia_semana": SEM[d.weekday()], "horario": "15:00",
+            "fuso": "America/Sao_Paulo (BRT, UTC-3)", "quando": f"{d.isoformat()}T15:00:00-03:00", "status": "planejado"}
+    if n % 2 == 0:  # gameplay
+        g_i = n // 2
+        if faisca_on and g_i % 4 == 3:
+            base.update({"tipo": "faisca", "categoria": "Gameplay", "jogo": "Faísca: Pesca Incremental", "jogo_id": "faisca",
+                         "tema": f"Série Faísca — Parte {serie.get('parte_atual', 1)} (gameplay longo, continua do save da série)",
+                         "formato": "vídeo LONGO 8–10+ min", "comando": f"rodar-gameplay --data {d.isoformat()} (despacha p/ faisca/rodar-faisca)"})
+            lista.append(base); continue
+        g = por_id[ordem[g_i % len(ordem)]]
+        base.update({"tipo": "gameplay", "categoria": "Gameplay", "jogo": g["nome"], "jogo_id": g["id"],
+                     "tema": f"IA joga {g['nome']} de verdade — gameplay gravado no computador",
+                     "formato": "Short 2:40–2:55 (+ longo 8–10 min opcional)",
+                     "licenca": f"{g['licenca']} — {g['repo']}", "comando": f"canal-gameplay --jogo {g['id']} --data {d.isoformat()}"})
+    else:  # teoria
+        k = (n // 2) % max(1, len(temas))
+        rot = temas[k:] + temas[:k]
+        ok = [t for t in rot if t["id"] != ult_tema and not bloqueado(f"{t['tema']} {t['jogo']}", d.isoformat())]
+        cand = [t for t in ok if t["id"] not in usados] or ok
+        if not cand:
+            base.update({"tipo": "teoria", "categoria": "Teoria", "jogo": "", "jogo_id": "teoria:sem-tema",
+                         "tema": "SEM TEMA OFICIAL CONFERIDO — adicionar em gameplay/teorias.json (a fábrica não produz sem url oficial)"})
+            lista.append(base); continue
+        t = cand[0]
+        ult_tema = t["id"]; usados.add(t["id"])
+        base.update({"tipo": "teoria", "categoria": "Teoria", "jogo": t["jogo"], "jogo_id": f"teoria:{t['id']}",
+                     "tema": t["tema"], "url": t["url"], "canal_oficial": t["canal_oficial"],
+                     "fonte_extra": t.get("fonte_extra", ""), "fatos_oficiais": t.get("fatos", []),
+                     "formato": "Short ~2:50 (trailer oficial + teoria, voz C, abertura honesta de bot/IA)",
+                     "comando": f"fabrica-autonoma --data {d.isoformat()} (ou rodar-gameplay --data {d.isoformat()}, que despacha)"})
+    lista.append(base)
+
+# conferências: nada bloqueado; tipo alterna; jogo de gameplay não repete na semana; tema não repete em dias seguidos
+for x in lista:
+    if x["tipo"] != "faisca" and bloqueado(json.dumps(x, ensure_ascii=False), x["data"]):
+        sys.exit(f"ERRO: dia {x['data']} bateu na lista de bloqueio")
+gp = [x["jogo_id"] for x in lista if x["tipo"] == "gameplay"]
+assert len(gp) == len(set(gp)), f"jogo repetido na semana: {gp}"
+for x, y in zip(lista, lista[1:]):
+    assert x["jogo_id"] != y["jogo_id"], f"repetido em dias seguidos: {x['data']}"
+
+out = {"canal": "@Pixel-Prosa", "gerado_em": datetime.now().astimezone().isoformat(timespec="seconds"),
+       "regra": "Pixel Prosa MISTURA gameplay (jogos de navegador com licença ok, o bot joga de verdade) e TEORIA (trailer de canal oficial + teoria, fatos só da fonte oficial). Alterna gameplay/teoria; sem repetir jogo/tema em dias seguidos; jogo de gameplay não repete na semana. NUNCA Roblox, GTA 6, Faísca (gancho desligado) nem Free Fire. 1 vídeo/dia às 15:00 BRT, envio PRIVADO pela API.",
+       "jogos_prontos": [g["id"] for g in prontos], "temas_teoria": [t["id"] for t in temas],
+       "faisca_serie": serie.get("status", "?"), "dias": lista}
+if saida.exists():
+    try:
+        v = json.loads(saida.read_text(encoding="utf-8"))
+        if v.get("dias") == lista:
+            print("agenda sem mudança", saida, [x["jogo_id"] for x in lista]); sys.exit(0)
+    except SystemExit:
+        raise
+    except Exception:
+        pass
+    shutil.copy2(saida, saida.with_name(saida.name + f".bak-{time.strftime('%Y%m%d-%H%M%S')}"))
+tmp = saida.with_suffix(".tmp")
+tmp.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+tmp.replace(saida)
+print("agenda ok", saida)
+for x in lista:
+    print(x["data"], x["tipo"], x["jogo_id"], "|", x["tema"])

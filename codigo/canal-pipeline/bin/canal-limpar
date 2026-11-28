@@ -1,0 +1,165 @@
+#!/home/box/canalenv/bin/python3
+"""Limpeza SEGURA de temporários da Fábrica. Padrão = só mostra (simulação).
+
+REGRA DO VITOR (21/11/2026): NUNCA apagar arquivo. --executar agora COMPACTA sem perda: junta os itens
+num .tar.zst em /workspace/entrega/arquivos-compactados/, confere (zstd -t + listagem do tar) e só
+então tira os originais do lugar, deixando um README-COMPACTADO.md com o comando para restaurar.
+
+  canal-limpar [--canal ID | --todos] [--executar] [--incluir-hoje] [--incluir-nao-publicados] [--json]
+  (--incluir-hoje: também o dia de hoje, se já publicado)
+
+O que pode apagar (só dentro de <saida_do_canal>/<AAAA-MM-DD>/_trabalho, e só de dias ANTERIORES a hoje
+que já foram publicados — data em publicados.json ou "publicado" no historico.md):
+  seg/  ovl/  caps/  trailer/  __pycache__/  *_qc/frames/  *.tmp.*  short_pt-BR.2pass*
+  _trabalho/short_pt-BR.mp4  SOMENTE se for cópia byte a byte do short.mp4 final do run
+e também /tmp/canal-smoke-* com mais de 2 h.
+
+NUNCA apaga: nada fora de _trabalho (finais: short.mp4, legendas, dublagens, thumb, publicar.json,
+roteiro.md...), roteiro.json, textos, nenhum áudio (voz*, musica.wav, dub/, *.mp3/*.wav/*.m4a),
+imagens IA (ia/), thumbs, nem qualquer pasta fora dos canais (Free Fire, Faísca, voz-vitor...).
+"""
+from __future__ import annotations
+import filecmp, json, os, re, shutil, sys, time
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, "/home/box/tools/canal-pipeline/etapas")
+from perfil import carregar, ids  # noqa: E402
+
+PASTAS = ["seg", "ovl", "caps", "trailer", "__pycache__"]
+AUDIO = re.compile(r"\.(mp3|wav|m4a|aac|flac|ogg|opus)$", re.I)
+DATA_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def tam(p: Path) -> int:
+    if p.is_file() or p.is_symlink():
+        return p.lstat().st_size
+    return sum(f.lstat().st_size for f in p.rglob("*") if f.is_file() and not f.is_symlink())
+
+
+def publicados(base: Path) -> set:
+    s = set()
+    try:
+        for v in json.loads((base / "publicados.json").read_text(encoding="utf-8")).get("videos", []):
+            s.add(v.get("data"))
+    except Exception:
+        pass
+    try:
+        for ln in (base / "historico.md").read_text(encoding="utf-8").splitlines():
+            m = re.match(r"\|\s*(\d{4}-\d{2}-\d{2})\s*\|", ln)
+            if m and "publicado" in ln.lower():
+                s.add(m.group(1))
+    except Exception:
+        pass
+    return s
+
+
+def candidatos(base: Path, incluir_np: bool, incluir_hoje=False):
+    hoje = date.today().isoformat()
+    pub = publicados(base)
+    out = []
+    for run in sorted(base.glob("*")):
+        if not (run.is_dir() and DATA_RE.match(run.name)) or run.name > hoje or (run.name == hoje and not incluir_hoje):
+            continue
+        if run.name not in pub and not incluir_np:
+            continue
+        w = run / "_trabalho"
+        if not w.is_dir() or (w / ".etapas/.lock").exists() and _travado(w / ".etapas/.lock"):
+            continue
+        for n in PASTAS:
+            if (w / n).is_dir():
+                # pasta sem nenhum áudio dentro (garantia extra)
+                if not any(AUDIO.search(f.name) for f in (w / n).rglob("*")):
+                    out.append(w / n)
+        for qc in w.glob("*_qc"):
+            if (qc / "frames").is_dir():
+                out.append(qc / "frames")
+        for f in list(w.glob("*.tmp.*")) + list(w.glob("short_pt-BR.2pass*")):
+            if f.is_file() and not AUDIO.search(f.name):
+                out.append(f)
+        dup, fin = w / "short_pt-BR.mp4", run / "short.mp4"
+        if dup.is_file() and fin.is_file() and dup.stat().st_size == fin.stat().st_size \
+                and filecmp.cmp(dup, fin, shallow=False):
+            out.append(dup)
+    return out
+
+
+def _travado(lock: Path) -> bool:
+    import fcntl
+    try:
+        with open(lock) as fh:
+            fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fcntl.flock(fh, fcntl.LOCK_UN)
+        return False
+    except OSError:
+        return True
+
+
+def compactar(itens):
+    """tar.zst sem perda + conferência; só depois tira os originais. Retorna o caminho ou None."""
+    import subprocess
+    dest_dir = Path("/workspace/entrega/arquivos-compactados")
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    arq = dest_dir / f"canal-limpar-{time.strftime('%Y%m%d-%H%M%S')}.tar.zst"
+    rels = [str(p.resolve()).lstrip("/") for p in itens]
+    r = subprocess.run(["tar", "-C", "/", "-I", "zstd -10 -T0", "-cf", str(arq), *rels], capture_output=True, text=True)
+    if r.returncode != 0:
+        print(r.stderr[-400:], file=sys.stderr)
+        return None
+    t = subprocess.run(["zstd", "-t", "-q", str(arq)], capture_output=True)
+    lst = subprocess.run(["tar", "-I", "zstd", "-tf", str(arq)], capture_output=True, text=True)
+    nomes = set(x.rstrip("/") for x in lst.stdout.splitlines())
+    if t.returncode != 0 or lst.returncode != 0 or not all(x in nomes for x in rels):
+        return None
+    for p in itens:
+        pai = p.parent
+        if p.is_dir():
+            shutil.rmtree(p, ignore_errors=True)
+        else:
+            p.unlink(missing_ok=True)
+        try:
+            (pai / "README-COMPACTADO.md").write_text(
+                f"# Conteúdo compactado (nada foi apagado)\n\nItens desta pasta estão em `{arq}`.\n\n"
+                f"Restaurar: `tar -C / -I zstd -xf {arq}`\n", encoding="utf-8")
+        except OSError:
+            pass
+    return arq
+
+
+def main(a):
+    if "-h" in a or "--help" in a:
+        print(__doc__); return 0
+    executar = "--executar" in a
+    perfis = ids() if "--todos" in a else [a[a.index("--canal") + 1] if "--canal" in a else (os.environ.get("CANAL") or "pixel")]
+    itens = []
+    for cid in perfis:
+        base = Path(carregar(cid)["saida"])
+        if base.is_dir():
+            itens += candidatos(base, "--incluir-nao-publicados" in a, "--incluir-hoje" in a)
+    agora = time.time()
+    for d in Path("/tmp").glob("canal-smoke-*"):
+        if d.is_dir() and agora - d.stat().st_mtime > 7200:
+            itens.append(d)
+    total = 0
+    rel = []
+    for p in itens:
+        t = tam(p)
+        total += t
+        rel.append({"caminho": str(p), "mb": round(t / 1048576, 1)})
+    arq = None
+    if executar and itens:
+        arq = compactar(itens)
+        if not arq:
+            print("ERRO: compactação não conferiu — nada foi tirado do lugar", file=sys.stderr)
+            return 1
+    if "--json" in a:
+        print(json.dumps({"executado": executar, "total_mb": round(total / 1048576, 1), "itens": rel}, ensure_ascii=False, indent=1))
+    else:
+        for r in rel:
+            print(f"{'COMPACTADO' if executar else 'compactaria'} {r['mb']:8.1f} MB  {r['caminho']}")
+        print(f"total: {total/1048576:.0f} MB {('compactados em ' + str(arq)) if executar and arq else '(simulação — use --executar)'}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

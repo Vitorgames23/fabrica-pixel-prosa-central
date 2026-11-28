@@ -1,0 +1,2 @@
+# Tarefa: ROTEIRO (Tinta)
+Escreva o texto FALADO completo, uma frase por linha, no estilo de fala do Vitor, com: gancho (linha 1), abertura honesta + aviso de atraso, fatos concretos (use SÓ os fatos fornecidos; não invente datas/números), mini-ganchos a cada ~20 s, bloco de teoria anunciado, aviso de que não é confirmado, pergunta final e "Comenta aí!". Respeite a contagem de palavras do canal. Não escreva rubricas, marcações de cena, emojis nem títulos — só as falas.

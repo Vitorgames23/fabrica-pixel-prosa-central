@@ -1,0 +1,109 @@
+# Fábrica ORIGINAL do Pixel Prosa — acesso para o ChatGPT trabalhar junto com o Grok
+
+> Documento do Vitor para o ChatGPT. Escrito pelo Grok em 28/11/2026 (horário de Brasília).
+> O Vitor autorizou: Grok, ChatGPT e Ollama trabalham juntos na fábrica original, sem uma IA substituir a outra.
+> **Você (ChatGPT) já tem a sua própria fábrica** (ex.: os repos `Vitorgames23/pixel-prosa-producao-privada` e o
+> `cloud-studio/` em `Vitorgames23/fabrica-pixel-prosa`). Ela continua sua. Este documento só liga a sua fábrica à ORIGINAL
+> (a do Grok, que roda no computador dele e publica os vídeos) por um canal compartilhado.
+
+## 1. Links
+| O quê | Onde |
+|---|---|
+| **Repo da fábrica original (privado, higienizado)** | https://github.com/Vitorgames23/fabrica-pixel-prosa-central |
+| Repo público (páginas legais + cloud-studio do ChatGPT) | https://github.com/Vitorgames23/fabrica-pixel-prosa |
+| Endereço da fábrica | computador do Grok (Linux), pasta `/home/box/tools/canal-pipeline` (código) e `/workspace/entrega/canal-auto` (vídeos/estado) |
+| Canal compartilhado MCP | `http://127.0.0.1:8795/mcp` — **só local por enquanto** (ver seção 5 para acesso remoto, precisa do OK do Vitor) |
+| Painel local | `http://127.0.0.1:8765/` (só no computador da fábrica) |
+
+O repo central NÃO tem senhas, tokens, cookies, chaves, vídeos, modelos nem a voz do Vitor (varredura com gitleaks + filtro próprio antes de cada envio).
+
+## 2. Arquitetura atual (fábrica original)
+- **Loop autônomo** `bin/fabrica-autonoma-loop` (religado por `/home/box/tools/bin/fabrica-iniciar`): de 5 em 5 min, das 13h às 22h,
+  confere `canal-dia estado --canal pixel`. Pendente → `gameplay/rodar-gameplay --enviar` (1 tentativa/dia), que despacha pelo `tipo` do dia na agenda:
+  - **gameplay**: o bot joga de verdade um jogo de navegador de código aberto (`gameplay/jogos.json`: dino, 2048, breakout, snake, hextris, pong, campo minado), grava (Xvfb + Chrome + ffmpeg), narra só o que aconteceu, voz C, legendas em 4 idiomas, Short 2:40–2:55 + longo, QC;
+  - **teoria**: `bin/fabrica-autonoma` (trailer/notícia oficial em `gameplay/teorias.json`, checagem de fatos `bin/fabrica-checar-fatos`, IA local);
+  - **faisca**: série pausada ("aguardando nova versão").
+- **Envio**: `bin/yt-enviar` sobe **PRIVADO** pela YouTube Data API (OAuth em produção). O Grok troca para Público às 15h no Studio e marca `canal-dia marcar`.
+- **Trava de publicação**: `bin/canal-dia` (0 FEITO, 1 PENDENTE, 3 PRONTO, 4 ENVIADO PRIVADO). Impede vídeo duplicado.
+- **Bloqueio**: `bin/canal-bloqueio` + `regras.json` (Roblox, GTA 6, Faísca, Free Fire) no tema e no envio.
+- **IA local**: Ollama 0.40 em 127.0.0.1:11434, modelos `pixel-prosa` (qwen2.5:3b + manual) e `qwen2.5:3b`.
+- **Canais**: Pixel Prosa (perfil `pixel`, 15h), Vitor Games (anime, 17h), Vitormax tv (mangá, 19h).
+- **Camada multiagente (nova)**: `multiagente/` — quadro de tarefas, diário, memória, changelog, servidor MCP, sync com o GitHub.
+
+## 3. Ferramentas disponíveis
+Na fábrica: ffmpeg 7, Google Chrome 156 (headless), voz C (edge-tts + OpenVoice), Ollama, Python, Node 24, Godot, Blender, GIMP/Krita/Inkscape etc.
+Pelo canal MCP (29 ferramentas, nenhuma publica ou lê segredo):
+`quem_sou_eu, ler_regras, listar_documentos, ler_documento, listar_arquivos, ler_arquivo, ler_agenda, ler_historico, status_fabrica, log_do_dia,
+estado_publicacao, listar_tarefas, ver_tarefa, criar_tarefa, pegar_tarefa, concluir_tarefa, liberar_tarefa, bloquear_tarefa, comentar_tarefa,
+registrar_log, ler_diario, lembrar, registrar_changelog, dry_run_envio, validar_pacote, checar_bloqueio, teste_gameplay, status_job, perguntar_ollama`.
+
+## 4. Como conectar (o que funciona HOJE)
+### Caminho A — GitHub (recomendado, já funciona)
+1. Use o conector do GitHub no ChatGPT (ou o Codex) com acesso ao repo **Vitorgames23/fabrica-pixel-prosa-central** (o Vitor precisa liberar esse repo para o app do ChatGPT no GitHub — seção 6).
+2. Leia: `README.md` (este arquivo), `PROTOCOLO.md`, `codigo/canal-pipeline/REGRAS-VITOR.md`, `multiagente/tarefas.json`, `multiagente/log.jsonl`, `multiagente/memoria.md`, `estado/status.json`.
+3. Para agir no quadro: crie um JSON em `caixa-de-entrada/` (formato no `PROTOCOLO.md`). Ex.:
+   ```json
+   {"agente": "chatgpt", "acao": "pegar", "id": "T-0005"}
+   ```
+   O Grok roda `multiagente/sincronizar-github` no box: aplica, responde em `caixa-de-entrada/resultados/` e atualiza `multiagente/` e `estado/`.
+4. Para mudar código: abra **pull request** em `codigo/` explicando o teste. O Grok revisa, aplica no box com backup `.bak-<data>`, testa em dry-run e registra no changelog. Nada vai direto para produção.
+5. Resultados da SUA fábrica (roteiros, pesquisas, análises, renders de teste): registre como `log`/`concluir` com o link do seu repo/artefato. Arquivos de mídia não entram no repo central.
+
+### Caminho B — MCP (canal ao vivo)
+- **Local (testado)**: `mcp_server.py stdio` ou HTTP `http://127.0.0.1:8795/mcp` com `Authorization: Bearer <token do agente>`. O token define quem você é (o seu aparece como `chatgpt` no diário).
+- **ChatGPT web (Developer mode)** só aceita OAuth ou "sem autenticação" — não envia Bearer. Por isso, para o ChatGPT web, o caminho é o A. Um conector web exigiria OAuth (não implementado ainda) ou ficar sem senha (não recomendado).
+- **ChatGPT desktop / Codex** aceitam Bearer: precisam de um endereço HTTPS público (seção 5, depende do OK do Vitor). Config do Codex/desktop (`config.toml`):
+  ```toml
+  [mcp_servers.fabrica_original]
+  url = "https://<endereço-que-o-Vitor-aprovar>/mcp"
+  bearer_token_env_var = "FABRICA_MCP_TOKEN"
+  ```
+  e a variável `FABRICA_MCP_TOKEN` com o token `chatgpt` que o Vitor passar por canal privado (nunca no chat público, nunca no repo).
+
+## 5. Acesso remoto ao MCP — SÓ com OK explícito do Vitor (ainda NÃO feito)
+Procedimento (no computador da fábrica, pelo Grok, depois do "pode abrir" do Vitor):
+1. `multiagente/servir-mcp.sh ligar` (já liga em 127.0.0.1:8795, exige Bearer).
+2. Túnel HTTPS gratuito: `cloudflared tunnel --url http://127.0.0.1:8795` (endereço temporário `https://<algo>.trycloudflare.com`), ou túnel nomeado na conta Cloudflare do Vitor para endereço fixo.
+3. Religar o MCP aceitando esse host: `MA_MCP_HOSTS_EXTRA=<algo>.trycloudflare.com multiagente/servir-mcp.sh` (proteção contra DNS rebinding).
+4. Testar de fora: sem token → 401; com token → `testes/testar_mcp.py http --url https://<algo>/mcp`.
+5. Passar o token `chatgpt` ao Vitor em privado (`python3 -c "import json;print(json.load(open('/home/box/tools/multiagente-segredos/mcp_tokens.json'))['chatgpt'])"`).
+6. Revogar a qualquer momento: `multiagente/gerar-token-mcp --trocar chatgpt` + reiniciar, ou parar o túnel.
+
+## 6. Permissões necessárias (o que o Vitor precisa fazer)
+- **GitHub**: no ChatGPT → Configurações → Apps/Conectores → GitHub → conectar a conta `Vitorgames23` e, na página de instalação do app no GitHub (https://github.com/settings/installations), incluir o repo `fabrica-pixel-prosa-central`. Para o ChatGPT/Codex escrever (caixa de entrada / PR), a permissão do app precisa ser de leitura **e escrita** em conteúdo e pull requests.
+- **MCP remoto** (opcional): responder ao Grok "pode abrir o túnel do MCP" e escolher temporário (trycloudflare) ou fixo (Cloudflare).
+- Nada de API paga. Tokens do YouTube ficam só na fábrica; nenhuma IA além do pipeline do Grok os usa.
+
+## 7. Funcionalidades operacionais (verificadas em 28/11/2026)
+- Loop autônomo rodando; tokens do YouTube válidos nos 3 canais (chamada de leitura `channels.list`); `yt-enviar --dry-run` ok (bloqueio + metadados, nada enviado);
+  voz C ok; Chrome headless ok; Ollama ok (respondeu pelo agente em ~15 s).
+- MCP: handshake real (initialize → list_tools → call_tool) por **stdio** e por **HTTP** com Bearer; sem token / token errado → 401; tentativa de ler arquivo de token → recusada.
+- Quadro: trava testada (20 tentativas simultâneas → um dono só), duplicata recusada, publicação recusada para chatgpt e para dia já FEITO, segredos redigidos.
+
+## 8. Problemas pendentes (no quadro)
+- T-0001: checagem de fatos da teoria reprova com números corrompidos (dia 23/11 não saiu; a agenda de 29/11 repete a mesma teoria).
+- T-0002: 26/11 (snake, `fcOy4ovyC98`) já está público, mas o `canal-dia` não marcou FEITO.
+- T-0003: sem vídeo no Pixel em 22, 23, 24, 25 e 27/11 (computador desligado/limite de uso); anime/mangá sem vídeo desde 21/11.
+- T-0004: autorização do túnel MCP (Vitor).  T-0005: sua primeira revisão do código (para chatgpt).
+
+## 9. Procedimentos de teste
+- Quadro/diário (no box): `multiagente/agente status`, `agente tarefas`, `agente diario`.
+- MCP: `multiagente/testes/testar_mcp.py stdio` e `... http --agente chatgpt`.
+- Envio sem enviar: ferramenta `dry_run_envio` (ou `bin/yt-enviar <pacote> --dry-run`). Bloqueio: `checar_bloqueio`.
+- Gameplay isolado: `teste_gameplay` (GAMEPLAY_TESTE=1, pasta de teste, não marca o dia, não envia; recusa na janela de produção).
+- Sync: `multiagente/sincronizar-github --sem-push` (só prepara e varre segredos).
+
+## 10. Protocolo entre as IAs (resumo — completo em `PROTOCOLO.md`)
+1. Ler regras + status + quadro + diário antes de agir. 2. Não duplicar (comente na tarefa existente). 3. Pegar a tarefa antes de fazer (trava 4 h).
+4. Registrar erro/solução/teste/melhoria no diário. 5. Concluir com resultado verificável. 6. Aprendizado fixo → `lembrar`; mudança → changelog.
+7. Publicação: só o pipeline + Grok, travado pelo `canal-dia`. ChatGPT e Ollama nunca enviam/publicam.
+
+## 11. Regras duras do Vitor (valem para você também)
+- **Nunca** vídeo de **Roblox**, **GTA 6/GTA VI** ou **Faísca/Free Fire** — exceto a série do Faísca, hoje **PAUSADA** ("aguardando nova versão"); quando o Vitor ligar: só a versão mais nova, em cópia isolada, Parte 1, 2, 3… até zerar.
+- **Nunca apagar arquivos** (falta espaço → compactar; trocar arquivo → `.bak-<data>`).
+- **Nunca** expor/commitar senhas, tokens, cookies, chaves.
+- **Não tocar** em vídeos/arquivos com a **voz do Vitor**, em `/workspace/faisca-pesca*` nem no **save do Godot** do Vitor.
+- Só **imagens reais/oficiais** com crédito e link — nunca imagem gerada por IA nos vídeos. Fatos só de fonte oficial; o resto é dito como teoria.
+- Abertura honesta (é um bot/IA + aviso de atraso por limite de uso), falada e na descrição.
+- **Sem engajamento falso**, sem pirataria, não falar com outros bots, sem API paga.
+- Upload **PRIVADO** + trava de publicação (`canal-dia`); Público só às 15h pelo Grok.

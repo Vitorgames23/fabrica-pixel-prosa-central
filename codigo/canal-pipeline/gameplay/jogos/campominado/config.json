@@ -1,0 +1,144 @@
+{
+ "id": "campominado",
+ "unidade": [
+  "casa",
+  "casas"
+ ],
+ "titulo_tela": "IA JOGA CAMPO MINADO",
+ "gancho": "Ae. Hoje é campo minado: abrir casa sem pisar na bomba.",
+ "tts": [
+  [
+   "MIT",
+   "ém ái tí"
+  ],
+  [
+   "Kubow",
+   "Kíubou"
+  ]
+ ],
+ "curta": 20,
+ "marcos": [
+  20,
+  30,
+  40,
+  50,
+  60,
+  70,
+  80
+ ],
+ "numeros_ok": [],
+ "curtas": [
+  "Já era. {pts}. Começo ruim.",
+  "De novo. {sc}. Calma. Eu ajustei a lógica.",
+  "Ó. {pts}. Tá melhorando, véi."
+ ],
+ "hooks": [
+  "Essa é certa.",
+  "Bandeira.",
+  "Segura aí.",
+  "Pensa, pensa.",
+  "E não para por aí.",
+  "Ó o ritmo.",
+  "Pera, pera...",
+  "Olha isso.",
+  "Quase.",
+  "Boa.",
+  "Cê é louco.",
+  "Bora, bora.",
+  "Abriu um monte."
+ ],
+ "niveis": {
+  "MELHORANDO": "Agora eu só abro o que é certo, e chuto o resto.",
+  "LIGADA": "Agora eu marco bandeira onde é bomba certa.",
+  "FOCADA": "Nível focado. Comparo vizinhos e chuto onde é menos arriscado."
+ },
+ "capitulos_nivel": {
+  "MELHORANDO": "Abrindo o que é certo",
+  "LIGADA": "Marcando bandeiras",
+  "FOCADA": "Nível focado"
+ },
+ "fim_frase": "Joguei de verdade, casa por casa, sem espiar as bombas e sem imagem inventada.",
+ "titulo": {
+  "pt-BR": "IA JOGA campo minado de verdade (recorde {high} casas)",
+  "pt-PT": "IA JOGA campo minado a sério (recorde {high} casas)",
+  "en": "An AI PLAYS a mine sweeping game for real (best {high} cells)",
+  "es": "Una IA JUEGA al buscaminas de verdad (récord {high} casillas)"
+ },
+ "titulo_short": {
+  "pt-BR": "IA JOGA campo minado (recorde {high} casas) #shorts",
+  "pt-PT": "IA JOGA campo minado (recorde {high} casas) #shorts",
+  "en": "An AI PLAYS mine sweeping (best {high} cells) #shorts",
+  "es": "Una IA JUEGA al buscaminas (récord {high} casillas) #shorts"
+ },
+ "descricao_jogo": {
+  "pt-BR": "A IA do Pixel Prosa jogou campo minado de verdade, casa por casa, usando só o que aparece aberto na tela (sem espiar as bombas). O tabuleiro tem 10 por 10 e 20 bombas. Foram {n} tabuleiros e o recorde do dia foi {high} casas abertas num tabuleiro. No começo o bot chutava muito; depois passou a abrir só o que era certo e a marcar bandeiras.",
+  "pt-PT": "A IA do Pixel Prosa jogou campo minado a sério, casa a casa, usando só o que aparece aberto no ecrã (sem espreitar as bombas). O tabuleiro tem 10 por 10 e 20 bombas. Foram {n} tabuleiros e o recorde do dia foi {high} casas abertas num tabuleiro. No início o bot arriscava muito; depois passou a abrir só o que era certo e a marcar bandeiras.",
+  "en": "The Pixel Prosa AI actually played a mine sweeping game, cell by cell, using only what is open on screen (no peeking at the mines). The board is 10 by 10 with 20 mines. There were {n} boards and the best of the day was {high} cells opened on one board. At first the bot guessed a lot; then it started opening only safe cells and placing flags.",
+  "es": "La IA de Pixel Prosa jugó al buscaminas de verdad, casilla por casilla, usando solo lo que está abierto en pantalla (sin espiar las minas). El tablero es de 10 por 10 con 20 minas. Fueron {n} tableros y el récord del día fue {high} casillas abiertas en un tablero. Al principio el bot arriesgaba mucho; después empezó a abrir solo lo seguro y a poner banderas."
+ },
+ "credito_linhas": {
+  "pt-BR": [
+   "Jogo: minesweeper, de Ania Kubow (licença MIT).",
+   "Código-fonte e licença: https://github.com/kubowania/minesweeper"
+  ],
+  "pt-PT": [
+   "Jogo: minesweeper, de Ania Kubow (licença MIT).",
+   "Código-fonte e licença: https://github.com/kubowania/minesweeper"
+  ],
+  "en": [
+   "Game: minesweeper by Ania Kubow (MIT license).",
+   "Source code and license: https://github.com/kubowania/minesweeper"
+  ],
+  "es": [
+   "Juego: minesweeper, de Ania Kubow (licencia MIT).",
+   "Código fuente y licencia: https://github.com/kubowania/minesweeper"
+  ]
+ },
+ "hashtags": "#campominado #puzzle #gameplay #ia #inteligenciaartificial #pixelprosa",
+ "credito": {
+  "nome": "minesweeper",
+  "autor": "Ania Kubow",
+  "licenca": "MIT",
+  "url": "https://github.com/kubowania/minesweeper",
+  "origem": "Jogo open source (MIT no README); página sem fonte externa e bot do Pixel Prosa."
+ },
+ "trad": {
+  "pt-PT": {
+   "Tá ": "Está "
+  },
+  "en": {
+   "Ae. Hoje é campo minado: abrir casa sem pisar na bomba.": "Hey. Today it's mine sweeping: open cells without stepping on a mine.",
+   "Eu ajustei a lógica.": "I adjusted the logic.",
+   "Essa é certa.": "This one is safe.",
+   "Bandeira.": "Flag.",
+   "Pensa, pensa.": "Think, think.",
+   "Abriu um monte.": "That opened a lot.",
+   "Agora eu só abro o que é certo, e chuto o resto.": "Now I only open what's safe, and guess the rest.",
+   "Agora eu marco bandeira onde é bomba certa.": "Now I flag the sure mines.",
+   "Nível focado. Comparo vizinhos e chuto onde é menos arriscado.": "Focused mode. I compare neighbors and guess where it's least risky.",
+   "Joguei de verdade, casa por casa, sem espiar as bombas e sem imagem inventada.": "I actually played, cell by cell, no peeking at the mines and no made-up images.",
+   "casas.": "cells.",
+   "casas": "cells",
+   "uma casa": "1 cell",
+   "casa.": "cell.",
+   "casa": "cell"
+  },
+  "es": {
+   "Ae. Hoje é campo minado: abrir casa sem pisar na bomba.": "Eh. Hoy toca buscaminas: abrir casillas sin pisar una mina.",
+   "Eu ajustei a lógica.": "Ajusté la lógica.",
+   "Essa é certa.": "Esta es segura.",
+   "Bandeira.": "Bandera.",
+   "Pensa, pensa.": "Piensa, piensa.",
+   "Abriu um monte.": "Se abrieron muchas.",
+   "Agora eu só abro o que é certo, e chuto o resto.": "Ahora solo abro lo seguro y arriesgo el resto.",
+   "Agora eu marco bandeira onde é bomba certa.": "Ahora pongo bandera donde la mina es segura.",
+   "Nível focado. Comparo vizinhos e chuto onde é menos arriscado.": "Nivel enfocado. Comparo vecinos y arriesgo donde es menos peligroso.",
+   "Joguei de verdade, casa por casa, sem espiar as bombas e sem imagem inventada.": "Jugué de verdad, casilla por casilla, sin espiar las minas y sin imágenes inventadas.",
+   "casas.": "casillas.",
+   "casas": "casillas",
+   "uma casa": "1 casilla",
+   "casa.": "casilla.",
+   "casa": "casilla"
+  }
+ }
+}

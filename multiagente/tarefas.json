@@ -1,0 +1,131 @@
+{
+ "versao": 1,
+ "proximo": 6,
+ "tarefas": [
+  {
+   "id": "T-0001",
+   "titulo": "Checagem de fatos da teoria reprova com números corrompidos (ex.: '222:4:3')",
+   "descricao": "Dia 23/11 (teoria Pokémon Winds e Waves) não saiu: fabrica-checar-fatos reprovou 16 frases (limite 8) com flags numero:222, 22222 etc. que parecem texto corrompido/tokenização errada no roteiro ou no checador. A agenda de 29/11 é a MESMA teoria — risco de falhar de novo. Ver /workspace/entrega/canal-auto/autonomo/2026-11-23.log e bin/fabrica-checar-fatos. Corrigir sem apagar nada (.bak-<data>) e testar com fabrica-autonoma --dry-run em pasta de teste.",
+   "tipo": "bug",
+   "prioridade": 1,
+   "canal": "pixel",
+   "data_alvo": null,
+   "para": null,
+   "criado_por": "grok",
+   "criado_em": "2026-11-28T11:37:06-03:00",
+   "estado": "aberta",
+   "dono": null,
+   "trava_ate": null,
+   "resultado": null,
+   "historico": [
+    {
+     "quando": "2026-11-28T11:37:06-03:00",
+     "agente": "grok",
+     "acao": "criou",
+     "nota": ""
+    }
+   ],
+   "atualizado_em": "2026-11-28T11:37:06-03:00"
+  },
+  {
+   "id": "T-0002",
+   "titulo": "Marcar no canal-dia o 26/11 como FEITO (fcOy4ovyC98 já está público)",
+   "descricao": "YouTube API (leitura) mostra fcOy4ovyC98 público, publishedAt 27/11 07:53 BRT, mas canal-dia ainda diz ENVIADO PRIVADO. Rodar: canal-dia marcar --canal pixel --data 2026-11-26 --video fcOy4ovyC98 --comentario 'sem comentário' (confirmar comentário antes).",
+   "tipo": "outro",
+   "prioridade": 2,
+   "canal": "pixel",
+   "data_alvo": "2026-11-26",
+   "para": "grok",
+   "criado_por": "grok",
+   "criado_em": "2026-11-28T11:37:06-03:00",
+   "estado": "aberta",
+   "dono": null,
+   "trava_ate": null,
+   "resultado": null,
+   "historico": [
+    {
+     "quando": "2026-11-28T11:37:06-03:00",
+     "agente": "grok",
+     "acao": "criou",
+     "nota": ""
+    }
+   ],
+   "atualizado_em": "2026-11-28T11:37:06-03:00"
+  },
+  {
+   "id": "T-0003",
+   "titulo": "Dias sem vídeo: Pixel 22, 23, 24, 25, 27/11; anime/mangá sem vídeo desde 21/11",
+   "descricao": "Box ficou desligado (loop sem linhas de 23/11 22:57 a 26/11 19:15 e de 26/11 19:33 até hoje 28/11 ~07:18). 23/11 falhou na checagem de fatos. Decidir com o Vitor se recupera algum dia. Anime/mangá dependem do bot no navegador.",
+   "tipo": "analise",
+   "prioridade": 2,
+   "canal": null,
+   "data_alvo": null,
+   "para": null,
+   "criado_por": "grok",
+   "criado_em": "2026-11-28T11:37:06-03:00",
+   "estado": "aberta",
+   "dono": null,
+   "trava_ate": null,
+   "resultado": null,
+   "historico": [
+    {
+     "quando": "2026-11-28T11:37:06-03:00",
+     "agente": "grok",
+     "acao": "criou",
+     "nota": ""
+    }
+   ],
+   "atualizado_em": "2026-11-28T11:37:06-03:00"
+  },
+  {
+   "id": "T-0004",
+   "titulo": "Autorização do Vitor para expor o MCP na internet (túnel HTTPS + token) para o ChatGPT",
+   "descricao": "Sem OK do Vitor o MCP fica só em 127.0.0.1:8795. Procedimento em multiagente/PARA-O-CHATGPT.md seção 5.",
+   "tipo": "outro",
+   "prioridade": 2,
+   "canal": null,
+   "data_alvo": null,
+   "para": "vitor",
+   "criado_por": "grok",
+   "criado_em": "2026-11-28T11:37:06-03:00",
+   "estado": "aberta",
+   "dono": null,
+   "trava_ate": null,
+   "resultado": null,
+   "historico": [
+    {
+     "quando": "2026-11-28T11:37:06-03:00",
+     "agente": "grok",
+     "acao": "criou",
+     "nota": ""
+    }
+   ],
+   "atualizado_em": "2026-11-28T11:37:06-03:00"
+  },
+  {
+   "id": "T-0005",
+   "titulo": "Primeira revisão do código da fábrica pelo ChatGPT (repo central) e propostas de melhoria",
+   "descricao": "Ler PROTOCOLO.md, REGRAS-VITOR.md e codigo/. Propor melhorias como tarefas novas (caixa-de-entrada/ no repo) — sem mexer em produção/publicação.",
+   "tipo": "revisao",
+   "prioridade": 3,
+   "canal": null,
+   "data_alvo": null,
+   "para": "chatgpt",
+   "criado_por": "grok",
+   "criado_em": "2026-11-28T11:37:06-03:00",
+   "estado": "aberta",
+   "dono": null,
+   "trava_ate": null,
+   "resultado": null,
+   "historico": [
+    {
+     "quando": "2026-11-28T11:37:06-03:00",
+     "agente": "grok",
+     "acao": "criou",
+     "nota": ""
+    }
+   ],
+   "atualizado_em": "2026-11-28T11:37:06-03:00"
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""CLI da camada multiagente. Todos os comandos pedem --agente grok|chatgpt|ollama|vitor (ou MA_AGENTE no ambiente).
+
+  agente status [--data AAAA-MM-DD]                 # loop, canal-dia dos 3 canais, Ollama, disco, tarefas
+  agente tarefas [--todas] [--estado E] [--para A]  # lista o quadro
+  agente ver T-0001
+  agente nova "título" [--desc "..."] [--tipo dev] [--prio 1-5] [--canal pixel] [--data-alvo D] [--para ollama] [--forcar]
+  agente pegar T-0001 [--horas 4]                   # claim com trava (expira); publicação só grok e só se canal-dia deixar
+  agente concluir T-0001 --resultado "..." [--nota "..."]
+  agente liberar T-0001 [--nota "..."]   |  agente bloquear T-0001 --nota "..."  |  agente comentar T-0001 --nota "..."
+  agente log TIPO "resumo" [--detalhes "..."] [--tarefa T-0001] [--arquivo X]   # TIPO: erro|solucao|teste|melhoria|decisao|nota
+  agente diario [--n 30] [--de AGENTE] [--tipo T] [--tarefa T-0001]
+  agente lembrar "aprendizado" [--secao "..."]     # memória operacional (só acrescenta)
+  agente changelog "o que mudou"
+  agente trava-publicacao --canal pixel [--data D]  # estado do canal-dia (a trava de publicação)
+  agente ollama-perguntar "pergunta"                # responde e registra no diário como ollama
+  agente ollama-ciclo [--max 1]                     # Ollama executa tarefas abertas com --para ollama
+Nada aqui apaga, publica ou envia vídeo.
+"""
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+import ma  # noqa: E402
+
+a = sys.argv[1:]
+
+
+def opt(n, d=None):
+    return a[a.index(n) + 1] if n in a and a.index(n) + 1 < len(a) else d
+
+
+def multi(n):
+    return [a[i + 1] for i, x in enumerate(a) if x == n and i + 1 < len(a)]
+
+
+def pos(i):
+    p, skip = [], False
+    for j, x in enumerate(a):
+        if skip:
+            skip = False; continue
+        if x.startswith("--"):
+            skip = x not in ("--todas", "--forcar"); continue
+        p.append(x)
+    return p[i] if i < len(p) else None
+
+
+def out(x):
+    print(json.dumps(x, ensure_ascii=False, indent=1))
+
+
+cmd = a[0] if a else "-h"
+if cmd in ("-h", "--help", "help"):
+    print(__doc__); sys.exit(0)
+ag = opt("--agente", os.environ.get("MA_AGENTE", ""))
+try:
+    if cmd == "status":
+        out(ma.status_fabrica(opt("--data")))
+    elif cmd == "tarefas":
+        ts = ma.listar_tarefas(estado=opt("--estado"), para=opt("--para"), incluir_fechadas="--todas" in a)
+        for t in ts:
+            print(f"{t['id']}  [{t['estado']}{'/' + t['dono'] if t.get('dono') else ''}]  p{t['prioridade']}  {t['tipo']:<10} "
+                  f"{t['titulo']}" + (f"  (para {t['para']})" if t.get("para") else ""))
+        print(f"— {len(ts)} tarefa(s)")
+    elif cmd == "ver":
+        out(ma.ver_tarefa(pos(1)))
+    elif cmd == "nova":
+        out(ma.adicionar_tarefa(ag, pos(1), opt("--desc", ""), opt("--tipo", "outro"), int(opt("--prio", 3)), opt("--canal"),
+                                opt("--data-alvo"), opt("--para"), "--forcar" in a))
+    elif cmd == "pegar":
+        out(ma.pegar_tarefa(ag, pos(1), float(opt("--horas", ma.TRAVA_HORAS_PADRAO))))
+    elif cmd == "concluir":
+        out(ma.concluir_tarefa(ag, pos(1), opt("--resultado", ""), opt("--nota", "")))
+    elif cmd == "liberar":
+        out(ma.liberar_tarefa(ag, pos(1), opt("--nota", "")))
+    elif cmd == "bloquear":
+        out(ma.bloquear_tarefa(ag, pos(1), opt("--nota", "")))
+    elif cmd == "comentar":
+        out(ma.comentar_tarefa(ag, pos(1), opt("--nota", "")))
+    elif cmd == "log":
+        out(ma.registrar(ag, pos(1), pos(2), opt("--detalhes", ""), opt("--tarefa"), multi("--arquivo")))
+    elif cmd == "diario":
+        for e in ma.ler_log(int(opt("--n", 30)), opt("--de"), opt("--tipo"), opt("--tarefa")):
+            print(f"{e['quando']}  {e['agente']:<8} {e['tipo']:<9} {e['resumo']}" + (f"  [{e['tarefa']}]" if e.get("tarefa") else ""))
+    elif cmd == "lembrar":
+        ma.lembrar(ag, pos(1), opt("--secao", "Aprendizados")); print("ok")
+    elif cmd == "changelog":
+        ma.changelog(ag, pos(1)); print("ok")
+    elif cmd == "trava-publicacao":
+        out(ma.estado_dia(opt("--canal", "pixel"), opt("--data")))
+    elif cmd == "ollama-perguntar":
+        import ollama_agente as oa
+        r = oa.perguntar(pos(1))
+        print(r)
+        ma.registrar("ollama", "nota", "respondeu: " + pos(1)[:150], r)
+    elif cmd == "ollama-ciclo":
+        import ollama_agente as oa
+        print("feitas:", oa.ciclo(int(opt("--max", 1))))
+    else:
+        print(__doc__); sys.exit(2)
+except (ValueError, KeyError) as ex:
+    print(f"ERRO: {ex}", file=sys.stderr); sys.exit(1)

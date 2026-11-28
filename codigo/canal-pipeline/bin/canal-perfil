@@ -1,0 +1,31 @@
+#!/home/box/canalenv/bin/python3
+"""Mostra/exporta o perfil de canal.
+  canal-perfil                 # lista perfis
+  canal-perfil mostrar [ID]    # JSON do perfil (padrão $CANAL ou pixel)
+  canal-perfil env [ID]        # linhas 'export X=...' para o bash (o canal-rodar usa)
+"""
+import json, os, shlex, sys
+sys.path.insert(0, "/home/box/tools/canal-pipeline/etapas")
+from perfil import carregar, ids
+
+a = sys.argv[1:]
+cmd = a[0] if a else "lista"
+cid = a[1] if len(a) > 1 else None
+if cmd in ("lista", "-l"):
+    for i in ids():
+        p = carregar(i)
+        print(f"{i:6} {p['nome']}  saída={p['saida']}  {p['dur_min']:.0f}-{p['dur_max']:.0f}s  {p['horario']}")
+elif cmd == "mostrar":
+    print(json.dumps(carregar(cid), ensure_ascii=False, indent=1))
+elif cmd == "env":
+    p = carregar(cid)
+    out = {
+        "CANAL": p["id"], "CANAL_AUTO": p["saida"], "CANAL_STATUS_PERFIL": p["status"],
+        "CANAL_AGENDA_PERFIL": p["agenda"], "CANAL_DUR_MIN": p["dur_min"], "CANAL_DUR_MAX": p["dur_max"],
+        "CANAL_TAM_MB_ALVO": p["tamanho_mb_alvo"], "CANAL_TAM_MB_MAX": p["tamanho_mb_max"],
+        "CANAL_SELO": p["selo"], "CANAL_PUBLICAR_APP": "1" if p.get("publicar_app") else "0",
+    }
+    for k, v in out.items():
+        print(f"export {k}={shlex.quote(str(v))}")
+else:
+    print(__doc__); sys.exit(2)

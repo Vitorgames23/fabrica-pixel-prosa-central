@@ -1,0 +1,132 @@
+#!/home/box/canalenv/bin/python3
+"""Relatório dos canais da Fábrica (histórico, tempos por etapa, tamanhos, publicados, disco). Não publica nada.
+
+  canal-relatorio [--canal ID | --todos] [--dias 14] [--md ARQ] [--json ARQ]
+
+Por canal: últimos runs (data, título, duração, MB, QA, tempo total e etapa mais lenta), vídeos publicados,
+agenda dos próximos dias, espaço usado (finais x _trabalho) e alertas (QA reprovado, run parado no meio,
+etapa > 10 min, disco < 3 GB). --json grava /workspace/fabrica/canais.json para o painel local.
+"""
+from __future__ import annotations
+import json, os, re, shutil, subprocess, sys
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+sys.path.insert(0, "/home/box/tools/canal-pipeline/etapas")
+from perfil import carregar, ids  # noqa: E402
+
+FP = "/home/box/tools/bin/ffprobe"
+DATA_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def jl(p, d=None):
+    try:
+        return json.loads(Path(p).read_text(encoding="utf-8"))
+    except Exception:
+        return d
+
+
+def du(p: Path):
+    try:
+        return int(subprocess.run(["du", "-sb", str(p)], capture_output=True, text=True).stdout.split()[0])
+    except Exception:
+        return 0
+
+
+def dur(p):
+    try:
+        return float(subprocess.run([FP, "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)],
+                                    capture_output=True, text=True, timeout=20).stdout.strip())
+    except Exception:
+        return None
+
+
+def run_info(run: Path):
+    w = run / "_trabalho"
+    et = {}
+    for f in (w / ".etapas").glob("*.json") if (w / ".etapas").is_dir() else []:
+        j = jl(f, {})
+        if j.get("etapa"):
+            et[j["etapa"]] = j
+    vid = run / "short.mp4" if (run / "short.mp4").is_file() else w / "short_pt-BR.mp4"
+    qa = jl(w / "qa.json", {}) or {}
+    pub = jl(run / "publicar.json", {}) or {}
+    rot = jl(w / "roteiro.json", {}) or {}
+    lenta = max(et.values(), key=lambda j: j.get("duracao_s", 0), default={})
+    falhou = [k for k, j in et.items() if not j.get("ok")]
+    return {
+        "data": run.name, "titulo": pub.get("titulo_ptBR") or rot.get("titulo") or "",
+        "duracao_s": round(dur(vid), 1) if vid.is_file() else None,
+        "mb": round(vid.stat().st_size / 1048576, 1) if vid.is_file() else None,
+        "qa": qa.get("aprovado"), "tempo_total_s": sum(j.get("duracao_s", 0) for j in et.values()),
+        "etapa_lenta": f"{lenta.get('etapa')} {lenta.get('duracao_s')}s" if lenta else "",
+        "etapas_falhas": falhou, "trabalho_mb": round(du(w) / 1048576) if w.is_dir() else 0,
+        "final_mb": round((du(run) - du(w)) / 1048576) if run.is_dir() else 0,
+        "ia_local": bool(rot.get("ia_local")),
+    }
+
+
+def canal(cid, dias):
+    p = carregar(cid)
+    base = Path(p["saida"])
+    lim = (date.today() - timedelta(days=dias)).isoformat()
+    runs = [run_info(r) for r in sorted(base.glob("*")) if r.is_dir() and DATA_RE.match(r.name) and r.name >= lim] if base.is_dir() else []
+    pubs = (jl(base / "publicados.json", {}) or {}).get("videos", [])
+    ag = [d for d in (jl(base / "agenda.json", {}) or {}).get("dias", []) if d.get("data", "") >= date.today().isoformat()][:7]
+    st = jl(p["status"], {}) or {}
+    alertas = []
+    for r in runs:
+        if r["qa"] is False:
+            alertas.append(f"{r['data']}: QA reprovado")
+        if r["etapas_falhas"]:
+            alertas.append(f"{r['data']}: etapas com falha {r['etapas_falhas']}")
+        if r["etapa_lenta"] and int(r["etapa_lenta"].split()[-1].rstrip("s") or 0) > 600:
+            alertas.append(f"{r['data']}: etapa lenta {r['etapa_lenta']}")
+    return {"id": cid, "nome": p["nome"], "handle": p["handle"], "horario": p["horario"], "saida": str(base),
+            "estado": st.get("estado") or st.get("fase") or "", "runs": runs, "publicados": pubs[-10:], "agenda": ag,
+            "alertas": alertas, "existe": base.is_dir()}
+
+
+def main(a):
+    opt = lambda n, d=None: a[a.index(n) + 1] if n in a else d
+    if "-h" in a:
+        print(__doc__); return 0
+    perf = sorted(ids(), key=lambda x: x != "pixel") if ("--todos" in a or "--canal" not in a) else [opt("--canal")]
+    dias = int(opt("--dias", "14"))
+    livre = shutil.disk_usage("/workspace").free / 1e9
+    rel = {"gerado_em": datetime.now().astimezone().isoformat(timespec="seconds"), "disco_livre_gb": round(livre, 1),
+           "canais": [canal(c, dias) for c in perf]}
+    if livre < 3:
+        rel["alerta_disco"] = f"só {livre:.1f} GB livres — rode canal-limpar"
+    L = [f"# Relatório da Fábrica — {rel['gerado_em']}", "", f"Disco livre: **{livre:.1f} GB**" + (" ⚠️" if livre < 3 else ""), ""]
+    for c in rel["canais"]:
+        L += [f"## {c['nome']} ({c['handle']}) — {c['horario']}", ""]
+        if not c["existe"]:
+            L += ["_ainda sem pasta de saída (começa quando a rotina rodar)_", ""]
+            continue
+        if c["runs"]:
+            L += ["| Data | Título | Dur | MB | QA | Tempo | Etapa + lenta | _trabalho MB |", "|---|---|---|---|---|---|---|---|"]
+            for r in c["runs"]:
+                L.append(f"| {r['data']} | {r['titulo'][:50]} | {r['duracao_s'] or '-'}s | {r['mb'] or '-'} | "
+                         f"{'✅' if r['qa'] else ('❌' if r['qa'] is False else '-')} | {r['tempo_total_s']//60} min | "
+                         f"{r['etapa_lenta']} | {r['trabalho_mb']} |")
+        L += ["", "**Publicados:**"] + [f"- {v.get('data')} {v.get('tipo')}: [{v.get('titulo')}]({v.get('url')})"
+                                         + (f" — {v['views']} views" if v.get('views') else "") for v in c["publicados"]]
+        if c["agenda"]:
+            L += ["", "**Agenda:**"] + [f"- {d.get('data')}: {d.get('tema')}" for d in c["agenda"]]
+        if c["alertas"]:
+            L += ["", "**Alertas:**"] + [f"- ⚠️ {x}" for x in c["alertas"]]
+        L.append("")
+    md = "\n".join(L)
+    if opt("--md"):
+        Path(opt("--md")).write_text(md, encoding="utf-8")
+    if "--json" in a:
+        dst = Path(opt("--json") if opt("--json") and not opt("--json").startswith("--") else "/workspace/fabrica/canais.json")
+        dst.write_text(json.dumps(rel, ensure_ascii=False, indent=1), encoding="utf-8")
+        print("json:", dst, file=sys.stderr)
+    print(md)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

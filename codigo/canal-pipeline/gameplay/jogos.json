@@ -1,0 +1,131 @@
+{
+ "_sobre": "Jogos de navegador/leves com licença que permite gravar e postar (open source). Pixel Prosa = SÓ gameplay desses jogos, gravado no box, bot jogando de verdade. Atualizado 21/11/2026. Licença conferida no arquivo LICENSE do repositório oficial em 21/11/2026. Rodízio (agenda-gameplay): ordem 'rodizio' ancorada em 'rodizio_inicio', nunca o mesmo jogo em dias seguidos; só entra jogo com adaptador 'pronto' (dry-run completo OK).",
+ "regras": [
+  "Só jogos desta lista com licenca_ok=true; nada de trailer, notícia, Minecraft/Roblox/jogos de celular.",
+  "Nunca usar nome/arte de marca registrada no título como se fosse o jogo oficial (ex.: Tetris, Flappy Bird, Pac-Man ficam FORA).",
+  "Crédito obrigatório na descrição: nome do jogo, autor, licença e link do repositório.",
+  "Narração só fala do que aconteceu na gravação (eventos do bot): pontos, recorde, tentativas.",
+  "Short 2:40–2:55 (160–175 s); longo opcional 8–10 min."
+ ],
+ "jogos": [
+  {
+   "id": "dino",
+   "nome": "t-rex-runner (dinossauro do Chrome)",
+   "autor": "wayou (cópia do jogo offline do Chromium)",
+   "repo": "https://github.com/wayou/t-rex-runner",
+   "licenca": "BSD-3-Clause",
+   "licenca_ok": true,
+   "adaptador": "pronto",
+   "pasta": "jogos/dino",
+   "usado_em": [
+    "2026-11-21"
+   ],
+   "nota": "bot.js lê os obstáculos e pula/agacha; produzir.py faz longo 10 min + Short 2:49 + legendas 4 idiomas."
+  },
+  {
+   "id": "2048",
+   "nome": "2048",
+   "autor": "Gabriele Cirulli",
+   "repo": "https://github.com/gabrielecirulli/2048",
+   "licenca": "MIT",
+   "licenca_ok": true,
+   "adaptador": "pronto",
+   "usado_em": [
+    "2026-11-15 (gravação manual antiga)"
+   ],
+   "nota": "bot.js expectimax (1→3 jogadas conforme o nível) pelo gm.move(); página enxuta game/pixel.html; métrica = placar do jogo.",
+   "pasta": "jogos/2048",
+   "testado": "dry-run completo OK 21/11/2026 22:43 BRT (gravação 620 s, narração conferida com os eventos, QC final, qc-video longo+short, yt-enviar --dry-run)",
+   "licenca_conferida": "LICENSE do repositório oficial lido em 21/11/2026"
+  },
+  {
+   "id": "breakout",
+   "nome": "javascript-breakout",
+   "autor": "Jake Gordon",
+   "repo": "https://github.com/jakesgordon/javascript-breakout",
+   "licenca": "MIT",
+   "licenca_ok": true,
+   "adaptador": "pronto",
+   "nota": "bot.js mexe a raquete com moveLeft/moveRight e prevê o quique; métrica = placar; tentativa = partida de 3 vidas.",
+   "pasta": "jogos/breakout",
+   "testado": "dry-run completo OK 21/11/2026 22:43 BRT (gravação 620 s, narração conferida com os eventos, QC final, qc-video longo+short, yt-enviar --dry-run)",
+   "licenca_conferida": "LICENSE do repositório oficial lido em 21/11/2026"
+  },
+  {
+   "id": "hextris",
+   "nome": "Hextris",
+   "autor": "Hextris team",
+   "repo": "https://github.com/Hextris/hextris",
+   "licenca": "GPL-3.0",
+   "licenca_ok": true,
+   "adaptador": "pronto",
+   "nota": "bot.js gira com MainHex.rotate(±1) procurando cor igual/lado baixo; cópia sem anúncio/analytics/envio de placar (GPL).",
+   "pasta": "jogos/hextris",
+   "licenca_conferida": "LICENSE do repositório oficial lido em 21/11/2026",
+   "testado": "dry-run completo OK 21/11/2026 22:40 BRT (gravação 300 s, narração conferida com os eventos, QC final, qc-video longo+short, yt-enviar --dry-run)"
+  },
+  {
+   "id": "snake",
+   "nome": "JavaScript-Snake",
+   "autor": "Patrick Gillespie (patorjk)",
+   "repo": "https://github.com/patorjk/JavaScript-Snake",
+   "licenca": "MIT",
+   "licenca_ok": true,
+   "adaptador": "pronto",
+   "nota": "modo IA oficial do jogo (moveSnakeWithAI) + BFS/flood fill no bot.js; métrica = comidas (tamanho-1)/5.",
+   "pasta": "jogos/snake",
+   "testado": "dry-run completo OK 21/11/2026 22:40 BRT (gravação 300 s, narração conferida com os eventos, QC final, qc-video longo+short, yt-enviar --dry-run)",
+   "licenca_conferida": "LICENSE do repositório oficial lido em 21/11/2026"
+  },
+  {
+   "id": "pong",
+   "nome": "javascript-pong (tênis retrô)",
+   "autor": "Jake Gordon",
+   "repo": "https://github.com/jakesgordon/javascript-pong",
+   "licenca": "MIT",
+   "licenca_ok": true,
+   "licenca_conferida": "LICENSE do repositório oficial lido em 21/11/2026 (MIT, Copyright 2011-2016 Jake Gordon and contributors)",
+   "adaptador": "pronto",
+   "pasta": "jogos/pong",
+   "nota": "Título usa 'tênis retrô' (sem marca no nome). Bot = raquete esquerda contra a IA do próprio jogo; métrica = rebatidas por partida.",
+   "testado": "dry-run completo OK 21/11/2026 22:50 BRT (gravação 300 s, narração conferida com os eventos, QC final, qc-video longo+short, yt-enviar --dry-run)"
+  },
+  {
+   "id": "campominado",
+   "nome": "minesweeper (campo minado)",
+   "autor": "Ania Kubow",
+   "repo": "https://github.com/kubowania/minesweeper",
+   "licenca": "MIT",
+   "licenca_ok": true,
+   "licenca_conferida": "Texto MIT no README do repositório oficial lido em 21/11/2026 ('MIT Licence Copyright (c) 2020 Ania Kubow'); não há arquivo LICENSE separado",
+   "adaptador": "pronto",
+   "pasta": "jogos/campominado",
+   "nota": "Título 'campo minado' (genérico). Bot só usa casas abertas; métrica = casas abertas por tabuleiro.",
+   "testado": "dry run 21/11 23:03 BRT: narração OK, QC final 0/0, qc-video ok, yt-enviar --dry-run 0"
+  }
+ ],
+ "fora": [
+  {
+   "nome": "Tetris (clones)",
+   "motivo": "marca registrada/trade dress da The Tetris Company"
+  },
+  {
+   "nome": "Flappy Bird / Pac-Man / Space Invaders (clones)",
+   "motivo": "marca e arte de terceiros"
+  },
+  {
+   "nome": "clumsy-bird",
+   "motivo": "LICENSE não encontrado na conferência de 21/11/2026"
+  }
+ ],
+ "rodizio": [
+  "2048",
+  "breakout",
+  "snake",
+  "hextris",
+  "pong",
+  "campominado",
+  "dino"
+ ],
+ "rodizio_inicio": "2026-11-22"
+}

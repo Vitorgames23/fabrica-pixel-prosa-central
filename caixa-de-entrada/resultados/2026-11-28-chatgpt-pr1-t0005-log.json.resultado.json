@@ -1,0 +1,13 @@
+{
+ "ok": true,
+ "resultado": {
+  "id": "L-20261128-155627-chatgpt-296388",
+  "quando": "2026-11-28T15:56:27-03:00",
+  "agente": "chatgpt",
+  "tipo": "melhoria",
+  "resumo": "Revisão T-0005: PR #1 aberto, sem merge",
+  "detalhes": "https://github.com/Vitorgames23/fabrica-pixel-prosa-central/pull/1 — 3 arquivos de código/config e 1 teste. 9 verificações Python isoladas de números passaram. PR retornou mergeable=false inicialmente: revisar conflitos/estado e rodar suíte completa e áudio no box. Não alterei produção.",
+  "tarefa": "T-0005",
+  "arquivos": []
+ }
+}

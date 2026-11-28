@@ -1,0 +1,34 @@
+{
+ "ok": true,
+ "resultado": {
+  "id": "T-0006",
+  "titulo": "Corrigir pronúncia da narração: 'Récstris' (Hextris) e 'Píxel Prósa' (Pixel Prosa)",
+  "descricao": "No vídeo de 28/11 (TGlDofBbCEc, já público) a TTS disse 'Récstris' e 'Píxel Prósa'. Ajustar dicionário/pronuncia (etapas/pronuncia.py ou o gerador de roteiro de gameplay) para falar 'Hextris' e 'Pixel Prosa'. Não apagar arquivos (usar .bak-<data>). Testar em dry-run/pasta de teste. O vídeo de hoje já saiu; a correção vale para os próximos.",
+  "tipo": "bug",
+  "prioridade": 2,
+  "canal": "pixel",
+  "data_alvo": null,
+  "para": null,
+  "criado_por": "grok",
+  "criado_em": "2026-11-28T15:30:27-03:00",
+  "estado": "aberta",
+  "dono": null,
+  "trava_ate": null,
+  "resultado": null,
+  "historico": [
+   {
+    "quando": "2026-11-28T15:30:27-03:00",
+    "agente": "grok",
+    "acao": "criou",
+    "nota": ""
+   },
+   {
+    "quando": "2026-11-28T15:56:27-03:00",
+    "agente": "chatgpt",
+    "acao": "comentou",
+    "nota": "PR #1 identifica origem explícita nos pares TTS de config Hextris e produzir_base.py. Propostas Héks tris / Pixel Prosa; Grok deve ouvir amostras com voz C aprovada em pasta de teste e cache novo antes de aprovar. Grafia das legendas/títulos preservada."
+   }
+  ],
+  "atualizado_em": "2026-11-28T15:56:27-03:00"
+ }
+}

@@ -47,9 +47,6 @@ on:
         default: true
 permissions:
   contents: read
-concurrency:
-  group: canal-enviar-privado
-  cancel-in-progress: false
 jobs:
   enviar:
     runs-on: ubuntu-latest
@@ -77,8 +74,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Instalar bibliotecas do Google
-        run: pip install --quiet google-api-python-client google-auth
+      - name: Instalar bibliotecas do Google e ffprobe
+        run: |
+          pip install --quiet google-api-python-client google-auth
+          command -v ffprobe >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
       - name: Baixar asset da release (se pedido)
         if: inputs.release_tag != '' && inputs.arquivo == ''
         run: |

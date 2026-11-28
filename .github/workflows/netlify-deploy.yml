@@ -26,19 +26,25 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
       - name: Conferir pasta
         run: |
           test -f netlify/fabrica-app/index.html || { echo "::error::netlify/fabrica-app/index.html não existe"; exit 1; }
       - name: Deploy
         env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_AUTH_TOKEN_BRUTO: ${{ secrets.NETLIFY_AUTH_TOKEN }}
         run: |
           set +x
+          # tira espaços/quebras de linha que podem ter vindo junto ao salvar o secret
+          NETLIFY_AUTH_TOKEN=$(printf '%s' "$NETLIFY_AUTH_TOKEN_BRUTO" | tr -d '[:space:]')
           [ -n "$NETLIFY_AUTH_TOKEN" ] || { echo "::error::secret NETLIFY_AUTH_TOKEN ausente"; exit 1; }
           echo "::add-mask::$NETLIFY_AUTH_TOKEN"
+          export NETLIFY_AUTH_TOKEN
+          # diagnóstico sem expor valor: só tamanho e o código HTTP da API
+          cod=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" "https://api.netlify.com/api/v1/sites/$NETLIFY_SITE_ID")
+          echo "diagnóstico: token com ${#NETLIFY_AUTH_TOKEN} caracteres; GET site -> HTTP $cod"
           flag=""
           [ "$PRODUCAO" = "true" ] && flag="--prod"
           npx --yes netlify-cli@latest deploy --dir netlify/fabrica-app --site "$NETLIFY_SITE_ID" $flag \
-            --message "deploy via GitHub Actions run ${GITHUB_RUN_ID}" --no-build 2>&1 | sed -E 's/(nf[cp]_|eyJ)[A-Za-z0-9._-]+/***/g'
+            --message "deploy via GitHub Actions run ${GITHUB_RUN_ID}" --no-build 2>&1 | grep -v -E "EBADENGINE|npm warn|^\s*(package|required|current):|^\s*}\s*$" | sed -E 's/(nf[cp]_|eyJ)[A-Za-z0-9._-]+/***/g'
           exit ${PIPESTATUS[0]}

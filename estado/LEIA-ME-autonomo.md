@@ -56,7 +56,7 @@ canal-dia estado --canal pixel
 - **Trocar para Público** (Studio no navegador) — a API não deixa enquanto o app não for auditado.
 - **Reautorizar o token** só se aparecer TOKEN EXPIRADO na fila (revogado / senha trocada / 6 meses sem uso — não é mais a cada 7 dias, o app está em Produção) (Vitor): `/home/box/tools/yt-api-venv/bin/python /home/box/tools/yt-api/autorizar.py pixel`.
 - Box ligado: se ninguém abrir o computador no dia, nada roda.
-- Vitor Games / Vitormax tv continuam pelo Studio (bot), com verificação de identidade quando o YouTube pedir.
+- Vitor Games / Vitormax tv: desde 28/11/2026 o box também PRODUZ e ENVIA PRIVADO sozinho (ver abaixo). O bot só troca para Público.
 
 ## Não postar 2x
 `canal-dia estado --canal pixel|anime|manga` → 0 FEITO (historico.md "publicado" ou `.feito/<data>.json`),
@@ -71,7 +71,14 @@ canal-dia estado --canal pixel
 alta, legenda sincronizada com o áudio final, títulos en/es traduzidos, descrições sem português no
 lugar de en/es, imagens só oficiais/reais. Grave ou leves demais → exit 2 = **não posta nesse dia**.
 
-## Canais de teste (Vitor Games / Vitormax tv)
+## Canais de teste (Vitor Games / Vitormax tv) — AUTOMÁTICO desde 28/11/2026
+- `fabrica-autonoma-loop` chama `fabrica-canal --canal anime` (a partir das 14h) e `--canal manga` (a partir das 16h), em sequência
+  depois do Pixel. Até 2 tentativas por canal/dia (30 min entre elas; a 2ª usa `--novo-tema`). PRONTO sem envio → reenvia 1x/hora.
+- Logs: `/workspace/entrega/canal-<anime|manga>/autonomo/<data>.log` e `fila-revisao.md` (TOKEN EXPIRADO aparece lá).
+- Teste sem enviar: `fabrica-canal --canal anime --data AAAA-MM-DD --dry-run` (usa uma data futura e já adianta o dia).
+- Passos antigos pelo Studio (abaixo) valem só para TROCAR PARA PÚBLICO e fixar comentário.
+- O YouTube barra rajadas do yt-dlp ("Sign in to confirm you're not a bot"): a coleta usa o cliente web_safari para metadados e
+  o download espera/tenta de novo (até 5x). Nunca usar cookies do navegador.
 - Envio pelo **YouTube Studio no navegador** (não pela API).
 - O YouTube pode pedir **confirmação de identidade** na hora de enviar → só o Vitor faz. Deixar a tela
   aberta no desktop do box, avisar e esperar. Não é falha do vídeo.

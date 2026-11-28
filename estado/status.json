@@ -1,18 +1,18 @@
 {
- "quando": "2026-11-28T17:50:37-03:00",
+ "quando": "2026-11-28T17:58:33-03:00",
  "data": "2026-11-28",
  "loop": {
   "pid": "318881",
   "rodando": true,
   "ultimas_linhas": [
-   "[2026-11-28 17:27:16 -03] pulso: 2026-11-28 17:27:16 -03 hoje=2026-11-28 hora=17 ocupado=sim pixel=0 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 17:32:16 -03] pulso: 2026-11-28 17:32:16 -03 hoje=2026-11-28 hora=17 ocupado=sim pixel=0 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 17:37:16 -03] pulso: 2026-11-28 17:37:16 -03 hoje=2026-11-28 hora=17 ocupado=sim pixel=0 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 17:37:40 -03] regras do Vitor: /home/box/tools/canal-pipeline/REGRAS-VITOR.md (676da489856b) — Pixel = gameplay + teoria alternando; rodar-gameplay despacha pelo tipo do dia",
    "[2026-11-28 17:37:40 -03] agendador do box iniciado (pid 318881): Pixel gameplay às 13h (ou ao acordar, até 22h), envio PRIVADO pela API.",
    "[2026-11-28 17:37:40 -03] pulso: 2026-11-28 17:37:40 -03 hoje=2026-11-28 hora=17 ocupado=sim pixel=0 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 17:42:40 -03] pulso: 2026-11-28 17:42:40 -03 hoje=2026-11-28 hora=17 ocupado=sim pixel=0 anime=0 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
-   "[2026-11-28 17:47:41 -03] pulso: 2026-11-28 17:47:41 -03 hoje=2026-11-28 hora=17 ocupado=nao pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
+   "[2026-11-28 17:47:41 -03] pulso: 2026-11-28 17:47:41 -03 hoje=2026-11-28 hora=17 ocupado=nao pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
+   "[2026-11-28 17:52:41 -03] pulso: 2026-11-28 17:52:41 -03 hoje=2026-11-28 hora=17 ocupado=sim pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
   ]
  },
  "desligado": false,
@@ -39,8 +39,8 @@
    "mensagem": "manga 2026-11-28: ENVIADO PRIVADO pelo box (videoId=cuNyqtrYBA0). ÚNICO passo do bot: abrir https://studio.youtube.com/video/cuNyqtrYBA0/edit -> Visibilidade: Público -> Salvar; fixar comentário se der; depois: canal-dia marcar --canal manga --data 2026-11-28 --video https://youtube.com/shorts/cuNyqtrYBA0"
   }
  ],
- "ollama": "desligado",
- "disco_livre_gb": 8.6,
+ "ollama": "{\"version\":\"0.40.16\"}",
+ "disco_livre_gb": 8.3,
  "tarefas_abertas": 4,
  "tarefas_em_andamento": 0
 }

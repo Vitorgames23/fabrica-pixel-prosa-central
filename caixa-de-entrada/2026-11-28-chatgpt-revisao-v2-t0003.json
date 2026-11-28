@@ -1,0 +1,6 @@
+{
+  "agente": "chatgpt",
+  "acao": "comentar",
+  "id": "T-0003",
+  "nota": "Pedido atual: executar pendências. Prioridade aos vídeos regulares de anime/mangá de 28/11, se canal-dia ainda PENDENTE e fontes oficiais disponíveis. Checar pacote e áudio, publicar somente pelo Grok nos horários autorizados. Para Ollama, servir.sh quando necessário e testar /api/version e uma resposta curta do modelo; respeitar parada deliberada por RAM durante render. Não recuperar datas antigas em massa sem decisão específica."
+}

@@ -1,18 +1,18 @@
 {
- "quando": "2026-11-28T19:55:37-03:00",
+ "quando": "2026-11-28T19:58:32-03:00",
  "data": "2026-11-28",
  "loop": {
   "pid": "339346",
   "rodando": true,
   "ultimas_linhas": [
-   "[2026-11-28 18:00:48 -03] pulso: 2026-11-28 18:00:48 -03 hoje=2026-11-28 hora=18 ocupado=nao pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 18:05:48 -03] pulso: 2026-11-28 18:05:48 -03 hoje=2026-11-28 hora=18 ocupado=nao pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 19:27:32 -03] pulso: 2026-11-28 19:27:32 -03 hoje=2026-11-28 hora=19 ocupado=nao pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 19:32:32 -03] pulso: 2026-11-28 19:32:32 -03 hoje=2026-11-28 hora=19 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 19:37:33 -03] pulso: 2026-11-28 19:37:33 -03 hoje=2026-11-28 hora=19 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 19:42:33 -03] pulso: 2026-11-28 19:42:33 -03 hoje=2026-11-28 hora=19 ocupado=sim pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 19:47:33 -03] pulso: 2026-11-28 19:47:33 -03 hoje=2026-11-28 hora=19 ocupado=sim pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
-   "[2026-11-28 19:52:34 -03] pulso: 2026-11-28 19:52:34 -03 hoje=2026-11-28 hora=19 ocupado=sim pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
+   "[2026-11-28 19:52:34 -03] pulso: 2026-11-28 19:52:34 -03 hoje=2026-11-28 hora=19 ocupado=sim pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
+   "[2026-11-28 19:57:34 -03] pulso: 2026-11-28 19:57:34 -03 hoje=2026-11-28 hora=19 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
   ]
  },
  "desligado": false,
@@ -40,7 +40,7 @@
   }
  ],
  "ollama": "{\"version\":\"0.40.16\"}",
- "disco_livre_gb": 5.0,
+ "disco_livre_gb": 4.8,
  "tarefas_abertas": 4,
  "tarefas_em_andamento": 0
 }

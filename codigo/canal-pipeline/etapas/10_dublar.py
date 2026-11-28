@@ -98,12 +98,16 @@ def mix(voice, out, codec, cenas, total):
     inp = ["-i", voice, "-i", "musica.wav"]
     n = 2
     sfx = []
-    base_tr = Path("seg/base.mp4")
-    usar_tr = _tem_audio_original(cenas) and base_tr.is_file()
+    tr = next((Path(p) for p in ("trailer/trailer.mp4", "trailer/icecaves.mp4", "seg/base.mp4") if Path(p).is_file()), None)
+    usar_tr = _tem_audio_original(cenas) and tr is not None
     if usar_tr:
-        inp += ["-i", str(base_tr)]
+        inp += ["-i", str(tr)]
         tri = n
         n += 1
+        c0 = next((c for c in cenas if c.get("kind") == "tr" and c.get("audio_original")), {})
+        src = float(c0.get("src") or 0)
+        play = float(c0.get("play") or total)
+        delay = max(0, int(float(c0.get("a") or 0) * 1000))
     if not (usar_tr and len(cenas) == 1):
         for c in cenas[1:]:
             sfx.append(("whoosh.wav", max(0, c["a"] - 0.18), -16))
@@ -113,7 +117,8 @@ def mix(voice, out, codec, cenas, total):
     if usar_tr:
         afc = [
             f"[0:a]aresample=44100,aformat=channel_layouts=stereo,apad,atrim=0:{total},asplit=2[voz][sc]",
-            f"[{tri}:a]aresample=44100,aformat=channel_layouts=stereo,apad,atrim=0:{total},volume=0.85[tr0]",
+            f"[{tri}:a]atrim=start={src}:duration={play},asetpts=PTS-STARTPTS,adelay={delay}|{delay},"
+            f"apad,aformat=channel_layouts=stereo,aresample=44100,atrim=0:{total},volume=0.85[tr0]",
             "[tr0][sc]sidechaincompress=threshold=0.025:ratio=10:attack=8:release=280:makeup=1.15[trd]",
         ]
         labs = ["[voz]", "[trd]"]

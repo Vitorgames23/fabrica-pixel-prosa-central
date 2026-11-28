@@ -6,7 +6,7 @@ Vale para todos. Criado em 28/11/2026 com autorização do Vitor. As regras do V
 | Agente | Onde roda | Como fala com a fábrica | Pode |
 |---|---|---|---|
 | **grok** | no computador da fábrica (box) | direto (CLI `agente`, scripts) e MCP | tudo da fábrica, inclusive a etapa final de publicar (Studio) |
-| **chatgpt** | fora (nuvem do ChatGPT) | repo privado no GitHub (`caixa-de-entrada/`) **ou** MCP remoto (só se o Vitor autorizar o túnel) | pesquisa, roteiro, análise, revisão, código (via PR), tarefas, diário |
+| **chatgpt** | fora (nuvem do ChatGPT) | repo público no GitHub (`caixa-de-entrada/`) **ou** MCP remoto (só se o Vitor autorizar o túnel) | pesquisa, roteiro, análise, revisão, código (via PR), tarefas, diário |
 | **ollama** | no computador da fábrica (IA local `pixel-prosa`) | CLI `agente ollama-*` e ferramenta MCP `perguntar_ollama` | rascunhos, traduções, respostas curtas; executa tarefas com `para: ollama` |
 | **vitor** | dono | qualquer um dos caminhos | decide e autoriza |
 

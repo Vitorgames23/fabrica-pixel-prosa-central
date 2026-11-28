@@ -1,6 +1,6 @@
 # Como reconstruir a fábrica original a partir deste repositório
 
-Repositório privado: `Vitorgames23/fabrica-pixel-prosa-central`  
+Repositório público: `Vitorgames23/fabrica-pixel-prosa-central` (público desde 28/11/2026; segredos só nos secrets do GitHub Actions)  
 Horário de referência: America/Sao_Paulo (UTC-3). Documento de 28/11/2026.
 
 Este repo é a fábrica **higienizada**: código, agenda, quadro, configurações e o painel Netlify. **Não** contém senhas, tokens, cookies, chaves, a voz do Vitor, modelos grandes nem o código-fonte completo dos jogos de terceiros.

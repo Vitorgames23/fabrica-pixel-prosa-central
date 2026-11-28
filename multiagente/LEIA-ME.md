@@ -7,6 +7,6 @@ Não substitui nada da fábrica. Só acrescenta:
 - `ollama_agente.py` — Ollama como agente (`agente ollama-perguntar`, `agente ollama-ciclo`).
 - `mcp_server.py` — servidor MCP (stdio e HTTP 127.0.0.1:8795 com Bearer). `servir-mcp.sh ligar|parar|status`.
   Tokens por agente: `/home/box/tools/multiagente-segredos/mcp_tokens.json` (600). `gerar-token-mcp [--trocar chatgpt]`.
-- `sincronizar-github` — espelho no repo privado + caixa de entrada do ChatGPT. `testes/testar_mcp.py stdio|http`.
+- `sincronizar-github` — espelho no repo público + caixa de entrada do ChatGPT. `testes/testar_mcp.py stdio|http`.
 - `PROTOCOLO.md` — como as IAs trabalham juntas. `PARA-O-CHATGPT.md` — documento para o Vitor mandar ao ChatGPT.
 Venv do MCP: `/home/box/tools/multiagente-venv` (SDK oficial `mcp`).

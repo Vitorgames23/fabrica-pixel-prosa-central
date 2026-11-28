@@ -1,0 +1,4 @@
+# Alterações em Actions, scripts de workflow e permissões do GitHub
+# precisam da revisão do Vitor. Isto pede review; não bloqueia o
+# push direto da sincronização de 5 minutos em outros caminhos.
+/.github/ @Vitorgames23

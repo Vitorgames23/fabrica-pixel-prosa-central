@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Espelha a fábrica (código higienizado + estado + quadro/diário) no repo PRIVADO do GitHub, nos dois sentidos.
+"""Espelha a fábrica (código higienizado + estado + quadro/diário) no repo público do GitHub, nos dois sentidos.
 
   sincronizar-github [--sem-push] [--repo Vitorgames23/fabrica-pixel-prosa-central] [--clone DIR]
 

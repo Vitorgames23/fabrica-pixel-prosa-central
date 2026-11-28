@@ -9,13 +9,13 @@
 ## 1. Links
 | O quê | Onde |
 |---|---|
-| **Repo da fábrica original (privado, higienizado)** | https://github.com/Vitorgames23/fabrica-pixel-prosa-central |
+| **Repo da fábrica original (público, higienizado)** | https://github.com/Vitorgames23/fabrica-pixel-prosa-central |
 | Repo público (páginas legais + cloud-studio do ChatGPT) | https://github.com/Vitorgames23/fabrica-pixel-prosa |
 | Endereço da fábrica | computador do Grok (Linux), pasta `/home/box/tools/canal-pipeline` (código) e `/workspace/entrega/canal-auto` (vídeos/estado) |
 | Canal compartilhado MCP | `http://127.0.0.1:8795/mcp` — **só local por enquanto** (ver seção 5 para acesso remoto, precisa do OK do Vitor) |
 | Painel local | `http://127.0.0.1:8765/` (só no computador da fábrica) |
 
-O repo central NÃO tem senhas, tokens, cookies, chaves, vídeos, modelos nem a voz do Vitor (varredura com gitleaks + filtro próprio antes de cada envio).
+O repo central é **público** desde 28/11/2026 (decisão do Vitor). NÃO tem senhas, tokens, cookies, chaves, vídeos, modelos nem a voz do Vitor (varredura com gitleaks + filtro próprio antes de cada envio). Os segredos dos canais e do Netlify ficam só nos secrets do GitHub Actions.
 
 ## 2. Arquitetura atual (fábrica original)
 - **Loop autônomo** `bin/fabrica-autonoma-loop` (religado por `/home/box/tools/bin/fabrica-iniciar`): de 5 em 5 min, das 13h às 22h,

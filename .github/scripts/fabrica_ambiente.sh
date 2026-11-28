@@ -61,7 +61,9 @@ done
 echo "::endgroup::"
 
 echo "::group::Xvfb / Chrome"
-command -v Xvfb >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq xvfb; }
+falta=(); command -v Xvfb >/dev/null || falta+=(xvfb); command -v xsetroot >/dev/null || falta+=(x11-xserver-utils)
+command -v xdotool >/dev/null || falta+=(xdotool)
+if (( ${#falta[@]} )); then sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends "${falta[@]}"; fi
 command -v google-chrome >/dev/null && google-chrome --version || echo "::warning::google-chrome ausente"
 fc-cache -f /home/box/tools/fonts >/dev/null 2>&1 || true
 echo "::endgroup::"

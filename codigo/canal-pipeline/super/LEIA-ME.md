@@ -43,12 +43,11 @@ funcionando iguais; `super-fabrica <apelido>` só chama o mesmo programa. `fabri
    (≤178 s com abertura e fim), o formato **não corta**: sai com exit 4 e o dia segue no formato clássico.
 5. Mesmos portões da produção: regras fixas, blocklist, qc-video, QC final, `canal-pacote validar`, canal-dia/trava.
 
-Vale a partir de: anime e mangá **30/11/2026** (flag em `super.json`). Pixel: desligado até o Vitor ver um teste
-(gameplay continua no GitHub; teoria continua no formato atual).
+Vale a partir de **29/11/2026** nos três canais, conforme `super.json`; no Pixel, o formato resumo é para dias de teoria. Gameplay continua separado no GitHub.
 
 ## Auto-aprimoramento seguro (`super/aprender.py`)
 Depois de cada vídeo (o sync chama `super-fabrica ciclo` a cada 5 min; ele só age fora das janelas 14:45–15:30,
-16:00–17:30, 18:00–19:30 e com a produção parada; começa em 30/11):
+16:00–17:30, 18:00–19:30 e com a produção parada; começa em 29/11):
 1. **coleta** QC final, qc-video, checagem de fatos, duração, ritmo (palavras/s), nº de vídeos analisados, views/likes;
 2. **aprende**: `ia-local-aprender` (lições curtas, com filtro de regras fixas);
 3. **propõe** ajustes de parâmetros por regras explicáveis (ritmo da voz, fala sobre o trailer, nº de fontes, gancho);

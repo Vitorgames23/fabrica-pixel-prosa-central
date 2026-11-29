@@ -162,3 +162,21 @@ def test_palavras_nunca_passam_do_fim_do_audio(monkeypatch):
     assert max(w["b"] for w in out) <= 12.6
     assert [w["w"] for w in out] == ["Créditos", "na", "descrição."]
     assert R._cabe_no_audio([{"w": "ok", "a": 0.0, "b": 1.0}], Path("x.mp3"))[0]["b"] == 1.0
+
+
+def test_parametros_respeitam_vigencia_e_canal(tmp_path, monkeypatch):
+    p = tmp_path / "parametros.json"
+    d = {"valores": {"anime": {"n_fontes": 6}, "pixel": {"n_fontes": 4}},
+         "historico": [
+             {"canal": "anime", "vale_a_partir_de": "2026-11-30",
+              "mudancas": [{"chave": "n_fontes", "de": 4, "para": 5}]},
+             {"canal": "anime", "vale_a_partir_de": "2026-12-01",
+              "mudancas": [{"chave": "n_fontes", "de": 5, "para": 6}]}]}
+    p.write_text(json.dumps(d), encoding="utf-8")
+    monkeypatch.setattr(SF, "PAR", p)
+    antes = p.read_bytes()
+    assert SF.parametros("anime", "2026-11-29")["n_fontes"] == 4
+    assert SF.parametros("anime", "2026-11-30")["n_fontes"] == 5
+    assert SF.parametros("anime", "2026-12-01")["n_fontes"] == 6
+    assert SF.parametros("pixel", "2026-11-29")["n_fontes"] == 4
+    assert p.read_bytes() == antes

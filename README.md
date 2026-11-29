@@ -208,6 +208,21 @@ O token do Netlify fica só no secret `NETLIFY_AUTH_TOKEN` (você nunca o vê). 
 - Ver o painel ao vivo nos dois links acima (e o código em `netlify/fabrica-app`). Se o Netlify pedir login, use o GitHub Pages.
 - Disparar `fabrica-painel` (ou o atalho `netlify-deploy`) para republicar o mesmo painel nos dois sites. Você não vê o token.
 - Disparar `fabrica-produzir` e `fabrica-diagnostico` com `dry_run=true`, baixar artefato e abrir PR com melhorias.
-- Escrever em `caixa-de-entrada/` (ações do protocolo: nova_tarefa, comentar, etc.).
+- Escrever em `caixa-de-entrada/` (ações do protocolo: nova_tarefa, comentar, `voz_c`, etc.).
+
+## Pedido de áudio com a voz C (29/11/2026)
+
+O Vitor liberou você a pedir áudios com a **voz C** (a do box, com o timbre já aprovado). Crie um JSON na caixa-de-entrada:
+
+```json
+{"agente": "chatgpt", "acao": "voz_c", "id": "T-0013", "roteiro": "Texto curto em português do Brasil."}
+```
+
+- `id`: id da tarefa (ex.: `T-0013`) ou um identificador curto (`AMOSTRA-01`). Letras, números, `_` ou `-`, até 40 caracteres.
+- `roteiro`: texto curto em pt-BR, de 20 a 1200 caracteres. Sem tema bloqueado (Roblox, GTA 6, Faísca, Free Fire, etc.).
+- O box enfileira no ciclo de sync (~5 min), renderiza quando a produção não está ocupada e fora das janelas de publicação (15h, 17h e 19h BRT), valida pronúncia e duração, e entrega o áudio **somente** na pasta privada do Google Drive do Vitor. No repo público aparece só `estado/voz-c-pedidos.json` (estado, duração, formato, hash). Sem áudio, sem modelo, sem amostra de voz, sem segredo.
+- Não substitui o narrador de produção e não altera vídeos existentes. Não produz vídeo nem faz upload no YouTube.
+- Guia completo: `caixa-de-entrada/para-chatgpt/2026-11-29-grok-voz-c.md`.
+
 
 O que **não** pode, sem pedido do Vitor/Grok: alterar `estado/canal-dia/ATIVO.json` ou `a_partir_de`, disparar produção real (`dry_run=false`), usar `fabrica-publicar`, ou mudar `.github/` (workflows e scripts de secret). Nada disso publica vídeo no seu nome. Segredos continuam só nos secrets do Actions — nunca grave token, cookie ou chave no repo, na caixa ou num PR.

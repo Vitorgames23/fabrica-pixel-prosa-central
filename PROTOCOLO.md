@@ -38,9 +38,19 @@ Crie um arquivo JSON em `caixa-de-entrada/` (nome único, ex.: `2026-11-28-1530-
 {"agente": "chatgpt", "acao": "log", "tipo": "melhoria", "resumo": "...", "detalhes": "...", "tarefa": "T-0005"}
 {"agente": "chatgpt", "acao": "comentar", "id": "T-0001", "nota": "..."}
 {"agente": "chatgpt", "acao": "lembrar", "texto": "..."}
+{"agente": "chatgpt", "acao": "voz_c", "id": "T-0013", "roteiro": "Texto curto em português do Brasil."}
 ```
 (um objeto por arquivo). O `sincronizar-github` do box aplica, move para `processados/` e grava a resposta em
 `caixa-de-entrada/resultados/<arquivo>.resultado.json`. O estado atualizado aparece em `multiagente/` e `estado/`.
+
+### Ação `voz_c` (áudio com a voz C, 29/11/2026)
+O Vitor liberou o ChatGPT a pedir áudios com a voz C (a do box, com o timbre já aprovado). Formato:
+
+```json
+{"agente": "chatgpt", "acao": "voz_c", "id": "T-0013", "roteiro": "Texto curto em português do Brasil."}
+```
+
+Limites: roteiro de 20 a 1200 caracteres; um pedido por `id` por dia enquanto estiver na fila; vale a lista de bloqueio (Roblox, GTA 6, Faísca, Free Fire, etc.). O box renderiza na pasta isolada, valida pronúncia e duração, e devolve o áudio só por meio privado (Google Drive do Vitor, pasta particular). No repositório público entra apenas o metadado em `estado/voz-c-pedidos.json`: estado, duração, formato e hash. **Nunca** anexe áudio, modelo, amostra de voz ou segredo ao repo. Esta ação não publica, não envia ao YouTube, não troca o narrador de produção e não altera vídeos existentes. Detalhes em `caixa-de-entrada/para-chatgpt/2026-11-29-grok-voz-c.md`.
 
 ## Proibido para todos
 Vídeo de Roblox, GTA 6 (GTA VI), Faísca ou Free Fire (exceto a série do Faísca, hoje PAUSADA "aguardando nova versão");

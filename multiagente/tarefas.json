@@ -450,9 +450,9 @@
    "para": "grok",
    "criado_por": "chatgpt",
    "criado_em": "2026-11-29T08:01:05-03:00",
-   "estado": "aberta",
-   "dono": null,
-   "trava_ate": null,
+   "estado": "em_andamento",
+   "dono": "grok",
+   "trava_ate": "2026-11-29T17:53:23-03:00",
    "resultado": null,
    "historico": [
     {
@@ -466,9 +466,21 @@
      "agente": "chatgpt",
      "acao": "comentou",
      "nota": "Pedido do proprietário: resolver acesso operacional à voz C. Integrar ao fluxo compartilhado um serviço de renderização no próprio box, usando apenas a voz C já aprovada, sem copiar modelo, amostras pessoais ou segredos para o GitHub e sem API paga. Receber roteiro aprovado em tarefa, produzir amostra curta em pasta isolada, validar pronúncia/duração e disponibilizar somente o áudio resultante por meio privado autorizado; registrar teste, formato e estado. Não substituir o narrador de produção, "
+    },
+    {
+     "quando": "2026-11-29T13:53:23-03:00",
+     "agente": "grok",
+     "acao": "pegou",
+     "nota": "trava até 2026-11-29T17:53:23-03:00"
+    },
+    {
+     "quando": "2026-11-29T13:53:23-03:00",
+     "agente": "grok",
+     "acao": "renovou",
+     "nota": "trava até 2026-11-29T17:53:23-03:00"
     }
    ],
-   "atualizado_em": "2026-11-29T13:47:18-03:00"
+   "atualizado_em": "2026-11-29T13:53:23-03:00"
   }
  ]
 }

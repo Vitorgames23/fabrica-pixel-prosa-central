@@ -19,7 +19,7 @@ DIR = Path("/workspace/entrega/canal-auto/multiagente-sync")
 LOCKF = DIR / "ciclo.lock"
 LEDGER = ma.MA / "dados" / "caixa-ledger.json"
 NOTA = DIR / "CONFLITO.md"
-ACOES = {"nova_tarefa", "pegar", "concluir", "liberar", "bloquear", "comentar", "log", "lembrar", "changelog"}
+ACOES = {"nova_tarefa", "pegar", "concluir", "liberar", "bloquear", "comentar", "log", "lembrar", "changelog", "voz_c"}
 SCAN = re.compile(
     r"ya29\.[\w.-]{20,}|1//[\w.-]{30,}|gh[opsur]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|"
     r"GOCSPX-[\w-]{10,}|AIza[\w-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY|"
@@ -141,6 +141,9 @@ def aplicar_acao(d):
     if ac == "changelog":
         ma.changelog(ag, d["texto"])
         return "ok"
+    if ac == "voz_c":
+        import voz_c_servico
+        return voz_c_servico.aplicar_acao(d)
     raise ValueError(f"acao desconhecida: {ac}")
 
 
@@ -298,6 +301,11 @@ def exportar():
             shutil.copy2(ma.MA / doc, CLONE / doc if doc != "LEIA-ME.md" else mdir / "LEIA-ME.md")
     if (ma.MA / "PARA-O-CHATGPT.md").exists():
         shutil.copy2(ma.MA / "PARA-O-CHATGPT.md", CLONE / "README.md")
+    try:
+        import voz_c_servico
+        voz_c_servico.exportar_publico(e / "voz-c-pedidos.json")
+    except Exception as ex:
+        log(f"exportar voz-c: {type(ex).__name__}: {ex}")
 
 
 def exportar_canal_dia_box():
@@ -362,6 +370,15 @@ def main():
         return 4
 
     feitos = processar(semear(ledger_load()))
+    try:
+        import voz_c_servico
+        voz_res = voz_c_servico.processar_fila(1)
+        if voz_res:
+            log("voz C fila: " + ", ".join(
+                f"{x.get('id') or x.get('estado')}={x.get('estado')}" for x in voz_res
+            ))
+    except Exception as ex:
+        log(f"voz C fila: {type(ex).__name__}: {ex}")
     nmsg = copiar_mensagens()
     ncod = 0
     exportar()

@@ -1,6 +1,9 @@
-# Publica o painel da fábrica no GitHub Pages (sem o token do Netlify, que está expirado).
-# Fonte: netlify/fabrica-app + estado/ (atualizado pelo sincronizador do box).
-# Disparo: push em main, a cada ~20 min, ou manual. Sem segredos. Sem pull_request*.
+# Monta o painel UMA vez e publica nos dois lugares, com os MESMOS arquivos:
+#   GitHub Pages: https://vitorgames23.github.io/fabrica-pixel-prosa-central/
+#   Netlify:      https://fabrica-pixel-prosa.netlify.app/
+# Disparo: push em main, a cada ~20 min, ou workflow_dispatch (também via netlify-deploy).
+# O token do Netlify fica só no secret NETLIFY_AUTH_TOKEN (mascarado, nunca no log/artefato).
+# ChatGPT pode disparar este workflow; não vê o token. Sem pull_request*.
 name: fabrica-painel
 on:
   push:
@@ -8,6 +11,19 @@ on:
   schedule:
     - cron: "7,27,47 * * * *"
   workflow_dispatch:
+    inputs:
+      netlify_prod:
+        description: "Netlify em produção (--prod). false = só preview."
+        type: boolean
+        default: true
+  workflow_call:
+    inputs:
+      netlify_prod:
+        type: boolean
+        default: true
+    secrets:
+      NETLIFY_AUTH_TOKEN:
+        required: true
 permissions:
   contents: read
   pages: write
@@ -16,12 +32,9 @@ concurrency:
   group: fabrica-painel
   cancel-in-progress: true
 jobs:
-  deploy:
+  montar:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,16 +48,70 @@ jobs:
           test -f /tmp/painel/data/status.json
           test -f /tmp/painel/.nojekyll
           python3 - <<'PY'
-          import json, re
+          import json, re, hashlib
           st = json.load(open("/tmp/painel/data/status.json"))
           assert st.get("data"), "status sem data"
-          blob = open("/tmp/painel/data/status.json").read() + open("/tmp/painel/data/historico.json").read()
-          if re.search(r"(?i)roblox|gta[\s_-]*(6|vi)\b|ya29\.|GOCSPX-|github_pat_", blob):
+          blob = open("/tmp/painel/data/status.json","rb").read()
+          txt = blob.decode() + open("/tmp/painel/data/historico.json").read()
+          if re.search(r"(?i)roblox|gta[\s_-]*(6|vi)\b|ya29\.|GOCSPX-|github_pat_", txt):
               raise SystemExit("conteúdo recusado no painel")
-          print("ok", st["data"], st["estado_geral"])
+          sha = hashlib.sha1(blob).hexdigest()
+          print("ok", st["data"], st["estado_geral"], "sha1", sha)
           PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: painel
+          path: /tmp/painel
+          retention-days: 2
+  pages:
+    needs: montar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: painel
+          path: /tmp/painel
       - uses: actions/upload-pages-artifact@v3
         with:
           path: /tmp/painel
       - id: deployment
         uses: actions/deploy-pages@v4
+  netlify:
+    needs: montar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NETLIFY_SITE_ID: 0ad9b747-5f3f-4277-be48-de9b21b07dd1
+      NETLIFY_PROD: ${{ (inputs.netlify_prod == false || inputs.netlify_prod == 'false') && 'false' || 'true' }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: painel
+          path: /tmp/painel
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Publicar o MESMO painel no Netlify
+        env:
+          NETLIFY_AUTH_TOKEN_BRUTO: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        run: |
+          set +x
+          test -f /tmp/painel/index.html && test -f /tmp/painel/data/status.json
+          NETLIFY_AUTH_TOKEN=$(printf '%s' "$NETLIFY_AUTH_TOKEN_BRUTO" | tr -d '[:space:]')
+          [ -n "$NETLIFY_AUTH_TOKEN" ] || { echo "::error::secret NETLIFY_AUTH_TOKEN ausente"; exit 2; }
+          echo "::add-mask::$NETLIFY_AUTH_TOKEN"
+          export NETLIFY_AUTH_TOKEN
+          unset NETLIFY_AUTH_TOKEN_BRUTO
+          cod=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" "https://api.netlify.com/api/v1/sites/$NETLIFY_SITE_ID")
+          echo "diagnóstico: token com ${#NETLIFY_AUTH_TOKEN} caracteres; GET site -> HTTP $cod"
+          [ "$cod" = "200" ] || { echo "::error::token recusado pela API (HTTP $cod)"; exit 1; }
+          flag=""; [ "$NETLIFY_PROD" = "false" ] || flag="--prod"
+          npx --yes netlify-cli@latest deploy --dir /tmp/painel --site "$NETLIFY_SITE_ID" $flag \
+            --message "painel único (Pages+Netlify) run ${GITHUB_RUN_ID}" --no-build 2>&1 \
+            | grep -v -E "EBADENGINE|npm warn|^\s*(package|required|current):|^\s*}\s*$" \
+            | sed -E 's/(nf[cp]_|eyJ)[A-Za-z0-9._-]+/***/g'
+          exit ${PIPESTATUS[0]}

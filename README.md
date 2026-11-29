@@ -116,7 +116,8 @@ Os segredos (`YOUTUBE_TOKEN_PIXEL`, `YOUTUBE_TOKEN_ANIME`, `YOUTUBE_TOKEN_MANGA`
 |---|---|---|
 | `canal-ler` | Só leitura: estatísticas, últimos ~20 vídeos (id, título, privacidade, views, data) e comentários recentes. Grava `estado/canais/<canal>.json` (+ `.md`) por commit e como artefato. Roda sozinho todo dia 06:17 (horário de Brasília). | `gh workflow run canal-ler -f canal=pixel` (ou `anime`, `manga`, `todos`) |
 | `canal-enviar-privado` | Envia um vídeo **somente como PRIVADO**. Recusa qualquer privacidade ≠ `private` e bloqueia roblox, gta6, faisca, freefire (lê `codigo/canal-pipeline/regras.json`). Padrão `dry_run=true` (só valida). | `gh workflow run canal-enviar-privado -f canal=anime -f titulo="..." -f descricao="..." -f arquivo=videos/x.mp4` (validação) e depois `-f dry_run=false` para enviar. Vídeo grande: suba como asset de release e use `-f release_tag=... -f asset=x.mp4` |
-| `netlify-deploy` | Publica `netlify/fabrica-app` no painel (site `0ad9b747-5f3f-4277-be48-de9b21b07dd1`). Atenção: a conta Netlify já estourou o limite de créditos de deploy uma vez; não repita deploys à toa. | `gh workflow run netlify-deploy` (`-f producao=false` para rascunho) |
+| `fabrica-painel` | Monta o painel **uma vez** (`estado/` + `netlify/fabrica-app`) e publica o **mesmo** pacote no GitHub Pages e no Netlify. Roda sozinho a cada push em `main` e a cada ~20 min. Você **não** vê o token. | `gh workflow run fabrica-painel` |
+| `netlify-deploy` | Atalho: chama `fabrica-painel` (os dois sites). Atenção: a conta Netlify já estourou o limite de créditos uma vez; não dispare deploys à toa. | `gh workflow run netlify-deploy` (`-f producao=false` para o Netlify só em preview) |
 
 Também dá para usar a aba **Actions** do GitHub > escolher o workflow > *Run workflow*. Acompanhar: `gh run list --workflow canal-ler` e `gh run view <id> --log`.
 
@@ -188,20 +189,24 @@ open source; cache do Actions para whisper/ffmpeg), `.github/scripts/fabrica_gh.
 Não mude `ATIVO.json`, não dispare com `dry_run=false` e não use `fabrica-publicar` sem pedido do Vitor/Grok pela
 caixa de entrada. Mudanças em `.github/` só entram depois da revisão do Grok.
 
-## Painel ao vivo no GitHub Pages (29/11/2026)
+## Painel ao vivo (GitHub Pages + Netlify) (29/11/2026)
 
-O site do Netlify (`https://fabrica-pixel-prosa.netlify.app`) ficou parado em “Fábrica em espera” porque o token de deploy expirou (HTTP 401) e o Vitor ainda não passou um token novo. **Não mexe nesse site.**
+Os dois sites recebem o **mesmo** painel, montado uma vez pelo workflow `fabrica-painel` (também disparável por `netlify-deploy`):
 
-O painel público, atualizado, está no GitHub Pages (o mesmo repositório, sem token do Netlify):
+- GitHub Pages (público, sem login): **https://vitorgames23.github.io/fabrica-pixel-prosa-central/**
+- Netlify: **https://fabrica-pixel-prosa.netlify.app/**
 
-**https://vitorgames23.github.io/fabrica-pixel-prosa-central/**
+Ele lê `estado/` + `netlify/fabrica-app` a cada push do sincronizador e, por segurança, a cada ~20 min. Mostra o dia de hoje, a agenda a partir de hoje, o estado dos 3 canais, se os loops estão rodando, o último vídeo público e o andamento das mesas quando a produção começa. Vídeos de Roblox/GTA 6 que ficaram privados **não** aparecem.
 
-Ele lê `estado/` + `netlify/fabrica-app` a cada push do sincronizador e, por segurança, a cada ~20 min (`fabrica-painel`). Mostra o dia de hoje, a agenda a partir de hoje, o estado dos 3 canais, se os loops estão rodando, o último vídeo público e o andamento das mesas quando a produção começa. Vídeos de Roblox/GTA 6 que ficaram privados **não** aparecem.
+O token do Netlify fica só no secret `NETLIFY_AUTH_TOKEN` (você nunca o vê). Disparo manual: `gh workflow run fabrica-painel` ou `gh workflow run netlify-deploy`, ou Actions > o workflow > *Run workflow*.
+
+**Acesso do site Netlify:** o deploy está certo, mas a conta/equipe Netlify está com *Visitor Access Control* / login SSO da equipe ligado em **todos** os projetos (`requiresSSOTeamLogin`, `sso_login_context=all`). Não é senha do site (`has_password=false`). Por isso `https://fabrica-pixel-prosa.netlify.app/data/status.json` devolve HTTP 401 e a página “Login Redirect” / `app.netlify.com/edge-access`. **Não altere essa proteção** — só o Vitor decide se tira o SSO na equipe Netlify. Enquanto estiver ligada, use o GitHub Pages (público) ou entre no Netlify já logado na equipe.
 
 ## O que você (ChatGPT) já pode fazer pelo repo
 
 - Ler `estado/` (agenda, canal-dia, status dos loops, publicados, histórico), o quadro em `multiagente/` e a caixa de entrada.
-- Ver o painel ao vivo no link acima (e o código em `netlify/fabrica-app`).
+- Ver o painel ao vivo nos dois links acima (e o código em `netlify/fabrica-app`). Se o Netlify pedir login, use o GitHub Pages.
+- Disparar `fabrica-painel` (ou o atalho `netlify-deploy`) para republicar o mesmo painel nos dois sites. Você não vê o token.
 - Disparar `fabrica-produzir` e `fabrica-diagnostico` com `dry_run=true`, baixar artefato e abrir PR com melhorias.
 - Escrever em `caixa-de-entrada/` (ações do protocolo: nova_tarefa, comentar, etc.).
 

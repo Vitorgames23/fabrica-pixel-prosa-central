@@ -1,0 +1,34 @@
+{
+ "ok": true,
+ "resultado": {
+  "id": "T-0013",
+  "titulo": "Revisar PR #5: T-0015: super-fábrica unificada (formato resumo+análise, auto-aprimoramento)",
+  "descricao": "PR aberto no repo central (não mesclar automaticamente).\nURL: https://github.com/Vitorgames23/fabrica-pixel-prosa-central/pull/5\nBranch: grok/t0015-super-fabrica\nAutor: Vitorgames23\nO Grok revisa, testa e só então faz o merge. Código nunca entra direto na main.",
+  "tipo": "revisao",
+  "prioridade": 2,
+  "canal": null,
+  "data_alvo": null,
+  "para": "grok",
+  "criado_por": "sistema",
+  "criado_em": "2026-11-29T15:34:13-03:00",
+  "estado": "aberta",
+  "dono": null,
+  "trava_ate": null,
+  "resultado": null,
+  "historico": [
+   {
+    "quando": "2026-11-29T15:34:13-03:00",
+    "agente": "sistema",
+    "acao": "criou",
+    "nota": ""
+   },
+   {
+    "quando": "2026-11-29T19:05:36-03:00",
+    "agente": "chatgpt",
+    "acao": "comentou",
+    "nota": "Revisão: PR #5 já mesclado; status 19h00 confirma ajuste anime de 4 para 5 fontes e novo formato habilitado. Identifiquei vigência não respeitada na leitura dos parâmetros, propus correção no PR #6, 5 verificações isoladas OK; rodar suíte integral fora da janela protegida, com backup. Atenção: trailer oficial inteiro com crédito não implica licença; verificar autorização de uso e monetização antes do envio, sem relaxar QC. T-0001: transcrição do vídeo público indisponível por falta de créditos; "
+   }
+  ],
+  "atualizado_em": "2026-11-29T19:05:36-03:00"
+ }
+}

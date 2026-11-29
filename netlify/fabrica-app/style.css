@@ -281,3 +281,22 @@ body.pagina-legal{overflow:auto!important;height:auto!important;display:block!im
 #canais-lista .est.GITHUB{border-color:#38bdf8;color:#7dd3fc}
 #canais-lista .est.PRIVADO{border-color:#eab308;color:#fde047}
 #agenda-lista li.hoje{background:#1a2140;border-radius:8px;padding:6px;margin:0 -6px}
+
+#fabricas-lista{display:flex;flex-direction:column;gap:10px}
+#fabricas-lista .fab-card{border:1px solid #2a3158;border-radius:8px;padding:8px 9px;background:#10162c}
+#fabricas-lista .fab-card header{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#fabricas-lista .fab-card header b{font-size:12.5px}
+#fabricas-lista .selo{font-size:10px;padding:2px 6px;border-radius:6px;border:1px solid #3b4166;color:#cbd5e1;white-space:nowrap}
+#fabricas-lista .selo.publica{border-color:#16a34a;color:#86efac}
+#fabricas-lista .selo.nao-publica{border-color:#38bdf8;color:#7dd3fc}
+#fabricas-lista .fab-canais,#fabricas-lista .fab-hands{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+#fabricas-lista .fab-canais li,#fabricas-lista .fab-hands li{display:flex;gap:8px;align-items:flex-start}
+#fabricas-lista .sigla{flex:0 0 52px;font-weight:700;font-size:11px;letter-spacing:.04em;color:#e2e8f0}
+#fabricas-lista .est{font-size:10px;padding:1px 5px;border-radius:6px;border:1px solid #3b4166;color:#cbd5e1}
+#fabricas-lista .est.FEITO,#fabricas-lista .est.publicado,#fabricas-lista .est.revisado_ok,#fabricas-lista .est.teste_ok{border-color:#16a34a;color:#86efac}
+#fabricas-lista .est.PENDENTE,#fabricas-lista .est.em_revisao,#fabricas-lista .est.proposto{border-color:#64748b}
+#fabricas-lista .est.GITHUB{border-color:#38bdf8;color:#7dd3fc}
+#fabricas-lista .est.PRIVADO,#fabricas-lista .est.revisado_bloqueado,#fabricas-lista .est.teste_falhou{border-color:#eab308;color:#fde047}
+#fabricas-lista .fab-h3{margin:8px 0 4px;font-size:11px;color:#93c5fd}
+#fabricas-lista .fab-diario{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:11px}
+#fabricas-lista .fab-diario li{padding:3px 0;border-top:1px solid #1f243d}

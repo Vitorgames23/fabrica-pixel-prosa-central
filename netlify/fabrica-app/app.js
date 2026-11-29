@@ -177,7 +177,60 @@
   }
 
   const CANAL_NOME = { pixel: "Pixel Prosa · 15h", anime: "Vitor Games · 17h", manga: "Vitormax tv · 19h" };
-  function renderCanais(st) {
+  function renderFabricas(fab) {
+    const box = $("#fabricas-lista"); if (!box) return;
+    if (!fab || !Array.isArray(fab.fabricas)) {
+      box.innerHTML = '<p class="muted">sem retrato unificado ainda</p>';
+      return;
+    }
+    const fonte = $("#fabricas-fonte");
+    if (fonte) {
+      const q = fab.quadro || {};
+      fonte.textContent = "Fonte única: repo central · tarefas abertas " +
+        (q.abertas || 0) + " · em andamento " + (q.em_andamento || 0);
+    }
+    box.innerHTML = "";
+    fab.fabricas.forEach((f) => {
+      const art = document.createElement("article");
+      art.className = "fab-card " + (f.id || "");
+      const selo = f.publica ? "publica" : "nao-publica";
+      const seloTxt = f.publica ? "publica no YouTube" : "não publica";
+      let canais = "";
+      (f.canais || []).forEach((c) => {
+        canais += `<li><span class="sigla">${esc((c.canal || "").toUpperCase())}</span>
+          <div><span class="est ${esc(c.estado || "")}">${esc(c.estado || "?")}</span>
+          <div class="muted">${esc(c.executor_nome || c.executor || "")} · ${esc(c.horario || "")}</div></div></li>`;
+      });
+      let hands = "";
+      (f.handoffs_hoje || []).forEach((h) => {
+        hands += `<li><span class="est ${esc(h.estado || "")}">${esc(h.tipo || "")}/${esc(h.estado || "")}</span>
+          <div>${esc(h.canal || "")} · ${esc(h.formato || "")}<div class="muted">${esc(h.resumo || "")}</div></div></li>`;
+      });
+      const corpoCanais = canais ? `<ul class="fab-canais">${canais}</ul>` : "";
+      const corpoHands = hands ? `<ul class="fab-hands">${hands}</ul>` : (f.id === "chatgpt-auxiliar" ? `<p class="muted">${esc(f.resumo || "sem handoff hoje")}</p>` : "");
+      art.innerHTML = `<header><b>${esc(f.nome || f.id || "")}</b> <span class="selo ${selo}">${esc(seloTxt)}</span></header>
+        <p class="muted pequeno">${esc(f.papel || "")}</p>
+        ${corpoCanais}${corpoHands}`;
+      box.appendChild(art);
+    });
+    const diario = fab.diario || [];
+    if (diario.length) {
+      const ul = document.createElement("ol");
+      ul.className = "fab-diario";
+      diario.slice(0, 4).forEach((e) => {
+        const li = document.createElement("li");
+        li.innerHTML = `<span class="muted">${esc((e.quando || "").slice(11, 16))} · ${esc(e.agente || "")}</span> ${esc(e.resumo || "")}`;
+        ul.appendChild(li);
+      });
+      const h = document.createElement("h3");
+      h.className = "fab-h3";
+      h.textContent = "Diário recente";
+      box.appendChild(h);
+      box.appendChild(ul);
+    }
+  }
+
+    function renderCanais(st) {
     const ol = $("#canais-lista"); if (!ol) return;
     const rows = st.canais || [];
     ol.innerHTML = "";
@@ -253,6 +306,7 @@
     try { renderAgenda(await getJSON(BASE + "agenda.json")); } catch (e) { /* sem agenda */ }
     try { renderUltimo(await getJSON(BASE + "ultimo.json")); } catch (e) { /* sem último */ }
     try { renderHist(await getJSON(BASE + "historico.json")); } catch (e) { /* sem histórico */ }
+    try { renderFabricas(await getJSON(BASE + "fabricas.json")); } catch (e) { /* sem retrato unificado */ }
     try {
       const notas = await getJSON(BASE + "notas.json");
       Object.assign(notasDone, notas || {});

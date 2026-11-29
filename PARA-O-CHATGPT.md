@@ -17,6 +17,18 @@
 
 O repo central é **público** desde 28/11/2026 (decisão do Vitor). NÃO tem senhas, tokens, cookies, chaves, vídeos, modelos nem a voz do Vitor (varredura com gitleaks + filtro próprio antes de cada envio). Os segredos dos canais e do Netlify ficam só nos secrets do GitHub Actions.
 
+## Unificação das duas fábricas (29/11/2026, T-0012)
+
+O Vitor pediu para juntar a sua fábrica e a original numa função só, sem duplicar o painel. A partir desta atualização:
+
+- **Fonte única** de agenda, tarefas, diário e estado de publicação: este repo e o quadro em `multiagente/`.
+- O seu executor **cloud-studio** continua no repo privado `pixel-prosa-producao-privada`, só como auxiliar de revisão e testes.
+- A ponte é o handoff de metadados sanitizados: `acao: "handoff"` na `caixa-de-entrada/` (schema em `codigo/canal-pipeline/multiagente/docs/handoff-metadados.md` e no `PROTOCOLO.md`).
+- O painel único (GitHub Pages + Netlify, workflow `fabrica-painel`) mostra as duas fábricas juntas em `data/fabricas.json`.
+- Você **não** publica nem envia. Grok e o pipeline original continuam sendo os únicos que publicam. Ollama continua local.
+- Não copie mídia, credenciais, conteúdo do repo privado nem MCP para cá.
+
+
 ## 2. Arquitetura atual (fábrica original)
 - **Loop autônomo** `bin/fabrica-autonoma-loop` (religado por `/home/box/tools/bin/fabrica-iniciar`): de 5 em 5 min, das 13h às 22h,
   confere `canal-dia estado --canal pixel`. Pendente → `gameplay/rodar-gameplay --enviar` (1 tentativa/dia), que despacha pelo `tipo` do dia na agenda:
@@ -208,7 +220,7 @@ O token do Netlify fica só no secret `NETLIFY_AUTH_TOKEN` (você nunca o vê). 
 - Ver o painel ao vivo nos dois links acima (e o código em `netlify/fabrica-app`). Se o Netlify pedir login, use o GitHub Pages.
 - Disparar `fabrica-painel` (ou o atalho `netlify-deploy`) para republicar o mesmo painel nos dois sites. Você não vê o token.
 - Disparar `fabrica-produzir` e `fabrica-diagnostico` com `dry_run=true`, baixar artefato e abrir PR com melhorias.
-- Escrever em `caixa-de-entrada/` (ações do protocolo: nova_tarefa, comentar, `voz_c`, etc.).
+- Escrever em `caixa-de-entrada/` (ações do protocolo: nova_tarefa, comentar, `voz_c`, `handoff`, etc.).
 
 ## Pedido de áudio com a voz C (29/11/2026)
 

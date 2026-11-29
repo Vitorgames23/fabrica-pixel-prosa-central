@@ -3,13 +3,16 @@
 
   painel_dados.py --src netlify/fabrica-app --estado estado --out /tmp/painel
 
-Lê agenda/histórico/publicados/status (retrato do box) e estado/canal-dia. Recusa títulos de
-Roblox/GTA 6. Não imprime nem copia tokens, caminhos do box ou IDs da lista privada.
+Lê agenda/histórico/publicados/status (retrato do box), estado/canal-dia e o
+retrato unificado das duas fábricas (estado/handoff.json + ATIVO.json só consulta).
+Recusa títulos de Roblox/GTA 6. Não imprime nem copia tokens, caminhos do box
+ou IDs da lista privada. Não altera ATIVO.json nem workflows de produção.
 """
 from __future__ import annotations
 import argparse, json, re, shutil, time
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+import sys
 
 BRT = timezone(timedelta(hours=-3))
 BLOQ = re.compile(r"(?i)\broblox\b|\bgta[\s_-]*(6|vi)\b|grand\s+theft\s+auto[\s:_-]*(6|vi)\b")
@@ -221,6 +224,14 @@ def status(estado: Path, src_data: Path, hoje_s: str, agenda_d: dict) -> dict:
     return retrato(estado, hoje_s, agenda_d)
 
 
+def retrato_unificado(estado: Path, hoje_s: str) -> dict:
+    """Junta o estado das duas fábricas (original + auxiliar ChatGPT) para o painel."""
+    root = Path(__file__).resolve().parents[2]
+    sys.path.insert(0, str(root / "codigo/canal-pipeline/multiagente"))
+    import unificacao  # noqa: E402
+    return unificacao.retrato_fabricas(estado, hoje_s)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", default="netlify/fabrica-app")
@@ -245,12 +256,14 @@ def main():
     v0 = (hist.get("videos") or [None])[0]
     ultimo = {"titulo": v0["titulo"], "data": v0["data"], "url": v0["url"], "thumb": v0.get("thumb") or "", "tipo": v0.get("tipo", "")} if v0 else {"titulo": "—", "data": "", "url": "", "thumb": ""}
     (data / "ultimo.json").write_text(json.dumps(ultimo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    fab = retrato_unificado(estado, hoje_s)
+    (data / "fabricas.json").write_text(json.dumps(fab, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     # recusa se algum JSON tiver padrão de segredo óbvio
     scan = re.compile(r"ya29\.|1//[A-Za-z0-9_-]{20,}|GOCSPX-|github_pat_|gh[opsur]_[A-Za-z0-9]{30,}")
     for f in data.glob("*.json"):
         if scan.search(f.read_text(encoding="utf-8", errors="ignore")):
             raise SystemExit(f"padrão de segredo em {f.name} — abortando o painel")
-    print(f"painel montado em {out} (hoje={hoje_s}, estado={st['estado_geral']}, ultimo={ultimo.get('titulo')})")
+    print(f"painel montado em {out} (hoje={hoje_s}, estado={st['estado_geral']}, ultimo={ultimo.get('titulo')}, fabricas=sim)")
 
 
 if __name__ == "__main__":

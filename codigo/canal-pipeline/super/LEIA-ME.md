@@ -56,3 +56,13 @@ Depois de cada vídeo (o sync chama `super-fabrica ciclo` a cada 5 min; ele só 
    mais conservador). Aplica com backup `parametros.json.bak-*` e vale **do dia seguinte**;
 5. **registra** tudo no diário e em `super-fabrica/propostas/AAAA-MM-DD-canal.json`.
 Código nunca é mudado sozinho: proposta de código vira PR com testes. Travas nunca são afrouxadas.
+
+## Ajustes depois do dry-run de 29/11 (o que os portões ensinaram)
+- **Teto de duração = perfil do canal** (`dur_max` de `perfis/<canal>.json`, menos 1 s; nunca acima de 178 s). Se passar,
+  o resumo é encurtado (frases da sinopse primeiro, depois frases opcionais do fim). **O trailer nunca é cortado**; se nem
+  assim couber, sai com código 4 e a fábrica segue no formato clássico.
+- **Fundo do trailer = arte oficial desfocada (fixa)**: os segundos pretos do próprio trailer não deixam a tela inteira preta.
+- **Silêncios longos do próprio trailer** (≥1,2 s abaixo de −38 dB) recebem só a música baixinha da fábrica; o som do
+  trailer não é cortado nem alterado. Os trechos ficam em `montagem/silencios_trailer.json`.
+- Legendas: as 3 partes (abertura, trailer inteiro, fim) são juntadas pelo filtro `concat` com `setsar=1`
+  (o `concat -c copy` desalinhava a camada de legendas depois do trailer).

@@ -57,8 +57,16 @@ def formato(canal: str, data: str | None = None) -> str:
         return "classico"
 
 
-def limite_duracao(canal: str) -> int:
-    return LIMITE_SHORT
+def limite_duracao(canal: str) -> float:
+    """teto do vídeo = o MENOR entre 178 s (Short) e o máximo do perfil do canal (o mesmo que o canal-pacote valida)."""
+    try:
+        import sys as _s
+        _s.path.insert(0, str(ROOT / "etapas"))
+        from perfil import carregar
+        pf = carregar(canal); n = float(pf.get("dur_max") or pf.get("n") or LIMITE_SHORT)
+        return min(float(LIMITE_SHORT), n - 1.0)
+    except Exception:
+        return float(LIMITE_SHORT)
 
 
 # ------------------------------------------------------------------ parâmetros ajustáveis (com limites)

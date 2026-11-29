@@ -127,3 +127,11 @@ def test_super_nao_le_segredos_nem_mexe_em_ativo():
         assert not re.search(r"token_(pixel|anime|manga)|client_secret|NETLIFY_AUTH_TOKEN|IA_CHAT_SENHA", s), f
         assert "yt-enviar" not in s and "yt-publicar" not in s, f
         assert not re.search(r"ATIVO\.json['\"]?\)?\.write|os\.remove|unlink\(|rmtree", s), f
+
+
+def test_limite_duracao_respeita_perfil_do_canal():
+    # o teto do formato resumo nunca passa do perfil (o mesmo que o canal-pacote valida) nem de 178 s
+    for c in ("anime", "manga", "pixel"):
+        lim = SF.limite_duracao(c)
+        assert lim <= 178
+    assert SF.limite_duracao("anime") <= 150

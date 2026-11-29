@@ -522,9 +522,17 @@ def montar(work: Path, canal: str, of: dict, obra: str, secs: dict, vozes: dict,
     # trailer INTEIRO: frente = quadro completo 1080x608 (sem recorte/zoom); fundo = o próprio trailer desfocado
     lab = mont / "rotulo_trailer.png"
     rotulos(Image.new("RGBA", (W_, H_), (0, 0, 0, 0)), f"TRAILER OFICIAL INTEIRO · {obra_up}", cred, L).save(lab)
-    fc = (f"[0:v]fps=30,split[a][b];[a]scale={W_}:{H_}:force_original_aspect_ratio=increase,crop={W_}:{H_},boxblur=28:2,eq=brightness=-0.22[bg];"
-          f"[b]scale={W_}:-2:flags=lanczos,setsar=1[fg];[bg][fg]overlay=0:{VID_Y}[v1];[v1][1:v]overlay=0:0,setsar=1,format=yuv420p[v]")
-    run([FF, "-v", "error", "-y", "-i", of["trailer"], "-loop", "1", "-i", str(lab), "-filter_complex", fc, "-map", "[v]", "-t", f"{T:.3f}",
+    # fundo: arte oficial desfocada (fixa) — assim os segundos pretos do próprio trailer não deixam a tela inteira preta
+    fundo = arte or (imgs[0] if imgs else None)
+    if fundo:
+        fc = (f"[0:v]fps=30,scale={W_}:-2:flags=lanczos,setsar=1[fg];[2:v]scale={W_}:{H_}:force_original_aspect_ratio=increase,crop={W_}:{H_},"
+              f"boxblur=28:2,eq=brightness=-0.12,fps=30,setsar=1[bg];[bg][fg]overlay=0:{VID_Y}:shortest=1[v1];[v1][1:v]overlay=0:0,setsar=1,format=yuv420p[v]")
+        extra_in = ["-loop", "1", "-i", str(fundo)]
+    else:
+        fc = (f"[0:v]fps=30,split[a][b];[a]scale={W_}:{H_}:force_original_aspect_ratio=increase,crop={W_}:{H_},boxblur=28:2,eq=brightness=-0.22[bg];"
+              f"[b]scale={W_}:-2:flags=lanczos,setsar=1[fg];[bg][fg]overlay=0:{VID_Y}[v1];[v1][1:v]overlay=0:0,setsar=1,format=yuv420p[v]")
+        extra_in = []
+    run([FF, "-v", "error", "-y", "-i", of["trailer"], "-loop", "1", "-i", str(lab)] + extra_in + ["-filter_complex", fc, "-map", "[v]", "-t", f"{T:.3f}",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-an", str(mont / "p2_trailer.mp4")])
     still_mp4([(fim_png, total - TE)], mont / "p3_fim.mp4")
     # (as 3 partes são juntadas no passe final pelo filtro concat: o concat "-c copy" desalinhava a camada de legendas)
@@ -576,11 +584,18 @@ def montar(work: Path, canal: str, of: dict, obra: str, secs: dict, vozes: dict,
     if not mus.is_file():
         M_mus.save_wav(str(mus), M_mus.synth_musica(total + 2, "misterio"))
     inp = ["-i", str(work / "voz.mp3"), "-i", of["trailer"], "-i", str(mus)]
+    sil = subprocess.run([FF, "-v", "info", "-i", of["trailer"], "-vn", "-af", "silencedetect=noise=-38dB:d=1.2", "-f", "null", "-"], capture_output=True, text=True).stderr
+    ini_s = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", sil)]
+    fim_s = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", sil)]
+    gaps = [(max(0.0, a), (fim_s[i] if i < len(fim_s) else T)) for i, a in enumerate(ini_s)]
+    dentro = "+".join(f"between(t,{TS + a - 0.25:.2f},{TS + b + 0.25:.2f})" for a, b in gaps) or "0"
+    expr_mus = f"if(between(t,{TS - 0.3:.2f},{TE + 0.3:.2f}),if({dentro},0.55,0),1)"
+    jw(mont / "silencios_trailer.json", {"gaps_s": gaps, "nota": "música baixinha só nesses silêncios do trailer; o som do trailer não é cortado"})
     st = "aresample=44100,aformat=channel_layouts=stereo"
     fc = [f"[0:a]{st},asplit=3[v][sc1][sc2]",
           f"[1:a]{st},adelay={int(TS*1000)}|{int(TS*1000)},apad[t0]",
           "[t0][sc1]sidechaincompress=threshold=0.015:ratio=9:attack=20:release=450:makeup=1[t]",
-          f"[2:a]{st},volume=-21dB,volume='if(between(t,{TS - 0.3:.2f},{TE + 0.3:.2f}),0,1)':eval=frame,atrim=0:{total:.3f}[m0]",
+          f"[2:a]{st},volume=-21dB,volume='{expr_mus}':eval=frame,atrim=0:{total:.3f}[m0]",
           "[m0][sc2]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=300:makeup=1[m]",
           f"[v][t][m]amix=inputs=3:normalize=0:duration=first,apad,atrim=0:{total:.3f},afade=t=out:st={total - 0.8:.2f}:d=0.8[mix]"]
     FC = ";".join(fc)
@@ -688,6 +703,21 @@ def main(argv=None):
     vozes["outro"]["off"] = round(TS + T + 0.35, 3)
     total_prev = vozes["outro"]["off"] + vozes["outro"]["dur"] + 0.9
     lim = SF.limite_duracao(a.canal)
+    # passou do teto do canal? encurta o RESUMO (frases da sinopse e, se preciso, frases opcionais do fim) — nunca o trailer
+    def _n_sin():
+        return len(R["intro"]) - 6
+    while total_prev > lim and (_n_sin() > 1 or len(R["outro"]) > 3):
+        if _n_sin() > 1:
+            R["intro"].pop(-2); qual = "intro"
+        else:
+            R["outro"].pop(1); qual = "outro"
+        info = gerar_voz(" ".join(R[qual]), work / f"voz_{qual}.mp3", rate)
+        vozes[qual].update({"dur": dur(work / f"voz_{qual}.mp3"), "frases": info.get("frases", [])})
+        TS = vozes["intro"]["dur"] + 0.45
+        vozes["analise"]["off"] = round(TS + min(2.0, max(0.8, T * 0.06)), 3)
+        vozes["outro"]["off"] = round(TS + T + 0.35, 3)
+        total_prev = vozes["outro"]["off"] + vozes["outro"]["dur"] + 0.9
+        log(f"encurtei o resumo ({qual}) para caber: agora {total_prev:.1f}s (teto {lim:.0f}s)")
     if total_prev > lim:
         log(f"NÃO CABE: {total_prev:.0f}s > {lim}s com o trailer inteiro"); return 4
     # voz.mp3 final = trechos posicionados no tempo do vídeo

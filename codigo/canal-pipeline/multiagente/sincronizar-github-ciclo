@@ -397,6 +397,16 @@ def main():
             ))
     except Exception as ex:
         log(f"voz C fila: {type(ex).__name__}: {ex}")
+    # 29/11/2026 (NB-15): super-fábrica — status único em estado/super-fabrica.json e auto-aprimoramento depois de cada vídeo.
+    # Processo separado (não atrasa o sync); ele mesmo respeita janelas protegidas, produção rodando e a data de início.
+    try:
+        with open(DIR / "super-ciclo.log", "a") as _sl:
+            subprocess.run([str(ma.ROOT / "bin/super-fabrica"), "ciclo", "--so-status"], stdout=_sl, stderr=subprocess.STDOUT, timeout=60)
+            if not leve:
+                subprocess.Popen([str(ma.ROOT / "bin/super-fabrica"), "ciclo", "--sem-status"],
+                                 stdout=_sl, stderr=subprocess.STDOUT, start_new_session=True)
+    except Exception as ex:
+        log(f"super-fábrica ciclo: {type(ex).__name__}: {ex}")
     nmsg = copiar_mensagens()
     ncod = 0
     exportar()

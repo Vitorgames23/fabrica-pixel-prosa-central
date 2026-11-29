@@ -1,6 +1,6 @@
 {
  "data": "2026-11-29",
- "agora": "2026-11-29T19:05:36-03:00",
+ "agora": "2026-11-29T19:10:40-03:00",
  "janela_protegida": "18:00-19:30",
  "producao_ocupada": false,
  "canais": {
@@ -26,7 +26,7 @@
     "voz_base_rate": -5,
     "gancho": "pergunta",
     "imagens_intro": 3,
-    "n_fontes": 5,
+    "n_fontes": 4,
     "dur_alvo_s": 150
    }
   },

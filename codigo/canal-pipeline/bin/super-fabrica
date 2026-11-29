@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# SUPER-FÁBRICA (NB-15, 29/11/2026): orquestrador único. Ajuda: super-fabrica --help
+export TZ=America/Sao_Paulo
+exec /home/box/canalenv/bin/python3 /home/box/tools/canal-pipeline/super/cli.py "$@"

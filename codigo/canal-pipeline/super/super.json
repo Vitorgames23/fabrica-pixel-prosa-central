@@ -1,0 +1,64 @@
+{
+ "versao": "2026-11-29-super-1",
+ "descricao": "SUPER-FÁBRICA (NB-15): fonte única de verdade do orquestrador. Regras fixas do Vitor continuam em regras.json/REGRAS-VITOR.md (este arquivo NUNCA as afrouxa).",
+ "fonte_unica": {
+  "regras": "/home/box/tools/canal-pipeline/regras.json",
+  "canal_dia": "/home/box/tools/canal-pipeline/bin/canal-dia",
+  "repo_central": "Vitorgames23/fabrica-pixel-prosa-central",
+  "repo_clone": "/home/box/tools/fabrica-central-repo",
+  "ativo_github": "estado/canal-dia/ATIVO.json (só leitura aqui)",
+  "caixa_chatgpt": "caixa-de-entrada/",
+  "painel": "fabrica-painel (GitHub Pages + Netlify; um build só)",
+  "ia_local": "Ollama pixel-prosa (127.0.0.1:11434)",
+  "parametros": "/home/box/tools/canal-pipeline/super/parametros.json",
+  "diario": "/workspace/entrega/canal-auto/super-fabrica/diario.md"
+ },
+ "formato_resumo": {
+  "descricao": "Resumo + análise narrado: lê a sinopse/fatos oficiais, analisa vídeos de review/reação (transcrições), mostra o trailer oficial INTEIRO (sem corte, sem zoom) e imagens oficiais inteiras.",
+  "canais": {
+   "anime": {
+    "ativo": true,
+    "a_partir_de": "2026-11-30"
+   },
+   "manga": {
+    "ativo": true,
+    "a_partir_de": "2026-11-30"
+   },
+   "pixel": {
+    "ativo": false,
+    "a_partir_de": null,
+    "nota": "Pixel gameplay roda no GitHub; teoria no formato resumo só depois do Vitor ver o teste"
+   }
+  },
+  "se_falhar": "volta para o formato clássico do dia (o canal não fica sem vídeo); nunca corta o trailer"
+ },
+ "janelas_protegidas_brt": [
+  [
+   "14:45",
+   "15:30"
+  ],
+  [
+   "16:00",
+   "17:30"
+  ],
+  [
+   "18:00",
+   "19:30"
+  ]
+ ],
+ "travas_nunca_afrouxar": [
+  "só o Grok/pipeline publica; público só com QC + fact-check + blocklist aprovados",
+  "canal-dia/canal-trava: 1 vídeo por canal/dia, sem duplicar",
+  "ATIVO.json, tokens e ruleset não são mexidos pela super-fábrica",
+  "workflows só via PR",
+  "sem Roblox, GTA 6, Faísca (exceto série pausada); privados de GTA/Roblox continuam privados",
+  "só imagens reais/oficiais, nunca geradas por IA; nada de episódio/capítulo completo nem pirataria",
+  "voz do Vitor intocada; voz C não troca o narrador sem aprovação",
+  "nunca apagar arquivos"
+ ],
+ "aprendizado": {
+  "a_partir_de": "2026-11-30",
+  "quando": "depois de cada vídeo (ciclo do sync a cada 5 min, fora das janelas e com a produção parada)",
+  "aplica": "só parâmetros dentro dos limites, depois dos testes; vale do dia seguinte"
+ }
+}

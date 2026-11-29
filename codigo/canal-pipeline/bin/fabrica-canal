@@ -179,6 +179,26 @@ PY
   rodar_etapa --only pesquisar || { log "FALHA: etapa pesquisar"; fila_add "$HOJE" "$TEMA" "FALHA: pesquisar"; exit 1; }
   baixar_com_paciencia || { log "FALHA: etapa baixar"; fila_add "$HOJE" "$TEMA" "FALHA: baixar trailer"; exit 1; }
   garantir_h264 || { fila_add "$HOJE" "$TEMA" "FALHA: transcode"; exit 1; }
+  # 29/11/2026 (NB-15, super-fábrica): formato RESUMO + ANÁLISE (trailer oficial INTEIRO + imagens oficiais inteiras),
+  # ligado por canal/data em super/super.json (anime e manga a partir de 30/11). Se não sair (trailer não cabe inteiro,
+  # sinopse não verificada, checagem de fatos), guarda o que gerou e segue no formato clássico — os portões abaixo são os mesmos.
+  RESUMO_OK=0
+  FORMATO=$("$ROOT/bin/super-fabrica" formato --canal "$CANAL" --data "$HOJE" 2>/dev/null || echo classico)
+  if [[ "$FORMATO" == "resumo" ]]; then
+    log "super-fábrica: formato RESUMO + ANÁLISE (trailer oficial inteiro) — fabrica-resumo"
+    set +e; "$ROOT/bin/fabrica-resumo" --canal "$CANAL" --work "$WORK" --data "$HOJE" >>"$LOG" 2>&1; rec=$?; set -e
+    if [[ $rec -eq 0 && -s "$WORK/short_pt-BR.mp4" && -s "$WORK/roteiro.json" ]]; then
+      RESUMO_OK=1; log "resumo + análise pronto (vai pelos mesmos portões: regras, blocklist, qc-video, QC final)"
+    else
+      g="$WORK/resumo-nao-saiu-$(date +%H%M%S)"; mkdir -p "$g"
+      for f in voz.mp3 voz_intro.mp3 voz_analise.mp3 voz_outro.mp3 palavras.json roteiro.json roteiro.checagem.json short_pt-BR.mp4 montagem; do
+        if [[ -e "$WORK/$f" ]]; then mv "$WORK/$f" "$g/"; fi
+      done
+      if [[ -s "$WORK/fatos.oficial.txt" ]]; then cp -p "$WORK/fatos.oficial.txt" "$WORK/fatos.txt"; fi
+      log "resumo não saiu (exit $rec; guardado em $g) — sigo no formato clássico do dia"
+    fi
+  fi
+  if [[ $RESUMO_OK -eq 0 ]]; then
   for et in cenas roteiro; do
     rodar_etapa --only "$et" || { log "FALHA: etapa $et"; fila_add "$HOJE" "$TEMA" "FALHA: etapa $et"; exit 1; }
   done
@@ -192,6 +212,7 @@ PY
   log "liberando memória do Ollama antes da montagem"
   /home/box/tools/ollama/servir.sh parar >>"$LOG" 2>&1 || true
   rodar_etapa --from arte || { log "FALHA: arte/montagem"; fila_add "$HOJE" "$TEMA" "FALHA: arte/montagem"; exit 1; }
+  fi   # fim do formato clássico
 else
   log "pulando pipeline"
 fi

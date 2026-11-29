@@ -1,0 +1,5 @@
+# /home/box/tools/super-venv (super-fábrica: transcrições públicas para a análise + testes)
+youtube-transcript-api==1.2.5
+requests==2.34.2
+defusedxml==0.7.1
+pytest==9.2.0

@@ -156,6 +156,27 @@ def bloqueado(texto, data):
     return r.returncode != 0
 
 
+GENERICOS_TRAILER = {"official", "oficial", "release", "date", "reveal", "launch", "gameplay", "story", "new", "final", "first", "latest",
+                     "teaser", "reaction", "the", "full", "main", "announcement", "anuncio", "anúncio", "trailer", "react", "reacting",
+                     "breakdown", "analysis", "analise", "análise", "review", "to", "this", "2", "3", "pv", "special", "character",
+                     "of", "a", "an", "and", "de", "do", "da", "e", "o", "the", "ultimate", "my", "our", "reacts", "reage"}
+
+
+NAO_PERSONAGEM = {"release", "game", "games", "play", "website", "publicado", "tema", "jogo", "fonte", "fatos", "resumo", "url", "pass",
+                  "team", "steam", "xbox", "sony", "nintendo", "switch", "playstation", "gog", "humble", "bundle", "drm", "pc", "epic",
+                  "store", "windows", "mac", "linux", "ps4", "ps5", "learn", "more", "watch", "follow", "subscribe", "official", "trailer"}
+
+
+def outro_trailer(titulo_c: str, titulo_of: str, obra: str) -> bool:
+    """True se o vídeo é sobre OUTRO trailer da mesma obra (ex.: '... Sea of Sorrow Trailer Analysis' quando o nosso é o Release Trailer)."""
+    conhecidas = set(re.findall(r"\w+", nz(titulo_of + " " + obra)))
+    for m in re.finditer(r"((?:\w+\s+){1,3})(?:trailers?|teasers?)\b", nz(titulo_c)):
+        for w in m.group(1).split():
+            if w not in GENERICOS_TRAILER and w not in conhecidas and not w.isdigit():
+                return True
+    return False
+
+
 def pesquisa(work: Path, obra: str, of: dict, n_fontes: int, data: str, tipo: str):
     """busca reviews/reações (NÃO oficiais, para ANÁLISE) e guarda as transcrições só no box."""
     fp = work / "analise/fontes.json"
@@ -177,6 +198,8 @@ def pesquisa(work: Path, obra: str, of: dict, n_fontes: int, data: str, tipo: st
                 continue   # review da temporada/parte errada não serve
             if not (45 <= c["dur"] <= 1800) or bloqueado(c["titulo"] + " " + c["canal"], data):
                 continue
+            if outro_trailer(c["titulo"], of.get("titulo") or "", obra):
+                continue   # é sobre outro trailer da obra, não sobre o que vamos mostrar
             cands.append(c)
         time.sleep(2)
     fontes, canais = [], set()
@@ -654,7 +677,9 @@ def main(argv=None):
     fontes = {"fontes": []} if a.sem_pesquisa else pesquisa(work, obra, of, int(par.get("n_fontes", 4)), a.data, a.canal)
     M = carregar_mod("roteiro04c", ROOT / "etapas/04c_roteiro_modelo.py", work)
     obra_tok = set(nz(obra).split())
-    nomes = [n for n in M._nomes(fj.get("descricao") or (work / "fatos.oficial.txt").read_text(encoding="utf-8")) if len(n) >= 3 and nz(n).strip() not in obra_tok and not re.search(r"(?i)netflix|crunchyroll|official|trailer|season|anime|manga|shueisha|order", n)][:30] if hasattr(M, "_nomes") else []
+    # nomes próprios SÓ da parte da descrição oficial (não do cabeçalho "Tema/Fonte/Publicado..."), sem plataformas/lojas/meses
+    _txt_of = fj.get("descricao") or (work / "fatos.oficial.txt").read_text(encoding="utf-8").split("use SÓ isto; o que não estiver aqui é teoria):", 1)[-1]
+    nomes = [n for n in M._nomes(_txt_of) if n.lower() not in NAO_PERSONAGEM and n not in MESES_EN and len(n) >= 3 and nz(n).strip() not in obra_tok and not set(re.findall(r"\w+", nz(n))) <= set(re.findall(r"\w+", nz(obra))) and not re.search(r"(?i)netflix|crunchyroll|official|trailer|season|anime|manga|shueisha|order", n)][:30] if hasattr(M, "_nomes") else []
     an = analise(work, fontes, nomes, a.canal)
     log(f"análise: {an['n_videos']} vídeo(s); temas {an['ranking']}; reação {an['geral']}")
     # 4) roteiro
@@ -764,14 +789,15 @@ def main(argv=None):
     descr = {
         "pt-BR": (f"Resumo + análise de {obra}: li a sinopse oficial e mostrei o trailer oficial INTEIRO (sem corte){an_pt}.\n\n"
                   f"Sinopse (descrição oficial): {R['sin_pt']}\n\nTrailer oficial: {of['titulo']} — {of['canal_oficial']}\n{of['url']}\n"
-                  f"Onde {'assistir' if anime else 'ler'} (oficial): {nome_serv}.{(' ' + lk) if lk else ''}\n\nVídeos analisados (créditos):\n{analisados}\n\n{tags}"),
+                  f"Onde {'assistir' if anime else ('jogar' if a.canal == 'pixel' else 'ler')} (oficial): {nome_serv}.{(' ' + lk) if lk else ''}\n\nVídeos analisados (créditos):\n{analisados}\n\n{tags}"),
         "en": (f"{obra} summary + analysis: official synopsis and the full official trailer (uncut){an_en}.\n\n"
                f"Synopsis (official description): {R['sin_en']}\n\nOfficial trailer: {of['titulo']} — {of['canal_oficial']}\n{of['url']}\n\nAnalysed videos (credits):\n{analisados}\n\n{tags}"),
         "es": (f"Resumen + análisis de {obra}: sinopsis oficial y el tráiler oficial COMPLETO (sin cortes){an_es}.\n\n"
                f"Tráiler oficial: {of['titulo']} — {of['canal_oficial']}\n{of['url']}\n\nVideos analizados (créditos):\n{analisados}\n\n{tags}")}
     descr["pt-PT"] = descr["pt-BR"]
     fonte = (f"Trailer oficial: {of['titulo']} — {of['canal_oficial']}\n{of['url']}\n"
-             "Trailer oficial exibido INTEIRO, sem cortes nem zoom, e imagens oficiais inteiras, para comentário e análise. Sem episódio/capítulo completo.")
+             "Trailer oficial exibido INTEIRO, sem cortes nem zoom, e imagens oficiais inteiras, para comentário e análise. "
+             + ("Sem gameplay de terceiros." if a.canal == "pixel" else "Sem episódio/capítulo completo."))
     rot = {"titulo": titulos["pt-BR"][:90], "tema": fj.get("tema") or obra, "obra": obra, "idioma": "pt-BR", "formato": "resumo-analise",
            "total_s": mt["total"], "texto_narracao": " ".join(falas), "falas": falas,
            "abertura_honesta": " ".join(R["intro"][1:3]), "honesta_ate": round(mt["honesta_ate"], 3), "cenas": mt["cenas"], "subs": subs,

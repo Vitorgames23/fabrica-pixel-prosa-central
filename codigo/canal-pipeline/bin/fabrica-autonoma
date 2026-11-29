@@ -373,6 +373,29 @@ PY
     fila_add "$HOJE" "$TEMA" "FALHA: transcode do trailer"
     exit 1
   fi
+  # 29/11/2026 (NB-15, super-fábrica): dia de TEORIA/trailer do Pixel no formato RESUMO + ANÁLISE (trailer oficial INTEIRO,
+  # imagens oficiais inteiras), ligado em super/super.json. Se não sair, guarda o que gerou e segue no formato clássico.
+  # Os portões abaixo (pacote, regras fixas, blocklist, qc-video, QC final, yt-enviar/dry-run) são os MESMOS.
+  RESUMO_OK=0
+  FORMATO=classico
+  if [[ "$TIPO" == "teoria" ]]; then
+    FORMATO=$("$ROOT/bin/super-fabrica" formato --canal pixel --data "$HOJE" 2>/dev/null || echo classico)
+  fi
+  if [[ "$FORMATO" == "resumo" ]]; then
+    log "super-fábrica: formato RESUMO + ANÁLISE (trailer oficial inteiro) — fabrica-resumo"
+    set +e; "$ROOT/bin/fabrica-resumo" --canal pixel --work "$WORK" --data "$HOJE" >>"$LOG" 2>&1; rec=$?; set -e
+    if [[ $rec -eq 0 && -s "$WORK/short_pt-BR.mp4" && -s "$WORK/roteiro.json" ]]; then
+      RESUMO_OK=1; log "resumo + análise pronto (vai pelos mesmos portões: pacote, regras, blocklist, qc-video, QC final)"
+    else
+      g="$WORK/resumo-nao-saiu-$(date +%H%M%S)"; mkdir -p "$g"
+      for f in voz.mp3 voz_intro.mp3 voz_analise.mp3 voz_outro.mp3 palavras.json roteiro.json roteiro.checagem.json short_pt-BR.mp4 montagem; do
+        if [[ -e "$WORK/$f" ]]; then mv "$WORK/$f" "$g/"; fi
+      done
+      if [[ -s "$WORK/fatos.oficial.txt" ]]; then cp -p "$WORK/fatos.oficial.txt" "$WORK/fatos.txt"; fi
+      log "resumo não saiu (exit $rec; guardado em $g) — sigo no formato clássico do dia"
+    fi
+  fi
+  if [[ $RESUMO_OK -eq 0 ]]; then
   for et in cenas roteiro; do
     if ! rodar_etapa --only "$et"; then
       log "FALHA: parou na etapa $et"
@@ -419,6 +442,7 @@ PY
     fila_add "$HOJE" "$TEMA" "FALHA: pipeline a partir da arte/montagem"
     exit 1
   fi
+  fi   # fim do formato clássico
 else
   log "pulando pipeline (--pular-pipeline)"
 fi

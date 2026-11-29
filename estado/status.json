@@ -1,18 +1,18 @@
 {
- "quando": "2026-11-28T22:15:20-03:00",
+ "quando": "2026-11-28T22:20:23-03:00",
  "data": "2026-11-28",
  "loop": {
   "pid": "4716",
   "rodando": true,
   "ultimas_linhas": [
-   "[2026-11-28 21:39:41 -03] pulso: 2026-11-28 21:39:41 -03 hoje=2026-11-28 hora=21 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 21:44:41 -03] pulso: 2026-11-28 21:44:41 -03 hoje=2026-11-28 hora=21 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 21:49:42 -03] pulso: 2026-11-28 21:49:42 -03 hoje=2026-11-28 hora=21 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 21:54:42 -03] pulso: 2026-11-28 21:54:42 -03 hoje=2026-11-28 hora=21 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 21:59:43 -03] pulso: 2026-11-28 21:59:43 -03 hoje=2026-11-28 hora=21 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 22:04:43 -03] pulso: 2026-11-28 22:04:43 -03 hoje=2026-11-28 hora=22 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 22:09:44 -03] pulso: 2026-11-28 22:09:44 -03 hoje=2026-11-28 hora=22 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
-   "[2026-11-28 22:14:44 -03] pulso: 2026-11-28 22:14:44 -03 hoje=2026-11-28 hora=22 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
+   "[2026-11-28 22:14:44 -03] pulso: 2026-11-28 22:14:44 -03 hoje=2026-11-28 hora=22 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
+   "[2026-11-28 22:19:44 -03] pulso: 2026-11-28 22:19:44 -03 hoje=2026-11-28 hora=22 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
   ]
  },
  "desligado": false,

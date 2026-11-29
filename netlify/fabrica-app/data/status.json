@@ -4,13 +4,13 @@
   "titulo": "Teoria: os Pikachu novos de Pokémon Winds e Waves e o segredo do vento e das ondas",
   "estado_geral": "espera",
   "mensagem": "Hoje é teoria: Teoria: os Pikachu novos de Pokémon Winds e Waves e o segredo do vento e das ondas. O box produz a partir das 13h (box). Loops da fábrica rodando.",
-  "atualizado": "2026-11-29T19:20:47-03:00",
+  "atualizado": "2026-11-29T19:25:51-03:00",
   "etapa_atual": null,
   "inicio": "",
   "fim": "",
   "eventos": [
     {
-      "hora": "19:20:47",
+      "hora": "19:25:51",
       "mesa": "",
       "estado": "espera",
       "msg": "Hoje é teoria: Teoria: os Pikachu novos de Pokémon Winds e Waves e o segredo do vento e das ondas. O"
@@ -108,9 +108,9 @@
     {
       "canal": "manga",
       "horario": "19:00",
-      "codigo": 4,
-      "estado": "PRIVADO",
-      "mensagem": "manga 2026-11-29: ENVIADO PRIVADO pelo box (videoId=jOi3CgQTERA). ÚNICO passo do bot: abrir https://studio.youtube.com/video/jOi3CgQTERA/edit -> Visibilidade: Público -> Salvar; fixar comentário se de"
+      "codigo": 0,
+      "estado": "FEITO",
+      "mensagem": "manga 2026-11-29: FEITO (.feito: https://youtube.com/shorts/jOi3CgQTERA)"
     }
   ],
   "loops": {

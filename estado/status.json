@@ -1,18 +1,18 @@
 {
- "quando": "2026-11-29T19:20:47-03:00",
+ "quando": "2026-11-29T19:25:51-03:00",
  "data": "2026-11-29",
  "loop": {
   "pid": "4716",
   "rodando": true,
   "ultimas_linhas": [
-   "[2026-11-29 18:07:34 -03] pulso: 2026-11-29 18:07:34 -03 hoje=2026-11-29 hora=18 ocupado=nao pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-29 18:12:34 -03] pulso: 2026-11-29 18:12:34 -03 hoje=2026-11-29 hora=18 ocupado=nao pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-29 18:17:34 -03] pulso: 2026-11-29 18:17:34 -03 hoje=2026-11-29 hora=18 ocupado=nao pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-29 18:58:46 -03] pulso: 2026-11-29 18:58:46 -03 hoje=2026-11-29 hora=18 ocupado=nao pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-29 19:03:46 -03] pulso: 2026-11-29 19:03:46 -03 hoje=2026-11-29 hora=19 ocupado=nao pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-29 19:08:47 -03] pulso: 2026-11-29 19:08:47 -03 hoje=2026-11-29 hora=19 ocupado=nao pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-29 19:13:47 -03] pulso: 2026-11-29 19:13:47 -03 hoje=2026-11-29 hora=19 ocupado=nao pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
-   "[2026-11-29 19:18:48 -03] pulso: 2026-11-29 19:18:48 -03 hoje=2026-11-29 hora=19 ocupado=nao pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
+   "[2026-11-29 19:18:48 -03] pulso: 2026-11-29 19:18:48 -03 hoje=2026-11-29 hora=19 ocupado=nao pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
+   "[2026-11-29 19:23:48 -03] pulso: 2026-11-29 19:23:48 -03 hoje=2026-11-29 hora=19 ocupado=nao pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
   ]
  },
  "desligado": false,
@@ -34,9 +34,9 @@
   {
    "canal": "manga",
    "data": "2026-11-29",
-   "codigo": 4,
-   "estado": "ENVIADO PRIVADO (falta Público)",
-   "mensagem": "manga 2026-11-29: ENVIADO PRIVADO pelo box (videoId=jOi3CgQTERA). ÚNICO passo do bot: abrir https://studio.youtube.com/video/jOi3CgQTERA/edit -> Visibilidade: Público -> Salvar; fixar comentário se der; depois: canal-dia marcar --canal manga --data 2026-11-29 --video https://youtube.com/shorts/jOi3CgQTERA"
+   "codigo": 0,
+   "estado": "FEITO (público)",
+   "mensagem": "manga 2026-11-29: FEITO (.feito: https://youtube.com/shorts/jOi3CgQTERA)"
   }
  ],
  "ollama": "{\"version\":\"0.40.16\"}",

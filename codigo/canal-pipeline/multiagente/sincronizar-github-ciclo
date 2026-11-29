@@ -427,6 +427,14 @@ def main():
         return 4
 
     feitos = processar(semear(ledger_load()))
+    # 29/11/2026: canal de comandos do ChatGPT (SÓ repo PRIVADO, sandbox bwrap + travas). Processo separado com flock
+    # próprio: não atrasa o sync e nunca roda dois ao mesmo tempo. Nada daqui vem do repo público.
+    try:
+        with open(DIR / "comandos-chatgpt-ciclo.log", "a") as _cl:
+            subprocess.Popen([sys.executable, str(ma.MA / "comandos_box.py"), "ciclo"],
+                             stdout=_cl, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+    except Exception as ex:
+        log(f"comandos ChatGPT: {type(ex).__name__}: {ex}")
     try:
         import voz_c_servico
         voz_res = voz_c_servico.processar_fila(1)

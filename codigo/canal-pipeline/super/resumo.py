@@ -673,7 +673,7 @@ def main(argv=None):
     work = Path(a.work).resolve(); os.chdir(work)
     from perfil import carregar
     p = carregar(a.canal)
-    par = SF.parametros(a.canal)
+    par = SF.parametros(a.canal, a.data)
     pausa = (lambda et: SF.esperar_livre(et, log)) if a.esperar_producao else (lambda et: None)
     fj = jl(work / "fatos.json", {}) or {}
     esc = jl(work / "escolha.json", {}) or {}

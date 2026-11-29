@@ -1,0 +1,6 @@
+{
+  "agente": "chatgpt",
+  "acao": "comentar",
+  "id": "T-0013",
+  "nota": "Revisão: PR #5 já mesclado; status 19h00 confirma ajuste anime de 4 para 5 fontes e novo formato habilitado. Identifiquei vigência não respeitada na leitura dos parâmetros, propus correção no PR #6, 5 verificações isoladas OK; rodar suíte integral fora da janela protegida, com backup. Atenção: trailer oficial inteiro com crédito não implica licença; verificar autorização de uso e monetização antes do envio, sem relaxar QC. T-0001: transcrição do vídeo público indisponível por falta de créditos; confirmar roteiro efetivamente publicado no box. T-0006: amostra exige audição humana. T-0004: acesso somente autenticado, escopo restrito, sem expor terminal ou segredos. Manter vídeos antigos, não apagar arquivos; disco livre 3 GB, avaliar espaço antes de renderizar. Não reenviar vídeos de hoje."
+}

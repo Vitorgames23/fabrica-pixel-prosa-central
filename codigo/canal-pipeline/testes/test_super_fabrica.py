@@ -7,12 +7,13 @@ sys.path.insert(0, str(ROOT / "super")); sys.path.insert(0, str(ROOT / "etapas")
 import superfabrica as SF  # noqa: E402
 
 
-def test_flag_formato_so_a_partir_de_30_11():
-    assert SF.formato("anime", "2026-11-29") == "classico"
-    assert SF.formato("manga", "2026-11-29") == "classico"
-    assert SF.formato("anime", "2026-11-30") == "resumo"
+def test_flag_formato_ligado_a_partir_de_29_11():
+    # 29/11 16:19: o Vitor pediu o formato novo valendo já (anime, mangá e Pixel); antes disso, clássico
+    assert SF.formato("anime", "2026-11-28") == "classico"
+    assert SF.formato("manga", "2026-11-28") == "classico"
+    assert SF.formato("anime", "2026-11-29") == "resumo"
     assert SF.formato("manga", "2026-12-05") == "resumo"
-    assert SF.formato("pixel", "2026-12-01") == "classico"      # Pixel só depois do Vitor ver o teste
+    assert SF.formato("pixel", "2026-12-01") == "resumo"
     assert SF.formato("canal-que-nao-existe", "2027-01-01") == "classico"
 
 

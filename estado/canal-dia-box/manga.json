@@ -1,8 +1,8 @@
 {
  "canal": "manga",
  "data": "2026-11-29",
- "ec": 1,
- "msg": "manga 2026-11-29: PENDENTE",
- "box_produzindo": true,
+ "ec": 4,
+ "msg": "manga 2026-11-29: ENVIADO PRIVADO pelo box (videoId=jOi3CgQTERA). ÚNICO passo do bot: abrir https://studio.youtube.com/video/jOi3CgQTERA/edit -> Visibilidade: Público -> Salvar; fixar comentário se der; depois: canal-dia marcar --canal manga --data 2026-11-29 --video https://youtube.com/shorts/jOi3C",
+ "box_produzindo": false,
  "legenda": "ec 0=FEITO 1=PENDENTE 3=PRONTO 4=ENVIADO PRIVADO (box) 5=GitHub cuida"
 }

@@ -1,18 +1,18 @@
 {
- "quando": "2026-11-29T16:15:28-03:00",
+ "quando": "2026-11-29T16:27:37-03:00",
  "data": "2026-11-29",
  "loop": {
   "pid": "4716",
   "rodando": true,
   "ultimas_linhas": [
-   "[2026-11-29 15:33:37 -03] pulso: 2026-11-29 15:33:37 -03 hoje=2026-11-29 hora=15 ocupado=sim pixel=0 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
-   "[2026-11-29 15:38:38 -03] anime 2026-11-29: canal/dia em uso por outro executor — pulo",
-   "[2026-11-29 15:38:38 -03] pulso: 2026-11-29 15:38:38 -03 hoje=2026-11-29 hora=15 ocupado=nao pixel=0 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
-   "[2026-11-29 15:43:38 -03] pulso: 2026-11-29 15:43:38 -03 hoje=2026-11-29 hora=15 ocupado=nao pixel=0 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-29 15:48:39 -03] pulso: 2026-11-29 15:48:39 -03 hoje=2026-11-29 hora=15 ocupado=nao pixel=0 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-29 15:53:39 -03] pulso: 2026-11-29 15:53:39 -03 hoje=2026-11-29 hora=15 ocupado=nao pixel=0 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-29 15:58:39 -03] pulso: 2026-11-29 15:58:39 -03 hoje=2026-11-29 hora=15 ocupado=nao pixel=0 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
-   "[2026-11-29 16:03:40 -03] manga 2026-11-29 PENDENTE — fabrica-canal (tentativa 1/2)"
+   "[2026-11-29 16:03:40 -03] manga 2026-11-29 PENDENTE — fabrica-canal (tentativa 1/2)",
+   "[2026-11-29 16:17:25 -03] fabrica-canal manga 2026-11-29 terminou com exit 0 (ver /workspace/entrega/canal-manga/autonomo/2026-11-29.log e fila-revisao.md)",
+   "[2026-11-29 16:17:25 -03] pulso: 2026-11-29 16:17:25 -03 hoje=2026-11-29 hora=16 ocupado=nao pixel=0 anime=1 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
+   "[2026-11-29 16:22:25 -03] pulso: 2026-11-29 16:22:25 -03 hoje=2026-11-29 hora=16 ocupado=sim pixel=0 anime=1 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
+   "[2026-11-29 16:27:26 -03] pulso: 2026-11-29 16:27:26 -03 hoje=2026-11-29 hora=16 ocupado=nao pixel=0 anime=4 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
   ]
  },
  "desligado": false,
@@ -27,20 +27,20 @@
   {
    "canal": "anime",
    "data": "2026-11-29",
-   "codigo": 1,
-   "estado": "PENDENTE",
-   "mensagem": "anime 2026-11-29: PENDENTE"
+   "codigo": 4,
+   "estado": "ENVIADO PRIVADO (falta Público)",
+   "mensagem": "anime 2026-11-29: ENVIADO PRIVADO pelo box (videoId=LTYOQG5U2f0). ÚNICO passo do bot: abrir https://studio.youtube.com/video/LTYOQG5U2f0/edit -> Visibilidade: Público -> Salvar; fixar comentário se der; depois: canal-dia marcar --canal anime --data 2026-11-29 --video https://youtube.com/shorts/LTYOQG5U2f0"
   },
   {
    "canal": "manga",
    "data": "2026-11-29",
-   "codigo": 1,
-   "estado": "PENDENTE",
-   "mensagem": "manga 2026-11-29: PENDENTE"
+   "codigo": 4,
+   "estado": "ENVIADO PRIVADO (falta Público)",
+   "mensagem": "manga 2026-11-29: ENVIADO PRIVADO pelo box (videoId=jOi3CgQTERA). ÚNICO passo do bot: abrir https://studio.youtube.com/video/jOi3CgQTERA/edit -> Visibilidade: Público -> Salvar; fixar comentário se der; depois: canal-dia marcar --canal manga --data 2026-11-29 --video https://youtube.com/shorts/jOi3CgQTERA"
   }
  ],
- "ollama": "desligado",
- "disco_livre_gb": 2.3,
+ "ollama": "{\"version\":\"0.40.16\"}",
+ "disco_livre_gb": 2.0,
  "tarefas_abertas": 5,
  "tarefas_em_andamento": 0
 }

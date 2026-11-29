@@ -18,16 +18,16 @@
   "canais": {
    "anime": {
     "ativo": true,
-    "a_partir_de": "2026-11-30"
+    "a_partir_de": "2026-11-29"
    },
    "manga": {
     "ativo": true,
-    "a_partir_de": "2026-11-30"
+    "a_partir_de": "2026-11-29"
    },
    "pixel": {
-    "ativo": false,
-    "a_partir_de": null,
-    "nota": "Pixel gameplay roda no GitHub; teoria no formato resumo só depois do Vitor ver o teste"
+    "ativo": true,
+    "a_partir_de": "2026-11-29",
+    "nota": "aprovado pelo Vitor em 29/11 16:18; vale para dias de trailer/teoria do Pixel. Dias de gameplay (gravação própria, GitHub) continuam gameplay."
    }
   },
   "se_falhar": "volta para o formato clássico do dia (o canal não fica sem vídeo); nunca corta o trailer"
@@ -57,8 +57,14 @@
   "nunca apagar arquivos"
  ],
  "aprendizado": {
-  "a_partir_de": "2026-11-30",
+  "a_partir_de": "2026-11-29",
   "quando": "depois de cada vídeo (ciclo do sync a cada 5 min, fora das janelas e com a produção parada)",
   "aplica": "só parâmetros dentro dos limites, depois dos testes; vale do dia seguinte"
- }
+ },
+ "historico": [
+  {
+   "quando": "2026-11-29T16:21-03:00",
+   "mudanca": "formato resumo+análise e aprendizado ligados a partir de 29/11 (anime, mangá, Pixel) — pedido do Vitor 16:19"
+  }
+ ]
 }

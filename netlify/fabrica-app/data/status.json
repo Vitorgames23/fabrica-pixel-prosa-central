@@ -1,279 +1,119 @@
 {
   "canal": "@Pixel-Prosa",
-  "data": "2026-11-23",
+  "data": "2026-11-29",
   "titulo": "Teoria: os Pikachu novos de Pokémon Winds e Waves e o segredo do vento e das ondas",
-  "estado_geral": "pronto",
-  "mensagem": "Short pronto!",
-  "atualizado": "2026-11-28T15:22:43-03:00",
+  "estado_geral": "espera",
+  "mensagem": "Hoje é teoria: Teoria: os Pikachu novos de Pokémon Winds e Waves e o segredo do vento e das ondas. O box produz a partir das 13h (box). Loops da fábrica rodando.",
+  "atualizado": "2026-11-29T07:33:16-03:00",
   "etapa_atual": null,
-  "inicio": "2026-11-22T00:25:32-03:00",
-  "fim": "2026-11-23T22:57:15-03:00",
+  "inicio": "",
+  "fim": "",
   "eventos": [
     {
-      "hora": "00:25:32",
+      "hora": "07:33:16",
       "mesa": "",
-      "estado": "inicio",
-      "msg": "Fábrica ligada"
-    },
-    {
-      "hora": "00:25:32",
-      "mesa": "cenas",
-      "estado": "trabalhando",
-      "msg": "pegando frames oficiais do trailer..."
-    },
-    {
-      "hora": "00:25:32",
-      "mesa": "cenas",
-      "estado": "pronto",
-      "msg": "pronto em 0s"
-    },
-    {
-      "hora": "00:25:32",
-      "mesa": "montagem",
-      "estado": "trabalhando",
-      "msg": "compondo a trilha e os sfx..."
-    },
-    {
-      "hora": "00:25:35",
-      "mesa": "montagem",
-      "estado": "pronto",
-      "msg": "pronto em 3s"
-    },
-    {
-      "hora": "00:25:35",
-      "mesa": "montagem",
-      "estado": "trabalhando",
-      "msg": "escrevendo as legendas..."
-    },
-    {
-      "hora": "00:25:49",
-      "mesa": "montagem",
-      "estado": "pronto",
-      "msg": "pronto em 14s"
-    },
-    {
-      "hora": "00:25:49",
-      "mesa": "montagem",
-      "estado": "trabalhando",
-      "msg": "montando o Short..."
-    },
-    {
-      "hora": "00:29:48",
-      "mesa": "montagem",
-      "estado": "pronto",
-      "msg": "pronto em 239s"
-    },
-    {
-      "hora": "00:29:48",
-      "mesa": "montagem",
-      "estado": "trabalhando",
-      "msg": "dublando em 3 idiomas..."
-    },
-    {
-      "hora": "05:24:12",
-      "mesa": "montagem",
-      "estado": "pronto",
-      "msg": "pronto em 17664s"
-    },
-    {
-      "hora": "05:24:12",
-      "mesa": "shorts",
-      "estado": "trabalhando",
-      "msg": "checando a qualidade..."
-    },
-    {
-      "hora": "05:24:56",
-      "mesa": "shorts",
-      "estado": "pronto",
-      "msg": "pronto em 44s"
-    },
-    {
-      "hora": "05:24:56",
-      "mesa": "thumbnail",
-      "estado": "trabalhando",
-      "msg": "desenhando a thumbnail..."
-    },
-    {
-      "hora": "05:25:00",
-      "mesa": "thumbnail",
-      "estado": "pronto",
-      "msg": "pronto em 4s"
-    },
-    {
-      "hora": "05:25:00",
-      "mesa": "agenda",
-      "estado": "trabalhando",
-      "msg": "planejando a semana..."
-    },
-    {
-      "hora": "05:25:01",
-      "mesa": "agenda",
-      "estado": "pronto",
-      "msg": "pronto em 1s"
-    },
-    {
-      "hora": "05:25:01",
-      "mesa": "",
-      "estado": "fim",
-      "msg": "Short pronto!"
-    },
-    {
-      "hora": "22:52:39",
-      "mesa": "pauta",
-      "estado": "trabalhando",
-      "msg": "caçando trailers em alta..."
-    },
-    {
-      "hora": "22:52:40",
-      "mesa": "pauta",
-      "estado": "pronto",
-      "msg": "pronto em 1s"
-    },
-    {
-      "hora": "22:52:40",
-      "mesa": "",
-      "estado": "fim",
-      "msg": "Short pronto!"
-    },
-    {
-      "hora": "22:52:41",
-      "mesa": "cenas",
-      "estado": "trabalhando",
-      "msg": "baixando o trailer..."
-    },
-    {
-      "hora": "22:53:16",
-      "mesa": "cenas",
-      "estado": "pronto",
-      "msg": "pronto em 35s"
-    },
-    {
-      "hora": "22:53:17",
-      "mesa": "",
-      "estado": "fim",
-      "msg": "Short pronto!"
-    },
-    {
-      "hora": "22:53:17",
-      "mesa": "cenas",
-      "estado": "trabalhando",
-      "msg": "achando os melhores cortes..."
-    },
-    {
-      "hora": "22:53:43",
-      "mesa": "cenas",
-      "estado": "pronto",
-      "msg": "pronto em 26s"
-    },
-    {
-      "hora": "22:53:43",
-      "mesa": "",
-      "estado": "fim",
-      "msg": "Short pronto!"
-    },
-    {
-      "hora": "22:53:44",
-      "mesa": "roteiro",
-      "estado": "trabalhando",
-      "msg": "checando o roteiro..."
-    },
-    {
-      "hora": "22:57:15",
-      "mesa": "roteiro",
-      "estado": "pronto",
-      "msg": "pronto em 210s"
-    },
-    {
-      "hora": "22:57:15",
-      "mesa": "",
-      "estado": "fim",
-      "msg": "Short pronto!"
-    },
-    {
-      "hora": "19:33:19",
-      "mesa": "",
-      "estado": "publicado",
-      "msg": "short enviado (privado) pela API: IA JOGA a cobrinha (recorde 40) #shorts"
-    },
-    {
-      "hora": "15:22:43",
-      "mesa": "",
-      "estado": "publicado",
-      "msg": "short enviado (privado) pela API: IA JOGA Hextris (recorde 2593) #shorts"
+      "estado": "espera",
+      "msg": "Hoje é teoria: Teoria: os Pikachu novos de Pokémon Winds e Waves e o segredo do vento e das ondas. O"
     }
   ],
   "etapas": [
     {
       "id": "pauta",
       "nome": "Pauta",
-      "estado": "pronto",
-      "mensagem": "pronto em 1s",
-      "progresso": 100,
-      "nota": "pronto em 1s",
+      "estado": "espera",
+      "mensagem": "",
+      "progresso": 0,
+      "nota": "",
       "erro": ""
     },
     {
       "id": "roteiro",
       "nome": "Roteiro",
-      "estado": "pronto",
-      "mensagem": "pronto em 210s",
-      "progresso": 100,
-      "nota": "pronto em 210s",
+      "estado": "espera",
+      "mensagem": "",
+      "progresso": 0,
+      "nota": "",
       "erro": ""
     },
     {
       "id": "narracao",
       "nome": "Narração",
-      "estado": "pronto",
+      "estado": "espera",
       "mensagem": "",
-      "progresso": 100,
+      "progresso": 0,
       "nota": "",
       "erro": ""
     },
     {
       "id": "cenas",
       "nome": "Cenas",
-      "estado": "pronto",
-      "mensagem": "pronto em 26s",
-      "progresso": 100,
-      "nota": "pronto em 26s",
+      "estado": "espera",
+      "mensagem": "",
+      "progresso": 0,
+      "nota": "",
       "erro": ""
     },
     {
       "id": "montagem",
       "nome": "Montagem",
-      "estado": "pronto",
-      "mensagem": "pronto em 17664s",
-      "progresso": 100,
+      "estado": "espera",
+      "mensagem": "",
+      "progresso": 0,
       "nota": "",
       "erro": ""
     },
     {
       "id": "shorts",
       "nome": "Shorts",
-      "estado": "pronto",
-      "mensagem": "pronto em 44s",
-      "progresso": 100,
+      "estado": "espera",
+      "mensagem": "",
+      "progresso": 0,
       "nota": "",
       "erro": ""
     },
     {
       "id": "thumbnail",
       "nome": "Thumbnail",
-      "estado": "pronto",
-      "mensagem": "pronto em 4s",
-      "progresso": 100,
+      "estado": "espera",
+      "mensagem": "",
+      "progresso": 0,
       "nota": "",
       "erro": ""
     },
     {
       "id": "agenda",
       "nome": "Agenda",
-      "estado": "pronto",
-      "mensagem": "pronto em 1s",
-      "progresso": 100,
+      "estado": "espera",
+      "mensagem": "",
+      "progresso": 0,
       "nota": "",
       "erro": ""
     }
-  ]
+  ],
+  "canais": [
+    {
+      "canal": "pixel",
+      "horario": "15:00",
+      "codigo": 1,
+      "estado": "PENDENTE",
+      "mensagem": "pixel 2026-11-29: PENDENTE"
+    },
+    {
+      "canal": "anime",
+      "horario": "17:00",
+      "codigo": 1,
+      "estado": "PENDENTE",
+      "mensagem": "anime 2026-11-29: PENDENTE"
+    },
+    {
+      "canal": "manga",
+      "horario": "19:00",
+      "codigo": 1,
+      "estado": "PENDENTE",
+      "mensagem": "manga 2026-11-29: PENDENTE"
+    }
+  ],
+  "loops": {
+    "producao": true
+  }
 }

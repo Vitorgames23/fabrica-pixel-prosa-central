@@ -14,6 +14,14 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
+<script>
+(function () {
+  var p = location.pathname;
+  if (p && !p.endsWith("/") && p.split("/").pop().indexOf(".") < 0) {
+    location.replace(p + "/" + location.search + location.hash);
+  }
+})();
+</script>
 </head>
 <body>
 <header id="oficial">
@@ -40,6 +48,7 @@
     <div class="marca"><span class="sprite mini robo-vitor"></span><div><b>Pixel Prosa</b><small>@Pixel-Prosa</small></div></div>
     <nav>
       <a class="ativo" href="#escritorio">🏭 Fábrica</a>
+      <a href="#canais">📺 Canais</a>
       <a href="#agenda">📅 Agenda</a>
       <a href="#ultimo">▶️ Último vídeo</a>
       <a href="#longo">🎬 Vídeo longo</a>
@@ -111,6 +120,10 @@
     <section id="linha" class="card">
       <h2>🕘 Linha do tempo · run de hoje</h2>
       <ol id="linha-lista"><li class="muted">nenhum evento ainda</li></ol>
+    </section>
+    <section id="canais" class="card">
+      <h2>📺 Canais · hoje</h2>
+      <ul id="canais-lista"><li class="muted">carregando…</li></ul>
     </section>
     <section id="agenda" class="card">
       <h2>📅 Agenda · próximos 7 dias</h2>

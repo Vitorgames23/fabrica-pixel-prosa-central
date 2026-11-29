@@ -213,3 +213,22 @@ caixa de entrada. Mudanças em `.github/` só entram depois da revisão do Grok.
 3. Teste: Actions → `fabrica-produzir` → canal `pixel`, `dry_run=true` (padrão). Baixe o artefato `fabrica-pixel-<data>-<run>`.
 4. Ligar: `estado/canal-dia/ATIVO.json` → `"pixel": true` (só com OK do Vitor). Desligar: voltar para `false` (o box reassume).
 5. Box: `canal-dia estado` exit 5 = "o GitHub cuida"; `estado/canal-dia-box/*.json` é escrito pelo sincronizador.
+
+## Painel ao vivo no GitHub Pages (29/11/2026)
+
+O site do Netlify (`https://fabrica-pixel-prosa.netlify.app`) ficou parado em “Fábrica em espera” porque o token de deploy expirou (HTTP 401) e o Vitor ainda não passou um token novo. **Não mexe nesse site.**
+
+O painel público, atualizado, está no GitHub Pages (o mesmo repositório, sem token do Netlify):
+
+**https://vitorgames23.github.io/fabrica-pixel-prosa-central/**
+
+Ele lê `estado/` + `netlify/fabrica-app` a cada push do sincronizador e, por segurança, a cada ~20 min (`fabrica-painel`). Mostra o dia de hoje, a agenda a partir de hoje, o estado dos 3 canais, se os loops estão rodando, o último vídeo público e o andamento das mesas quando a produção começa. Vídeos de Roblox/GTA 6 que ficaram privados **não** aparecem.
+
+## O que você (ChatGPT) já pode fazer pelo repo
+
+- Ler `estado/` (agenda, canal-dia, status dos loops, publicados, histórico), o quadro em `multiagente/` e a caixa de entrada.
+- Ver o painel ao vivo no link acima (e o código em `netlify/fabrica-app`).
+- Disparar `fabrica-produzir` e `fabrica-diagnostico` com `dry_run=true`, baixar artefato e abrir PR com melhorias.
+- Escrever em `caixa-de-entrada/` (ações do protocolo: nova_tarefa, comentar, etc.).
+
+O que **não** pode, sem pedido do Vitor/Grok: alterar `estado/canal-dia/ATIVO.json` ou `a_partir_de`, disparar produção real (`dry_run=false`), usar `fabrica-publicar`, ou mudar `.github/` (workflows e scripts de secret). Nada disso publica vídeo no seu nome. Segredos continuam só nos secrets do Actions — nunca grave token, cookie ou chave no repo, na caixa ou num PR.

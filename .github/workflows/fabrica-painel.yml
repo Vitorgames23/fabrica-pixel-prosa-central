@@ -1,0 +1,50 @@
+# Publica o painel da fábrica no GitHub Pages (sem o token do Netlify, que está expirado).
+# Fonte: netlify/fabrica-app + estado/ (atualizado pelo sincronizador do box).
+# Disparo: push em main, a cada ~20 min, ou manual. Sem segredos. Sem pull_request*.
+name: fabrica-painel
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "7,27,47 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: fabrica-painel
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Montar o painel (dados de estado/, sem segredos)
+        run: python3 .github/scripts/painel_dados.py --src netlify/fabrica-app --estado estado --out /tmp/painel
+      - name: Conferir
+        run: |
+          test -f /tmp/painel/index.html
+          test -f /tmp/painel/data/status.json
+          test -f /tmp/painel/.nojekyll
+          python3 - <<'PY'
+          import json, re
+          st = json.load(open("/tmp/painel/data/status.json"))
+          assert st.get("data"), "status sem data"
+          blob = open("/tmp/painel/data/status.json").read() + open("/tmp/painel/data/historico.json").read()
+          if re.search(r"(?i)roblox|gta[\s_-]*(6|vi)\b|ya29\.|GOCSPX-|github_pat_", blob):
+              raise SystemExit("conteúdo recusado no painel")
+          print("ok", st["data"], st["estado_geral"])
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/painel
+      - id: deployment
+        uses: actions/deploy-pages@v4

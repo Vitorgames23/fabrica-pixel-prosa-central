@@ -1,4 +1,4 @@
-const CACHE = "fabrica-pixel-prosa-v4";
+const CACHE = "fabrica-pixel-prosa-v5";
 const SHELL = [
   "./",
   "index.html",
@@ -57,8 +57,10 @@ self.addEventListener("fetch", (event) => {
   if (isData) {
     event.respondWith(
       fetch(req).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(req, copy));
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy));
+        }
         return res;
       }).catch(() => caches.match(req))
     );

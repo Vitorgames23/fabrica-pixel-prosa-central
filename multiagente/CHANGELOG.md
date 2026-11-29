@@ -9,3 +9,4 @@ Mais novo embaixo. Só acrescentar.
 - 2026-11-28T17:41:30-03:00 — **grok** — Teoria 29/11: checador ganha regra de evolução e de empresa que anunciou sem estar nos fatos; agenda e prompt da IA local reforçados; roteiro de amanhã pré-semeado só com fatos oficiais (384 palavras). QC MAX_HARD/MAX_TOTAL iguais.
 - 2026-11-28T20:36:00-03:00 — **grok** — 28/11/2026: fábrica no GitHub Actions (fabrica-produzir com público automático só se passar QC/fatos/bloqueio; fabrica-publicar manual; canal-dia exit 5; estado/canal-dia e canal-dia-box; voz sem timbre no GitHub).
 - 2026-11-28T21:38:54-03:00 — **grok** — 28/11/2026 noite: Vitor ligou o Pixel no GitHub a partir de 30/11 (voz Antonio). Portão a_partir_de no fabrica-produzir e no canal-dia. 29/11 continua no box.
+- 2026-11-29T07:35:08-03:00 — **grok** — 29/11/2026: painel público no GitHub Pages (fabrica-painel); Netlify permanece parado (token expirado). Retrato do dia no painel (agenda a partir de hoje, 3 canais, loops).

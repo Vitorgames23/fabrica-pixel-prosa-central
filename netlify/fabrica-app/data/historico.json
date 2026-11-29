@@ -1,32 +1,25 @@
 {
   "videos": [
     {
-      "data": "",
-      "tipo": "short",
-      "titulo": "IA JOGA o dinossauro do Chrome (recorde 4911) #shorts",
-      "url": "https://youtube.com/shorts/cyMJaG36v9M",
-      "thumb": "data/hist-0.jpg"
-    },
-    {
-      "data": "",
-      "tipo": "short",
-      "titulo": "IA JOGA a cobrinha (recorde 40) #shorts",
-      "url": "https://youtube.com/shorts/fcOy4ovyC98",
-      "thumb": "data/hist-1.jpg"
-    },
-    {
-      "data": "",
+      "data": "2026-11-28",
       "tipo": "short",
       "titulo": "IA JOGA Hextris (recorde 2593) #shorts",
       "url": "https://youtube.com/shorts/TGlDofBbCEc",
-      "thumb": "data/hist-2.jpg"
+      "thumb": "data/hist-0.jpg"
     },
     {
       "data": "2026-11-21",
       "tipo": "longo",
       "titulo": "IA JOGA o dinossauro do Chrome (recorde 4911 pontos)",
       "url": "https://www.youtube.com/watch?v=zruvbuEIF44",
-      "thumb": "data/hist-3.jpg"
+      "thumb": "data/hist-1.jpg"
+    },
+    {
+      "data": "2026-11-21",
+      "tipo": "short",
+      "titulo": "IA JOGA o dinossauro do Chrome (recorde 4911) #shorts",
+      "url": "https://youtube.com/shorts/cyMJaG36v9M",
+      "thumb": "data/hist-2.jpg"
     },
     {
       "data": "2026-11-15",
@@ -40,13 +33,20 @@
       "tipo": "longo",
       "titulo": "IA zerou o 2048 com a estratégia do canto (20.868 pontos)",
       "url": "https://youtu.be/EUHvUew-lZs",
-      "thumb": "data/hist-5.jpg"
+      "thumb": "data/hist-4.jpg"
     },
     {
       "data": "2026-11-15",
       "tipo": "short",
       "titulo": "IA zerou o 2048 na estratégia do canto #shorts",
       "url": "https://youtube.com/shorts/8zk-n9sULno",
+      "thumb": "data/hist-5.jpg"
+    },
+    {
+      "data": "2026-11-14",
+      "tipo": "short",
+      "titulo": "O segredo que ninguém OUVIU no Minecraft ❄️🔊 (teoria) #shorts",
+      "url": "https://youtube.com/shorts/F2qZqHWmhEQ",
       "thumb": "data/hist-6.jpg"
     }
   ],

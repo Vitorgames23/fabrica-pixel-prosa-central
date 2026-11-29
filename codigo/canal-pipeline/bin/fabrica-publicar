@@ -134,18 +134,109 @@ def load_notas(data_dir_name: str) -> dict:
     return notas
 
 
-def sanitize_agenda(raw: dict) -> dict:
+def sanitize_agenda(raw: dict, hoje: str | None = None) -> dict:
+    """Próximos 7 dias a partir de hoje (não os 7 primeiros da lista, que podem ser dias já passados)."""
+    hoje = hoje or time.strftime("%Y-%m-%d")
     dias = []
-    for d in (raw.get("dias") or [])[:7]:
+    for d in raw.get("dias") or []:
+        if (d.get("data") or "") < hoje:
+            continue
         dias.append({
             "data": d.get("data") or "",
             "dia_semana": d.get("dia_semana") or "",
             "horario": d.get("horario") or "",
-            "categoria": d.get("categoria") or "",
+            "categoria": d.get("categoria") or d.get("tipo") or "",
+            "tipo": d.get("tipo") or "",
             "tema": clean_text(d.get("tema"), ""),
             "status": d.get("status") or "",
         })
+        if len(dias) >= 7:
+            break
     return {"canal": "@Pixel-Prosa", "dias": dias}
+
+
+def ids_privados_box() -> set[str]:
+    """IDs que ficam só no box (~/.config/pixel-prosa/privados-ficam-privados.txt). Nunca vão para o repo/painel."""
+    ids: set[str] = set()
+    f = Path.home() / ".config/pixel-prosa/privados-ficam-privados.txt"
+    if not f.is_file():
+        return ids
+    try:
+        for ln in f.read_text(encoding="utf-8").splitlines():
+            tok = ln.split("#")[0].strip()
+            if tok and re.fullmatch(r"[A-Za-z0-9_-]{11}", tok):
+                ids.add(tok)
+    except Exception:
+        pass
+    return ids
+
+
+def video_id_url(url: str) -> str:
+    m = re.search(r"(?:shorts/|watch\?v=|youtu\.be/|live/|embed/)([A-Za-z0-9_-]{11})", url or "")
+    return m.group(1) if m else ""
+
+
+def montar_retrato(hoje: str, agenda_raw: dict) -> dict:
+    """Status do DIA (quando o status.json ainda é de um run anterior). A fábrica às 7h está em espera de verdade,
+    mas o painel precisa mostrar a data/tema de HOJE, os 3 canais e que os loops estão rodando — não um 'pronto' velho."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    TZ = ZoneInfo("America/Sao_Paulo")
+    agora = datetime.now(TZ)
+    dia = next((x for x in (agenda_raw.get("dias") or []) if x.get("data") == hoje), {})
+    titulo = clean_text(dia.get("tema"), "")
+    tipo = (dia.get("tipo") or dia.get("categoria") or "").lower()
+    etapas = [{"id": i, "nome": n, "estado": "espera", "mensagem": "", "progresso": 0, "nota": "", "erro": ""}
+              for i, n in (("pauta", "Pauta"), ("roteiro", "Roteiro"), ("narracao", "Narração"), ("cenas", "Cenas"),
+                           ("montagem", "Montagem"), ("shorts", "Shorts"), ("thumbnail", "Thumbnail"), ("agenda", "Agenda"))]
+    canais = []
+    try:
+        import subprocess
+        exe = Path("/home/box/tools/canal-pipeline/bin/canal-dia")
+        for c, hh in (("pixel", "15:00"), ("anime", "17:00"), ("manga", "19:00")):
+            r = subprocess.run([str(exe), "estado", "--canal", c, "--data", hoje], capture_output=True, text=True, timeout=30)
+            canais.append({"canal": c, "horario": hh, "codigo": r.returncode,
+                           "estado": {0: "FEITO", 1: "PENDENTE", 3: "PRONTO", 4: "PRIVADO", 5: "GITHUB"}[r.returncode]
+                           if r.returncode in (0, 1, 3, 4, 5) else "?",
+                           "mensagem": clean_text((r.stdout or "").strip(), "")[:200]})
+    except Exception:
+        canais = []
+    loop_ok = False
+    try:
+        pid = Path("/workspace/entrega/canal-auto/autonomo/loop.pid").read_text().strip()
+        loop_ok = bool(pid) and Path(f"/proc/{pid}").exists()
+    except Exception:
+        pass
+    onde = "box"
+    try:
+        at = json.loads(Path("/home/box/tools/fabrica-central-repo/estado/canal-dia/ATIVO.json").read_text())
+        desde = (at.get("a_partir_de") or {}).get("pixel") if isinstance(at.get("a_partir_de"), dict) else None
+        if at.get("pixel") is True and (not desde or hoje >= str(desde)):
+            onde = "GitHub (gameplay) / box (teoria)" if tipo.startswith("teoria") or tipo == "teoria" else "GitHub"
+            if tipo.startswith("teoria") or "teoria" in tipo:
+                onde = "box (teoria; GitHub delega)"
+    except Exception:
+        pass
+    pedaco = titulo or "o vídeo do dia"
+    if tipo.startswith("teoria") or "teoria" in tipo:
+        msg = f"Hoje é teoria: {pedaco}. O box produz a partir das 13h ({onde})."
+    elif "gameplay" in tipo:
+        msg = f"Hoje é gameplay: {pedaco}. Produção por {onde}, a partir das 13h (GitHub às 13:30 se estiver ativo)."
+    else:
+        msg = f"Aguardando o vídeo de hoje ({pedaco}). Produção a partir das 13h."
+    if loop_ok:
+        msg += " Loops da fábrica rodando."
+    else:
+        msg += " AVISO: loop de produção parado."
+    ev = [{"hora": agora.strftime("%H:%M:%S"), "mesa": "", "estado": "espera",
+           "msg": msg[:100]}]
+    return {
+        "canal": "@Pixel-Prosa", "data": hoje, "titulo": titulo,
+        "estado_geral": "espera", "mensagem": msg, "atualizado": agora.isoformat(timespec="seconds"),
+        "etapa_atual": None, "inicio": "", "fim": "",
+        "eventos": ev, "etapas": etapas, "canais": canais,
+        "loops": {"producao": loop_ok},
+    }
 
 
 def extract_ultimo(agenda: dict, hist_text: str, data: str, titulo: str) -> dict:
@@ -213,8 +304,21 @@ def montar_historico(hist_text: str) -> dict:
                      "titulo": v.get("titulo") or "", "url": url, "thumb_src": v.get("thumb") or ""}
     # 28/11/2026: painel/repo público não mostra vídeo de tema bloqueado (Roblox, GTA 6) que ficou privado
     _bloq = re.compile(r"(?i)\broblox\b|\bgta[\s_-]*(6|vi)\b|grand\s+theft\s+auto[\s:_-]*(6|vi)\b")
-    vids = {k: v for k, v in vids.items() if not _bloq.search(v.get("titulo") or "")}
-    ordem = sorted(vids.values(), key=lambda v: v["data"], reverse=True)
+    _priv = ids_privados_box()
+    vids = {k: v for k, v in vids.items()
+            if not _bloq.search(v.get("titulo") or "")
+            and video_id_url(v.get("url") or k) not in _priv}
+    # completa data vazia/inválida com a data achada no historico.md (ex.: publicados.json com data="pacote-short")
+    por_id = {}
+    for ln in (HIST_SRC.read_text(encoding="utf-8") if HIST_SRC.is_file() else "").splitlines():
+        m = re.search(r"(20\d\d-\d\d-\d\d)", ln)
+        uid = video_id_url(ln)
+        if m and uid:
+            por_id[uid] = m.group(1)
+    for v in vids.values():
+        if not DATE_RE.fullmatch(v.get("data") or ""):
+            v["data"] = por_id.get(video_id_url(v.get("url") or ""), "")
+    ordem = sorted(vids.values(), key=lambda v: v["data"] or "0000-00-00", reverse=True)
     out, longo = [], None
     for i, v in enumerate(ordem[:7]):
         out.append({"data": v["data"] if DATE_RE.fullmatch(v["data"]) else "", "tipo": v["tipo"],
@@ -242,7 +346,15 @@ def copiar_dados() -> bool:
     raw = json.loads(STATUS_SRC.read_text(encoding="utf-8"))
     agenda_raw = json.loads(AGENDA_SRC.read_text(encoding="utf-8")) if AGENDA_SRC.is_file() else {}
     hist = HIST_SRC.read_text(encoding="utf-8") if HIST_SRC.is_file() else ""
+    hoje = time.strftime("%Y-%m-%d")
+    # Se o status é de um run anterior (ou "pronto" de outro dia), o painel público mostra o retrato de HOJE.
+    if not (raw.get("data") == hoje and raw.get("estado_geral") in ("trabalhando", "pronto", "erro")):
+        raw = montar_retrato(hoje, agenda_raw)
     status = sanitize_status(raw)
+    if raw.get("canais"):
+        status["canais"] = raw["canais"]
+    if raw.get("loops"):
+        status["loops"] = raw["loops"]
     notas = load_notas(raw.get("data") or "")
     for e in status["etapas"]:
         if not e.get("nota") and notas.get(e["id"]):

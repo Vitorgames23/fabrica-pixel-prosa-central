@@ -2,58 +2,65 @@
   "canal": "@Pixel-Prosa",
   "dias": [
     {
-      "data": "2026-11-23",
-      "dia_semana": "segunda",
-      "horario": "15:00",
-      "categoria": "Teoria",
-      "tema": "Teoria: os Pikachu novos de Pokémon Winds e Waves e o segredo do vento e das ondas",
-      "status": "planejado"
-    },
-    {
-      "data": "2026-11-24",
-      "dia_semana": "terça",
-      "horario": "15:00",
-      "categoria": "Gameplay",
-      "tema": "IA joga javascript-breakout de verdade — gameplay gravado no computador",
-      "status": "planejado"
-    },
-    {
-      "data": "2026-11-25",
-      "dia_semana": "quarta",
-      "horario": "15:00",
-      "categoria": "Teoria",
-      "tema": "Teoria: que árvore amaldiçoada é essa? O novo DRAGON QUEST de celular",
-      "status": "planejado"
-    },
-    {
-      "data": "2026-11-26",
-      "dia_semana": "quinta",
-      "horario": "15:00",
-      "categoria": "Gameplay",
-      "tema": "IA joga JavaScript-Snake de verdade — gameplay gravado no computador",
-      "status": "planejado"
-    },
-    {
-      "data": "2026-11-27",
-      "dia_semana": "sexta",
-      "horario": "15:00",
-      "categoria": "Teoria",
-      "tema": "Teoria: quem vai ser sua dupla na Duel Academy? Yu-Gi-Oh! TAG FORCE GX",
-      "status": "planejado"
-    },
-    {
-      "data": "2026-11-28",
-      "dia_semana": "sábado",
-      "horario": "15:00",
-      "categoria": "Gameplay",
-      "tema": "IA joga Hextris de verdade — gameplay gravado no computador",
-      "status": "planejado"
-    },
-    {
       "data": "2026-11-29",
       "dia_semana": "domingo",
       "horario": "15:00",
       "categoria": "Teoria",
+      "tipo": "teoria",
+      "tema": "Teoria: os Pikachu novos de Pokémon Winds e Waves e o segredo do vento e das ondas",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-11-30",
+      "dia_semana": "segunda",
+      "horario": "15:00",
+      "categoria": "Gameplay",
+      "tipo": "gameplay",
+      "tema": "IA joga javascript-pong (tênis retrô) de verdade — gameplay gravado no computador",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-01",
+      "dia_semana": "terça",
+      "horario": "15:00",
+      "categoria": "Teoria",
+      "tipo": "teoria",
+      "tema": "Teoria: que árvore amaldiçoada é essa? O novo DRAGON QUEST de celular",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-02",
+      "dia_semana": "quarta",
+      "horario": "15:00",
+      "categoria": "Gameplay",
+      "tipo": "gameplay",
+      "tema": "IA joga minesweeper (campo minado) de verdade — gameplay gravado no computador",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-03",
+      "dia_semana": "quinta",
+      "horario": "15:00",
+      "categoria": "Teoria",
+      "tipo": "teoria",
+      "tema": "Teoria: quem vai ser sua dupla na Duel Academy? Yu-Gi-Oh! TAG FORCE GX",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-04",
+      "dia_semana": "sexta",
+      "horario": "15:00",
+      "categoria": "Gameplay",
+      "tipo": "gameplay",
+      "tema": "IA joga t-rex-runner (dinossauro do Chrome) de verdade — gameplay gravado no computador",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-05",
+      "dia_semana": "sábado",
+      "horario": "15:00",
+      "categoria": "Teoria",
+      "tipo": "teoria",
       "tema": "Teoria: os Pikachu novos de Pokémon Winds e Waves e o segredo do vento e das ondas",
       "status": "planejado"
     }

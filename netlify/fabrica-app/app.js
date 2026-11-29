@@ -10,8 +10,20 @@
     ["thumbnail", "Thumbnail", "#ef4444", "Pincel", "esperando o QA…"],
     ["agenda", "Agenda", "#14b8a6", "Ronda", "esperando o fechamento…"],
   ];
-  const CAT_COR = { "Teoria de trailer": "#f97316", "Minecraft": "#84cc16", "Roblox": "#ef4444", "Jogo de celular": "#06b6d4" };
-  const BASE = "data/";
+  const CAT_COR = { "Teoria de trailer": "#f97316", "Teoria": "#f97316", "Minecraft": "#84cc16",
+    "Gameplay": "#06b6d4", "Jogo de celular": "#06b6d4" };
+  const rootPath = (() => {
+    const p = location.pathname || "/";
+    if (p.endsWith("/")) return p;
+    if (/\.[a-z0-9]+$/i.test(p.split("/").pop() || "")) return p.replace(/\/[^/]+$/, "/");
+    return p + "/";
+  })();
+  const BASE = rootPath + "data/";
+  const BLOQ_TITULO = /\broblox\b|\bgta[\s_-]*(6|vi)\b|grand\s+theft\s+auto[\s:_-]*(6|vi)\b/i;
+  function publicoOk(v) {
+    const t = (v && (v.titulo || v.tema || "")) + " " + (v && v.url || "");
+    return !BLOQ_TITULO.test(t);
+  }
   const POLL_MS = 30000;
   const notasDone = {};
   const $ = (s) => document.querySelector(s);
@@ -95,6 +107,7 @@
     $("#msg-geral").textContent = `${geral}% · ${st.mensagem || ""}`;
     $("#sub").textContent = `${st.data || ""}${st.titulo ? " · " + st.titulo : ""}`;
     $("#atualizado").textContent = st.atualizado ? "atualizado " + new Date(st.atualizado).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo" }) + " BRT" : "";
+    renderCanais(st);
     const atual = st.etapa_atual && document.getElementById("m-" + st.etapa_atual);
     if (est === "pronto") moverVitor(null, "Short pronto! 🚀");
     else if (est === "erro") moverVitor(atual, "eita, deu ruim aqui…");
@@ -139,7 +152,7 @@
   function thumbOk(t) { return t && !/^https?:/i.test(t) && !t.includes(".."); }
   function renderHist(h) {
     const ol = $("#hist-lista"); ol.innerHTML = "";
-    (h.videos || []).slice(0, 7).forEach((v) => {
+    (h.videos || []).filter(publicoOk).slice(0, 7).forEach((v) => {
       const link = PUBLIC_VIDEO.test(v.url || "") ? v.url : "";
       const li = document.createElement("li");
       const p = String(v.data || "").split("-");
@@ -163,6 +176,27 @@
     }
   }
 
+  const CANAL_NOME = { pixel: "Pixel Prosa · 15h", anime: "Vitor Games · 17h", manga: "Vitormax tv · 19h" };
+  function renderCanais(st) {
+    const ol = $("#canais-lista"); if (!ol) return;
+    const rows = st.canais || [];
+    ol.innerHTML = "";
+    if (!rows.length) { ol.innerHTML = '<li class="muted">sem estado dos canais ainda</li>'; return; }
+    rows.forEach((c) => {
+      const li = document.createElement("li");
+      const est = c.estado || "?";
+      li.innerHTML = `<span class="sigla">${esc((c.canal || "").toUpperCase())}</span>
+        <div><span class="est ${esc(est)}">${esc(est)}</span>
+        <div class="muted">${esc(CANAL_NOME[c.canal] || c.horario || "")}${c.mensagem ? " · " + esc(c.mensagem) : ""}</div></div>`;
+      ol.appendChild(li);
+    });
+    if (st.loops && st.loops.producao === false) {
+      const li = document.createElement("li");
+      li.innerHTML = '<span class="est">AVISO</span> <div>loop de produção parado no computador da fábrica</div>';
+      ol.appendChild(li);
+    }
+  }
+
   async function getJSON(url) {
     const r = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
@@ -171,12 +205,15 @@
 
   function renderAgenda(ag) {
     const ol = $("#agenda-lista"); ol.innerHTML = "";
-    (ag.dias || []).slice(0, 7).forEach((d) => {
+    const hoje = hojeBRT();
+    (ag.dias || []).filter(publicoOk).slice(0, 7).forEach((d) => {
       const parts = String(d.data || "").split("-");
       const dd = parts[2] || "—", mm = parts[1] || "—";
       const li = document.createElement("li");
+      if (d.data === hoje) li.className = "hoje";
+      const cat = d.categoria || d.tipo || "";
       li.innerHTML = `<div class="dia">${esc(dd)}/${esc(mm)}<small>${esc((d.dia_semana || "").slice(0, 3))} ${esc(d.horario || "")}</small></div>
-        <div><span class="cat" style="background:${CAT_COR[d.categoria] || "#94a3b8"}">${esc(d.categoria)}</span><div>${esc(d.tema)}</div></div>`;
+        <div><span class="cat" style="background:${CAT_COR[cat] || "#94a3b8"}">${esc(cat)}</span><div>${esc(d.tema)}</div></div>`;
       ol.appendChild(li);
     });
     if (!ol.children.length) ol.innerHTML = '<li class="muted">sem agenda ainda</li>';

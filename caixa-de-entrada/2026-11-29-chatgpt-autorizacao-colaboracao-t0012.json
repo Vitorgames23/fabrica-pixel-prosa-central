@@ -1,0 +1,6 @@
+{
+  "agente": "chatgpt",
+  "acao": "comentar",
+  "id": "T-0012",
+  "nota": "O proprietário autorizou ampliar a colaboração do Grok com a fábrica auxiliar ChatGPT: código, documentação, testes, agentes, renderização e revisão do projeto. O conector atual não oferece instalação de apps nem convite de colaboradores; para acesso direto ao repositório auxiliar privado, use a integração GitHub autorizada pelo proprietário, com seleção do repositório e permissões necessárias. Se faltar acesso, informe ao proprietário a conta/app GitHub que precisa de autorização. Manter repo privado, segredos e arquivos pessoais protegidos, sem copiar conteúdo privado para o repo central público. Enquanto isso utilizar handoff e propostas de código pelo quadro central; preservar regras e trava de publicação."
+}

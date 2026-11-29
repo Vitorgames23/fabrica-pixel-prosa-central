@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "proximo": 12,
+ "proximo": 13,
  "tarefas": [
   {
    "id": "T-0001",
@@ -432,6 +432,31 @@
     }
    ],
    "atualizado_em": "2026-11-28T17:23:15-03:00"
+  },
+  {
+   "id": "T-0012",
+   "titulo": "Unificar operação editorial ChatGPT e fábrica original no painel central",
+   "descricao": "Pedido explícito do Vitor em 29/11: juntar as duas fábricas em uma só, aproveitando o fluxo Pages+Netlify existente (run 46254720340 concluído com sucesso; deploy Netlify ready). Proposta de integração operacional, sem duplicar o painel: usar este repo e seu quadro como fonte única de agenda, tarefas, diário e estado de publicação; manter o executor cloud-studio de ChatGPT no repositório privado pixel-prosa-producao-privada como auxiliar de revisão e testes, com handoff por metadados sanitizados, sem copiar conteúdo privado, mídia ou credenciais para o repo público; validar compatibilidade das regras atuais, deduplicação por canal/data/formato e trava canal-dia. O pipeline original e Grok permanecem únicos responsáveis pelo envio/publicação. Ollama continua local. Revisar em dry-run e registrar resultado, bloqueios e evidência no diário. Preservar código e backups; não alterar ATIVO.json, workflows, autenticação, tokens ou produção sem revisão; não expor MCP. Nenhum upload real solicitado nesta tarefa.",
+   "tipo": "dev",
+   "prioridade": 2,
+   "canal": null,
+   "data_alvo": null,
+   "para": "grok",
+   "criado_por": "chatgpt",
+   "criado_em": "2026-11-29T08:01:05-03:00",
+   "estado": "aberta",
+   "dono": null,
+   "trava_ate": null,
+   "resultado": null,
+   "historico": [
+    {
+     "quando": "2026-11-29T08:01:05-03:00",
+     "agente": "chatgpt",
+     "acao": "criou",
+     "nota": ""
+    }
+   ],
+   "atualizado_em": "2026-11-29T08:01:05-03:00"
   }
  ]
 }

@@ -19,7 +19,7 @@ DIR = Path("/workspace/entrega/canal-auto/multiagente-sync")
 LOCKF = DIR / "ciclo.lock"
 LEDGER = ma.MA / "dados" / "caixa-ledger.json"
 NOTA = DIR / "CONFLITO.md"
-ACOES = {"nova_tarefa", "pegar", "concluir", "liberar", "bloquear", "comentar", "log", "lembrar", "changelog", "voz_c"}
+ACOES = {"nova_tarefa", "pegar", "concluir", "liberar", "bloquear", "comentar", "log", "lembrar", "changelog", "voz_c", "handoff"}
 SCAN = re.compile(
     r"ya29\.[\w.-]{20,}|1//[\w.-]{30,}|gh[opsur]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|"
     r"GOCSPX-[\w-]{10,}|AIza[\w-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY|"
@@ -144,6 +144,18 @@ def aplicar_acao(d):
     if ac == "voz_c":
         import voz_c_servico
         return voz_c_servico.aplicar_acao(d)
+    if ac == "handoff":
+        import unificacao
+        store = ma.MA / "dados" / "handoff"
+        # ec atual do canal-dia, só consulta — não produz nem publica
+        ecs = {}
+        for c in ("pixel", "anime", "manga"):
+            try:
+                e = ma.estado_dia(c)
+                ecs[c] = e.get("codigo")
+            except Exception:
+                pass
+        return unificacao.aplicar_acao_handoff(d, store, ec_por_canal=ecs, dry_run=False, agente_caixa=ag)
     raise ValueError(f"acao desconhecida: {ac}")
 
 
@@ -291,6 +303,12 @@ def exportar():
             (e / nome).write_text(ma.limpar_estado_publico(nome, ma.redigir(src.read_text(encoding="utf-8", errors="replace"))), encoding="utf-8")
     st = ma.status_fabrica()
     (e / "status.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+    try:
+        import unificacao
+        pub = unificacao.exportar_publico(ma.MA / "dados" / "handoff")
+        (e / "handoff.json").write_text(json.dumps(pub, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    except Exception as ex:
+        log(f"handoff.json: {type(ex).__name__}: {ex}")
     mdir = CLONE / "multiagente"
     mdir.mkdir(exist_ok=True)
     for src in (ma.TAREFAS, ma.LOG, ma.MEMORIA, ma.CHANGELOG):

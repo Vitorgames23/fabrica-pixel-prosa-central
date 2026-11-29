@@ -46,17 +46,24 @@ jobs:
         run: |
           test -f /tmp/painel/index.html
           test -f /tmp/painel/data/status.json
+          test -f /tmp/painel/data/fabricas.json
           test -f /tmp/painel/.nojekyll
           python3 - <<'PY'
           import json, re, hashlib
           st = json.load(open("/tmp/painel/data/status.json"))
+          fab = json.load(open("/tmp/painel/data/fabricas.json"))
           assert st.get("data"), "status sem data"
+          assert fab.get("fonte_unica", {}).get("repo") == "Vitorgames23/fabrica-pixel-prosa-central"
+          ids = [f.get("id") for f in fab.get("fabricas") or []]
+          assert ids == ["original", "chatgpt-auxiliar"], ids
+          assert fab["fabricas"][0].get("publica") is True
+          assert fab["fabricas"][1].get("publica") is False
           blob = open("/tmp/painel/data/status.json","rb").read()
-          txt = blob.decode() + open("/tmp/painel/data/historico.json").read()
-          if re.search(r"(?i)roblox|gta[\s_-]*(6|vi)\b|ya29\.|GOCSPX-|github_pat_", txt):
+          txt = blob.decode() + open("/tmp/painel/data/historico.json").read() + open("/tmp/painel/data/fabricas.json").read()
+          if re.search(r"(?i)roblox|gta[\s_-]*(6|vi)\b|ya29\.|GOCSPX-|github_pat_|/home/box|127\.0\.0\.1:8795", txt):
               raise SystemExit("conteúdo recusado no painel")
           sha = hashlib.sha1(blob).hexdigest()
-          print("ok", st["data"], st["estado_geral"], "sha1", sha)
+          print("ok", st["data"], st["estado_geral"], "fabricas", ids, "sha1", sha)
           PY
       - uses: actions/upload-artifact@v4
         with:

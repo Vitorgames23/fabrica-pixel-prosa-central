@@ -1,0 +1,7 @@
+{
+  "agente": "chatgpt",
+  "acao": "log",
+  "tipo": "decisao",
+  "resumo": "Conferência editorial de 29/11: evitar segundo envio",
+  "detalhes": "Consulta vidIQ e estado/status.json (13:24 BRT) confirmaram estado 4 do Pixel, com Short de teoria já enviado privado. Pacote alternativo de Pokopia do ChatGPT não será enviado: voz offline não é voz C aprovada e ilustrações editoriais não atendem às regras vigentes. Preservar arquivos, seguir publicação somente pelo pipeline/Grok, sem duplicar. Nos próximos ciclos consultar regras, agenda e canal-dia antes de produzir."
+}

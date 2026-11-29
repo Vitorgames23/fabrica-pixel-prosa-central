@@ -1,0 +1,18 @@
+{
+ "hash_codigo": "d746056047151efdc1e559ea761bbb53235d111ff8dc6252c5d2b84a9bc6be32",
+ "testes_ok": true,
+ "testes_resumo": "57 passed, 1 warning, 11 subtests passed in 0.16s",
+ "testado_em": "2026-11-29T19:15:55-03:00",
+ "arquivos_em_producao": {
+  "super/aprender.py": "35ac387f7b31dd14",
+  "super/cli.py": "67db530d24b24574",
+  "super/resumo.py": "4435fc6efa011fb9",
+  "super/superfabrica.py": "7c954ee94d780f93",
+  "testes/test_evolucao_fatos.py": "9437ece7a85e2b9b",
+  "testes/test_integridade_roteiro_chatgpt.py": "2fee0c1def02f47c",
+  "testes/test_regressao_chatgpt_t0005.py": "e79cd113fc7352b3",
+  "testes/test_super_fabrica.py": "e9461c5e1ebec51d",
+  "testes/test_unificacao_fabricas.py": "0808753a1a5a610f"
+ },
+ "nota": "Gerado pelo box a cada sync completo. Testes rodam de novo sempre que super/ ou testes/ mudam."
+}

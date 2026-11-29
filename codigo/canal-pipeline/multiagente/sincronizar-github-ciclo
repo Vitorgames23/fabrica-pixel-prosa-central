@@ -352,6 +352,45 @@ def exportar_canal_dia_box():
             log(f"canal-dia-box {c}: {type(ex).__name__}: {ex}")
 
 
+def exportar_verificacao_producao():
+    """29/11/2026: o ChatGPT confere a produção sem acesso ao box. Roda os testes (só quando o código muda)
+    e publica estado/verificacao-producao.json com resultado + hash dos arquivos em produção. Nada secreto."""
+    import hashlib
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    raiz = ma.ROOT
+    arqs = sorted([*(raiz / "super").glob("*.py"), *(raiz / "testes").glob("test_*.py")])
+    h = hashlib.sha256()
+    hashes = {}
+    for a in arqs:
+        b = a.read_bytes(); h.update(a.name.encode()); h.update(b)
+        hashes[str(a.relative_to(raiz))] = hashlib.sha256(b).hexdigest()[:16]
+    dig = h.hexdigest()
+    cache = DIR / "verificacao-producao.json"
+    ant = {}
+    try:
+        ant = json.loads(cache.read_text(encoding="utf-8"))
+    except Exception:
+        pass
+    if ant.get("hash_codigo") != dig:
+        try:
+            r = subprocess.run([sys.executable, "-m", "pytest", "-q", "testes"], cwd=str(raiz),
+                               capture_output=True, text=True, timeout=240)
+            linhas = [l for l in (r.stdout or "").strip().splitlines() if l.strip()]
+            resumo = ma.redigir(linhas[-1] if linhas else (r.stderr or "")[-300:])
+            ok = r.returncode == 0
+        except Exception as ex:
+            resumo, ok = f"{type(ex).__name__}: {ex}", False
+        ant = {"hash_codigo": dig, "testes_ok": ok, "testes_resumo": resumo,
+               "testado_em": datetime.now(ZoneInfo("America/Sao_Paulo")).isoformat(timespec="seconds")}
+        cache.write_text(json.dumps(ant, ensure_ascii=False, indent=1), encoding="utf-8")
+    pub = dict(ant, arquivos_em_producao=hashes,
+               nota="Gerado pelo box a cada sync completo. Testes rodam de novo sempre que super/ ou testes/ mudam.")
+    (CLONE / "estado").mkdir(exist_ok=True)
+    (CLONE / "estado" / "verificacao-producao.json").write_text(json.dumps(pub, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return ant.get("testes_ok")
+
+
 def copiar_codigo_completo() -> int:
     """28/11/2026: no ciclo completo, espelha codigo/ (o fabrica-produzir do GitHub roda ESTE código)."""
     import importlib.machinery, importlib.util
@@ -418,6 +457,10 @@ def main():
         except Exception as ex:
             log(f"painel local: {type(ex).__name__}: {ex}")
         ncod = copiar_codigo_completo()
+        try:
+            log(f"verificação de produção publicada (testes_ok={exportar_verificacao_producao()})")
+        except Exception as ex:
+            log(f"verificação de produção: {type(ex).__name__}: {ex}")
         log(f"modo completo: estado/quadro + codigo/ espelhado ({ncod} arquivos conferidos; caixa NÃO é reprocessada)")
     npr = prs_para_quadro()
     if npr:

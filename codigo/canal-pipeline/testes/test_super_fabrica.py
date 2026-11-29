@@ -135,3 +135,19 @@ def test_limite_duracao_respeita_perfil_do_canal():
         lim = SF.limite_duracao(c)
         assert lim <= 178
     assert SF.limite_duracao("anime") <= 150
+
+
+def test_analise_ignora_video_de_outro_trailer():
+    import resumo as R
+    of, o = "Hollow Knight: Silksong - Release Trailer", "Hollow Knight: Silksong"
+    assert R.outro_trailer("Hollow Knight: Silksong Sea of Sorrow - Launch Trailer REACTION", of, o)
+    assert R.outro_trailer("Honest Game Trailers | Hollow Knight Silksong", of, o)
+    assert not R.outro_trailer("Hollow Knight: Silksong RELEASE TRAILER Reaction!", of, o)
+    assert not R.outro_trailer("The Ultimate Hollow Knight: Silksong Release Date Trailer Analysis", of, o)
+    assert not R.outro_trailer("SAKAMOTO DAYS Season 2 Official Trailer Reaction", "SAKAMOTO DAYS Season 2 | Official Trailer | Netflix", "SAKAMOTO DAYS Season 2")
+
+
+def test_plataformas_nao_viram_personagens():
+    import resumo as R
+    for w in ("steam", "xbox", "nintendo", "playstation", "release", "game"):
+        assert w in R.NAO_PERSONAGEM

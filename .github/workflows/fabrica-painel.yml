@@ -86,7 +86,9 @@ jobs:
     timeout-minutes: 15
     env:
       NETLIFY_SITE_ID: 0ad9b747-5f3f-4277-be48-de9b21b07dd1
-      NETLIFY_PROD: ${{ (inputs.netlify_prod == false || inputs.netlify_prod == 'false') && 'false' || 'true' }}
+      # Em push/agenda sempre --prod. Preview só se dispatch/call mandar netlify_prod=false.
+      # (boolean vazio no push vira false no contexto inputs; não usar isso sozinho.)
+      INPUT_NETLIFY_PROD: ${{ inputs.netlify_prod }}
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -109,7 +111,13 @@ jobs:
           cod=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" "https://api.netlify.com/api/v1/sites/$NETLIFY_SITE_ID")
           echo "diagnóstico: token com ${#NETLIFY_AUTH_TOKEN} caracteres; GET site -> HTTP $cod"
           [ "$cod" = "200" ] || { echo "::error::token recusado pela API (HTTP $cod)"; exit 1; }
-          flag=""; [ "$NETLIFY_PROD" = "false" ] || flag="--prod"
+          flag="--prod"
+          case "$GITHUB_EVENT_NAME" in
+            workflow_dispatch|workflow_call)
+              if [ "$INPUT_NETLIFY_PROD" = "false" ]; then flag=""; fi
+              ;;
+          esac
+          echo "evento=$GITHUB_EVENT_NAME prod_flag=${flag:-(preview)}"
           npx --yes netlify-cli@latest deploy --dir /tmp/painel --site "$NETLIFY_SITE_ID" $flag \
             --message "painel único (Pages+Netlify) run ${GITHUB_RUN_ID}" --no-build 2>&1 \
             | grep -v -E "EBADENGINE|npm warn|^\s*(package|required|current):|^\s*}\s*$" \

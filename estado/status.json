@@ -1,5 +1,5 @@
 {
- "quando": "2026-11-29T13:09:18-03:00",
+ "quando": "2026-11-29T13:14:22-03:00",
  "data": "2026-11-29",
  "loop": {
   "pid": "4716",
@@ -39,8 +39,8 @@
    "mensagem": "manga 2026-11-29: PENDENTE"
   }
  ],
- "ollama": "{\"version\":\"0.40.16\"}",
- "disco_livre_gb": 4.7,
+ "ollama": "desligado",
+ "disco_livre_gb": 4.4,
  "tarefas_abertas": 5,
  "tarefas_em_andamento": 0
 }

@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Formato RESUMO + ANÁLISE com imagens (alias de: super-fabrica resumo). Ajuda: fabrica-resumo --help
+export TZ=America/Sao_Paulo
+exec /home/box/canalenv/bin/python3 /home/box/tools/canal-pipeline/super/resumo.py "$@"

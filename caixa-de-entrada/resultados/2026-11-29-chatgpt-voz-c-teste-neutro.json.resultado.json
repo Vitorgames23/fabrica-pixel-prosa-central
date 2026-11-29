@@ -1,0 +1,10 @@
+{
+ "ok": true,
+ "resultado": {
+  "id": "chatgpt-voz-c-teste-2911",
+  "estado": "enfileirado",
+  "quando": "2026-11-29T14:33:36-03:00",
+  "pasta": "2026-11-29-chatgpt-voz-c-teste-2911",
+  "aviso": "áudio não vai para o GitHub; quando pronto, só metadados no repo e o arquivo na pasta privada do Drive"
+ }
+}

@@ -8,3 +8,4 @@
 | 2026-11-21 | IA joga o dinossauro do Chrome (recorde 4911) — Short 2:49, 17h | IA JOGA o dinossauro do Chrome (recorde 4911) | gameplay próprio | publicado https://youtube.com/shorts/cyMJaG36v9M |
 - 2026-11-28 Hextris gameplay https://youtube.com/shorts/TGlDofBbCEc (público, comentário fixado)
 | 2026-11-28 | gameplay hextris (recorde 2593, Short 2:49) | PÚBLICO https://youtube.com/shorts/TGlDofBbCEc — sem reivindicação |
+| 2026-11-29 | teoria Pikachu Winds e Waves (Mr. Windychu) | PÚBLICO https://youtube.com/shorts/bHhbZo7XnFc — sem comentário fixado

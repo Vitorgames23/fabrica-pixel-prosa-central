@@ -1,0 +1,19 @@
+{
+ "versao": 1,
+ "atualizado_em": "2026-11-29T14:40:00-03:00",
+ "nota": "Parâmetros que o auto-aprimoramento pode ajustar, sempre dentro de LIMITES. Mudança só vale do dia seguinte em diante e só depois de passar nos testes.",
+ "valores": {
+  "anime": {"fala_sobre_trailer_max": 0.62, "voz_base_rate": -5, "gancho": "pergunta", "imagens_intro": 3, "n_fontes": 4, "dur_alvo_s": 150},
+  "manga": {"fala_sobre_trailer_max": 0.62, "voz_base_rate": -5, "gancho": "pergunta", "imagens_intro": 3, "n_fontes": 4, "dur_alvo_s": 130},
+  "pixel": {"fala_sobre_trailer_max": 0.55, "voz_base_rate": -5, "gancho": "pergunta", "imagens_intro": 3, "n_fontes": 4, "dur_alvo_s": 170}
+ },
+ "limites": {
+  "fala_sobre_trailer_max": [0.35, 0.75],
+  "voz_base_rate": [-10, 0],
+  "gancho": ["pergunta", "direto"],
+  "imagens_intro": [2, 4],
+  "n_fontes": [3, 6],
+  "dur_alvo_s": [90, 178]
+ },
+ "historico": []
+}

@@ -262,19 +262,27 @@ def similaridade(a: str, b: str) -> float:
 
 
 def transcrever(path: Path) -> str:
-    os.environ.setdefault("HF_HOME", "/home/box/tools/hf-cache")
-    from faster_whisper import WhisperModel
-    import numpy as np
-    y = np.frombuffer(
-        subprocess.run(
-            [str(FFMPEG), "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
-            capture_output=True, check=True, timeout=60,
-        ).stdout,
-        np.float32,
+    """ASR no dubenv (faster-whisper small, só cache local). O python do ciclo não tem o módulo."""
+    py = Path(os.environ.get("VOZ_C_ASR_PYTHON", "/home/box/dubenv/bin/python"))
+    if not py.is_file():
+        raise RuntimeError("python do ASR (dubenv) não encontrado")
+    code = (
+        "import os,sys,subprocess,numpy as np\n"
+        "os.environ.setdefault('HF_HOME','/home/box/tools/hf-cache')\n"
+        "from faster_whisper import WhisperModel\n"
+        "audio,ffmpeg=sys.argv[1],sys.argv[2]\n"
+        "y=np.frombuffer(subprocess.run([ffmpeg,'-v','error','-i',audio,'-f','f32le','-ac','1','-ar','16000','-'],"
+        "capture_output=True,check=True).stdout,np.float32)\n"
+        "m=WhisperModel(os.environ.get('WHISPER_MODELO','small'),device='cpu',compute_type='int8',local_files_only=True)\n"
+        "segs,_=m.transcribe(y,language='pt',word_timestamps=False,vad_filter=False)\n"
+        "print(' '.join((s.text or '').strip() for s in segs if (s.text or '').strip()))\n"
     )
-    m = WhisperModel(os.environ.get("WHISPER_MODELO", "small"), device="cpu", compute_type="int8", local_files_only=True)
-    segs, _ = m.transcribe(y, language="pt", word_timestamps=False, vad_filter=False)
-    return " ".join((s.text or "").strip() for s in segs if (s.text or "").strip())
+    env = dict(os.environ)
+    env.setdefault("HF_HOME", "/home/box/tools/hf-cache")
+    r = subprocess.run([str(py), "-c", code, str(path), str(FFMPEG)], capture_output=True, text=True, timeout=180, env=env)
+    if r.returncode != 0:
+        raise RuntimeError(((r.stderr or r.stdout or "")[-300:]).strip() or "asr falhou")
+    return (r.stdout or "").strip()
 
 
 def validar(path: Path, roteiro: str, info: dict) -> dict:
@@ -389,7 +397,7 @@ def renderizar(job: dict) -> dict:
         "formato": "mp3",
         "hash_sha256": sha,
         "validacao": "ok" if rel["ok"] else "falhou",
-        "validacao_detalhe": {k: rel[k] for k in ("ok", "duracao_ok", "silencio_ok", "pronuncia_ok", "wpm", "silencio_pct", "pronuncia_versao") if k in rel},
+        "validacao_detalhe": {k: rel[k] for k in ("ok", "duracao_ok", "silencio_ok", "pronuncia_ok", "wpm", "silencio_pct", "pronuncia_versao", "asr") if k in rel},
         "teste": bool(job.get("teste")),
         "pasta": pasta.name,
         "arquivo_local": str(saida),

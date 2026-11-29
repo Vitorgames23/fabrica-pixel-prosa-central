@@ -1,18 +1,18 @@
 {
- "quando": "2026-11-29T13:24:28-03:00",
+ "quando": "2026-11-29T13:47:18-03:00",
  "data": "2026-11-29",
  "loop": {
   "pid": "4716",
   "rodando": true,
   "ultimas_linhas": [
-   "2026-11-29 teoria teoria:pokemon-winds-waves | Teoria: os Pikachu novos de Pokémon Winds e Waves e o segredo do vento e das ondas",
    "2026-11-30 gameplay pong | IA joga javascript-pong (tênis retrô) de verdade — gameplay gravado no computador",
    "2026-12-01 teoria teoria:dragon-quest-cursed-tree | Teoria: que árvore amaldiçoada é essa? O novo DRAGON QUEST de celular",
    "2026-12-02 gameplay campominado | IA joga minesweeper (campo minado) de verdade — gameplay gravado no computador",
    "2026-12-03 teoria teoria:yugioh-tag-force-gx | Teoria: quem vai ser sua dupla na Duel Academy? Yu-Gi-Oh! TAG FORCE GX",
    "2026-12-04 gameplay dino | IA joga t-rex-runner (dinossauro do Chrome) de verdade — gameplay gravado no computador",
    "2026-12-05 teoria teoria:pokemon-winds-waves | Teoria: os Pikachu novos de Pokémon Winds e Waves e o segredo do vento e das ondas",
-   "[2026-11-29 13:22:55 -03] pulso: 2026-11-29 13:22:55 -03 hoje=2026-11-29 hora=13 ocupado=nao pixel=4 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
+   "[2026-11-29 13:22:55 -03] pulso: 2026-11-29 13:22:55 -03 hoje=2026-11-29 hora=13 ocupado=nao pixel=4 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
+   "[2026-11-29 13:45:41 -03] pulso: 2026-11-29 13:45:41 -03 hoje=2026-11-29 hora=13 ocupado=nao pixel=4 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
   ]
  },
  "desligado": false,

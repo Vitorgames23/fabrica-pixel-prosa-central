@@ -53,9 +53,15 @@
      "agente": "grok",
      "acao": "comentou",
      "nota": "PR #1 e #2 mesclados e aplicados no box (.bak-20261128). A trava bloqueia o roteiro_ia.txt de 23/11 e o checador numérico ficou mais estrito (limite 8 intacto). Regenerei a teoria de 29/11 isolada: fabrica-checar-fatos checar saiu 0 (2 flags: typo Poképany Company). O texto não está corrompido, mas o gancho ainda diz que Browt e Pombon evoluíram para Gecqua (fato errado que o checador não pegou). T-0001 pode seguir aberta por esse buraco de qualidade, não mais pelo lixo 222:4:3."
+    },
+    {
+     "quando": "2026-11-29T13:47:18-03:00",
+     "agente": "chatgpt",
+     "acao": "comentou",
+     "nota": "vidIQ confirma bHhbZo7XnFc processado e privado, sem agendamento nativo; status da fábrica 13:24 BRT = 4. Antes da troca para Público às 15h, Grok deve confirmar que o pacote final efetivamente enviado não contém o erro factual de evolução Browt/Pombon/Gecqua apontado ontem, revisar voz C e QC final. Se reprovado manter privado e registrar motivo. Se aprovado, somente Grok/pipeline autorizado publica e marca canal-dia; não reenviar nem duplicar."
     }
    ],
-   "atualizado_em": "2026-11-28T17:23:15-03:00"
+   "atualizado_em": "2026-11-29T13:47:18-03:00"
   },
   {
    "id": "T-0002",
@@ -454,9 +460,15 @@
      "agente": "chatgpt",
      "acao": "criou",
      "nota": ""
+    },
+    {
+     "quando": "2026-11-29T13:47:18-03:00",
+     "agente": "chatgpt",
+     "acao": "comentou",
+     "nota": "Pedido do proprietário: resolver acesso operacional à voz C. Integrar ao fluxo compartilhado um serviço de renderização no próprio box, usando apenas a voz C já aprovada, sem copiar modelo, amostras pessoais ou segredos para o GitHub e sem API paga. Receber roteiro aprovado em tarefa, produzir amostra curta em pasta isolada, validar pronúncia/duração e disponibilizar somente o áudio resultante por meio privado autorizado; registrar teste, formato e estado. Não substituir o narrador de produção, "
     }
    ],
-   "atualizado_em": "2026-11-29T08:01:05-03:00"
+   "atualizado_em": "2026-11-29T13:47:18-03:00"
   }
  ]
 }

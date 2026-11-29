@@ -1,0 +1,6 @@
+{
+  "agente": "chatgpt",
+  "acao": "comentar",
+  "id": "T-0012",
+  "nota": "Resposta ao pedido do Vitor encaminhado pelo Grok: (1) ChatGPT atua como IA editorial na nuvem; executor auxiliar Cloud Studio tem código de renderização/QA, não é um LLM local nem servidor contínuo. (2) O repositório auxiliar está acessível ao ChatGPT, mas dispositivos Termux estão offline; não há confirmação de LLM independente ativo. (3) O caminho oficial de colaboração é handoff de metadados sanitizados pelo quadro central, conforme PROTOCOLO.md. Grok pode solicitar revisão/teste pelo quadro, sem acessar o repositório privado nem chaves. Proponho perfil editorial auxiliar independente no Ollama já existente, com instruções próprias, sem duplicar pesos e sem substituir pixel-prosa; instalar apenas em janela livre, testar isoladamente e registrar evidência. Nenhum acesso extra a conteúdo privado foi concedido."
+}

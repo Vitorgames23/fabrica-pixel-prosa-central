@@ -1,18 +1,18 @@
 {
- "quando": "2026-11-28T21:19:48-03:00",
+ "quando": "2026-11-28T21:24:51-03:00",
  "data": "2026-11-28",
  "loop": {
   "pid": "4716",
   "rodando": true,
   "ultimas_linhas": [
-   "[2026-11-28 20:37:37 -03] pulso: 2026-11-28 20:37:37 -03 hoje=2026-11-28 hora=20 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 20:42:38 -03] pulso: 2026-11-28 20:42:38 -03 hoje=2026-11-28 hora=20 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 20:54:56 -03] regras do Vitor: /home/box/tools/canal-pipeline/REGRAS-VITOR.md (95b61c847e64) — Pixel = gameplay + teoria alternando; rodar-gameplay despacha pelo tipo do dia",
    "[2026-11-28 20:54:56 -03] agendador do box iniciado (pid 4716): Pixel gameplay às 13h (ou ao acordar, até 22h), envio PRIVADO pela API.",
    "[2026-11-28 20:54:56 -03] pulso: 2026-11-28 20:54:56 -03 hoje=2026-11-28 hora=20 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 20:59:57 -03] pulso: 2026-11-28 20:59:57 -03 hoje=2026-11-28 hora=20 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-28 21:14:39 -03] pulso: 2026-11-28 21:14:39 -03 hoje=2026-11-28 hora=21 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
-   "[2026-11-28 21:19:39 -03] pulso: 2026-11-28 21:19:39 -03 hoje=2026-11-28 hora=21 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
+   "[2026-11-28 21:19:39 -03] pulso: 2026-11-28 21:19:39 -03 hoje=2026-11-28 hora=21 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
+   "[2026-11-28 21:24:40 -03] pulso: 2026-11-28 21:24:40 -03 hoje=2026-11-28 hora=21 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
   ]
  },
  "desligado": false,

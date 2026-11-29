@@ -19,8 +19,7 @@ DIR = Path("/workspace/entrega/canal-auto/multiagente-sync")
 LOCKF = DIR / "ciclo.lock"
 LEDGER = ma.MA / "dados" / "caixa-ledger.json"
 NOTA = DIR / "CONFLITO.md"
-ACOES = {"nova_tarefa", "pegar", "concluir", "liberar", "bloquear", "comentar", "log", "lembrar", "changelog", "voz_c"}
-ACOES = {"nova_tarefa", "pegar", "concluir", "liberar", "bloquear", "comentar", "log", "lembrar", "changelog", "handoff"}
+ACOES = {"nova_tarefa", "pegar", "concluir", "liberar", "bloquear", "comentar", "log", "lembrar", "changelog", "voz_c", "handoff"}
 SCAN = re.compile(
     r"ya29\.[\w.-]{20,}|1//[\w.-]{30,}|gh[opsur]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|"
     r"GOCSPX-[\w-]{10,}|AIza[\w-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY|"

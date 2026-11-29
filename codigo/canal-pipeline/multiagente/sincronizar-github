@@ -4,8 +4,7 @@
   sincronizar-github [--sem-push] [--repo Vitorgames23/fabrica-pixel-prosa-central] [--clone DIR]
 
 Sentido GitHub -> fábrica: arquivos *.json em caixa-de-entrada/ (escritos pelo ChatGPT/Vitor) viram ações no quadro
-  (nova_tarefa, pegar, concluir, liberar, bloquear, comentar, log, lembrar, changelog, voz_c). Agente aceito pelo repo:
-  (nova_tarefa, pegar, concluir, liberar, bloquear, comentar, log, lembrar, changelog, handoff). Agente aceito pelo repo:
+  (nova_tarefa, pegar, concluir, liberar, bloquear, comentar, log, lembrar, changelog, voz_c, handoff). Agente aceito pelo repo:
   só "chatgpt" ou "vitor" (grok/ollama escrevem direto no box). Processado -> caixa-de-entrada/processados/ (git mv,
   nada é apagado), com o resultado gravado em caixa-de-entrada/resultados/<arquivo>.resultado.json.
 Sentido fábrica -> GitHub: codigo/ (canal-pipeline sem .bak, cache, jogos de terceiros, segredos), estado/ (agenda,

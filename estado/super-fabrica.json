@@ -1,7 +1,7 @@
 {
  "data": "2026-11-29",
- "agora": "2026-11-29T16:32:39-03:00",
- "janela_protegida": "16:00-17:30",
+ "agora": "2026-11-29T17:38:52-03:00",
+ "janela_protegida": null,
  "producao_ocupada": false,
  "canais": {
   "pixel": {
@@ -18,7 +18,7 @@
    }
   },
   "anime": {
-   "estado": "PRIVADO",
+   "estado": "FEITO",
    "formato": "resumo",
    "github_ativo": false,
    "parametros": {

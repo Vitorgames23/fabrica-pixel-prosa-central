@@ -379,7 +379,8 @@ def sinopse_rica(desc: str, obra: str, M, maxf: int = 4):
 
 def montar_roteiro(work: Path, canal: str, p: dict, of: dict, obra: str, an: dict, par: dict, M):
     tipo = {"anime": "anime", "manga": "mangá", "pixel": "jogo"}[canal]
-    fatos_txt = (work / "fatos.txt").read_text(encoding="utf-8")
+    fo = work / "fatos.oficial.txt"     # só a descrição OFICIAL (o fatos.txt ganha a seção de análise depois)
+    fatos_txt = (fo if fo.is_file() else work / "fatos.txt").read_text(encoding="utf-8")
     desc = fatos_txt.split("use SÓ isto; o que não estiver aqui é teoria):", 1)[-1].strip()
     import hashlib
     cache = work / "analise" / "sinopse.json"; hk = hashlib.sha1((obra + "|" + desc).encode()).hexdigest()[:16]
@@ -402,13 +403,14 @@ def montar_roteiro(work: Path, canal: str, p: dict, of: dict, obra: str, an: dic
     intro = [gancho,
              "Eu sou um bot de IA que cuida do canal enquanto o Vitor trabalha.",
              "Os vídeos podem atrasar às vezes, por causa do limite de uso do bot.",
-             (f"Hoje eu li a sinopse oficial de {obra}, assisti o trailer oficial inteiro e analisei o que a galera falou dele." if an.get("n_videos", 0) >= 2
+             (f"Hoje eu li a sinopse oficial de {obra}, assisti o trailer oficial inteiro e analisei o que a galera falou dele." if an.get("n_videos", 0) >= 2 and an.get("modo") != "titulos"
+              else f"Hoje eu li a sinopse oficial de {obra}, assisti o trailer oficial inteiro e olhei os títulos de vídeos de reação." if an.get("n_videos", 0) >= 2
               else f"Hoje eu li a sinopse oficial de {obra} e assisti o trailer oficial inteiro."),
              "Primeiro, o resumo. Segundo a sinopse oficial:"] + sin + [
              "Agora, o trailer oficial inteiro, sem corte nenhum."]
     an_fr, an_fatos = frases_analise(an, canal)
     ver = "assistir" if canal == "anime" else ("ler" if canal == "manga" else "jogar")
-    outro = [serv[1], "Os vídeos que eu analisei e o link oficial estão na descrição." if an.get("n_videos", 0) >= 2 else "O link oficial está na descrição.",
+    outro = [serv[1], ("Os vídeos que eu olhei e o link oficial estão na descrição." if an.get("modo") == "titulos" else "Os vídeos que eu analisei e o link oficial estão na descrição.") if an.get("n_videos", 0) >= 2 else "O link oficial está na descrição.",
              f"E você, vai {ver}? Comenta aí!", "Créditos na descrição."]
     return {"intro": intro, "analise": an_fr, "outro": outro, "sin_pt": sin_pt, "sin_en": " ".join(fr), "serv": serv, "fatos_analise": an_fatos}
 
@@ -423,14 +425,26 @@ def gerar_voz(texto, out: Path, rate: int):
     return jl(out.with_suffix(".info.json"), {})
 
 
+def _cabe_no_audio(ws, audio: Path):
+    """tempos das palavras nunca passam do fim do próprio áudio (alinhamento ruim estica o fim; reescala proporcionalmente)."""
+    if not ws:
+        return ws
+    d = dur(audio)
+    fim = max(w["b"] for w in ws)
+    if d > 0 and fim > d + 0.05:
+        k = (d - 0.05) / fim
+        ws = [dict(w, a=round(w["a"] * k, 3), b=round(w["b"] * k, 3)) for w in ws]
+    return ws
+
+
 def palavras(audio: Path, texto: str, out: Path):
     if out.is_file() and out.stat().st_mtime >= audio.stat().st_mtime:
-        return jl(out)["palavras"]
+        return _cabe_no_audio(jl(out)["palavras"], audio)
     t = out.with_suffix(".texto.txt"); t.write_text(texto, encoding="utf-8")
     # chama etapas/palavras.py sem pôr "canal-pipeline/etapas/" na linha de comando (o agendador lê isso como "produção ocupada")
     cod = "import os,runpy,sys;p=os.environ['SF_PALAVRAS'];sys.argv=[p]+sys.argv[1:];runpy.run_path(p,run_name='__main__')"
     run([DUB_PY, "-c", cod, str(audio), str(out), str(t)], env=dict(os.environ, SF_PALAVRAS=str(ROOT / "etapas/palavras.py")), timeout=900)
-    return jl(out)["palavras"]
+    return _cabe_no_audio(jl(out)["palavras"], audio)
 
 
 # ----------------------------------------------------------------------------- 6) imagens oficiais (inteiras)
@@ -771,7 +785,9 @@ def main(argv=None):
     subs = []
     for n in partes:
         for f, txt in zip(vozes[n]["frases"], R[n] if len(vozes[n]["frases"]) == len(R[n]) else []):
-            subs.append([round(vozes[n]["off"] + f["a"], 3), round(vozes[n]["off"] + f["b"], 3), txt])
+            a0, b0 = vozes[n]["off"] + f["a"], vozes[n]["off"] + f["b"]
+            if a0 < mt["total"] - 0.3:      # legenda nunca passa do fim do vídeo (QC final reprova)
+                subs.append([round(a0, 3), round(min(b0, mt["total"] - 0.1), 3), txt])
     anime = a.canal == "anime"
     nome_serv = M.NOME_SERV.get(of["canal_oficial"].lower(), of["canal_oficial"]) if hasattr(M, "NOME_SERV") else of["canal_oficial"]
     lk = M.link_oficial() if hasattr(M, "link_oficial") else ""

@@ -1,8 +1,8 @@
 {
  "canal": "anime",
  "data": "2026-11-29",
- "ec": 4,
- "msg": "anime 2026-11-29: ENVIADO PRIVADO pelo box (videoId=LTYOQG5U2f0). ÚNICO passo do bot: abrir https://studio.youtube.com/video/LTYOQG5U2f0/edit -> Visibilidade: Público -> Salvar; fixar comentário se der; depois: canal-dia marcar --canal anime --data 2026-11-29 --video https://youtube.com/shorts/LTYOQ",
+ "ec": 0,
+ "msg": "anime 2026-11-29: FEITO (.feito: https://youtube.com/shorts/LTYOQG5U2f0)",
  "box_produzindo": false,
  "legenda": "ec 0=FEITO 1=PENDENTE 3=PRONTO 4=ENVIADO PRIVADO (box) 5=GitHub cuida"
 }

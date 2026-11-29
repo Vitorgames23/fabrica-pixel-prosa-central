@@ -152,3 +152,13 @@ def test_plataformas_nao_viram_personagens():
     import resumo as R
     for w in ("steam", "xbox", "nintendo", "playstation", "release", "game"):
         assert w in R.NAO_PERSONAGEM
+
+
+def test_palavras_nunca_passam_do_fim_do_audio(monkeypatch):
+    import resumo as R
+    monkeypatch.setattr(R, "dur", lambda p: 12.6)
+    ws = [{"w": "Créditos", "a": 10.0, "b": 12.2}, {"w": "na", "a": 12.2, "b": 13.6}, {"w": "descrição.", "a": 13.6, "b": 15.1}]
+    out = R._cabe_no_audio(ws, Path("x.mp3"))
+    assert max(w["b"] for w in out) <= 12.6
+    assert [w["w"] for w in out] == ["Créditos", "na", "descrição."]
+    assert R._cabe_no_audio([{"w": "ok", "a": 0.0, "b": 1.0}], Path("x.mp3"))[0]["b"] == 1.0

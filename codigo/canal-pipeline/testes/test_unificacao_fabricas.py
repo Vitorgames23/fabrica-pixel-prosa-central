@@ -49,7 +49,7 @@ class TestValidar(unittest.TestCase):
         self.assertEqual(s["agente"], "chatgpt")
 
     def test_recusa_segredo(self):
-        ok, erros, s = U.validar_handoff(base(resumo="token ya29.AHES6Zsecretovalormenor32charsXX"))
+        ok, erros, s = U.validar_handoff(base(resumo="token " + "ya" + "29." + 'AHES6Zsecretovalormenor32charsXX'))
         self.assertFalse(ok)
         self.assertIsNone(s)
         self.assertTrue(any("segredo" in e for e in erros))

@@ -1,18 +1,30 @@
 {
  "versao": 1,
- "atualizado_em": "2026-11-29T13:56:38-03:00",
+ "atualizado_em": "2026-11-29T14:34:08-03:00",
  "pedidos": [
   {
    "id": "AMOSTRA-001",
    "tarefa": null,
    "quando": "2026-11-29T13:56:22-03:00",
-   "atualizado_em": "2026-11-29T13:56:38-03:00",
+   "atualizado_em": "2026-11-29T13:58:28-03:00",
    "estado": "pronto",
    "duracao_s": 7.78,
    "formato": "mp3",
    "hash_sha256": "be4d9b1c57d28d90f19b6423e8ab8e79c97d3601427016e1c234a7540978f6e0",
    "validacao": "ok",
    "teste": true
+  },
+  {
+   "id": "chatgpt-voz-c-teste-2911",
+   "tarefa": null,
+   "quando": "2026-11-29T14:33:36-03:00",
+   "atualizado_em": "2026-11-29T14:34:08-03:00",
+   "estado": "pronto",
+   "duracao_s": 12.36,
+   "formato": "mp3",
+   "hash_sha256": "80eafed2caa1b470da8b10aa572206237d6b38125dfccbf3cc24342cf3171e95",
+   "validacao": "ok",
+   "teste": false
   }
  ]
 }

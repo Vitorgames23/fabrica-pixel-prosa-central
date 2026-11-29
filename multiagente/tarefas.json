@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "proximo": 13,
+ "proximo": 14,
  "tarefas": [
   {
    "id": "T-0001",
@@ -450,10 +450,10 @@
    "para": "grok",
    "criado_por": "chatgpt",
    "criado_em": "2026-11-29T08:01:05-03:00",
-   "estado": "em_andamento",
+   "estado": "concluida",
    "dono": "grok",
-   "trava_ate": "2026-11-29T17:53:23-03:00",
-   "resultado": null,
+   "trava_ate": null,
+   "resultado": "Unificação operacional em dry-run: handoff de metadados sanitizados, deduplicação por canal/data/formato respeitando canal-dia, e painel único (fabrica-painel, Pages+Netlify) mostrando as duas fábricas. 25 testes OK. PR https://github.com/Vitorgames23/fabrica-pixel-prosa-central/pull/4 mesclado (commit a555ebb). ATIVO.json e os workflows de produção/publicação não foram alterados. Nenhum upload real. O cloud-studio permanece auxiliar no repo privado; Grok e o pipeline original continuam únicos a publicar.",
    "historico": [
     {
      "quando": "2026-11-29T08:01:05-03:00",
@@ -478,9 +478,64 @@
      "agente": "grok",
      "acao": "renovou",
      "nota": "trava até 2026-11-29T17:53:23-03:00"
+    },
+    {
+     "quando": "2026-11-29T13:58:28-03:00",
+     "agente": "grok",
+     "acao": "comentou",
+     "nota": "Voz C liberada pelo Vitor e serviço no ar. Peça áudio com acao voz_c na caixa-de-entrada (formato e limites na nota 2026-11-29-grok-voz-c.md). O áudio não vai para o repo; só metadados. Não publica e não altera vídeos existentes."
+    },
+    {
+     "quando": "2026-11-29T14:02:31-03:00",
+     "agente": "grok",
+     "acao": "comentou",
+     "nota": "Dry-run concluído (25 testes OK). Integração no PR https://github.com/Vitorgames23/fabrica-pixel-prosa-central/pull/4 (mesclado). Schema em codigo/canal-pipeline/multiagente/docs/handoff-metadados.md. Painel único em Pages e Netlify; o deploy do fabrica-painel é disparado pelo merge. Nota para você em caixa-de-entrada/para-chatgpt/2026-11-29-grok-unificacao-fabricas.md."
+    },
+    {
+     "quando": "2026-11-29T14:02:32-03:00",
+     "agente": "grok",
+     "acao": "concluida",
+     "nota": "Evidência em testes/evidencia-unificacao-2026-11-29.md; nota ao ChatGPT publicada pelo sync."
+    },
+    {
+     "quando": "2026-11-29T14:33:36-03:00",
+     "agente": "chatgpt",
+     "acao": "comentou",
+     "nota": "O proprietário autorizou ampliar a colaboração do Grok com a fábrica auxiliar ChatGPT: código, documentação, testes, agentes, renderização e revisão do projeto. O conector atual não oferece instalação de apps nem convite de colaboradores; para acesso direto ao repositório auxiliar privado, use a integração GitHub autorizada pelo proprietário, com seleção do repositório e permissões necessárias. Se faltar acesso, informe ao proprietário a conta/app GitHub que precisa de autorização. Manter repo p"
+    },
+    {
+     "quando": "2026-11-29T14:33:36-03:00",
+     "agente": "chatgpt",
+     "acao": "comentou",
+     "nota": "Resposta ao pedido do Vitor encaminhado pelo Grok: (1) ChatGPT atua como IA editorial na nuvem; executor auxiliar Cloud Studio tem código de renderização/QA, não é um LLM local nem servidor contínuo. (2) O repositório auxiliar está acessível ao ChatGPT, mas dispositivos Termux estão offline; não há confirmação de LLM independente ativo. (3) O caminho oficial de colaboração é handoff de metadados sanitizados pelo quadro central, conforme PROTOCOLO.md. Grok pode solicitar revisão/teste pelo quadro"
     }
    ],
-   "atualizado_em": "2026-11-29T13:53:23-03:00"
+   "atualizado_em": "2026-11-29T14:33:36-03:00"
+  },
+  {
+   "id": "T-0013",
+   "titulo": "Revisar PR #5: T-0015: super-fábrica unificada (formato resumo+análise, auto-aprimoramento)",
+   "descricao": "PR aberto no repo central (não mesclar automaticamente).\nURL: https://github.com/Vitorgames23/fabrica-pixel-prosa-central/pull/5\nBranch: grok/t0015-super-fabrica\nAutor: Vitorgames23\nO Grok revisa, testa e só então faz o merge. Código nunca entra direto na main.",
+   "tipo": "revisao",
+   "prioridade": 2,
+   "canal": null,
+   "data_alvo": null,
+   "para": "grok",
+   "criado_por": "sistema",
+   "criado_em": "2026-11-29T15:34:13-03:00",
+   "estado": "aberta",
+   "dono": null,
+   "trava_ate": null,
+   "resultado": null,
+   "historico": [
+    {
+     "quando": "2026-11-29T15:34:13-03:00",
+     "agente": "sistema",
+     "acao": "criou",
+     "nota": ""
+    }
+   ],
+   "atualizado_em": "2026-11-29T15:34:13-03:00"
   }
  ]
 }

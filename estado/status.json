@@ -1,18 +1,18 @@
 {
- "quando": "2026-11-29T17:48:59-03:00",
+ "quando": "2026-11-29T17:54:02-03:00",
  "data": "2026-11-29",
  "loop": {
   "pid": "4716",
   "rodando": true,
   "ultimas_linhas": [
-   "[2026-11-29 17:12:30 -03] pulso: 2026-11-29 17:12:30 -03 hoje=2026-11-29 hora=17 ocupado=nao pixel=0 anime=4 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-29 17:17:30 -03] pulso: 2026-11-29 17:17:30 -03 hoje=2026-11-29 hora=17 ocupado=nao pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-29 17:22:30 -03] pulso: 2026-11-29 17:22:30 -03 hoje=2026-11-29 hora=17 ocupado=nao pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-29 17:27:31 -03] pulso: 2026-11-29 17:27:31 -03 hoje=2026-11-29 hora=17 ocupado=nao pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-29 17:32:31 -03] pulso: 2026-11-29 17:32:31 -03 hoje=2026-11-29 hora=17 ocupado=nao pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-29 17:37:31 -03] pulso: 2026-11-29 17:37:31 -03 hoje=2026-11-29 hora=17 ocupado=nao pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-29 17:42:32 -03] pulso: 2026-11-29 17:42:32 -03 hoje=2026-11-29 hora=17 ocupado=sim pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
-   "[2026-11-29 17:47:32 -03] pulso: 2026-11-29 17:47:32 -03 hoje=2026-11-29 hora=17 ocupado=sim pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
+   "[2026-11-29 17:47:32 -03] pulso: 2026-11-29 17:47:32 -03 hoje=2026-11-29 hora=17 ocupado=sim pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
+   "[2026-11-29 17:52:32 -03] pulso: 2026-11-29 17:52:32 -03 hoje=2026-11-29 hora=17 ocupado=sim pixel=0 anime=0 manga=4 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
   ]
  },
  "desligado": false,
@@ -39,8 +39,8 @@
    "mensagem": "manga 2026-11-29: ENVIADO PRIVADO pelo box (videoId=jOi3CgQTERA). ÚNICO passo do bot: abrir https://studio.youtube.com/video/jOi3CgQTERA/edit -> Visibilidade: Público -> Salvar; fixar comentário se der; depois: canal-dia marcar --canal manga --data 2026-11-29 --video https://youtube.com/shorts/jOi3CgQTERA"
   }
  ],
- "ollama": "{\"version\":\"0.40.16\"}",
- "disco_livre_gb": 1.6,
+ "ollama": "desligado",
+ "disco_livre_gb": 1.5,
  "tarefas_abertas": 5,
  "tarefas_em_andamento": 0
 }

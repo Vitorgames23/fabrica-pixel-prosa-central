@@ -1,8 +1,8 @@
 {
  "hash_codigo": "6a4bde04ce0af5b530e8a9573a9cf86a6048aa4df5888a00bad332bbe35a764a",
- "testes_ok": false,
- "testes_resumo": "/usr/bin/python3: No module named pytest\n",
- "testado_em": "2026-11-29T19:25:51-03:00",
+ "testes_ok": true,
+ "testes_resumo": "143 passed, 1 warning, 11 subtests passed in 1.57s",
+ "testado_em": "2026-11-29T19:30:56-03:00",
  "arquivos_em_producao": {
   "super/aprender.py": "35ac387f7b31dd14",
   "super/cli.py": "67db530d24b24574",

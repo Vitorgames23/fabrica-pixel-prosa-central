@@ -374,7 +374,9 @@ def exportar_verificacao_producao():
         pass
     if ant.get("hash_codigo") != dig:
         try:
-            r = subprocess.run([sys.executable, "-m", "pytest", "-q", "testes"], cwd=str(raiz),
+            _py = "/home/box/tools/pyenv/bin/python"  # 29/11: o python do sistema não tem pytest
+            _py = _py if os.path.exists(_py) else sys.executable
+            r = subprocess.run([_py, "-m", "pytest", "-q", "testes"], cwd=str(raiz),
                                capture_output=True, text=True, timeout=240)
             linhas = [l for l in (r.stdout or "").strip().splitlines() if l.strip()]
             resumo = ma.redigir(linhas[-1] if linhas else (r.stderr or "")[-300:])

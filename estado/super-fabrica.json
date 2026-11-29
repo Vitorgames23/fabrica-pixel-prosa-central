@@ -1,6 +1,6 @@
 {
  "data": "2026-11-29",
- "agora": "2026-11-29T16:10:25-03:00",
+ "agora": "2026-11-29T16:15:28-03:00",
  "janela_protegida": "16:00-17:30",
  "producao_ocupada": true,
  "canais": {
@@ -44,7 +44,7 @@
    }
   }
  },
- "ollama": "0.40.16",
+ "ollama": "desligado",
  "ativo_json": {
   "pixel": true,
   "anime": false,

@@ -70,9 +70,21 @@ def limite_duracao(canal: str) -> float:
 
 
 # ------------------------------------------------------------------ parâmetros ajustáveis (com limites)
-def parametros(canal: str) -> dict:
+def parametros(canal: str, data: str | None = None) -> dict:
+    """Resolve ajustes pela data editorial; desfaz no retrato os ainda não vigentes."""
+    alvo = date.fromisoformat(data) if data else agora().date()
     d = jl(PAR, {}) or {}
-    return dict((d.get("valores") or {}).get(canal) or {})
+    valores = dict((d.get("valores") or {}).get(canal) or {})
+    for item in reversed(d.get("historico") or []):
+        if item.get("canal") != canal or not item.get("vale_a_partir_de"):
+            continue
+        if date.fromisoformat(item["vale_a_partir_de"]) <= alvo:
+            continue
+        for mudanca in reversed(item.get("mudancas") or []):
+            chave = mudanca.get("chave")
+            if chave in valores and "de" in mudanca and valores[chave] == mudanca.get("para"):
+                valores[chave] = mudanca["de"]
+    return valores
 
 
 def dentro_dos_limites(chave, valor, limites) -> bool:
@@ -150,7 +162,7 @@ def status(data: str | None = None) -> dict:
     for c in CANAIS:
         ec = estado_dia(c, data)
         canais[c] = {"estado": leg.get(ec, f"exit {ec}"), "formato": formato(c, data), "github_ativo": bool(ativo.get(c)),
-                     "parametros": parametros(c)}
+                     "parametros": parametros(c, data)}
     return {"data": data, "agora": agora().isoformat(timespec="seconds"), "janela_protegida": janela_protegida(),
             "producao_ocupada": producao_ocupada(), "canais": canais, "ollama": ollama or "desligado",
             "ativo_json": {k: ativo.get(k) for k in CANAIS}, "a_partir_de_github": ativo.get("a_partir_de"),

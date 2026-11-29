@@ -1,119 +1,201 @@
 {
   "canal": "@Pixel-Prosa",
   "data": "2026-11-29",
-  "titulo": "Teoria: os Pikachu novos de Pokémon Winds e Waves e o segredo do vento e das ondas",
-  "estado_geral": "espera",
-  "mensagem": "Hoje é teoria: Teoria: os Pikachu novos de Pokémon Winds e Waves e o segredo do vento e das ondas. O box produz a partir das 13h (box). Loops da fábrica rodando.",
-  "atualizado": "2026-11-29T12:59:13-03:00",
+  "titulo": "Ae. Olha só o Mr. Windychu no trailer!",
+  "estado_geral": "pronto",
+  "mensagem": "Short pronto!",
+  "atualizado": "2026-11-29T13:16:52-03:00",
   "etapa_atual": null,
-  "inicio": "",
-  "fim": "",
+  "inicio": "2026-11-29T13:10:51-03:00",
+  "fim": "2026-11-29T13:16:15-03:00",
   "eventos": [
     {
-      "hora": "12:59:13",
+      "hora": "13:10:51",
       "mesa": "",
-      "estado": "espera",
-      "msg": "Hoje é teoria: Teoria: os Pikachu novos de Pokémon Winds e Waves e o segredo do vento e das ondas. O"
+      "estado": "inicio",
+      "msg": "Fábrica ligada"
+    },
+    {
+      "hora": "13:10:51",
+      "mesa": "cenas",
+      "estado": "trabalhando",
+      "msg": "pegando frames oficiais do trailer..."
+    },
+    {
+      "hora": "13:10:53",
+      "mesa": "cenas",
+      "estado": "pronto",
+      "msg": "pronto em 2s"
+    },
+    {
+      "hora": "13:10:53",
+      "mesa": "montagem",
+      "estado": "trabalhando",
+      "msg": "compondo a trilha e os sfx..."
+    },
+    {
+      "hora": "13:10:57",
+      "mesa": "montagem",
+      "estado": "pronto",
+      "msg": "pronto em 4s"
+    },
+    {
+      "hora": "13:10:57",
+      "mesa": "montagem",
+      "estado": "trabalhando",
+      "msg": "escrevendo as legendas..."
+    },
+    {
+      "hora": "13:11:13",
+      "mesa": "montagem",
+      "estado": "pronto",
+      "msg": "pronto em 16s"
+    },
+    {
+      "hora": "13:11:13",
+      "mesa": "montagem",
+      "estado": "trabalhando",
+      "msg": "montando o Short..."
+    },
+    {
+      "hora": "13:15:33",
+      "mesa": "montagem",
+      "estado": "pronto",
+      "msg": "pronto em 260s"
+    },
+    {
+      "hora": "13:15:33",
+      "mesa": "montagem",
+      "estado": "trabalhando",
+      "msg": "dublando em 3 idiomas..."
+    },
+    {
+      "hora": "13:15:34",
+      "mesa": "montagem",
+      "estado": "pronto",
+      "msg": "pronto em 0s"
+    },
+    {
+      "hora": "13:15:34",
+      "mesa": "shorts",
+      "estado": "trabalhando",
+      "msg": "checando a qualidade..."
+    },
+    {
+      "hora": "13:16:11",
+      "mesa": "shorts",
+      "estado": "pronto",
+      "msg": "pronto em 37s"
+    },
+    {
+      "hora": "13:16:11",
+      "mesa": "thumbnail",
+      "estado": "trabalhando",
+      "msg": "desenhando a thumbnail..."
+    },
+    {
+      "hora": "13:16:15",
+      "mesa": "thumbnail",
+      "estado": "pronto",
+      "msg": "pronto em 4s"
+    },
+    {
+      "hora": "13:16:15",
+      "mesa": "agenda",
+      "estado": "trabalhando",
+      "msg": "planejando a semana..."
+    },
+    {
+      "hora": "13:16:15",
+      "mesa": "agenda",
+      "estado": "pronto",
+      "msg": "pronto em 0s"
+    },
+    {
+      "hora": "13:16:15",
+      "mesa": "",
+      "estado": "fim",
+      "msg": "Short pronto!"
+    },
+    {
+      "hora": "13:16:52",
+      "mesa": "",
+      "estado": "publicado",
+      "msg": "short enviado (privado) pela API: Ae. Olha só o Mr. Windychu no trailer! #shorts"
     }
   ],
   "etapas": [
     {
       "id": "pauta",
       "nome": "Pauta",
-      "estado": "espera",
+      "estado": "pronto",
       "mensagem": "",
-      "progresso": 0,
-      "nota": "",
+      "progresso": 100,
+      "nota": "pronto em 1s",
       "erro": ""
     },
     {
       "id": "roteiro",
       "nome": "Roteiro",
-      "estado": "espera",
+      "estado": "pronto",
       "mensagem": "",
-      "progresso": 0,
-      "nota": "",
+      "progresso": 100,
+      "nota": "pronto em 0s",
       "erro": ""
     },
     {
       "id": "narracao",
       "nome": "Narração",
-      "estado": "espera",
+      "estado": "pronto",
       "mensagem": "",
-      "progresso": 0,
-      "nota": "",
+      "progresso": 100,
+      "nota": "pronto em 117s",
       "erro": ""
     },
     {
       "id": "cenas",
       "nome": "Cenas",
-      "estado": "espera",
-      "mensagem": "",
-      "progresso": 0,
-      "nota": "",
+      "estado": "pronto",
+      "mensagem": "pronto em 2s",
+      "progresso": 100,
+      "nota": "pronto em 2s",
       "erro": ""
     },
     {
       "id": "montagem",
       "nome": "Montagem",
-      "estado": "espera",
-      "mensagem": "",
-      "progresso": 0,
-      "nota": "",
+      "estado": "pronto",
+      "mensagem": "pronto em 0s",
+      "progresso": 100,
+      "nota": "pronto em 0s",
       "erro": ""
     },
     {
       "id": "shorts",
       "nome": "Shorts",
-      "estado": "espera",
-      "mensagem": "",
-      "progresso": 0,
-      "nota": "",
+      "estado": "pronto",
+      "mensagem": "pronto em 37s",
+      "progresso": 100,
+      "nota": "pronto em 37s",
       "erro": ""
     },
     {
       "id": "thumbnail",
       "nome": "Thumbnail",
-      "estado": "espera",
-      "mensagem": "",
-      "progresso": 0,
-      "nota": "",
+      "estado": "pronto",
+      "mensagem": "pronto em 4s",
+      "progresso": 100,
+      "nota": "pronto em 4s",
       "erro": ""
     },
     {
       "id": "agenda",
       "nome": "Agenda",
-      "estado": "espera",
-      "mensagem": "",
-      "progresso": 0,
-      "nota": "",
+      "estado": "pronto",
+      "mensagem": "pronto em 0s",
+      "progresso": 100,
+      "nota": "pronto em 0s",
       "erro": ""
     }
-  ],
-  "canais": [
-    {
-      "canal": "pixel",
-      "horario": "15:00",
-      "codigo": 1,
-      "estado": "PENDENTE",
-      "mensagem": "pixel 2026-11-29: PENDENTE"
-    },
-    {
-      "canal": "anime",
-      "horario": "17:00",
-      "codigo": 1,
-      "estado": "PENDENTE",
-      "mensagem": "anime 2026-11-29: PENDENTE"
-    },
-    {
-      "canal": "manga",
-      "horario": "19:00",
-      "codigo": 1,
-      "estado": "PENDENTE",
-      "mensagem": "manga 2026-11-29: PENDENTE"
-    }
-  ],
-  "loops": {
-    "producao": true
-  }
+  ]
 }

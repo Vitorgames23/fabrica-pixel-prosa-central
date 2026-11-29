@@ -40,25 +40,50 @@ def perfil(c):
 
 
 def hoje():
-    return datetime.now(TZ).strftime("%Y-%m-%d")
+    return agora_ref().strftime("%Y-%m-%d")
 
 
 # 28/11/2026: fábrica no GitHub Actions (fabrica-produzir). Estado em <clone>/estado/canal-dia/<canal>/<data>.json
 # (o sincronizador do box faz pull a cada 5 min). ATIVO.json diz quais canais o GitHub produz; o box vira reserva.
+# 28/11 noite: Pixel ligado com a_partir_de=2026-11-30 (29/11 teoria Pokémon continua no box).
 GH_CLONE = Path(os.environ.get("FABRICA_GH_CLONE", "/home/box/tools/fabrica-central-repo"))
 GH_HORA = {"pixel": "13:30", "anime": "16:00", "manga": "18:00"}
 GH_GRACA_MIN = int(os.environ.get("FABRICA_GH_GRACA_MIN", "75"))
+AGENDA_PIXEL = Path("/workspace/entrega/canal-auto/agenda.json")
+
+
+def agora_ref():
+    """Relógio da decisão. FABRICA_GH_AGORA=AAAA-MM-DDTHH:MM:SS-03:00 só para teste."""
+    raw = os.environ.get("FABRICA_GH_AGORA", "").strip()
+    if not raw:
+        return datetime.now(TZ)
+    d = datetime.fromisoformat(raw)
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=TZ)
+    return d.astimezone(TZ)
+
+
+def canal_ativo_gh(cfg, c, data):
+    """true só se ATIVO[c] is True e a data >= a_partir_de[c] (quando esse campo existe)."""
+    if not isinstance(cfg, dict) or cfg.get(c) is not True:
+        return False
+    desde = cfg.get("a_partir_de")
+    desde = desde.get(c) if isinstance(desde, dict) else None
+    if desde and str(data) < str(desde):
+        return False
+    return True
 
 
 def estado_github(c, data, fase):
     """fase 'final': estados do GitHub que impedem o box (publicado/enviado/produzindo).
-    fase 'espera': canal ATIVO no GitHub e ainda dentro do horário+graça -> o box espera."""
+    fase 'espera': canal ATIVO nesta data (com a_partir_de) e ainda dentro do horário+graça -> o box espera.
+    Dia de teoria/faisca: o GitHub só grava delegado_box; o box NÃO espera a graça."""
     if os.environ.get("CANAL_DIA_IGNORAR_GH") == "1":
         return None
     base = GH_CLONE / "estado" / "canal-dia"
     if not base.is_dir():
         return None
-    agora = datetime.now(TZ)
+    agora = agora_ref()
     f = base / c / f"{data}.json"
     if fase == "final":
         if not f.is_file():
@@ -84,11 +109,21 @@ def estado_github(c, data, fase):
     if f.is_file() or data != agora.strftime("%Y-%m-%d"):
         return None
     try:
-        ativo = json.loads((base / "ATIVO.json").read_text(encoding="utf-8")).get(c) is True
+        cfg = json.loads((base / "ATIVO.json").read_text(encoding="utf-8"))
     except Exception:
-        ativo = False
-    if not ativo:
+        cfg = {}
+    if not canal_ativo_gh(cfg, c, data):
         return None
+    # Teoria/faisca: GitHub não produz (só delega). Box pode começar na hora, sem esperar 13:30+graça.
+    if c == "pixel":
+        try:
+            dia = next((x for x in json.loads(AGENDA_PIXEL.read_text(encoding="utf-8")).get("dias", [])
+                        if x.get("data") == data), {})
+            tipo = dia.get("tipo") or ""
+            if tipo and tipo != "gameplay":
+                return None
+        except Exception:
+            pass
     hh, mm = map(int, GH_HORA[c].split(":"))
     limite = agora.replace(hour=hh, minute=mm, second=0, microsecond=0).timestamp() + GH_GRACA_MIN * 60
     if agora.timestamp() < limite:

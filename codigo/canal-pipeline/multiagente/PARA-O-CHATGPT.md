@@ -144,8 +144,11 @@ o `fabrica-produzir` sobe e deixa **PÚBLICO** (com o comentário "Qual recorde 
 a API não fixa). Se algum portão reprovar: sobe **PRIVADO** e o estado vira `reprovado_privado` (revisão; publicar
 depois com `fabrica-publicar`). Bloqueado (Roblox, GTA 6, Faísca, Free Fire): **não sobe nada** (`bloqueado`).
 
-**Interruptor:** `estado/canal-dia/ATIVO.json` (`true` = o GitHub produz aquele canal no horário; `false` = o box produz).
-Começa tudo `false`. Disparo manual ignora o interruptor (`dry_run=true` é o padrão e não envia nada).
+**Interruptor:** `estado/canal-dia/ATIVO.json`. `true` = o GitHub produz aquele canal no horário; `false` = o box produz.
+Campo opcional `a_partir_de` (`{"pixel": "2026-11-30"}`): mesmo com `true`, o GitHub só age nesta data ou depois
+(o box cuida dos dias anteriores). O portão vale para o agendamento **e** para o disparo manual (evita um run real no
+dia 29). Em 28/11/2026 o Vitor ligou o **Pixel a partir de segunda 30/11/2026** (voz Antonio, sem o timbre). Anime e
+mangá continuam `false` (box). O dia 29/11 (teoria do Pokémon, roteiro já pronto no box) **não** roda no GitHub.
 
 **Sem post em dobro:**
 - O GitHub grava `produzindo` antes de começar e o resultado final em `estado/canal-dia/<canal>/<data>.json`.

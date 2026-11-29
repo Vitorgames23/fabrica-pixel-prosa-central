@@ -54,6 +54,19 @@ def agora():
     return datetime.now(BRT)
 
 
+def canal_ativo(cfg, c, data):
+    """true só se ATIVO[c] is True e a data >= a_partir_de[c] (quando esse campo existe).
+    O portão de data vale também para disparo manual e --forcar: evita o agendamento das 13:30
+    (e um clique acidental) produzir no dia 29/11, que fica com o box."""
+    if not isinstance(cfg, dict) or cfg.get(c) is not True:
+        return False
+    desde = cfg.get("a_partir_de")
+    desde = desde.get(c) if isinstance(desde, dict) else None
+    if desde and str(data) < str(desde):
+        return False
+    return True
+
+
 def decidir(a):
     c, data = opt(a, "--canal"), opt(a, "--data") or agora().strftime("%Y-%m-%d")
     forcar, manual = "--forcar" in a, "--manual" in a
@@ -65,12 +78,22 @@ def decidir(a):
         jogo = dia.get("jogo_id") or ""
         if not tipo:
             tipo, jogo = "gameplay", ""
-    ativo = (ler_json(EST / "ATIVO.json", {}) or {}).get(c) is True
+    cfg = ler_json(EST / "ATIVO.json", {}) or {}
+    ativo = canal_ativo(cfg, c, data)
     st = ler_json(EST / c / f"{data}.json", {}) or {}
     box = ler_json(ROOT / "estado" / "canal-dia-box" / f"{c}.json", {}) or {}
     motivo, produzir = "", True
-    if not manual and not ativo:
-        produzir, motivo = False, f"canal {c} NÃO está ativo no GitHub (estado/canal-dia/ATIVO.json) — o box produz"
+    if not ativo:
+        desde = cfg.get("a_partir_de")
+        desde = desde.get(c) if isinstance(desde, dict) else None
+        if cfg.get(c) is True and desde and str(data) < str(desde):
+            produzir, motivo = False, (
+                f"canal {c} só entra no GitHub a partir de {desde} — nesta data o box produz"
+            )
+        else:
+            produzir, motivo = False, (
+                f"canal {c} NÃO está ativo no GitHub (estado/canal-dia/ATIVO.json) — o box produz"
+            )
     elif not forcar and st.get("status") in TERMINAIS:
         produzir, motivo = False, f"GitHub já fez {c} {data}: {st.get('status')} {st.get('video') or ''}"
     elif not forcar and st.get("status") == "produzindo":

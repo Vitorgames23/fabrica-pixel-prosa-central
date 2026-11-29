@@ -48,9 +48,15 @@ canal-dia estado --canal pixel
 - **4 = ENVIADO PRIVADO** → abrir o link do Studio que o comando mostra → Visibilidade **Público** → Salvar
   → fixar comentário se der → `canal-dia marcar --canal pixel --video URL [--comentario "comentário postado, fixar pendente"]`
   → linha no `historico.md`. **Não gerar outro vídeo.**
+- 5 = o GitHub está cuidando deste dia (Pixel, a partir de 30/11/2026): **não gerar outro vídeo**.
+  Se a mensagem for "canal ativo" ou "produzindo": não fazer nada (o GitHub publica sozinho se passar no QC).
+  Se for `enviado_privado` (passou no QC, falhou só a troca para público): pode tornar público no Studio e `canal-dia marcar`.
+  Se for `reprovado_privado`: **não publicar** — avisar o Grok/Vitor.
 - 3 = PRONTO (não subiu) → `canal-gameplay --enviar --de enviar` (ou yt-enviar no pacote) e depois o passo acima.
 - 1 = PENDENTE (box não produziu) → `canal-gameplay --enviar` e depois o passo acima.
-- 0 = FEITO → nada.
+  A partir de 30/11, exit 1 no Pixel depois das 14:45 significa que o GitHub não fez (falhou ou delegou teoria) e o box/rotina pode produzir.
+  No dia 29/11 (teoria Pokémon) o exit deve ser 1/3/4 (box), como antes.
+- 0 = FEITO (também quando o GitHub já deixou público) → nada.
 
 ## O que ainda precisa do bot ou do Vitor
 - **Trocar para Público** (Studio no navegador) — a API não deixa enquanto o app não for auditado.

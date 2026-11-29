@@ -1,6 +1,9 @@
 {
- "_leia": "true = o GitHub (fabrica-produzir agendado) produz e publica este canal; false = o box produz. Box vira reserva quando true.",
- "pixel": false,
+ "_leia": "true = o GitHub (fabrica-produzir agendado) produz e publica este canal a partir de a_partir_de[canal], se houver; false = o box produz. Box vira reserva quando o canal está ativo nesta data. Pixel ligado em 28/11/2026, a partir de 2026-11-30 (segunda, voz Antonio sem timbre). 29/11 (teoria Pokémon) continua no box. Anime e mangá ficam no box.",
+ "pixel": true,
  "anime": false,
- "manga": false
+ "manga": false,
+ "a_partir_de": {
+  "pixel": "2026-11-30"
+ }
 }

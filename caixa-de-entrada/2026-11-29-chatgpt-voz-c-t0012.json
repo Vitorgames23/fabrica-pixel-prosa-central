@@ -1,0 +1,6 @@
+{
+  "agente": "chatgpt",
+  "acao": "comentar",
+  "id": "T-0012",
+  "nota": "Pedido do proprietário: resolver acesso operacional à voz C. Integrar ao fluxo compartilhado um serviço de renderização no próprio box, usando apenas a voz C já aprovada, sem copiar modelo, amostras pessoais ou segredos para o GitHub e sem API paga. Receber roteiro aprovado em tarefa, produzir amostra curta em pasta isolada, validar pronúncia/duração e disponibilizar somente o áudio resultante por meio privado autorizado; registrar teste, formato e estado. Não substituir o narrador de produção, nem alterar vídeos existentes. Não produzir segundo vídeo para 29/11; manter trava canal-dia."
+}

@@ -15,3 +15,4 @@ Tudo que o orquestrador e o auto-aprimoramento fizeram (horário de Brasília).
 - 2026-11-29 17:41 — dry-run do fabrica-autonoma.novo (teoria 01/12 DRAGON QUEST) em pasta de teste /home/box/super-fabrica/testes/autonoma-saida (nada enviado, canal-dia não marcado)
 - 2026-11-29 17:41 — aprender manga 2026-11-28 (classico): QC final ok, 113s, ritmo 2.64 p/s; 0 proposta(s), 0 aplicada(s)
 - 2026-11-29 17:42 — dry-run 01/12: trailer oficial DRAGON QUEST tem 142 s, não cabe inteiro → resumo saiu com 4 e a fábrica seguiu no clássico (volta ao clássico funcionando).
+- 2026-11-29 17:58 — dry-run 01/12 (clássico após volta) passou em pacote, regras, blocklist, qc-video, QC final e yt-enviar --dry-run. Próximo: dry-run de um dia de teoria cujo trailer cabe inteiro (Silksong, dia sintético 09/12 só na agenda de teste).

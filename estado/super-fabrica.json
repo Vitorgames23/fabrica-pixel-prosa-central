@@ -1,8 +1,8 @@
 {
  "data": "2026-11-29",
- "agora": "2026-11-29T17:54:02-03:00",
+ "agora": "2026-11-29T17:59:05-03:00",
  "janela_protegida": null,
- "producao_ocupada": true,
+ "producao_ocupada": false,
  "canais": {
   "pixel": {
    "estado": "FEITO",

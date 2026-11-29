@@ -1,201 +1,119 @@
 {
   "canal": "@Pixel-Prosa",
   "data": "2026-11-29",
-  "titulo": "Ae. Olha só o Mr. Windychu no trailer!",
-  "estado_geral": "pronto",
-  "mensagem": "Short pronto!",
-  "atualizado": "2026-11-29T13:16:52-03:00",
+  "titulo": "Teoria: os Pikachu novos de Pokémon Winds e Waves e o segredo do vento e das ondas",
+  "estado_geral": "espera",
+  "mensagem": "Hoje é teoria: Teoria: os Pikachu novos de Pokémon Winds e Waves e o segredo do vento e das ondas. O box produz a partir das 13h (box). Loops da fábrica rodando.",
+  "atualizado": "2026-11-29T17:59:05-03:00",
   "etapa_atual": null,
-  "inicio": "2026-11-29T13:10:51-03:00",
-  "fim": "2026-11-29T13:16:15-03:00",
+  "inicio": "",
+  "fim": "",
   "eventos": [
     {
-      "hora": "13:10:51",
+      "hora": "17:59:05",
       "mesa": "",
-      "estado": "inicio",
-      "msg": "Fábrica ligada"
-    },
-    {
-      "hora": "13:10:51",
-      "mesa": "cenas",
-      "estado": "trabalhando",
-      "msg": "pegando frames oficiais do trailer..."
-    },
-    {
-      "hora": "13:10:53",
-      "mesa": "cenas",
-      "estado": "pronto",
-      "msg": "pronto em 2s"
-    },
-    {
-      "hora": "13:10:53",
-      "mesa": "montagem",
-      "estado": "trabalhando",
-      "msg": "compondo a trilha e os sfx..."
-    },
-    {
-      "hora": "13:10:57",
-      "mesa": "montagem",
-      "estado": "pronto",
-      "msg": "pronto em 4s"
-    },
-    {
-      "hora": "13:10:57",
-      "mesa": "montagem",
-      "estado": "trabalhando",
-      "msg": "escrevendo as legendas..."
-    },
-    {
-      "hora": "13:11:13",
-      "mesa": "montagem",
-      "estado": "pronto",
-      "msg": "pronto em 16s"
-    },
-    {
-      "hora": "13:11:13",
-      "mesa": "montagem",
-      "estado": "trabalhando",
-      "msg": "montando o Short..."
-    },
-    {
-      "hora": "13:15:33",
-      "mesa": "montagem",
-      "estado": "pronto",
-      "msg": "pronto em 260s"
-    },
-    {
-      "hora": "13:15:33",
-      "mesa": "montagem",
-      "estado": "trabalhando",
-      "msg": "dublando em 3 idiomas..."
-    },
-    {
-      "hora": "13:15:34",
-      "mesa": "montagem",
-      "estado": "pronto",
-      "msg": "pronto em 0s"
-    },
-    {
-      "hora": "13:15:34",
-      "mesa": "shorts",
-      "estado": "trabalhando",
-      "msg": "checando a qualidade..."
-    },
-    {
-      "hora": "13:16:11",
-      "mesa": "shorts",
-      "estado": "pronto",
-      "msg": "pronto em 37s"
-    },
-    {
-      "hora": "13:16:11",
-      "mesa": "thumbnail",
-      "estado": "trabalhando",
-      "msg": "desenhando a thumbnail..."
-    },
-    {
-      "hora": "13:16:15",
-      "mesa": "thumbnail",
-      "estado": "pronto",
-      "msg": "pronto em 4s"
-    },
-    {
-      "hora": "13:16:15",
-      "mesa": "agenda",
-      "estado": "trabalhando",
-      "msg": "planejando a semana..."
-    },
-    {
-      "hora": "13:16:15",
-      "mesa": "agenda",
-      "estado": "pronto",
-      "msg": "pronto em 0s"
-    },
-    {
-      "hora": "13:16:15",
-      "mesa": "",
-      "estado": "fim",
-      "msg": "Short pronto!"
-    },
-    {
-      "hora": "13:16:52",
-      "mesa": "",
-      "estado": "publicado",
-      "msg": "short enviado (privado) pela API: Ae. Olha só o Mr. Windychu no trailer! #shorts"
+      "estado": "espera",
+      "msg": "Hoje é teoria: Teoria: os Pikachu novos de Pokémon Winds e Waves e o segredo do vento e das ondas. O"
     }
   ],
   "etapas": [
     {
       "id": "pauta",
       "nome": "Pauta",
-      "estado": "pronto",
+      "estado": "espera",
       "mensagem": "",
-      "progresso": 100,
+      "progresso": 0,
       "nota": "pronto em 1s",
       "erro": ""
     },
     {
       "id": "roteiro",
       "nome": "Roteiro",
-      "estado": "pronto",
+      "estado": "espera",
       "mensagem": "",
-      "progresso": 100,
+      "progresso": 0,
       "nota": "pronto em 0s",
       "erro": ""
     },
     {
       "id": "narracao",
       "nome": "Narração",
-      "estado": "pronto",
+      "estado": "espera",
       "mensagem": "",
-      "progresso": 100,
+      "progresso": 0,
       "nota": "pronto em 117s",
       "erro": ""
     },
     {
       "id": "cenas",
       "nome": "Cenas",
-      "estado": "pronto",
-      "mensagem": "pronto em 2s",
-      "progresso": 100,
+      "estado": "espera",
+      "mensagem": "",
+      "progresso": 0,
       "nota": "pronto em 2s",
       "erro": ""
     },
     {
       "id": "montagem",
       "nome": "Montagem",
-      "estado": "pronto",
-      "mensagem": "pronto em 0s",
-      "progresso": 100,
+      "estado": "espera",
+      "mensagem": "",
+      "progresso": 0,
       "nota": "pronto em 0s",
       "erro": ""
     },
     {
       "id": "shorts",
       "nome": "Shorts",
-      "estado": "pronto",
-      "mensagem": "pronto em 37s",
-      "progresso": 100,
+      "estado": "espera",
+      "mensagem": "",
+      "progresso": 0,
       "nota": "pronto em 37s",
       "erro": ""
     },
     {
       "id": "thumbnail",
       "nome": "Thumbnail",
-      "estado": "pronto",
-      "mensagem": "pronto em 4s",
-      "progresso": 100,
+      "estado": "espera",
+      "mensagem": "",
+      "progresso": 0,
       "nota": "pronto em 4s",
       "erro": ""
     },
     {
       "id": "agenda",
       "nome": "Agenda",
-      "estado": "pronto",
-      "mensagem": "pronto em 0s",
-      "progresso": 100,
+      "estado": "espera",
+      "mensagem": "",
+      "progresso": 0,
       "nota": "pronto em 0s",
       "erro": ""
     }
-  ]
+  ],
+  "canais": [
+    {
+      "canal": "pixel",
+      "horario": "15:00",
+      "codigo": 0,
+      "estado": "FEITO",
+      "mensagem": "pixel 2026-11-29: FEITO (.feito: https://youtube.com/shorts/bHhbZo7XnFc)"
+    },
+    {
+      "canal": "anime",
+      "horario": "17:00",
+      "codigo": 0,
+      "estado": "FEITO",
+      "mensagem": "anime 2026-11-29: FEITO (.feito: https://youtube.com/shorts/LTYOQG5U2f0)"
+    },
+    {
+      "canal": "manga",
+      "horario": "19:00",
+      "codigo": 4,
+      "estado": "PRIVADO",
+      "mensagem": "manga 2026-11-29: ENVIADO PRIVADO pelo box (videoId=jOi3CgQTERA). ÚNICO passo do bot: abrir https://studio.youtube.com/video/jOi3CgQTERA/edit -> Visibilidade: Público -> Salvar; fixar comentário se de"
+    }
+  ],
+  "loops": {
+    "producao": true
+  }
 }

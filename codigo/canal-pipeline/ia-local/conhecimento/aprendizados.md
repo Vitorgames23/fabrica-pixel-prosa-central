@@ -10,3 +10,6 @@
 ## Aprendizados automáticos
 <!-- bin/ia-local-aprender acrescenta aqui lições curtas e datadas (estilo, ganchos, títulos, temas, produção).
      Nunca mexe nas Regras fixas do MANUAL.md. Limite: 60 linhas; as mais antigas saem primeiro. -->
+- 2026-11-29 [pixel] Ganchos mais curtos para atrair atenção.
+- 2026-11-29 [pixel] Títulos específicos aumentam visualização.
+- 2026-11-29 [pixel] Produção precisa melhora a qualidade.

@@ -4,13 +4,13 @@
   "titulo": "IA joga javascript-pong (tênis retrô) de verdade — gameplay gravado no computador",
   "estado_geral": "espera",
   "mensagem": "Hoje é gameplay: IA joga javascript-pong (tênis retrô) de verdade — gameplay gravado no computador. Produção por GitHub, a partir das 13h (GitHub às 13:30 se estiver ativo). Loops da fábrica rodando.",
-  "atualizado": "2026-11-30T10:27:12-03:00",
+  "atualizado": "2026-11-30T15:12:13-03:00",
   "etapa_atual": null,
   "inicio": "",
   "fim": "",
   "eventos": [
     {
-      "hora": "10:27:12",
+      "hora": "15:12:13",
       "mesa": "",
       "estado": "espera",
       "msg": "Hoje é gameplay: IA joga javascript-pong (tênis retrô) de verdade — gameplay gravado no computador."
@@ -94,9 +94,9 @@
     {
       "canal": "pixel",
       "horario": "15:00",
-      "codigo": 5,
-      "estado": "GITHUB",
-      "mensagem": "pixel 2026-11-30: GITHUB: canal ativo no GitHub (produz ~13:30); o box só assume se nada aparecer até 14:45"
+      "codigo": 1,
+      "estado": "PENDENTE",
+      "mensagem": "pixel 2026-11-30: PENDENTE"
     },
     {
       "canal": "anime",

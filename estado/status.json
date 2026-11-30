@@ -1,42 +1,42 @@
 {
- "quando": "2026-11-29T23:53:24-03:00",
- "data": "2026-11-29",
+ "quando": "2026-11-30T10:27:12-03:00",
+ "data": "2026-11-30",
  "loop": {
   "pid": "4716",
   "rodando": true,
   "ultimas_linhas": [
-   "[2026-11-29 23:13:52 -03] pulso: 2026-11-29 23:13:52 -03 hoje=2026-11-29 hora=23 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
-   "[2026-11-29 23:18:52 -03] pulso: 2026-11-29 23:18:52 -03 hoje=2026-11-29 hora=23 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-29 23:23:52 -03] pulso: 2026-11-29 23:23:52 -03 hoje=2026-11-29 hora=23 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-29 23:28:52 -03] pulso: 2026-11-29 23:28:52 -03 hoje=2026-11-29 hora=23 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-29 23:33:53 -03] pulso: 2026-11-29 23:33:53 -03 hoje=2026-11-29 hora=23 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-29 23:38:53 -03] pulso: 2026-11-29 23:38:53 -03 hoje=2026-11-29 hora=23 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-11-29 23:43:53 -03] pulso: 2026-11-29 23:43:53 -03 hoje=2026-11-29 hora=23 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
-   "[2026-11-29 23:48:53 -03] pulso: 2026-11-29 23:48:53 -03 hoje=2026-11-29 hora=23 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
+   "[2026-11-29 23:48:53 -03] pulso: 2026-11-29 23:48:53 -03 hoje=2026-11-29 hora=23 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
+   "[2026-11-29 23:54:20 -03] pulso: 2026-11-29 23:54:20 -03 hoje=2026-11-29 hora=23 ocupado=nao pixel=0 anime=0 manga=0 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
+   "[2026-11-30 10:27:11 -03] pulso: 2026-11-30 10:27:11 -03 hoje=2026-11-30 hora=10 ocupado=nao pixel=5 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
   ]
  },
  "desligado": false,
  "canais": [
   {
    "canal": "pixel",
-   "data": "2026-11-29",
-   "codigo": 0,
-   "estado": "FEITO (público)",
-   "mensagem": "pixel 2026-11-29: FEITO (.feito: https://youtube.com/shorts/bHhbZo7XnFc)"
+   "data": "2026-11-30",
+   "codigo": 5,
+   "estado": "desconhecido(5)",
+   "mensagem": "pixel 2026-11-30: GITHUB: canal ativo no GitHub (produz ~13:30); o box só assume se nada aparecer até 14:45"
   },
   {
    "canal": "anime",
-   "data": "2026-11-29",
-   "codigo": 0,
-   "estado": "FEITO (público)",
-   "mensagem": "anime 2026-11-29: FEITO (.feito: https://youtube.com/shorts/LTYOQG5U2f0)"
+   "data": "2026-11-30",
+   "codigo": 1,
+   "estado": "PENDENTE",
+   "mensagem": "anime 2026-11-30: PENDENTE"
   },
   {
    "canal": "manga",
-   "data": "2026-11-29",
-   "codigo": 0,
-   "estado": "FEITO (público)",
-   "mensagem": "manga 2026-11-29: FEITO (.feito: https://youtube.com/shorts/jOi3CgQTERA)"
+   "data": "2026-11-30",
+   "codigo": 1,
+   "estado": "PENDENTE",
+   "mensagem": "manga 2026-11-30: PENDENTE"
   }
  ],
  "ollama": "{\"version\":\"0.40.16\"}",

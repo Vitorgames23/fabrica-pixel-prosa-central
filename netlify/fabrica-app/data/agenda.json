@@ -2,15 +2,6 @@
   "canal": "@Pixel-Prosa",
   "dias": [
     {
-      "data": "2026-11-29",
-      "dia_semana": "domingo",
-      "horario": "15:00",
-      "categoria": "Teoria",
-      "tipo": "teoria",
-      "tema": "Teoria: os Pikachu novos de Pokémon Winds e Waves e o segredo do vento e das ondas",
-      "status": "planejado"
-    },
-    {
       "data": "2026-11-30",
       "dia_semana": "segunda",
       "horario": "15:00",

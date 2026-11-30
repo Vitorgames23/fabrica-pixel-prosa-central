@@ -1,8 +1,8 @@
 {
  "canal": "manga",
- "data": "2026-11-29",
- "ec": 0,
- "msg": "manga 2026-11-29: FEITO (.feito: https://youtube.com/shorts/jOi3CgQTERA)",
+ "data": "2026-11-30",
+ "ec": 1,
+ "msg": "manga 2026-11-30: PENDENTE",
  "box_produzindo": false,
  "legenda": "ec 0=FEITO 1=PENDENTE 3=PRONTO 4=ENVIADO PRIVADO (box) 5=GitHub cuida"
 }

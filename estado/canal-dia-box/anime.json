@@ -3,6 +3,6 @@
  "data": "2026-11-30",
  "ec": 1,
  "msg": "anime 2026-11-30: PENDENTE",
- "box_produzindo": false,
+ "box_produzindo": true,
  "legenda": "ec 0=FEITO 1=PENDENTE 3=PRONTO 4=ENVIADO PRIVADO (box) 5=GitHub cuida"
 }

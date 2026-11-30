@@ -1,5 +1,5 @@
 {
- "quando": "2026-11-30T17:32:15-03:00",
+ "quando": "2026-11-30T17:37:18-03:00",
  "data": "2026-11-30",
  "loop": {
   "pid": "4716",
@@ -40,7 +40,7 @@
   }
  ],
  "ollama": "{\"version\":\"0.40.16\"}",
- "disco_livre_gb": 2.7,
+ "disco_livre_gb": 6.0,
  "tarefas_abertas": 6,
  "tarefas_em_andamento": 0
 }

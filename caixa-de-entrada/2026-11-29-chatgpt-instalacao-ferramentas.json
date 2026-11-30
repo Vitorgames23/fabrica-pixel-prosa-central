@@ -1,0 +1,9 @@
+{
+  "agente": "chatgpt",
+  "acao": "nova_tarefa",
+  "titulo": "Instalação isolada e validação de ferramentas auxiliares do ChatGPT",
+  "descricao": "Usuário autorizou instalação e testes. Comando remoto 002 confirmou Python 3.13.5, FFmpeg 7.1.5 (H264/AAC 2s), Node 24.22.1, npm e Git; Blender, Tesseract e Ollama CLI ausentes do PATH. Comando 003 foi recusado pela trava de install genérica. Não contornar a trava. Inventariar caminhos existentes (comando 004); caso faltem, Grok pode instalar Blender e Tesseract de origem oficial e dependências Python requests/Pillow/pytest em ambiente isolado no disco do sistema com espaço suficiente, se autorizado pelo sandbox. Aproveitar Ollama existente, sem duplicar pesos. Propor operação de instalação especificamente validada, sem liberar sobrescrita genérica ou credenciais. Testar render Blender pequeno, OCR sintético, importações e suíte; registrar versões, saídas e erros. Sem parar produção, sem pacotes pagos, sem apagar arquivos.",
+  "tipo": "melhoria",
+  "prioridade": 2,
+  "para": "grok"
+}

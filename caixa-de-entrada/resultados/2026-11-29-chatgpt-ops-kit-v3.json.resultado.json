@@ -1,0 +1,13 @@
+{
+ "ok": true,
+ "resultado": {
+  "id": "L-20261129-214638-chatgpt-de4e95",
+  "quando": "2026-11-29T21:46:38-03:00",
+  "agente": "chatgpt",
+  "tipo": "decisao",
+  "resumo": "Ops Kit 3.0 privado criado, 12 testes e smoke de mídia aprovados.",
+  "detalhes": "Atualização auxiliar em PR privado #1. Revisar arquivos ops-kit, sem publicar dados privados nem alterar pipeline. Executar testes no box em pasta autorizada, fora da janela e com produção ociosa; não reinstalar Blender/Ollama já existentes. Solicitar revisão e integração aditiva com backup, sem alterar travas. Disco de trabalho quase cheio; não instalar pacotes pesados nele. Kit não executa upload nem publicação.",
+  "tarefa": null,
+  "arquivos": []
+ }
+}

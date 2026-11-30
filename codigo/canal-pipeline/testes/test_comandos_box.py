@@ -201,3 +201,61 @@ def test_sync_publico_nao_aceita_comando():
     import re
     acoes = re.search(r"ACOES = \{([^}]*)\}", src).group(1)
     assert "comando" not in acoes and "shell" not in acoes and "exec" not in acoes
+
+
+def test_install_generico_continua_recusado():
+    for cmd in (
+        "pip install requests",
+        "python3 -m pip install Pillow",
+        "apt-get install tesseract-ocr",
+        "sudo apt install tesseract-ocr-por",
+        "/usr/bin/install a b",
+    ):
+        m = v(cmd)
+        assert m and "apagar" in m, (cmd, m)
+
+
+def test_instalar_permitidos_aceitos():
+    for cmd in (
+        "box-instalar-permitidos apt tesseract-ocr",
+        "box-instalar-permitidos apt tesseract-ocr tesseract-ocr-por tesseract-ocr-eng",
+        "box-instalar-permitidos pip requests",
+        "box-instalar-permitidos pip requests Pillow pytest",
+        "/home/box/tools/canal-pipeline/bin/box-instalar-permitidos pip Pillow",
+    ):
+        assert v(cmd) is None, (cmd, v(cmd))
+
+
+def test_instalar_permitidos_recusados():
+    casos = [
+        "box-instalar-permitidos apt curl",
+        "box-instalar-permitidos pip numpy",
+        "box-instalar-permitidos pip requests --index-url http://x",
+        "box-instalar-permitidos apt tesseract-ocr && echo x",
+        "box-instalar-permitidos apt tesseract-ocr; rm -rf /tmp/x",
+        "box-instalar-permitidos",
+        "box-instalar-permitidos apt",
+        "box-instalar-permitidos yum tesseract-ocr",
+        "box-instalar-permitidos pip requests==2.0",
+        "box-instalar-permitidos pip git+https://example.com/x",
+    ]
+    for cmd in casos:
+        m = v(cmd)
+        assert m, f"deveria recusar: {cmd}"
+        # a trava genérica de install continua; o restante cai na operação específica ou em outra trava
+        assert ("instalar-permitidos" in m) or ("apagar" in m) or ("rede" in m), (cmd, m)
+
+
+@pytest.mark.skipif(not _bwrap_ok(), reason="bwrap indisponível")
+def test_sandbox_path_ve_ferramentas():
+    t = "command -v blender; command -v tesseract; command -v ollama; printf '%s' \"$PATH\""
+    r = subprocess.run(cb.bwrap_argv(t, "/tmp"), capture_output=True, text=True, env=cb.AMBIENTE)
+    linhas = r.stdout.splitlines()
+    assert r.returncode == 0, r.stderr
+    assert linhas[0].endswith("/blender"), linhas
+    assert linhas[1].endswith("/tesseract"), linhas
+    assert linhas[2].endswith("/ollama"), linhas
+    path = linhas[3]
+    assert "/home/box/tools/bin" in path
+    assert "/home/box/tools/ollama/bin" in path
+    assert "/opt/pixel-prosa-tools/venv/bin" in path

@@ -1,0 +1,3 @@
+#!/bin/bash
+# Instalação validada (lista fixa). Não substitui nem afrouxa a trava genérica de install.
+exec /usr/bin/python3 /home/box/tools/canal-pipeline/multiagente/instalar_permitidos.py "$@"

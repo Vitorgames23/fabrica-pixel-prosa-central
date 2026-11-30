@@ -106,6 +106,44 @@ def _redir_destrutivo(cmd: str) -> str | None:
     return None
 
 
+# operação de instalação específica (lista fixa). A trava genérica de 'install' permanece.
+_CMD_INSTALAR = re.compile(
+    r"^(?:/home/box/tools/canal-pipeline/bin/)?box-instalar-permitidos\s+(apt|pip)((?:\s+[A-Za-z0-9][A-Za-z0-9._+-]*)+)\s*$"
+)
+_PARECE_INSTALAR = re.compile(
+    r"(?:^|[;&|`]\s*|\$\()(?:/home/box/tools/canal-pipeline/bin/)?box-instalar-permitidos\b"
+)
+INSTALAR_PY = Path(__file__).resolve().parent / "instalar_permitidos.py"
+INSTALAR_AMBIENTE = {
+    "PATH": "/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/bin",
+    "HOME": "/tmp", "USER": "box", "LOGNAME": "box", "TZ": "America/Sao_Paulo",
+    "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "TERM": "dumb",
+    "DEBIAN_FRONTEND": "noninteractive",
+}
+
+
+def parse_instalar(cmd: str):
+    """Se o comando for a operação validada, devolve (gestor, pacotes); senão None."""
+    m = _CMD_INSTALAR.fullmatch(cmd.strip())
+    if not m:
+        return None
+    return m.group(1), m.group(2).split()
+
+
+def recusa_instalar(cmd: str) -> str | None:
+    """Valida a operação específica; recusa forma irregular ou pacote fora da lista."""
+    import instalar_permitidos as inst
+    p = parse_instalar(cmd)
+    if p:
+        err = inst.validar(p[0], p[1])
+        return ("recusado pela operação 'instalar-permitidos': " + err) if err else None
+    if _PARECE_INSTALAR.search(cmd):
+        return ("recusado pela operação 'instalar-permitidos': "
+                "use só 'box-instalar-permitidos apt|pip PACOTE [PACOTE...]' "
+                "com pacotes da lista fixa, sem flags nem outros comandos")
+    return None
+
+
 def verificar(d: dict) -> str | None:
     """Retorna None se pode executar; senão o motivo da recusa."""
     if not isinstance(d, dict):
@@ -130,6 +168,9 @@ def verificar(d: dict) -> str | None:
             if rx.search(cwd):
                 return f"cwd recusado: {nome}"
     norm = cmd.replace("\\\n", " ")
+    rec_i = recusa_instalar(norm)
+    if rec_i:
+        return rec_i
     for nome, rx in TRAVAS:
         m = rx.search(norm)
         if m:
@@ -162,7 +203,7 @@ SO_LEITURA_WS = [  # dentro de /workspace (o resto do sistema já é somente lei
     "/workspace/entrega/backup-canais-20261128", "/workspace/entrega/backups", "/workspace/entrega/multiagente",
 ]
 AMBIENTE = {
-    "PATH": "/home/box/tools/bin:/home/box/tools/canal-pipeline/bin:/usr/local/bin:/usr/bin:/bin:/home/box/tools/pyenv/bin",
+    "PATH": "/home/box/tools/bin:/home/box/tools/canal-pipeline/bin:/home/box/tools/ollama/bin:/usr/local/bin:/usr/bin:/bin:/home/box/tools/pyenv/bin:/opt/pixel-prosa-tools/venv/bin",
     "HOME": str(SCRATCH / "home"), "USER": "box", "LOGNAME": "box", "TZ": "America/Sao_Paulo",
     "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "TERM": "dumb", "CHATGPT_BOX": "1",
 }
@@ -192,7 +233,7 @@ def bwrap_argv(cmd: str, cwd: str) -> list[str]:
     a += ["--clearenv"]
     for k, v in AMBIENTE.items():
         a += ["--setenv", k, v]
-    a += ["--chdir", cwd, "bash", "-lc", cmd]
+    a += ["--chdir", cwd, "bash", "-c", cmd]
     return a
 
 
@@ -240,11 +281,17 @@ def executar(d: dict, runner=None) -> dict:
         res.update(estado="recusado", recusa=f"cwd não existe: {cwd}", exit_code=None, stdout="", stderr="", fim_em=agora())
         return res
     t = int(d.get("timeout_s", 300))
-    argv = ["timeout", "-k", "10", str(t)] + (runner or bwrap_argv)(d["comando"], cwd)
+    inst = parse_instalar(d["comando"])
+    if inst and runner is None:
+        argv = ["timeout", "-k", "10", str(t), sys.executable, str(INSTALAR_PY), inst[0], *inst[1]]
+        env_exec = dict(INSTALAR_AMBIENTE)
+    else:
+        argv = ["timeout", "-k", "10", str(t)] + (runner or bwrap_argv)(d["comando"], cwd)
+        env_exec = dict(AMBIENTE)
     res["inicio_em"] = agora()
     t0 = time.time()
     try:
-        p = subprocess.run(argv, stdin=subprocess.DEVNULL, capture_output=True, timeout=t + 30, env=dict(AMBIENTE))
+        p = subprocess.run(argv, stdin=subprocess.DEVNULL, capture_output=True, timeout=t + 30, env=env_exec)
         ec, out, err = p.returncode, p.stdout, p.stderr
     except subprocess.TimeoutExpired as ex:
         ec, out, err = 124, ex.stdout or b"", (ex.stderr or b"") + b"\n[timeout]"

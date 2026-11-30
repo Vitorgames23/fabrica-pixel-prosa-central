@@ -1,0 +1,4 @@
+{
+ "ok": false,
+ "erro": "tipo inválido 'melhoria' (use: analise, bug, dev, edicao, narracao, outro, pesquisa, producao, publicacao, revisao, roteiro, teste, thumb)"
+}

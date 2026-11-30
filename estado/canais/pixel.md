@@ -1,22 +1,23 @@
 # Canal pixel: Vitor Gabriel
 
-- inscritos: 13 | views: 4055 | vídeos: 23
-- atualizado: 2026-11-29T14:52:28-03:00
+- inscritos: 13 | views: 4199 | vídeos: 24
+- atualizado: 2026-11-30T19:36:09-03:00
 
 | id | privacidade | views | data | título |
 |---|---|---|---|---|
-| bHhbZo7XnFc | private | 1 | 2026-11-29 | Ae. Olha só o Mr. Windychu no trailer! #shorts |
-| TGlDofBbCEc | public | 12 | 2026-11-28 | IA JOGA Hextris (recorde 2593) #shorts |
+| uog4eNq_cYw | private | 0 | 2026-11-30 | IA JOGA tênis retrô (recorde 73 rebatidas) #shorts |
+| bHhbZo7XnFc | public | 189 | 2026-11-29 | Ae. Olha só o Mr. Windychu no trailer! #shorts |
+| TGlDofBbCEc | public | 14 | 2026-11-28 | IA JOGA Hextris (recorde 2593) #shorts |
 | fcOy4ovyC98 | public | 29 | 2026-11-27 | IA JOGA a cobrinha (recorde 40) #shorts |
-| cyMJaG36v9M | public | 225 | 2026-11-21 | IA JOGA o dinossauro do Chrome (recorde 4911) #shorts |
+| cyMJaG36v9M | public | 226 | 2026-11-21 | IA JOGA o dinossauro do Chrome (recorde 4911) #shorts |
 | zruvbuEIF44 | public | 113 | 2026-11-21 | IA JOGA o dinossauro do Chrome (recorde 4911 pontos) |
 | GbcF_sNmz-I | public | 302 | 2026-11-15 | Clash Royale: o REI vai enfrentar ELE MESMO? 🪞👑 (teoria) #shorts |
 | 8zk-n9sULno | public | 216 | 2026-11-15 | IA zerou o 2048 na estratégia do canto #shorts |
-| EUHvUew-lZs | public | 7 | 2026-11-15 | IA zerou o 2048 com a estratégia do canto (20.868 pontos) |
+| EUHvUew-lZs | public | 8 | 2026-11-15 | IA zerou o 2048 com a estratégia do canto (20.868 pontos) |
 | F2qZqHWmhEQ | public | 1289 | 2026-11-14 | O segredo que ninguém OUVIU no Minecraft ❄️🔊 (teoria) #shorts |
 | PnoiztnGeuc | public | 39 | 2026-11-14 | Treinei 1 Hora e Fiquei APELÃO no Anime Fighting Simulator 💪 (com narração) |
 | 0SOhwGOYoGE | public | 71 | 2026-11-14 | Minecraft Nova Era #1: Do Zero ao Primeiro Ferro (com narração) |
-| E2Vcrl8NnE0 | public | 113 | 2026-11-14 | Joguei Lethal Company no Celular do PIOR Jeito Possível 💀 (com narração) |
+| E2Vcrl8NnE0 | public | 115 | 2026-11-14 | Joguei Lethal Company no Celular do PIOR Jeito Possível 💀 (com narração) |
 | JrqgowDyUU4 | public | 130 | 2026-11-14 | Minecraft Nova Era #2: Picareta de Ferro e Mina Gigante (com narração) |
 | l0jQcPkQhq4 | public | 3 | 2026-11-14 | Criei um Mundo e Destruí TUDO com Bomba Atômica no Worldblox 💣 (com narração) |
 | 8El3CPtTtis | public | 27 | 2026-11-14 | Lethal Company RODA no Celular?! Testei Sozinho 😱 (com narração) |
@@ -24,7 +25,6 @@
 | mhTjW-te-CY | public | 4 | 2026-08-28 | Construindo o Futuro: Minecraft Nova Era Ep 2 |
 | qRxpwRdEe40 | public | 17 | 2026-08-25 | Minecraft Nova Era: O Início de Tudo |
 | cetLtXlSyHk | public | 37 | 2026-06-17 | Jogando Lethal company mobile da pior forma |
-| VQO_-INeoDY | public | 144 | 2026-05-14 | Testando Lethal Company no Celular |
 
 ## Comentários recentes (5)
 

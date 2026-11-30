@@ -13,3 +13,5 @@
 - 2026-11-29 [pixel] Ganchos mais curtos para atrair atenção.
 - 2026-11-29 [pixel] Títulos específicos aumentam visualização.
 - 2026-11-29 [pixel] Produção precisa melhora a qualidade.
+- 2026-11-30 [manga] Vídeo 2026-11-30: vale a pena? Resumo sem spoiler #shorts.
+- 2026-11-30 [manga] Onde o Uórden caça pelo som! O cristal de gelo faz som, o gelo novo faz som. A jukebox ganha playlist.

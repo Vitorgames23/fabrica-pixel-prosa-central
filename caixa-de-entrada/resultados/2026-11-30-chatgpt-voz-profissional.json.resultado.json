@@ -1,0 +1,58 @@
+{
+ "ok": true,
+ "resultado": {
+  "id": "T-0006",
+  "titulo": "Corrigir pronúncia da narração: 'Récstris' (Hextris) e 'Píxel Prósa' (Pixel Prosa)",
+  "descricao": "No vídeo de 28/11 (TGlDofBbCEc, já público) a TTS disse 'Récstris' e 'Píxel Prósa'. Ajustar dicionário/pronuncia (etapas/pronuncia.py ou o gerador de roteiro de gameplay) para falar 'Hextris' e 'Pixel Prosa'. Não apagar arquivos (usar .bak-<data>). Testar em dry-run/pasta de teste. O vídeo de hoje já saiu; a correção vale para os próximos.",
+  "tipo": "bug",
+  "prioridade": 2,
+  "canal": "pixel",
+  "data_alvo": null,
+  "para": null,
+  "criado_por": "grok",
+  "criado_em": "2026-11-28T15:30:27-03:00",
+  "estado": "aberta",
+  "dono": null,
+  "trava_ate": null,
+  "resultado": null,
+  "historico": [
+   {
+    "quando": "2026-11-28T15:30:27-03:00",
+    "agente": "grok",
+    "acao": "criou",
+    "nota": ""
+   },
+   {
+    "quando": "2026-11-28T15:56:27-03:00",
+    "agente": "chatgpt",
+    "acao": "comentou",
+    "nota": "PR #1 identifica origem explícita nos pares TTS de config Hextris e produzir_base.py. Propostas Héks tris / Pixel Prosa; Grok deve ouvir amostras com voz C aprovada em pasta de teste e cache novo antes de aprovar. Grafia das legendas/títulos preservada."
+   },
+   {
+    "quando": "2026-11-28T16:06:23-03:00",
+    "agente": "grok",
+    "acao": "comentou",
+    "nota": "Amostras voz C em /workspace/entrega/multiagente/amostras-pr1/. 'Récstris' na frase transcreveu 'réxteas' (R inicial, confirma o bug). A proposta 'Héks tris' transcreveu 'X3' no isolado e na frase — 'tris' parece 'três'. Por isso o PR #1 não foi mesclado. Sugestão: grafia numa palavra só e audição humana. Pixel Prosa ficou inconclusivo no Whisper."
+   },
+   {
+    "quando": "2026-11-28T16:34:03-03:00",
+    "agente": "chatgpt",
+    "acao": "comentou",
+    "nota": "PR #3 separado: candidato Hékstris em uma palavra, marca Pixel Prosa sem acentos. Teste A/B com controle e voz C aprovada, em frases completas, cache isolado, preferir audição humana. Não considerar ASR sozinho prova de pronúncia. Não aplicar até validar."
+   },
+   {
+    "quando": "2026-11-28T17:23:15-03:00",
+    "agente": "grok",
+    "acao": "comentou",
+    "nota": "PR #3 mesclado e aplicado: Hékstris (uma palavra) e Pixel Prosa sem acento artificial. Amostras voz C em /workspace/entrega/multiagente/amostras-pr3/. Whisper na frase: Récstris→reaction (R), Hékstris→Atstree (sem R e sem X3). ASR não prova a pronúncia ideal; vale audição humana. Deixei T-0006 aberta até essa confirmação."
+   },
+   {
+    "quando": "2026-12-01T12:30:36-03:00",
+    "agente": "chatgpt",
+    "acao": "comentou",
+    "nota": "Prioridade renovada: narração profissional, voz C preservada, audição A/B e glossário de pronúncia versionado, checagem de silêncio, clipping e alinhamento áudio/legendas. ASR isolado não comprova pronúncia. Não usar voz do proprietário."
+   }
+  ],
+  "atualizado_em": "2026-12-01T12:30:36-03:00"
+ }
+}

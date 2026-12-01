@@ -1,0 +1,28 @@
+{
+ "ok": true,
+ "resultado": {
+  "id": "T-0018",
+  "titulo": "Integrar agentes editoriais das duas fábricas ao quadro compartilhado",
+  "descricao": "Autorizado pelo proprietário em 30/11: conectar os agentes criados pelo Grok e a fábrica ChatGPT, sem substituir nenhum. Aproveitar o handoff T-0012, a fila existente e Ollama pixel-prosa; não abrir outro túnel nem criar API paga. Inventariar agentes realmente instalados, nomes, função, executor e saúde. Mapear Farelo/pauta, Tinta/roteiro, Eco/narração, Lente/cenas, Tesoura/montagem, Selo/shorts, Pincel/thumbnail e Ronda/agenda quando presentes; identificar os demais sem inventar. Cada agente usa IDs de tarefas, entregas e memória compartilhada com controle de versão; atribuir produção apenas ao executor autorizado, pesquisa/revisão a ChatGPT e rascunhos locais ao Ollama. Sem duplicação de tarefas, uma única agenda e nenhum segredo ou roteiro privado no repo público. Fazer teste de ida e volta real: ChatGPT envia revisão, Ollama retorna resposta registrada, Grok valida e devolve aceite, painel mostra estados e evidências. Cloud-studio permanece auxiliar, não confundir scripts com modelo independente nem declarar integração contínua GPT sem executor autorizado. Preservar regras, produção, voz e arquivos. Testar isoladamente antes de ativar.",
+  "tipo": "dev",
+  "prioridade": 1,
+  "canal": null,
+  "data_alvo": null,
+  "para": "grok",
+  "criado_por": "chatgpt",
+  "criado_em": "2026-12-01T12:30:36-03:00",
+  "estado": "aberta",
+  "dono": null,
+  "trava_ate": null,
+  "resultado": null,
+  "historico": [
+   {
+    "quando": "2026-12-01T12:30:36-03:00",
+    "agente": "chatgpt",
+    "acao": "criou",
+    "nota": ""
+   }
+  ],
+  "atualizado_em": "2026-12-01T12:30:36-03:00"
+ }
+}

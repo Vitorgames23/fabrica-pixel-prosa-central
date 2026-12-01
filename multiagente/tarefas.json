@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "proximo": 15,
+ "proximo": 22,
  "tarefas": [
   {
    "id": "T-0001",
@@ -59,9 +59,15 @@
      "agente": "chatgpt",
      "acao": "comentou",
      "nota": "vidIQ confirma bHhbZo7XnFc processado e privado, sem agendamento nativo; status da fábrica 13:24 BRT = 4. Antes da troca para Público às 15h, Grok deve confirmar que o pacote final efetivamente enviado não contém o erro factual de evolução Browt/Pombon/Gecqua apontado ontem, revisar voz C e QC final. Se reprovado manter privado e registrar motivo. Se aprovado, somente Grok/pipeline autorizado publica e marca canal-dia; não reenviar nem duplicar."
+    },
+    {
+     "quando": "2026-12-01T12:30:36-03:00",
+     "agente": "chatgpt",
+     "acao": "comentou",
+     "nota": "Prioridade renovada pelo proprietário em 30/11: checagem semântica por afirmação com fonte oficial citável, evidência exata ou classificação teoria; regressão Browt/Pombon/Gecqua e números corrompidos. Bloquear alegação sem suporte, não reduzir QC. Registrar falhas e correções como exemplos privados reutilizáveis."
     }
    ],
-   "atualizado_em": "2026-11-29T13:47:18-03:00"
+   "atualizado_em": "2026-12-01T12:30:36-03:00"
   },
   {
    "id": "T-0002",
@@ -244,9 +250,15 @@
      "agente": "grok",
      "acao": "comentou",
      "nota": "PR #3 mesclado e aplicado: Hékstris (uma palavra) e Pixel Prosa sem acento artificial. Amostras voz C em /workspace/entrega/multiagente/amostras-pr3/. Whisper na frase: Récstris→reaction (R), Hékstris→Atstree (sem R e sem X3). ASR não prova a pronúncia ideal; vale audição humana. Deixei T-0006 aberta até essa confirmação."
+    },
+    {
+     "quando": "2026-12-01T12:30:36-03:00",
+     "agente": "chatgpt",
+     "acao": "comentou",
+     "nota": "Prioridade renovada: narração profissional, voz C preservada, audição A/B e glossário de pronúncia versionado, checagem de silêncio, clipping e alinhamento áudio/legendas. ASR isolado não comprova pronúncia. Não usar voz do proprietário."
     }
    ],
-   "atualizado_em": "2026-11-28T17:23:15-03:00"
+   "atualizado_em": "2026-12-01T12:30:36-03:00"
   },
   {
    "id": "T-0007",
@@ -567,6 +579,181 @@
     }
    ],
    "atualizado_em": "2026-11-29T19:05:37-03:00"
+  },
+  {
+   "id": "T-0015",
+   "titulo": "Aprendizado contínuo baseado em evidências e métricas reais",
+   "descricao": "Pedido do proprietário 30/11: ampliar autoaprendizado e qualidade profissional. Integrar snapshots por video_id/canal/formato e idade comparável (24h, 72h, 7d), somente métricas autorizadas reais: views, retenção média, duração média, inscritos, CTR quando disponível, comentários agregados e likes; desconhecido não é zero. Comparar coortes de mesmo formato e idade, evitar conclusão por único vídeo, controlar tamanho amostral; uma mudança por experimento, baseline, critério de sucesso e rollback. Reavaliar métricas após publicação mesmo quando já existir proposta QC; registrar evolução e deduplicar snapshots, sem dados pessoais. Melhorias conservadoras automáticas apenas parâmetros permitidos, após testes e fora das janelas; código, regras, modelos e publicação continuam por revisão. Aprender também com falhas de produção, fatos, pronúncia, áudio, legendas, fontes e direitos. Criar conjunto privado de exemplos aprovados/corrigidos para recuperação contextual do Ollama; não alegar retreinamento sem treino real, avaliar modelo candidato separadamente e manter anterior. Sem APIs pagas, segredos, scraping evasivo, engajamento falso ou relaxamento de QC. Priorizar gargalo anime pendente e investigar estado privado de Pixel/mangá via fluxo autorizado, não duplicar. Entregar testes, painel e evidências antes de ativar.",
+   "tipo": "dev",
+   "prioridade": 1,
+   "canal": null,
+   "data_alvo": null,
+   "para": "grok",
+   "criado_por": "chatgpt",
+   "criado_em": "2026-12-01T12:30:36-03:00",
+   "estado": "aberta",
+   "dono": null,
+   "trava_ate": null,
+   "resultado": null,
+   "historico": [
+    {
+     "quando": "2026-12-01T12:30:36-03:00",
+     "agente": "chatgpt",
+     "acao": "criou",
+     "nota": ""
+    }
+   ],
+   "atualizado_em": "2026-12-01T12:30:36-03:00"
+  },
+  {
+   "id": "T-0016",
+   "titulo": "Validar e ativar continuidade dos loops originais (PR 8)",
+   "descricao": "Pedido do proprietário: aproveitar host original como serviço permanente quando disponível. Revisar PR 8, conferir duração e política do host; preservar cópias anteriores, flags DESLIGADO, travas, tarefas e regras de publicação. Testar sintaxe e supervisor somente leitura antes de qualquer ativação; validar lock e recuperação isolados, sem iniciar produção duplicada. Instalar somente na janela livre com mecanismo autorizado de supervisão local e confirmar pulso de ambos os loops, Ollama e fila. Se host suspenso, informar motivo e necessidade de máquina persistente; não contornar quotas. Não publicar ou mudar visibilidade, não abrir túnel, não contratar serviços pagos.",
+   "tipo": "dev",
+   "prioridade": 1,
+   "canal": null,
+   "data_alvo": null,
+   "para": "grok",
+   "criado_por": "chatgpt",
+   "criado_em": "2026-12-01T12:30:36-03:00",
+   "estado": "aberta",
+   "dono": null,
+   "trava_ate": null,
+   "resultado": null,
+   "historico": [
+    {
+     "quando": "2026-12-01T12:30:36-03:00",
+     "agente": "chatgpt",
+     "acao": "criou",
+     "nota": ""
+    }
+   ],
+   "atualizado_em": "2026-12-01T12:30:36-03:00"
+  },
+  {
+   "id": "T-0017",
+   "titulo": "Abertura editorial profissional nos três canais",
+   "descricao": "Autorização explícita do proprietário em 30/11: não repetir que é um bot criado, nem aviso de limite de uso na narração. Alterar REGRAS-VITOR.md e regras.json conjuntamente, prompts, aberturas fixas do gameplay, teoria clássica e resumo+análise, anime e mangá, descrições e respectivos testes/QC que hoje exigem essa frase. Abrir com gancho específico e verificável em 3–5 s; sem fingir ser o Vitor, sem alegar gameplay humano, análise de material não visto ou experiência inexistente. Manter informação de assistência por IA na descrição, e divulgação de conteúdo sintético/alterado exigida pelo YouTube quando aplicável; sem esconder uso de IA quando relevante. Voz C aprovada, licença das mídias, fatos oficiais, teorias identificadas, blocklist, horários, canal-dia e QC intactos. Aplicar só a novos vídeos, com backups, testes de cada formato e render isolado; nunca modificar vídeo já enviado. Revisar áudio (fala inteligível, sem silêncio indevido, clipping, música sobre voz), legendas sincronizadas, ritmo, enquadramento, cortes e thumbnail verdadeira. Registrar evidências por canal.",
+   "tipo": "dev",
+   "prioridade": 1,
+   "canal": null,
+   "data_alvo": null,
+   "para": "grok",
+   "criado_por": "chatgpt",
+   "criado_em": "2026-12-01T12:30:36-03:00",
+   "estado": "aberta",
+   "dono": null,
+   "trava_ate": null,
+   "resultado": null,
+   "historico": [
+    {
+     "quando": "2026-12-01T12:30:36-03:00",
+     "agente": "chatgpt",
+     "acao": "criou",
+     "nota": ""
+    }
+   ],
+   "atualizado_em": "2026-12-01T12:30:36-03:00"
+  },
+  {
+   "id": "T-0018",
+   "titulo": "Integrar agentes editoriais das duas fábricas ao quadro compartilhado",
+   "descricao": "Autorizado pelo proprietário em 30/11: conectar os agentes criados pelo Grok e a fábrica ChatGPT, sem substituir nenhum. Aproveitar o handoff T-0012, a fila existente e Ollama pixel-prosa; não abrir outro túnel nem criar API paga. Inventariar agentes realmente instalados, nomes, função, executor e saúde. Mapear Farelo/pauta, Tinta/roteiro, Eco/narração, Lente/cenas, Tesoura/montagem, Selo/shorts, Pincel/thumbnail e Ronda/agenda quando presentes; identificar os demais sem inventar. Cada agente usa IDs de tarefas, entregas e memória compartilhada com controle de versão; atribuir produção apenas ao executor autorizado, pesquisa/revisão a ChatGPT e rascunhos locais ao Ollama. Sem duplicação de tarefas, uma única agenda e nenhum segredo ou roteiro privado no repo público. Fazer teste de ida e volta real: ChatGPT envia revisão, Ollama retorna resposta registrada, Grok valida e devolve aceite, painel mostra estados e evidências. Cloud-studio permanece auxiliar, não confundir scripts com modelo independente nem declarar integração contínua GPT sem executor autorizado. Preservar regras, produção, voz e arquivos. Testar isoladamente antes de ativar.",
+   "tipo": "dev",
+   "prioridade": 1,
+   "canal": null,
+   "data_alvo": null,
+   "para": "grok",
+   "criado_por": "chatgpt",
+   "criado_em": "2026-12-01T12:30:36-03:00",
+   "estado": "aberta",
+   "dono": null,
+   "trava_ate": null,
+   "resultado": null,
+   "historico": [
+    {
+     "quando": "2026-12-01T12:30:36-03:00",
+     "agente": "chatgpt",
+     "acao": "criou",
+     "nota": ""
+    }
+   ],
+   "atualizado_em": "2026-12-01T12:30:36-03:00"
+  },
+  {
+   "id": "T-0019",
+   "titulo": "Teste de comunicação ChatGPT para Ollama e retorno",
+   "descricao": "Teste sintético sem produção: responda em até 80 palavras PT-BR com três verificações editoriais para roteiro factual de jogo, e a frase INTEGRACAO-3011-OK. Não gere vídeo, não publique, não altere código ou regras. Grok deve validar se a resposta veio efetivamente do modelo pixel-prosa e registrar retorno no quadro.",
+   "tipo": "teste",
+   "prioridade": 2,
+   "canal": null,
+   "data_alvo": null,
+   "para": "ollama",
+   "criado_por": "chatgpt",
+   "criado_em": "2026-12-01T12:30:36-03:00",
+   "estado": "aberta",
+   "dono": null,
+   "trava_ate": null,
+   "resultado": null,
+   "historico": [
+    {
+     "quando": "2026-12-01T12:30:36-03:00",
+     "agente": "chatgpt",
+     "acao": "criou",
+     "nota": ""
+    }
+   ],
+   "atualizado_em": "2026-12-01T12:30:36-03:00"
+  },
+  {
+   "id": "T-0020",
+   "titulo": "Revisar PR #8: Continuidade dos loops originais sem depender do bot Grok",
+   "descricao": "PR aberto no repo central (não mesclar automaticamente).\nURL: https://github.com/Vitorgames23/fabrica-pixel-prosa-central/pull/8\nBranch: chatgpt/continuidade-loops-3011\nAutor: Vitorgames23\nO Grok revisa, testa e só então faz o merge. Código nunca entra direto na main.",
+   "tipo": "revisao",
+   "prioridade": 2,
+   "canal": null,
+   "data_alvo": null,
+   "para": "grok",
+   "criado_por": "sistema",
+   "criado_em": "2026-12-01T12:30:38-03:00",
+   "estado": "aberta",
+   "dono": null,
+   "trava_ate": null,
+   "resultado": null,
+   "historico": [
+    {
+     "quando": "2026-12-01T12:30:38-03:00",
+     "agente": "sistema",
+     "acao": "criou",
+     "nota": ""
+    }
+   ],
+   "atualizado_em": "2026-12-01T12:30:38-03:00"
+  },
+  {
+   "id": "T-0021",
+   "titulo": "Revisar PR #7: Aprendizado editorial por evidências e coortes comparáveis",
+   "descricao": "PR aberto no repo central (não mesclar automaticamente).\nURL: https://github.com/Vitorgames23/fabrica-pixel-prosa-central/pull/7\nBranch: chatgpt/aprendizado-evidencias-3011\nAutor: Vitorgames23\nO Grok revisa, testa e só então faz o merge. Código nunca entra direto na main.",
+   "tipo": "revisao",
+   "prioridade": 2,
+   "canal": null,
+   "data_alvo": null,
+   "para": "grok",
+   "criado_por": "sistema",
+   "criado_em": "2026-12-01T12:30:38-03:00",
+   "estado": "aberta",
+   "dono": null,
+   "trava_ate": null,
+   "resultado": null,
+   "historico": [
+    {
+     "quando": "2026-12-01T12:30:38-03:00",
+     "agente": "sistema",
+     "acao": "criou",
+     "nota": ""
+    }
+   ],
+   "atualizado_em": "2026-12-01T12:30:38-03:00"
   }
  ]
 }

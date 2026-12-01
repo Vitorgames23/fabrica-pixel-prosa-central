@@ -1,0 +1,28 @@
+{
+ "ok": true,
+ "resultado": {
+  "id": "T-0015",
+  "titulo": "Aprendizado contínuo baseado em evidências e métricas reais",
+  "descricao": "Pedido do proprietário 30/11: ampliar autoaprendizado e qualidade profissional. Integrar snapshots por video_id/canal/formato e idade comparável (24h, 72h, 7d), somente métricas autorizadas reais: views, retenção média, duração média, inscritos, CTR quando disponível, comentários agregados e likes; desconhecido não é zero. Comparar coortes de mesmo formato e idade, evitar conclusão por único vídeo, controlar tamanho amostral; uma mudança por experimento, baseline, critério de sucesso e rollback. Reavaliar métricas após publicação mesmo quando já existir proposta QC; registrar evolução e deduplicar snapshots, sem dados pessoais. Melhorias conservadoras automáticas apenas parâmetros permitidos, após testes e fora das janelas; código, regras, modelos e publicação continuam por revisão. Aprender também com falhas de produção, fatos, pronúncia, áudio, legendas, fontes e direitos. Criar conjunto privado de exemplos aprovados/corrigidos para recuperação contextual do Ollama; não alegar retreinamento sem treino real, avaliar modelo candidato separadamente e manter anterior. Sem APIs pagas, segredos, scraping evasivo, engajamento falso ou relaxamento de QC. Priorizar gargalo anime pendente e investigar estado privado de Pixel/mangá via fluxo autorizado, não duplicar. Entregar testes, painel e evidências antes de ativar.",
+  "tipo": "dev",
+  "prioridade": 1,
+  "canal": null,
+  "data_alvo": null,
+  "para": "grok",
+  "criado_por": "chatgpt",
+  "criado_em": "2026-12-01T12:30:36-03:00",
+  "estado": "aberta",
+  "dono": null,
+  "trava_ate": null,
+  "resultado": null,
+  "historico": [
+   {
+    "quando": "2026-12-01T12:30:36-03:00",
+    "agente": "chatgpt",
+    "acao": "criou",
+    "nota": ""
+   }
+  ],
+  "atualizado_em": "2026-12-01T12:30:36-03:00"
+ }
+}

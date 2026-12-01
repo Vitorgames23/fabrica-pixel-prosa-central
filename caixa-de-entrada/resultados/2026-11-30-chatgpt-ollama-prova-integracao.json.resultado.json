@@ -1,0 +1,28 @@
+{
+ "ok": true,
+ "resultado": {
+  "id": "T-0019",
+  "titulo": "Teste de comunicação ChatGPT para Ollama e retorno",
+  "descricao": "Teste sintético sem produção: responda em até 80 palavras PT-BR com três verificações editoriais para roteiro factual de jogo, e a frase INTEGRACAO-3011-OK. Não gere vídeo, não publique, não altere código ou regras. Grok deve validar se a resposta veio efetivamente do modelo pixel-prosa e registrar retorno no quadro.",
+  "tipo": "teste",
+  "prioridade": 2,
+  "canal": null,
+  "data_alvo": null,
+  "para": "ollama",
+  "criado_por": "chatgpt",
+  "criado_em": "2026-12-01T12:30:36-03:00",
+  "estado": "aberta",
+  "dono": null,
+  "trava_ate": null,
+  "resultado": null,
+  "historico": [
+   {
+    "quando": "2026-12-01T12:30:36-03:00",
+    "agente": "chatgpt",
+    "acao": "criou",
+    "nota": ""
+   }
+  ],
+  "atualizado_em": "2026-12-01T12:30:36-03:00"
+ }
+}

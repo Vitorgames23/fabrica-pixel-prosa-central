@@ -1,18 +1,18 @@
 {
- "quando": "2026-12-01T13:27:36-03:00",
+ "quando": "2026-12-01T13:32:40-03:00",
  "data": "2026-12-01",
  "loop": {
   "pid": "4716",
   "rodando": true,
   "ultimas_linhas": [
-   "[2026-12-01 13:00:32 -03] Pixel 2026-12-01 PENDENTE — canal-gameplay --enviar",
    "[2026-12-01 13:02:03 -03] canal-gameplay 2026-12-01 terminou com exit 1 (ver /workspace/entrega/canal-auto/autonomo/2026-12-01.log e fila-revisao.md)",
    "[2026-12-01 13:02:04 -03] pulso: 2026-12-01 13:02:04 -03 hoje=2026-12-01 hora=13 ocupado=nao pixel=1 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-12-01 13:07:04 -03] pulso: 2026-12-01 13:07:04 -03 hoje=2026-12-01 hora=13 ocupado=nao pixel=1 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-12-01 13:12:05 -03] pulso: 2026-12-01 13:12:05 -03 hoje=2026-12-01 hora=13 ocupado=nao pixel=1 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-12-01 13:17:05 -03] pulso: 2026-12-01 13:17:05 -03 hoje=2026-12-01 hora=13 ocupado=nao pixel=1 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-12-01 13:22:05 -03] pulso: 2026-12-01 13:22:05 -03 hoje=2026-12-01 hora=13 ocupado=nao pixel=1 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
-   "[2026-12-01 13:27:06 -03] pulso: 2026-12-01 13:27:06 -03 hoje=2026-12-01 hora=13 ocupado=nao pixel=1 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
+   "[2026-12-01 13:27:06 -03] pulso: 2026-12-01 13:27:06 -03 hoje=2026-12-01 hora=13 ocupado=nao pixel=1 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
+   "[2026-12-01 13:32:06 -03] pulso: 2026-12-01 13:32:06 -03 hoje=2026-12-01 hora=13 ocupado=nao pixel=1 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
   ]
  },
  "desligado": false,

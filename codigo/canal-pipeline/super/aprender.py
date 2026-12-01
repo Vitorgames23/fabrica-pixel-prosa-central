@@ -66,8 +66,15 @@ def propor(c: dict, par: dict, limites: dict) -> list[dict]:
     """regras simples e explicáveis -> lista de {chave, de, para, motivo, conservadora}."""
     out = []
     def p(k, novo, motivo, cons):
-        if k in par and novo != par[k]:
-            out.append({"chave": k, "de": par[k], "para": novo, "motivo": motivo, "conservadora": cons})
+        if k not in par or novo == par[k]:
+            return
+        anterior = next((x for x in out if x["chave"] == k), None)
+        if anterior is not None:
+            if anterior["para"] == novo:
+                anterior["motivo"] += "; " + motivo
+                anterior["conservadora"] = anterior["conservadora"] and cons
+            return
+        out.append({"chave": k, "de": par[k], "para": novo, "motivo": motivo, "conservadora": cons})
     r = c.get("ritmo_pps")
     if r and r > 2.75:
         p("voz_base_rate", max(limites["voz_base_rate"][0], int(par.get("voz_base_rate", -5)) - 1), f"narração rápida ({r} palavras/s)", True)
@@ -81,9 +88,8 @@ def propor(c: dict, par: dict, limites: dict) -> list[dict]:
         p("n_fontes", min(limites["n_fontes"][1], int(par.get("n_fontes", 4)) + 1), f"{c['fatos_flags']} alerta(s) da checagem de fatos: mais fontes para cruzar", True)
     if c.get("n_videos_analisados") is not None and c["n_videos_analisados"] < 2:
         p("n_fontes", min(limites["n_fontes"][1], int(par.get("n_fontes", 4)) + 1), "poucas transcrições disponíveis", True)
-    v, l = c.get("views"), c.get("likes")
-    if v and v >= 200 and l is not None and l / max(1, v) < 0.015 and par.get("gancho") == "direto":
-        p("gancho", "pergunta", f"pouca curtida por view ({l}/{v}): testar gancho em pergunta", False)
+    # Métrica de um único vídeo não é evidência suficiente de efeito do gancho.
+    # Avaliar coortes maduras com publico_aprendizado antes de propor experimento.
     return out
 
 
@@ -102,7 +108,7 @@ def aprender(pasta: str, canal: str, aplicar: bool = True, chamar_ia: bool = Tru
     par = dict((d.get("valores") or {}).get(canal) or {})
     limites = d.get("limites") or {}
     props = propor(c, par, limites)
-    qc_ok = bool(c.get("qc_final_ok"))
+    qc_ok = c.get("qc_final_ok") is True
     aplicadas, recusadas = [], []
     testes_ok, testes_msg = (None, "")
     if props and aplicar:

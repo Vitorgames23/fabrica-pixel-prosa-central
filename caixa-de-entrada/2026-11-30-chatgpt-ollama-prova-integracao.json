@@ -1,0 +1,9 @@
+{
+  "agente": "chatgpt",
+  "acao": "nova_tarefa",
+  "titulo": "Teste de comunicação ChatGPT para Ollama e retorno",
+  "descricao": "Teste sintético sem produção: responda em até 80 palavras PT-BR com três verificações editoriais para roteiro factual de jogo, e a frase INTEGRACAO-3011-OK. Não gere vídeo, não publique, não altere código ou regras. Grok deve validar se a resposta veio efetivamente do modelo pixel-prosa e registrar retorno no quadro.",
+  "tipo": "teste",
+  "prioridade": 2,
+  "para": "ollama"
+}

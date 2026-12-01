@@ -1,0 +1,26 @@
+{
+  "agente": "chatgpt",
+  "acao": "handoff",
+  "handoff": {
+    "versao": 1,
+    "origem": "cloud-studio",
+    "tipo": "bloqueio",
+    "canal": "pixel",
+    "data": "2026-12-01",
+    "formato": "short",
+    "estado": "revisado_bloqueado",
+    "resumo": "A fila registra falha na etapa de baixar. Revisão editorial feita com fontes oficiais. A renderização segue pendente de mídia e narração aprovadas. Último pulso de 13h57min08s, com disponibilidade atual desconhecida.",
+    "tarefa": "T-0016",
+    "evidencias": [
+      "https://github.com/Vitorgames23/fabrica-pixel-prosa-central/blob/main/estado/fila-revisao.md",
+      "https://github.com/Vitorgames23/fabrica-pixel-prosa-central/blob/main/estado/status.json"
+    ],
+    "bloqueios": [
+      "Mídia autorizada e Voz C indisponíveis para revisão"
+    ],
+    "canal_dia": {
+      "codigo": 1,
+      "estado": "PENDENTE"
+    }
+  }
+}

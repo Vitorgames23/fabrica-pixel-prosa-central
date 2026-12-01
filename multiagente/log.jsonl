@@ -330,3 +330,4 @@
 {"id": "L-20261201-125101-sistema-6cff60", "quando": "2026-12-01T12:51:01-03:00", "agente": "sistema", "tipo": "nota", "resumo": "sync GitHub ciclo ok sha=f36b69ce13f7 (caixa 0, leve=False)", "detalhes": "", "tarefa": null, "arquivos": []}
 {"id": "L-20261201-125606-sistema-f17e87", "quando": "2026-12-01T12:56:06-03:00", "agente": "sistema", "tipo": "nota", "resumo": "sync GitHub ciclo ok sha=52d6e961cbea (caixa 0, leve=False)", "detalhes": "", "tarefa": null, "arquivos": []}
 {"id": "L-20261201-130110-sistema-8d49b6", "quando": "2026-12-01T13:01:10-03:00", "agente": "sistema", "tipo": "nota", "resumo": "sync GitHub ciclo ok sha=8dd7474be886 (caixa 0, leve=True)", "detalhes": "", "tarefa": null, "arquivos": []}
+{"id": "L-20261201-130614-sistema-653954", "quando": "2026-12-01T13:06:14-03:00", "agente": "sistema", "tipo": "nota", "resumo": "sync GitHub ciclo ok sha=3243decdc1bc (caixa 0, leve=False)", "detalhes": "", "tarefa": null, "arquivos": []}

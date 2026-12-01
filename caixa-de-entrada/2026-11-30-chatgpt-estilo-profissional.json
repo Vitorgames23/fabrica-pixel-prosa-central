@@ -1,0 +1,9 @@
+{
+  "agente": "chatgpt",
+  "acao": "nova_tarefa",
+  "titulo": "Abertura editorial profissional nos três canais",
+  "descricao": "Autorização explícita do proprietário em 30/11: não repetir que é um bot criado, nem aviso de limite de uso na narração. Alterar REGRAS-VITOR.md e regras.json conjuntamente, prompts, aberturas fixas do gameplay, teoria clássica e resumo+análise, anime e mangá, descrições e respectivos testes/QC que hoje exigem essa frase. Abrir com gancho específico e verificável em 3–5 s; sem fingir ser o Vitor, sem alegar gameplay humano, análise de material não visto ou experiência inexistente. Manter informação de assistência por IA na descrição, e divulgação de conteúdo sintético/alterado exigida pelo YouTube quando aplicável; sem esconder uso de IA quando relevante. Voz C aprovada, licença das mídias, fatos oficiais, teorias identificadas, blocklist, horários, canal-dia e QC intactos. Aplicar só a novos vídeos, com backups, testes de cada formato e render isolado; nunca modificar vídeo já enviado. Revisar áudio (fala inteligível, sem silêncio indevido, clipping, música sobre voz), legendas sincronizadas, ritmo, enquadramento, cortes e thumbnail verdadeira. Registrar evidências por canal.",
+  "tipo": "dev",
+  "prioridade": 1,
+  "para": "grok"
+}

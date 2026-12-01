@@ -1,119 +1,327 @@
 {
   "canal": "@Pixel-Prosa",
   "data": "2026-12-01",
-  "titulo": "Teoria: que árvore amaldiçoada é essa? O novo DRAGON QUEST de celular",
-  "estado_geral": "espera",
-  "mensagem": "Hoje é teoria: Teoria: que árvore amaldiçoada é essa? O novo DRAGON QUEST de celular. O box produz a partir das 13h (box (teoria; GitHub delega)). Loops da fábrica rodando.",
-  "atualizado": "2026-12-01T12:56:02-03:00",
-  "etapa_atual": null,
-  "inicio": "",
-  "fim": "",
+  "titulo": "Olha só o trailer do novo DRAGON QUEST de celular",
+  "estado_geral": "erro",
+  "mensagem": "Cenas: falhou (exit 1) após 3 tentativa(s): ERROR: [youtube] UrXs4wsile0: Sign in to confirm you’re not a bot. T",
+  "atualizado": "2026-12-01T13:02:03-03:00",
+  "etapa_atual": "cenas",
+  "inicio": "2026-11-29T17:52:15-03:00",
+  "fim": "2026-12-01T13:00:38-03:00",
   "eventos": [
     {
-      "hora": "12:56:02",
+      "hora": "17:52:15",
       "mesa": "",
-      "estado": "espera",
-      "msg": "Hoje é teoria: Teoria: que árvore amaldiçoada é essa? O novo DRAGON QUEST de celular. O box produz a"
+      "estado": "inicio",
+      "msg": "Fábrica ligada"
+    },
+    {
+      "hora": "17:52:15",
+      "mesa": "cenas",
+      "estado": "trabalhando",
+      "msg": "pegando frames oficiais do trailer..."
+    },
+    {
+      "hora": "17:52:18",
+      "mesa": "cenas",
+      "estado": "pronto",
+      "msg": "pronto em 3s"
+    },
+    {
+      "hora": "17:52:18",
+      "mesa": "montagem",
+      "estado": "trabalhando",
+      "msg": "compondo a trilha e os sfx..."
+    },
+    {
+      "hora": "17:52:21",
+      "mesa": "montagem",
+      "estado": "pronto",
+      "msg": "pronto em 3s"
+    },
+    {
+      "hora": "17:52:21",
+      "mesa": "montagem",
+      "estado": "trabalhando",
+      "msg": "escrevendo as legendas..."
+    },
+    {
+      "hora": "17:52:38",
+      "mesa": "montagem",
+      "estado": "pronto",
+      "msg": "pronto em 17s"
+    },
+    {
+      "hora": "17:52:38",
+      "mesa": "montagem",
+      "estado": "trabalhando",
+      "msg": "montando o Short..."
+    },
+    {
+      "hora": "17:56:27",
+      "mesa": "montagem",
+      "estado": "pronto",
+      "msg": "pronto em 229s"
+    },
+    {
+      "hora": "17:56:27",
+      "mesa": "montagem",
+      "estado": "trabalhando",
+      "msg": "dublando em 3 idiomas..."
+    },
+    {
+      "hora": "17:56:27",
+      "mesa": "montagem",
+      "estado": "pronto",
+      "msg": "pronto em 0s"
+    },
+    {
+      "hora": "17:56:27",
+      "mesa": "shorts",
+      "estado": "trabalhando",
+      "msg": "checando a qualidade..."
+    },
+    {
+      "hora": "17:57:01",
+      "mesa": "shorts",
+      "estado": "pronto",
+      "msg": "pronto em 34s"
+    },
+    {
+      "hora": "17:57:01",
+      "mesa": "thumbnail",
+      "estado": "trabalhando",
+      "msg": "desenhando a thumbnail..."
+    },
+    {
+      "hora": "17:57:05",
+      "mesa": "thumbnail",
+      "estado": "pronto",
+      "msg": "pronto em 4s"
+    },
+    {
+      "hora": "17:57:05",
+      "mesa": "agenda",
+      "estado": "trabalhando",
+      "msg": "planejando a semana..."
+    },
+    {
+      "hora": "17:57:06",
+      "mesa": "agenda",
+      "estado": "pronto",
+      "msg": "pronto em 1s"
+    },
+    {
+      "hora": "17:57:06",
+      "mesa": "",
+      "estado": "fim",
+      "msg": "Short pronto!"
+    },
+    {
+      "hora": "17:58:29",
+      "mesa": "",
+      "estado": "erro",
+      "msg": "disco cheio"
+    },
+    {
+      "hora": "17:58:49",
+      "mesa": "",
+      "estado": "erro",
+      "msg": "disco cheio"
+    },
+    {
+      "hora": "18:01:30",
+      "mesa": "pauta",
+      "estado": "trabalhando",
+      "msg": "caçando trailers em alta..."
+    },
+    {
+      "hora": "18:01:31",
+      "mesa": "pauta",
+      "estado": "pronto",
+      "msg": "pronto em 1s"
+    },
+    {
+      "hora": "18:01:31",
+      "mesa": "",
+      "estado": "fim",
+      "msg": "Short pronto!"
+    },
+    {
+      "hora": "18:01:32",
+      "mesa": "cenas",
+      "estado": "trabalhando",
+      "msg": "baixando o trailer..."
+    },
+    {
+      "hora": "18:02:04",
+      "mesa": "cenas",
+      "estado": "pronto",
+      "msg": "pronto em 32s"
+    },
+    {
+      "hora": "18:02:04",
+      "mesa": "",
+      "estado": "fim",
+      "msg": "Short pronto!"
+    },
+    {
+      "hora": "18:12:04",
+      "mesa": "pauta",
+      "estado": "trabalhando",
+      "msg": "caçando trailers em alta..."
+    },
+    {
+      "hora": "18:12:05",
+      "mesa": "pauta",
+      "estado": "pronto",
+      "msg": "pronto em 1s"
+    },
+    {
+      "hora": "18:12:05",
+      "mesa": "",
+      "estado": "fim",
+      "msg": "Short pronto!"
+    },
+    {
+      "hora": "18:12:06",
+      "mesa": "cenas",
+      "estado": "trabalhando",
+      "msg": "baixando o trailer..."
+    },
+    {
+      "hora": "18:12:10",
+      "mesa": "cenas",
+      "estado": "pronto",
+      "msg": "pronto em 4s"
+    },
+    {
+      "hora": "18:12:10",
+      "mesa": "",
+      "estado": "fim",
+      "msg": "Short pronto!"
+    },
+    {
+      "hora": "18:01:31",
+      "mesa": "",
+      "estado": "publicado",
+      "msg": "short enviado (privado) pela API: IA JOGA tênis retrô (recorde 73 rebatidas) #shorts"
+    },
+    {
+      "hora": "13:00:36",
+      "mesa": "pauta",
+      "estado": "trabalhando",
+      "msg": "caçando trailers em alta..."
+    },
+    {
+      "hora": "13:00:38",
+      "mesa": "pauta",
+      "estado": "pronto",
+      "msg": "pronto em 2s"
+    },
+    {
+      "hora": "13:00:38",
+      "mesa": "",
+      "estado": "fim",
+      "msg": "Short pronto!"
+    },
+    {
+      "hora": "13:00:39",
+      "mesa": "cenas",
+      "estado": "trabalhando",
+      "msg": "baixando o trailer..."
+    },
+    {
+      "hora": "13:01:11",
+      "mesa": "cenas",
+      "estado": "erro",
+      "msg": "falhou (exit 1) após 3 tentativa(s): \r[download]   0.0% of   59.24MiB at  Unknown B/s ETA Unknown\r[d"
+    },
+    {
+      "hora": "13:01:32",
+      "mesa": "cenas",
+      "estado": "trabalhando",
+      "msg": "baixando o trailer..."
+    },
+    {
+      "hora": "13:02:03",
+      "mesa": "cenas",
+      "estado": "erro",
+      "msg": "falhou (exit 1) após 3 tentativa(s): ERROR: [youtube] UrXs4wsile0: Sign in to confirm you’re not a b"
     }
   ],
   "etapas": [
     {
       "id": "pauta",
       "nome": "Pauta",
-      "estado": "espera",
-      "mensagem": "",
-      "progresso": 0,
-      "nota": "",
+      "estado": "pronto",
+      "mensagem": "pronto em 2s",
+      "progresso": 100,
+      "nota": "pronto em 2s",
       "erro": ""
     },
     {
       "id": "roteiro",
       "nome": "Roteiro",
-      "estado": "espera",
+      "estado": "pronto",
       "mensagem": "",
-      "progresso": 0,
+      "progresso": 100,
       "nota": "",
       "erro": ""
     },
     {
       "id": "narracao",
       "nome": "Narração",
-      "estado": "espera",
+      "estado": "pronto",
       "mensagem": "",
-      "progresso": 0,
+      "progresso": 100,
       "nota": "",
       "erro": ""
     },
     {
       "id": "cenas",
       "nome": "Cenas",
-      "estado": "espera",
-      "mensagem": "",
-      "progresso": 0,
-      "nota": "",
-      "erro": ""
+      "estado": "erro",
+      "mensagem": "falhou (exit 1) após 3 tentativa(s): ERROR: [youtube] UrXs4wsile0: Sign in to confirm you’re not a bot. T",
+      "progresso": 67,
+      "nota": "erro em baixar: falhou (exit 1) após 3 tentativa(s): ERROR:",
+      "erro": "baixar: falhou (exit 1) após 3 tentativa(s): ERROR: [youtube] UrXs4wsile0: Sign in to confirm you’re not a bot. T"
     },
     {
       "id": "montagem",
       "nome": "Montagem",
-      "estado": "espera",
-      "mensagem": "",
-      "progresso": 0,
+      "estado": "pronto",
+      "mensagem": "pronto em 0s",
+      "progresso": 100,
       "nota": "",
       "erro": ""
     },
     {
       "id": "shorts",
       "nome": "Shorts",
-      "estado": "espera",
-      "mensagem": "",
-      "progresso": 0,
+      "estado": "pronto",
+      "mensagem": "pronto em 34s",
+      "progresso": 100,
       "nota": "",
       "erro": ""
     },
     {
       "id": "thumbnail",
       "nome": "Thumbnail",
-      "estado": "espera",
-      "mensagem": "",
-      "progresso": 0,
+      "estado": "pronto",
+      "mensagem": "pronto em 4s",
+      "progresso": 100,
       "nota": "",
       "erro": ""
     },
     {
       "id": "agenda",
       "nome": "Agenda",
-      "estado": "espera",
-      "mensagem": "",
-      "progresso": 0,
+      "estado": "pronto",
+      "mensagem": "pronto em 1s",
+      "progresso": 100,
       "nota": "",
       "erro": ""
     }
-  ],
-  "canais": [
-    {
-      "canal": "pixel",
-      "horario": "15:00",
-      "codigo": 1,
-      "estado": "PENDENTE",
-      "mensagem": "pixel 2026-12-01: PENDENTE"
-    },
-    {
-      "canal": "anime",
-      "horario": "17:00",
-      "codigo": 1,
-      "estado": "PENDENTE",
-      "mensagem": "anime 2026-12-01: PENDENTE"
-    },
-    {
-      "canal": "manga",
-      "horario": "19:00",
-      "codigo": 1,
-      "estado": "PENDENTE",
-      "mensagem": "manga 2026-12-01: PENDENTE"
-    }
-  ],
-  "loops": {
-    "producao": true
-  }
+  ]
 }

@@ -1,0 +1,9 @@
+{
+  "agente": "chatgpt",
+  "acao": "nova_tarefa",
+  "titulo": "Validar e ativar continuidade dos loops originais (PR 8)",
+  "descricao": "Pedido do proprietário: aproveitar host original como serviço permanente quando disponível. Revisar PR 8, conferir duração e política do host; preservar cópias anteriores, flags DESLIGADO, travas, tarefas e regras de publicação. Testar sintaxe e supervisor somente leitura antes de qualquer ativação; validar lock e recuperação isolados, sem iniciar produção duplicada. Instalar somente na janela livre com mecanismo autorizado de supervisão local e confirmar pulso de ambos os loops, Ollama e fila. Se host suspenso, informar motivo e necessidade de máquina persistente; não contornar quotas. Não publicar ou mudar visibilidade, não abrir túnel, não contratar serviços pagos.",
+  "tipo": "dev",
+  "prioridade": 1,
+  "para": "grok"
+}

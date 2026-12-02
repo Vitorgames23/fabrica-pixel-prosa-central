@@ -1,18 +1,18 @@
 {
- "quando": "2026-12-02T13:37:36-03:00",
+ "quando": "2026-12-02T13:42:40-03:00",
  "data": "2026-12-02",
  "loop": {
   "pid": "4716",
   "rodando": true,
   "ultimas_linhas": [
-   "[2026-12-01 13:57:08 -03] pulso: 2026-12-01 13:57:08 -03 hoje=2026-12-01 hora=13 ocupado=nao pixel=1 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-12-01 14:02:08 -03] anime 2026-12-01 PENDENTE — fabrica-canal (tentativa 1/2)",
    "[2026-12-02 13:20:28 -03] fabrica-canal anime 2026-12-01 terminou com exit 1 (ver /workspace/entrega/canal-anime/autonomo/2026-12-01.log e fila-revisao.md)",
    "[2026-12-02 13:20:28 -03] pendentes hoje: pixel anime manga (anime/mangá: fabrica-canal produz sozinho; quem ficou pendente falhou ou ainda não chegou a vez)",
    "[2026-12-02 13:20:28 -03] pulso: 2026-12-02 13:20:28 -03 hoje=2026-12-01 hora=14 ocupado=nao pixel=1 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-12-02 13:25:29 -03] pulso: 2026-12-02 13:25:29 -03 hoje=2026-12-02 hora=13 ocupado=nao pixel=0 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-12-02 13:30:29 -03] pulso: 2026-12-02 13:30:29 -03 hoje=2026-12-02 hora=13 ocupado=nao pixel=0 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
-   "[2026-12-02 13:35:30 -03] pulso: 2026-12-02 13:35:30 -03 hoje=2026-12-02 hora=13 ocupado=nao pixel=0 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
+   "[2026-12-02 13:35:30 -03] pulso: 2026-12-02 13:35:30 -03 hoje=2026-12-02 hora=13 ocupado=nao pixel=0 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
+   "[2026-12-02 13:40:30 -03] pulso: 2026-12-02 13:40:30 -03 hoje=2026-12-02 hora=13 ocupado=nao pixel=0 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
   ]
  },
  "desligado": false,

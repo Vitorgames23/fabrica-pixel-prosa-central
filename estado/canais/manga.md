@@ -1,14 +1,14 @@
 # Canal manga: Vitormax tv
 
-- inscritos: 9 | views: 319 | vídeos: 8
-- atualizado: 2026-11-30T19:36:10-03:00
+- inscritos: 9 | views: 336 | vídeos: 9
+- atualizado: 2026-12-02T03:56:01-03:00
 
 | id | privacidade | views | data | título |
 |---|---|---|---|---|
-| xWyiDlNIKM4 | private | 0 | 2026-11-30 | SAKAMOTO DAYS: vale a pena? Resumo sem spoiler #shorts |
-| jOi3CgQTERA | public | 84 | 2026-11-29 | JoJo's Bizarre Adventure Part 1–9: vale a pena? Resumo sem spoiler #shorts #manga |
+| xWyiDlNIKM4 | public | 68 | 2026-12-01 | SAKAMOTO DAYS: vale a pena? Resumo sem spoiler #shorts |
+| jOi3CgQTERA | public | 86 | 2026-11-29 | JoJo's Bizarre Adventure Part 1–9: vale a pena? Resumo sem spoiler #shorts #manga |
 | cuNyqtrYBA0 | public | 29 | 2026-11-28 | KAMI KILL: vale a pena? Resumo sem spoiler #shorts #manga |
-| zJyHqsOWQcI | public | 111 | 2026-11-21 | Kagurabachi vale a pena? Resumo sem spoiler ⚔️ #shorts #manga |
+| zJyHqsOWQcI | public | 113 | 2026-11-21 | Kagurabachi vale a pena? Resumo sem spoiler ⚔️ #shorts #manga |
 | GTi-vChMQlg | public | 15 | 2019-10-23 | O MELHOR God of War do PSP? (Ghost of Sparta) |
 | bQOqK_DgbU0 | public | 14 | 2019-10-01 | A TORRE CAIU! 💣 Estratégias no Doomspire Brickbattle |
 | LQSOWh192xQ | public | 33 | 2019-09-19 | O URSO ME PEGOU? - Roblox Bear Alpha |

@@ -2,15 +2,6 @@
   "canal": "@Pixel-Prosa",
   "dias": [
     {
-      "data": "2026-12-01",
-      "dia_semana": "terça",
-      "horario": "15:00",
-      "categoria": "Teoria",
-      "tipo": "teoria",
-      "tema": "Teoria: que árvore amaldiçoada é essa? O novo DRAGON QUEST de celular",
-      "status": "planejado"
-    },
-    {
       "data": "2026-12-02",
       "dia_semana": "quarta",
       "horario": "15:00",

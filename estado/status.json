@@ -1,6 +1,6 @@
 {
- "quando": "2026-12-01T14:11:49-03:00",
- "data": "2026-12-01",
+ "quando": "2026-12-02T13:02:04-03:00",
+ "data": "2026-12-02",
  "loop": {
   "pid": "4716",
   "rodando": true,
@@ -19,28 +19,28 @@
  "canais": [
   {
    "canal": "pixel",
-   "data": "2026-12-01",
-   "codigo": 1,
-   "estado": "PENDENTE",
-   "mensagem": "pixel 2026-12-01: PENDENTE"
+   "data": "2026-12-02",
+   "codigo": 0,
+   "estado": "FEITO (público)",
+   "mensagem": "pixel 2026-12-02: FEITO pelo GitHub (público: https://youtube.com/shorts/hxB77Va9pP4)"
   },
   {
    "canal": "anime",
-   "data": "2026-12-01",
+   "data": "2026-12-02",
    "codigo": 1,
    "estado": "PENDENTE",
-   "mensagem": "anime 2026-12-01: PENDENTE"
+   "mensagem": "anime 2026-12-02: PENDENTE"
   },
   {
    "canal": "manga",
-   "data": "2026-12-01",
+   "data": "2026-12-02",
    "codigo": 1,
    "estado": "PENDENTE",
-   "mensagem": "manga 2026-12-01: PENDENTE"
+   "mensagem": "manga 2026-12-02: PENDENTE"
   }
  ],
  "ollama": "{\"version\":\"0.40.16\"}",
  "disco_livre_gb": 5.4,
- "tarefas_abertas": 13,
+ "tarefas_abertas": 14,
  "tarefas_em_andamento": 0
 }

@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "proximo": 22,
+ "proximo": 23,
  "tarefas": [
   {
    "id": "T-0001",
@@ -754,6 +754,31 @@
     }
    ],
    "atualizado_em": "2026-12-01T12:30:38-03:00"
+  },
+  {
+   "id": "T-0022",
+   "titulo": "Revisar PR #9: Registrar a revisão de contingência de 1º de dezembro",
+   "descricao": "PR aberto no repo central (não mesclar automaticamente).\nURL: https://github.com/Vitorgames23/fabrica-pixel-prosa-central/pull/9\nBranch: chatgpt/handoff-contingencia-20261201\nAutor: Vitorgames23\nO Grok revisa, testa e só então faz o merge. Código nunca entra direto na main.",
+   "tipo": "revisao",
+   "prioridade": 2,
+   "canal": null,
+   "data_alvo": null,
+   "para": "grok",
+   "criado_por": "sistema",
+   "criado_em": "2026-12-02T13:02:04-03:00",
+   "estado": "aberta",
+   "dono": null,
+   "trava_ate": null,
+   "resultado": null,
+   "historico": [
+    {
+     "quando": "2026-12-02T13:02:04-03:00",
+     "agente": "sistema",
+     "acao": "criou",
+     "nota": ""
+    }
+   ],
+   "atualizado_em": "2026-12-02T13:02:04-03:00"
   }
  ]
 }

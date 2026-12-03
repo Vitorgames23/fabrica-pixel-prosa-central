@@ -1,18 +1,18 @@
 {
- "quando": "2026-12-03T00:29:01-03:00",
+ "quando": "2026-12-03T00:34:05-03:00",
  "data": "2026-12-03",
  "loop": {
   "pid": "4716",
   "rodando": true,
   "ultimas_linhas": [
-   "[2026-12-02 23:57:41 -03] pendentes hoje: manga (anime/mangá: fabrica-canal produz sozinho; quem ficou pendente falhou ou ainda não chegou a vez)",
    "[2026-12-02 23:57:41 -03] pulso: 2026-12-02 23:57:41 -03 hoje=2026-12-02 hora=14 ocupado=nao pixel=0 anime=4 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-12-03 00:02:41 -03] pulso: 2026-12-03 00:02:41 -03 hoje=2026-12-03 hora=0 ocupado=nao pixel=1 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-12-03 00:07:41 -03] pulso: 2026-12-03 00:07:41 -03 hoje=2026-12-03 hora=0 ocupado=nao pixel=1 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-12-03 00:12:42 -03] pulso: 2026-12-03 00:12:42 -03 hoje=2026-12-03 hora=0 ocupado=nao pixel=1 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-12-03 00:17:42 -03] pulso: 2026-12-03 00:17:42 -03 hoje=2026-12-03 hora=0 ocupado=nao pixel=1 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
    "[2026-12-03 00:22:42 -03] pulso: 2026-12-03 00:22:42 -03 hoje=2026-12-03 hora=0 ocupado=nao pixel=1 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
-   "[2026-12-03 00:27:42 -03] pulso: 2026-12-03 00:27:42 -03 hoje=2026-12-03 hora=0 ocupado=nao pixel=1 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
+   "[2026-12-03 00:27:42 -03] pulso: 2026-12-03 00:27:42 -03 hoje=2026-12-03 hora=0 ocupado=nao pixel=1 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)",
+   "[2026-12-03 00:32:43 -03] pulso: 2026-12-03 00:32:43 -03 hoje=2026-12-03 hora=0 ocupado=nao pixel=1 anime=1 manga=1 (0=FEITO 1=PENDENTE 3=PRONTO 4=PRIVADO)"
   ]
  },
  "desligado": false,

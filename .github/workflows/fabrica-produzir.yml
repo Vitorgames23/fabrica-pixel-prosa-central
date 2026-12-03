@@ -2,8 +2,8 @@
 # Hoje roda no GitHub: Pixel Prosa GAMEPLAY (bot joga jogo open source no Chrome+Xvfb, voz edge-tts, legendas
 # faster-whisper, montagem ffmpeg, QC, checagem de narração/fatos). Teoria (pixel), anime e mangá: delegados ao box
 # (trailer oficial + IA local) — ver PARA-O-CHATGPT.md, seção "Fábrica no GitHub".
-# Publicação: se QC + checagem + lista de bloqueio passarem -> sobe e deixa PÚBLICO (pedido do Vitor 28/11 19:40).
-# Se algo reprovar -> fica PRIVADO e vai para revisão (estado reprovado_privado). Bloqueado (Roblox/GTA 6/Faísca/Free Fire)
+# Envio agendado sempre PRIVADO. A aprovação técnica não autoriza tornar público.
+# Se algo reprovar -> continua em revisão privada (estado reprovado_privado). Bloqueado (Roblox/GTA 6/Faísca/Free Fire)
 # -> NÃO sobe nada. Agendado só roda canais com true em estado/canal-dia/ATIVO.json (o box é a reserva).
 # Segurança: só schedule/workflow_dispatch (nunca pull_request*). Token só no passo de envio, mascarado, nunca em artefato.
 name: fabrica-produzir
@@ -158,7 +158,7 @@ jobs:
           set +e
           /home/box/tools/canal-pipeline/bin/yt-enviar "$RUN/pacote-short" --perfil "$CANAL" --dry-run $([[ "$APROVADO" == "true" ]] || echo --ignorar-validacao)
           echo "yt-enviar --dry-run exit $?"
-      - name: Enviar (público se aprovado; privado p/ revisão se reprovado)
+      - name: Enviar somente como privado
         id: env
         if: env.DRY != 'true' && steps.portao.outputs.tem_pacote == 'true' && steps.portao.outputs.bloqueado != 'true'
         env:
@@ -166,7 +166,6 @@ jobs:
           YOUTUBE_TOKEN_ANIME: ${{ secrets.YOUTUBE_TOKEN_ANIME }}
           YOUTUBE_TOKEN_MANGA: ${{ secrets.YOUTUBE_TOKEN_MANGA }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
-          COMENTARIO: ${{ steps.portao.outputs.comentario }}
           APROVADO: ${{ steps.portao.outputs.aprovado }}
           RUN: ${{ steps.prod.outputs.run }}
         run: |
@@ -182,10 +181,7 @@ jobs:
           echo "video=$vid" >> "$GITHUB_OUTPUT"
           if [[ -z "$vid" ]]; then echo "status=falhou" >> "$GITHUB_OUTPUT"; echo "::error::envio falhou (exit $ec)"; exit 0; fi
           if [[ "$APROVADO" != "true" ]]; then echo "status=reprovado_privado" >> "$GITHUB_OUTPUT"; exit 0; fi
-          c=(); [[ -n "$COMENTARIO" ]] && c=(--comentario "$COMENTARIO")
-          /home/box/tools/canal-pipeline/bin/yt-publicar --perfil "$CANAL" --video "$vid" "${c[@]}" > /tmp/yt-publicar.log 2>&1; pc=$?
-          grep -vE "ya29\.|refresh_token|client_secret" /tmp/yt-publicar.log | tail -n 20
-          if [[ $pc -eq 0 ]]; then echo "status=publicado" >> "$GITHUB_OUTPUT"; else echo "status=enviado_privado" >> "$GITHUB_OUTPUT"; fi
+          echo "status=enviado_privado" >> "$GITHUB_OUTPUT"
       - name: Gravar estado do dia (estado/canal-dia)
         if: always() && env.DRY != 'true' && steps.dec.outputs.produzir == 'true'
         env:

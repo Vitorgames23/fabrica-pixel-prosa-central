@@ -1,12 +1,13 @@
 # Canal pixel: Vitor Gabriel
 
-- inscritos: 13 | views: 4346 | vídeos: 25
-- atualizado: 2026-12-02T03:56:00-03:00
+- inscritos: 13 | views: 4356 | vídeos: 26
+- atualizado: 2026-12-03T08:37:06-03:00
 
 | id | privacidade | views | data | título |
 |---|---|---|---|---|
+| Ie6OSVPj8c4 | public | 6 | 2026-12-02 | IA JOGA campo minado (recorde 79 casas) #Shorts |
 | uog4eNq_cYw | public | 17 | 2026-12-01 | IA JOGA tênis retrô (recorde 73 rebatidas) #shorts |
-| bHhbZo7XnFc | public | 266 | 2026-11-29 | Ae. Olha só o Mr. Windychu no trailer! #shorts |
+| bHhbZo7XnFc | public | 267 | 2026-11-29 | Ae. Olha só o Mr. Windychu no trailer! #shorts |
 | TGlDofBbCEc | public | 14 | 2026-11-28 | IA JOGA Hextris (recorde 2593) #shorts |
 | fcOy4ovyC98 | public | 29 | 2026-11-27 | IA JOGA a cobrinha (recorde 40) #shorts |
 | cyMJaG36v9M | public | 228 | 2026-11-21 | IA JOGA o dinossauro do Chrome (recorde 4911) #shorts |
@@ -24,7 +25,6 @@
 | _vuNz3knhXk | public | 1217 | 2026-11-14 | Meu robô pesca SOZINHO e ganha 42 MIL por segundo 🤖🎣 (com narração) #shorts |
 | mhTjW-te-CY | public | 4 | 2026-08-28 | Construindo o Futuro: Minecraft Nova Era Ep 2 |
 | qRxpwRdEe40 | public | 17 | 2026-08-25 | Minecraft Nova Era: O Início de Tudo |
-| cetLtXlSyHk | public | 37 | 2026-06-17 | Jogando Lethal company mobile da pior forma |
 
 ## Comentários recentes (5)
 

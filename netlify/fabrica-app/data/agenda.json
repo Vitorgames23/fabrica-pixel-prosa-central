@@ -2,15 +2,6 @@
   "canal": "@Pixel-Prosa",
   "dias": [
     {
-      "data": "2026-12-02",
-      "dia_semana": "quarta",
-      "horario": "15:00",
-      "categoria": "Gameplay",
-      "tipo": "gameplay",
-      "tema": "IA joga minesweeper (campo minado) de verdade — gameplay gravado no computador",
-      "status": "planejado"
-    },
-    {
       "data": "2026-12-03",
       "dia_semana": "quinta",
       "horario": "15:00",

@@ -1,19 +1,19 @@
 {
   "canal": "@Pixel-Prosa",
-  "data": "2026-12-02",
-  "titulo": "IA joga minesweeper (campo minado) de verdade — gameplay gravado no computador",
+  "data": "2026-12-03",
+  "titulo": "Teoria: quem vai ser sua dupla na Duel Academy? Yu-Gi-Oh! TAG FORCE GX",
   "estado_geral": "espera",
-  "mensagem": "Hoje é gameplay: IA joga minesweeper (campo minado) de verdade — gameplay gravado no computador. Produção por GitHub, a partir das 13h (GitHub às 13:30 se estiver ativo). Loops da fábrica rodando.",
-  "atualizado": "2026-12-02T23:58:39-03:00",
+  "mensagem": "Hoje é teoria: Teoria: quem vai ser sua dupla na Duel Academy? Yu-Gi-Oh! TAG FORCE GX. O box produz a partir das 13h (box (teoria; GitHub delega)). Loops da fábrica rodando.",
+  "atualizado": "2026-12-03T00:03:42-03:00",
   "etapa_atual": null,
   "inicio": "",
   "fim": "",
   "eventos": [
     {
-      "hora": "23:58:39",
+      "hora": "00:03:42",
       "mesa": "",
       "estado": "espera",
-      "msg": "Hoje é gameplay: IA joga minesweeper (campo minado) de verdade — gameplay gravado no computador. Pro"
+      "msg": "Hoje é teoria: Teoria: quem vai ser sua dupla na Duel Academy? Yu-Gi-Oh! TAG FORCE GX. O box produz"
     }
   ],
   "etapas": [
@@ -94,23 +94,23 @@
     {
       "canal": "pixel",
       "horario": "15:00",
-      "codigo": 0,
-      "estado": "FEITO",
-      "mensagem": "pixel 2026-12-02: FEITO pelo GitHub (público: https://youtube.com/shorts/hxB77Va9pP4)"
+      "codigo": 1,
+      "estado": "PENDENTE",
+      "mensagem": "pixel 2026-12-03: PENDENTE"
     },
     {
       "canal": "anime",
       "horario": "17:00",
-      "codigo": 4,
-      "estado": "PRIVADO",
-      "mensagem": "anime 2026-12-02: ENVIADO PRIVADO pelo box (videoId=D8pFFvvMzI8). ÚNICO passo do bot: abrir https://studio.youtube.com/video/D8pFFvvMzI8/edit -> Visibilidade: Público -> Salvar; fixar comentário se de"
+      "codigo": 1,
+      "estado": "PENDENTE",
+      "mensagem": "anime 2026-12-03: PENDENTE"
     },
     {
       "canal": "manga",
       "horario": "19:00",
       "codigo": 1,
       "estado": "PENDENTE",
-      "mensagem": "manga 2026-12-02: PENDENTE"
+      "mensagem": "manga 2026-12-03: PENDENTE"
     }
   ],
   "loops": {

@@ -1,8 +1,8 @@
 {
  "canal": "pixel",
- "data": "2026-12-02",
+ "data": "2026-12-03",
  "ec": 1,
- "msg": "pixel 2026-12-02: PENDENTE",
+ "msg": "pixel 2026-12-03: PENDENTE",
  "box_produzindo": false,
  "legenda": "ec 0=FEITO 1=PENDENTE 3=PRONTO 4=ENVIADO PRIVADO (box) 5=GitHub cuida"
 }

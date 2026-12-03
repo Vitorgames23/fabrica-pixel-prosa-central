@@ -15,3 +15,5 @@
 - 2026-11-29 [pixel] Produção precisa melhora a qualidade.
 - 2026-11-30 [manga] Vídeo 2026-11-30: vale a pena? Resumo sem spoiler #shorts.
 - 2026-11-30 [manga] Onde o Uórden caça pelo som! O cristal de gelo faz som, o gelo novo faz som. A jukebox ganha playlist.
+- 2026-12-02 [anime] Começo da narração precisa ser atraente e informativo.
+- 2026-12-02 [anime] Roteiro precisa ser ajustado para melhor qualidade de produção.

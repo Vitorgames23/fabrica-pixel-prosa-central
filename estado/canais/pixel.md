@@ -1,13 +1,13 @@
 # Canal pixel: Vitor Gabriel
 
-- inscritos: 13 | views: 4356 | vídeos: 26
-- atualizado: 2026-12-03T08:37:06-03:00
+- inscritos: 13 | views: 4362 | vídeos: 26
+- atualizado: 2026-12-04T14:58:30-03:00
 
 | id | privacidade | views | data | título |
 |---|---|---|---|---|
-| Ie6OSVPj8c4 | public | 6 | 2026-12-02 | IA JOGA campo minado (recorde 79 casas) #Shorts |
+| Ie6OSVPj8c4 | public | 10 | 2026-12-02 | IA JOGA campo minado (recorde 79 casas) #Shorts |
 | uog4eNq_cYw | public | 17 | 2026-12-01 | IA JOGA tênis retrô (recorde 73 rebatidas) #shorts |
-| bHhbZo7XnFc | public | 267 | 2026-11-29 | Ae. Olha só o Mr. Windychu no trailer! #shorts |
+| bHhbZo7XnFc | public | 269 | 2026-11-29 | Ae. Olha só o Mr. Windychu no trailer! #shorts |
 | TGlDofBbCEc | public | 14 | 2026-11-28 | IA JOGA Hextris (recorde 2593) #shorts |
 | fcOy4ovyC98 | public | 29 | 2026-11-27 | IA JOGA a cobrinha (recorde 40) #shorts |
 | cyMJaG36v9M | public | 228 | 2026-11-21 | IA JOGA o dinossauro do Chrome (recorde 4911) #shorts |
@@ -17,7 +17,7 @@
 | EUHvUew-lZs | public | 8 | 2026-11-15 | IA zerou o 2048 com a estratégia do canto (20.868 pontos) |
 | F2qZqHWmhEQ | public | 1289 | 2026-11-14 | O segredo que ninguém OUVIU no Minecraft ❄️🔊 (teoria) #shorts |
 | PnoiztnGeuc | public | 39 | 2026-11-14 | Treinei 1 Hora e Fiquei APELÃO no Anime Fighting Simulator 💪 (com narração) |
-| 0SOhwGOYoGE | public | 72 | 2026-11-14 | Minecraft Nova Era #1: Do Zero ao Primeiro Ferro (com narração) |
+| 0SOhwGOYoGE | public | 73 | 2026-11-14 | Minecraft Nova Era #1: Do Zero ao Primeiro Ferro (com narração) |
 | E2Vcrl8NnE0 | public | 115 | 2026-11-14 | Joguei Lethal Company no Celular do PIOR Jeito Possível 💀 (com narração) |
 | JrqgowDyUU4 | public | 130 | 2026-11-14 | Minecraft Nova Era #2: Picareta de Ferro e Mina Gigante (com narração) |
 | l0jQcPkQhq4 | public | 4 | 2026-11-14 | Criei um Mundo e Destruí TUDO com Bomba Atômica no Worldblox 💣 (com narração) |

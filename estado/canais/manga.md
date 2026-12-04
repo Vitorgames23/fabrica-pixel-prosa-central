@@ -1,13 +1,13 @@
 # Canal manga: Vitormax tv
 
-- inscritos: 9 | views: 422 | vídeos: 9
-- atualizado: 2026-12-03T08:37:07-03:00
+- inscritos: 9 | views: 428 | vídeos: 9
+- atualizado: 2026-12-04T14:58:31-03:00
 
 | id | privacidade | views | data | título |
 |---|---|---|---|---|
-| xWyiDlNIKM4 | public | 89 | 2026-12-01 | SAKAMOTO DAYS: vale a pena? Resumo sem spoiler #shorts |
+| xWyiDlNIKM4 | public | 92 | 2026-12-01 | SAKAMOTO DAYS: vale a pena? Resumo sem spoiler #shorts |
 | jOi3CgQTERA | public | 86 | 2026-11-29 | JoJo's Bizarre Adventure Part 1–9: vale a pena? Resumo sem spoiler #shorts #manga |
-| cuNyqtrYBA0 | public | 29 | 2026-11-28 | KAMI KILL: vale a pena? Resumo sem spoiler #shorts #manga |
+| cuNyqtrYBA0 | public | 30 | 2026-11-28 | KAMI KILL: vale a pena? Resumo sem spoiler #shorts #manga |
 | zJyHqsOWQcI | public | 113 | 2026-11-21 | Kagurabachi vale a pena? Resumo sem spoiler ⚔️ #shorts #manga |
 | GTi-vChMQlg | public | 15 | 2019-10-23 | O MELHOR God of War do PSP? (Ghost of Sparta) |
 | bQOqK_DgbU0 | public | 14 | 2019-10-01 | A TORRE CAIU! 💣 Estratégias no Doomspire Brickbattle |

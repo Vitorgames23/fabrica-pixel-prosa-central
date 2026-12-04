@@ -1,11 +1,11 @@
 {
  "canal": "pixel",
  "data": "2026-12-04",
- "status": "produzindo",
- "video": null,
- "url": null,
- "nota": "",
+ "status": "publicado",
+ "video": "IrBK6uIHYAw",
+ "url": "https://youtube.com/shorts/IrBK6uIHYAw",
+ "nota": "ok",
  "run_url": "https://github.com/Vitorgames23/fabrica-pixel-prosa-central/actions/runs/47446414925",
- "quando": "2026-12-04T20:24:09-03:00",
+ "quando": "2026-12-04T20:45:10-03:00",
  "onde": "github-actions"
 }

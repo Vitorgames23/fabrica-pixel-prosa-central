@@ -1,10 +1,11 @@
 # Canal pixel: Vitor Gabriel
 
-- inscritos: 13 | views: 4362 | vídeos: 26
-- atualizado: 2026-12-04T14:58:30-03:00
+- inscritos: 13 | views: 4371 | vídeos: 26
+- atualizado: 2026-12-05T14:59:21-03:00
 
 | id | privacidade | views | data | título |
 |---|---|---|---|---|
+| IrBK6uIHYAw | private | 1 | 2026-12-04 | IA JOGA o dinossauro do Chrome (recorde 8668) #shorts |
 | Ie6OSVPj8c4 | public | 10 | 2026-12-02 | IA JOGA campo minado (recorde 79 casas) #Shorts |
 | uog4eNq_cYw | public | 17 | 2026-12-01 | IA JOGA tênis retrô (recorde 73 rebatidas) #shorts |
 | bHhbZo7XnFc | public | 269 | 2026-11-29 | Ae. Olha só o Mr. Windychu no trailer! #shorts |
@@ -18,13 +19,12 @@
 | F2qZqHWmhEQ | public | 1289 | 2026-11-14 | O segredo que ninguém OUVIU no Minecraft ❄️🔊 (teoria) #shorts |
 | PnoiztnGeuc | public | 39 | 2026-11-14 | Treinei 1 Hora e Fiquei APELÃO no Anime Fighting Simulator 💪 (com narração) |
 | 0SOhwGOYoGE | public | 73 | 2026-11-14 | Minecraft Nova Era #1: Do Zero ao Primeiro Ferro (com narração) |
-| E2Vcrl8NnE0 | public | 115 | 2026-11-14 | Joguei Lethal Company no Celular do PIOR Jeito Possível 💀 (com narração) |
+| E2Vcrl8NnE0 | public | 118 | 2026-11-14 | Joguei Lethal Company no Celular do PIOR Jeito Possível 💀 (com narração) |
 | JrqgowDyUU4 | public | 130 | 2026-11-14 | Minecraft Nova Era #2: Picareta de Ferro e Mina Gigante (com narração) |
-| l0jQcPkQhq4 | public | 4 | 2026-11-14 | Criei um Mundo e Destruí TUDO com Bomba Atômica no Worldblox 💣 (com narração) |
-| 8El3CPtTtis | public | 27 | 2026-11-14 | Lethal Company RODA no Celular?! Testei Sozinho 😱 (com narração) |
+| l0jQcPkQhq4 | public | 5 | 2026-11-14 | Criei um Mundo e Destruí TUDO com Bomba Atômica no Worldblox 💣 (com narração) |
+| 8El3CPtTtis | public | 33 | 2026-11-14 | Lethal Company RODA no Celular?! Testei Sozinho 😱 (com narração) |
 | _vuNz3knhXk | public | 1217 | 2026-11-14 | Meu robô pesca SOZINHO e ganha 42 MIL por segundo 🤖🎣 (com narração) #shorts |
 | mhTjW-te-CY | public | 4 | 2026-08-28 | Construindo o Futuro: Minecraft Nova Era Ep 2 |
-| qRxpwRdEe40 | public | 17 | 2026-08-25 | Minecraft Nova Era: O Início de Tudo |
 
 ## Comentários recentes (5)
 

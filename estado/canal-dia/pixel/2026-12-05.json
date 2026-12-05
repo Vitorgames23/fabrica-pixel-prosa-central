@@ -1,0 +1,11 @@
+{
+ "canal": "pixel",
+ "data": "2026-12-05",
+ "status": "delegado_box",
+ "video": null,
+ "url": null,
+ "nota": "tipo 'teoria' ainda não roda no GitHub (precisa de trailer oficial/IA local; ver docs) — delegado ao box",
+ "run_url": "https://github.com/Vitorgames23/fabrica-pixel-prosa-central/actions/runs/47578567341",
+ "quando": "2026-12-05T19:44:29-03:00",
+ "onde": "github-actions"
+}

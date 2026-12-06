@@ -1,9 +1,9 @@
-const CACHE = "fabrica-pixel-prosa-v7";
+const CACHE = "fabrica-pixel-prosa-v8";
 const SHELL = [
   "./",
   "index.html",
   "style.css",
-  "app.js",
+  "app.js?v=8",
   "painel-status.js",
   "manifest.json",
   "icons/favicon.png",
@@ -36,7 +36,7 @@ const SHELL = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting())
+    caches.open(CACHE).then((cache) => cache.addAll(SHELL.map((path) => new Request(path, { cache: "reload" })))).then(() => self.skipWaiting())
   );
 });
 
@@ -70,6 +70,24 @@ self.addEventListener("fetch", (event) => {
         const headers = new Headers(saved.headers);
         headers.set("X-Pixel-Cache", "1");
         return new Response(saved.body, { status: saved.status, headers });
+      }
+    })());
+    return;
+  }
+
+  const isShell = req.mode === "navigate" || /\/app\.js$/.test(url.pathname);
+  if (isShell) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      try {
+        const response = await fetch(req, { cache: "no-store" });
+        if (!response.ok) throw new Error(String(response.status));
+        try { await cache.put(req, response.clone()); } catch { /* online sem cache */ }
+        return response;
+      } catch {
+        return (await cache.match(req)) ||
+          (await cache.match(req.mode === "navigate" ? "index.html" : "app.js?v=8")) ||
+          new Response(null, { status: 503 });
       }
     })());
     return;

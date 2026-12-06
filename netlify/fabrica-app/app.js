@@ -191,7 +191,7 @@
       art.className = "fab-card " + (f.id || "");
       const selo = f.publica ? "publica" : "nao-publica";
       const seloTxt = f.publica ? "publica no YouTube" :
-        (f.publicacao_manual === true ? "público só com aprovação" : "não publica");
+        (f.publicacao_manual === true ? "publica no YouTube com aprovação" : "não publica");
       let canais = "";
       (f.canais || []).forEach((c) => {
         canais += `<li><span class="sigla">${esc((c.canal || "").toUpperCase())}</span>
@@ -331,7 +331,7 @@
   }
 
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("sw.js").catch(() => { /* offline shell opcional */ });
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => { /* offline shell opcional */ });
   }
 
   window.addEventListener("resize", () => tick());

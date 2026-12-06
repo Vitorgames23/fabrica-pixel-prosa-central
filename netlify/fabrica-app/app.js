@@ -141,12 +141,8 @@
       year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" })
       .formatToParts(agora).map((x) => [x.type, x.value]));
     const segAgora = (+p.hour % 24) * 3600 + (+p.minute) * 60 + (+p.second);
-    let falta = 15 * 3600 - segAgora;
-    if (falta <= -3600) falta += 86400;          // depois das 16h: conta para amanhã
-    if (falta <= 0) { el.textContent = "⏱ rotina das 15:00 rodando agora"; el.className = "contagem agora"; return; }
-    const h = Math.floor(falta / 3600), m = Math.floor((falta % 3600) / 60), s = falta % 60;
-    el.textContent = `⏱ próximo Short às 15:00 · faltam ${h ? h + "h " : ""}${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
-    el.className = "contagem" + (falta < 900 ? " quase" : "");
+    el.textContent = PainelStatus.rotina(segAgora, fonteStatus, ultimoEstado);
+    el.className = "contagem" + (fonteStatus === "atual" && ultimoEstado === "trabalhando" ? " agora" : "");
   }
 
   function thumbOk(t) { return t && !/^https?:/i.test(t) && !t.includes(".."); }
@@ -292,16 +288,36 @@
     }
   }
 
-  let online = true;
+  let fonteStatus = "sem_dados", ultimoEstado = null;
+  function mostrarFonte(status) {
+    const mensagens = {
+      atual: "Estado recente · consulta a cada 30 s",
+      antigo: "Dados antigos · atividade atual não confirmada",
+      cache: "Offline · última cópia salva, sem confirmação ao vivo",
+      sem_dados: "Sem dados atuais do executor",
+    };
+    $("#conexao").textContent = mensagens[status];
+    if (status !== "atual") {
+      const chip = $("#chip");
+      chip.textContent = status === "sem_dados" ? "Estado não confirmado" : "Histórico, não ao vivo";
+      chip.className = "chip espera";
+      moverVitor(null, "Sem atividade confirmada.");
+      document.querySelectorAll(".mesa.ativa").forEach(m => m.classList.remove("ativa"));
+    }
+    renderContagem();
+  }
   async function tick() {
     try {
-      const st = await getJSON(BASE + "status.json");
-      render(st);
-      online = true;
-      $("#conexao").textContent = "ao vivo · a cada 30 s";
+      const resposta = await fetch(BASE + "status.json?t=" + Date.now(), { cache: "no-store" });
+      if (!resposta.ok) throw new Error(resposta.status);
+      const st = await resposta.json();
+      fonteStatus = PainelStatus.analisar(st, Date.now(), resposta.headers.get("X-Pixel-Cache") === "1");
+      if (fonteStatus !== "sem_dados") render(st);
+      ultimoEstado = st && st.estado_geral;
+      mostrarFonte(fonteStatus);
     } catch (e) {
-      online = false;
-      $("#conexao").textContent = "offline · mostrando o último cache";
+      fonteStatus = ultimoEstado ? "cache" : "sem_dados";
+      mostrarFonte(fonteStatus);
     }
     try { renderAgenda(await getJSON(BASE + "agenda.json")); } catch (e) { /* sem agenda */ }
     try { renderUltimo(await getJSON(BASE + "ultimo.json")); } catch (e) { /* sem último */ }

@@ -1,9 +1,10 @@
-const CACHE = "fabrica-pixel-prosa-v5";
+const CACHE = "fabrica-pixel-prosa-v6";
 const SHELL = [
   "./",
   "index.html",
   "style.css",
   "app.js",
+  "painel-status.js",
   "manifest.json",
   "icons/favicon.png",
   "icons/icon-192.png",
@@ -42,7 +43,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k.startsWith("fabrica-pixel-prosa-") && k !== CACHE).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
@@ -55,15 +56,22 @@ self.addEventListener("fetch", (event) => {
 
   const isData = url.pathname.includes("/data/");
   if (isData) {
-    event.respondWith(
-      fetch(req).then((res) => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy));
-        }
-        return res;
-      }).catch(() => caches.match(req))
-    );
+    const key = url.origin + url.pathname;
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      try {
+        const response = await fetch(req);
+        if (!response.ok) throw new Error(String(response.status));
+        try { await cache.put(key, response.clone()); } catch { /* online sem cache */ }
+        return response;
+      } catch {
+        const saved = await cache.match(key);
+        if (!saved) return new Response(null, { status: 503 });
+        const headers = new Headers(saved.headers);
+        headers.set("X-Pixel-Cache", "1");
+        return new Response(saved.body, { status: saved.status, headers });
+      }
+    })());
     return;
   }
 

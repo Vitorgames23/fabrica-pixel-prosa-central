@@ -16,5 +16,14 @@ test("O painel não confunde perfil de trabalhador com IA verificada",()=>{
  assert.match(css,/minmax\(min\(100%,13rem\),1fr\)/);
 });
 test("O cache recebe nova versão para atualizar o painel instalado",()=>{
- assert.match(fs.readFileSync(__dirname+"/sw.js","utf8"),/fabrica-pixel-prosa-v7/);
+ assert.match(fs.readFileSync(__dirname+"/sw.js","utf8"),/fabrica-pixel-prosa-v9/);
+});
+test("A revisão local não envia dados e está no cache de navegação",()=>{
+ const page=fs.readFileSync(__dirname+"/revisao-local.html","utf8");
+ const sw=fs.readFileSync(__dirname+"/sw.js","utf8");
+ assert.match(html,/href="revisao-local\.html"/);
+ assert.match(page,/connect-src 'none'/);
+ assert.match(page,/form-action 'none'/);
+ assert.match(sw,/"revisao-local\.html",/);
+ assert.match(sw,/"revisao-local\.js",/);
 });

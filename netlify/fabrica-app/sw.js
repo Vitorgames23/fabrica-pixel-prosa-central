@@ -1,10 +1,12 @@
-const CACHE = "fabrica-pixel-prosa-v8";
+const CACHE = "fabrica-pixel-prosa-v9";
 const SHELL = [
   "./",
   "index.html",
   "style.css",
   "app.js?v=8",
   "painel-status.js",
+  "revisao-local.html",
+  "revisao-local.js",
   "manifest.json",
   "icons/favicon.png",
   "icons/icon-192.png",
@@ -86,7 +88,8 @@ self.addEventListener("fetch", (event) => {
         return response;
       } catch {
         return (await cache.match(req)) ||
-          (await cache.match(req.mode === "navigate" ? "index.html" : "app.js?v=8")) ||
+          (await cache.match(url.pathname.endsWith("/revisao-local.html") ? "revisao-local.html" :
+            req.mode === "navigate" ? "index.html" : "app.js?v=8")) ||
           new Response(null, { status: 503 });
       }
     })());

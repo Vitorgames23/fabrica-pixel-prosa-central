@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisão local · Pixel Prosa</title>
+<style>
+  :root{color-scheme:dark;background:#101829;color:#eef4ff;font:16px system-ui,sans-serif}
+  body{margin:0} main{max-width:43rem;margin:auto;padding:1.5rem 1rem 3rem}
+  a{color:#b8ddff} h1{font-size:clamp(1.8rem,6vw,2.6rem);margin-bottom:.4rem}
+  p{line-height:1.5;color:#d0daee} section{background:#1b2940;border:1px solid #45607e;border-radius:1rem;padding:1rem}
+  label,input,select{display:block} label{font-weight:650;margin:1rem 0 .45rem}
+  input,select,button{font:inherit;border-radius:.5rem;min-height:2.7rem;box-sizing:border-box}
+  input,select{width:100%;padding:.45rem;color:#f5f8ff;background:#152239;border:1px solid #6482a6}
+  button{background:#ffcf73;color:#241a08;border:0;font-weight:700;margin-top:1rem;padding:.4rem 1.1rem;cursor:pointer}
+  :focus-visible{outline:3px solid #a7ddff;outline-offset:3px}
+  output{display:block;min-height:1.4rem;margin-top:1rem;overflow-wrap:anywhere;font-weight:700}
+  .marca{color:#ffcf73;font-size:.9rem;letter-spacing:.04em;font-weight:700}
+</style>
+<script src="revisao-local.js" defer></script>
+</head>
+<body>
+<main>
+<a href="./">Voltar à Fábrica</a>
+<p class="marca">PIXEL PROSA · QUALIDADE</p>
+<h1>Conferir uma prévia</h1>
+<p>Compare o relatório de revisão com a versão que você escolheu. O navegador não envia arquivos nem altera o YouTube.</p>
+<section>
+<form id="revisao" autocomplete="off">
+  <label for="canal">Canal</label>
+  <select id="canal"><option value="pixel_prosa">Pixel Prosa</option><option value="vitor_games">Vitor Games</option><option value="vitormax_tv">Vitormax TV</option></select>
+  <label for="relatorio">Relatório privado (.json)</label>
+  <input id="relatorio" type="file" accept=".json,application/json" required>
+  <label for="hash-relatorio">SHA-256 esperado do relatório</label>
+  <input id="hash-relatorio" maxlength="64" spellcheck="false" required>
+  <label for="hash-video">SHA-256 esperado do vídeo</label>
+  <input id="hash-video" maxlength="64" spellcheck="false" required>
+  <button type="submit">Conferir neste dispositivo</button>
+</form>
+<output id="resultado" for="canal relatorio hash-relatorio hash-video" aria-live="polite"></output>
+</section>
+<p>Esta conferência não substitui a revisão humana de direitos, narração e qualidade. Uma prévia nunca é publicada por esta página.</p>
+</main>
+</body>
+</html>

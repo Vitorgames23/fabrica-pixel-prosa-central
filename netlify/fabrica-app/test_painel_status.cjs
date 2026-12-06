@@ -26,7 +26,9 @@ test("preserva a fábrica de oito robôs e mantém abas do print",()=>{
  const html=fs.readFileSync("index.html","utf8"), app=fs.readFileSync("app.js","utf8");
  for(const r of ["Farelo","Tinta","Eco","Lente","Tesoura","Selo","Pincel","Ronda"]) assert.ok(app.includes('"'+r+'"'));
  for(const tab of ["escritorio","fabricas","versao-operacional","canais","agenda","ultimo","longo","historico","linha"]) assert.ok(html.includes('id="'+tab+'"'));
- assert.ok(html.indexOf('src="painel-status.js"') < html.indexOf('src="app.js"'));
+ const status = html.indexOf('src="painel-status.js"');
+ const appStart = html.search(/src="app\.js(?:\?v=\d+)?"/);
+ assert.ok(status >= 0 && appStart > status);
 });
 test("cache offline normaliza query e marca a cópia como histórica",async()=>{
  const events={}, held=new Map();

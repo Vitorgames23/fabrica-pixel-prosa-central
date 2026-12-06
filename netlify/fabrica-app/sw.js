@@ -1,4 +1,4 @@
-const CACHE = "fabrica-pixel-prosa-v6";
+const CACHE = "fabrica-pixel-prosa-v7";
 const SHELL = [
   "./",
   "index.html",

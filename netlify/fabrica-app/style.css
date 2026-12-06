@@ -302,3 +302,13 @@ body.pagina-legal{overflow:auto!important;height:auto!important;display:block!im
 #fabricas-lista .fab-diario li{padding:3px 0;border-top:1px solid #1f243d}
 
 .config-fabrica{display:grid;gap:.75rem;margin:.8rem 0 0}.config-fabrica div{border-left:3px solid #f6c844;padding-left:.7rem;min-width:0}.config-fabrica dt{font-weight:700}.config-fabrica dd{margin:.25rem 0 0;color:#aeb9d5;overflow-wrap:anywhere}@media (min-width:920px){.config-fabrica{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Novas estações, desenhadas como avatares pixel art sem imagens externas. */
+.equipe-grid { list-style:none; padding:0; display:grid; gap:.75rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); }
+.equipe-grid li { display:grid; grid-template-columns:2.2rem minmax(0,1fr); align-items:center; gap:.75rem; padding:.75rem; border:1px solid #526584; }
+.equipe-robo { --robo:#ffd369; box-sizing:border-box; display:block; position:relative; width:24px; height:22px; margin:4px; background:#111d34; border:3px solid var(--robo); box-shadow:3px 3px 0 #0b1022; }
+.equipe-robo::before { content:""; position:absolute; top:-7px; left:7px; height:5px; width:4px; background:var(--robo); }
+.equipe-robo::after { content:""; position:absolute; top:5px; left:3px; height:4px; width:4px; background:var(--robo); box-shadow:8px 0 var(--robo),4px 6px var(--robo); }
+.equipe-robo-prisma { --robo:#d0acff; }
+.equipe-robo-pulso { --robo:#8be7b4; }
+.equipe-robo-vigia { --robo:#82d7ff; }

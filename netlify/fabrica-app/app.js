@@ -190,7 +190,8 @@
       const art = document.createElement("article");
       art.className = "fab-card " + (f.id || "");
       const selo = f.publica ? "publica" : "nao-publica";
-      const seloTxt = f.publica ? "publica no YouTube" : "não publica";
+      const seloTxt = f.publica ? "publica no YouTube" :
+        (f.publicacao_manual === true ? "público só com aprovação" : "não publica");
       let canais = "";
       (f.canais || []).forEach((c) => {
         canais += `<li><span class="sigla">${esc((c.canal || "").toUpperCase())}</span>

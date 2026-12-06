@@ -5,10 +5,11 @@ Fonte única de agenda, tarefas, diário e estado de publicação:
   Vitorgames23/fabrica-pixel-prosa-central
 
 Fábrica original (Grok / box, e GitHub Actions quando o canal está ativo):
-  única que produz para envio e que publica.
+  mantém sua rotina original de produção e publicação.
 
 Fábrica do ChatGPT (cloud-studio no repo privado pixel-prosa-producao-privada):
-  auxiliar de revisão e testes. Fala com a original só por handoff de
+  trabalha com revisão privada e publicação manual sob aprovação por vídeo.
+  Fala com a original só por handoff de
   metadados sanitizados (caixa-de-entrada, acao=handoff). Sem mídia, sem
   credenciais, sem conteúdo do repo privado, sem MCP.
 
@@ -641,7 +642,7 @@ def retrato_fabricas(estado: Path, hoje_s: str | None = None,
             {
                 "id": "original",
                 "nome": "Fábrica original (Grok / box)",
-                "papel": "produção e publicação — única que envia ao YouTube",
+                "papel": "mantém a produção e a publicação originais",
                 "publica": True,
                 "loops": {"producao": loop_ok},
                 "canais": canais_orig,
@@ -649,8 +650,9 @@ def retrato_fabricas(estado: Path, hoje_s: str | None = None,
             {
                 "id": "chatgpt-auxiliar",
                 "nome": "Cloud-studio (ChatGPT)",
-                "papel": "auxiliar de revisão e testes — não publica",
+                "papel": "revisão privada por padrão; publicação pública só após aprovação de cada vídeo, sem publicação automática",
                 "publica": False,
+                "publicacao_manual": True,
                 "repo_auxiliar": "pixel-prosa-producao-privada (só no lado do ChatGPT; nada dele entra aqui)",
                 "handoffs_hoje": aux,
                 "resumo": (
@@ -674,7 +676,7 @@ def retrato_fabricas(estado: Path, hoje_s: str | None = None,
                 {
                     "id": "original",
                     "nome": "Fábrica original (Grok / box)",
-                    "papel": "produção e publicação — única que envia ao YouTube",
+                    "papel": "mantém a produção e a publicação originais",
                     "publica": True,
                     "loops": {"producao": loop_ok},
                     "canais": [
@@ -686,8 +688,9 @@ def retrato_fabricas(estado: Path, hoje_s: str | None = None,
                 {
                     "id": "chatgpt-auxiliar",
                     "nome": "Cloud-studio (ChatGPT)",
-                    "papel": "auxiliar de revisão e testes — não publica",
+                    "papel": "revisão privada por padrão; publicação pública só após aprovação de cada vídeo, sem publicação automática",
                     "publica": False,
+                    "publicacao_manual": True,
                     "repo_auxiliar": "auxiliar privado (conteúdo não entra no repo público)",
                     "handoffs_hoje": [],
                     "resumo": "retrato reduzido (filtro de conteúdo)",

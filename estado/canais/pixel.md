@@ -1,30 +1,30 @@
 # Canal pixel: Vitor Gabriel
 
-- inscritos: 13 | views: 4374 | vídeos: 26
-- atualizado: 2026-12-06T14:52:41-03:00
+- inscritos: 13 | views: 4555 | vídeos: 27
+- atualizado: 2026-12-07T19:52:55-03:00
 
 | id | privacidade | views | data | título |
 |---|---|---|---|---|
+| sOQUCIPKK7g | public | 178 | 2026-12-06 | IA JOGA o dinossauro do Chrome (recorde 8300) #shorts |
+| -KfTum45A9w | private | 2 | 2026-12-06 | Até onde um bot chega no Dino em 30 minutos? |
 | IrBK6uIHYAw | private | 2 | 2026-12-04 | IA JOGA o dinossauro do Chrome (recorde 8668) #shorts |
 | Ie6OSVPj8c4 | public | 11 | 2026-12-02 | IA JOGA campo minado (recorde 79 casas) #Shorts |
 | uog4eNq_cYw | public | 17 | 2026-12-01 | IA JOGA tênis retrô (recorde 73 rebatidas) #shorts |
-| bHhbZo7XnFc | public | 269 | 2026-11-29 | Ae. Olha só o Mr. Windychu no trailer! #shorts |
-| TGlDofBbCEc | public | 14 | 2026-11-28 | IA JOGA Hextris (recorde 2593) #shorts |
-| fcOy4ovyC98 | public | 29 | 2026-11-27 | IA JOGA a cobrinha (recorde 40) #shorts |
-| cyMJaG36v9M | public | 230 | 2026-11-21 | IA JOGA o dinossauro do Chrome (recorde 4911) #shorts |
+| bHhbZo7XnFc | public | 275 | 2026-11-29 | Ae. Olha só o Mr. Windychu no trailer! #shorts |
+| TGlDofBbCEc | public | 15 | 2026-11-28 | IA JOGA Hextris (recorde 2593) #shorts |
+| fcOy4ovyC98 | public | 32 | 2026-11-27 | IA JOGA a cobrinha (recorde 40) #shorts |
+| cyMJaG36v9M | public | 234 | 2026-11-21 | IA JOGA o dinossauro do Chrome (recorde 4911) #shorts |
 | zruvbuEIF44 | public | 113 | 2026-11-21 | IA JOGA o dinossauro do Chrome (recorde 4911 pontos) |
-| GbcF_sNmz-I | public | 302 | 2026-11-15 | Clash Royale: o REI vai enfrentar ELE MESMO? 🪞👑 (teoria) #shorts |
+| GbcF_sNmz-I | public | 303 | 2026-11-15 | Clash Royale: o REI vai enfrentar ELE MESMO? 🪞👑 (teoria) #shorts |
 | 8zk-n9sULno | public | 216 | 2026-11-15 | IA zerou o 2048 na estratégia do canto #shorts |
 | EUHvUew-lZs | public | 8 | 2026-11-15 | IA zerou o 2048 com a estratégia do canto (20.868 pontos) |
 | F2qZqHWmhEQ | public | 1289 | 2026-11-14 | O segredo que ninguém OUVIU no Minecraft ❄️🔊 (teoria) #shorts |
-| PnoiztnGeuc | public | 39 | 2026-11-14 | Treinei 1 Hora e Fiquei APELÃO no Anime Fighting Simulator 💪 (com narração) |
+| PnoiztnGeuc | public | 40 | 2026-11-14 | Treinei 1 Hora e Fiquei APELÃO no Anime Fighting Simulator 💪 (com narração) |
 | 0SOhwGOYoGE | public | 73 | 2026-11-14 | Minecraft Nova Era #1: Do Zero ao Primeiro Ferro (com narração) |
 | E2Vcrl8NnE0 | public | 119 | 2026-11-14 | Joguei Lethal Company no Celular do PIOR Jeito Possível 💀 (com narração) |
 | JrqgowDyUU4 | public | 130 | 2026-11-14 | Minecraft Nova Era #2: Picareta de Ferro e Mina Gigante (com narração) |
 | l0jQcPkQhq4 | public | 5 | 2026-11-14 | Criei um Mundo e Destruí TUDO com Bomba Atômica no Worldblox 💣 (com narração) |
 | 8El3CPtTtis | public | 33 | 2026-11-14 | Lethal Company RODA no Celular?! Testei Sozinho 😱 (com narração) |
-| _vuNz3knhXk | public | 1217 | 2026-11-14 | Meu robô pesca SOZINHO e ganha 42 MIL por segundo 🤖🎣 (com narração) #shorts |
-| mhTjW-te-CY | public | 4 | 2026-08-28 | Construindo o Futuro: Minecraft Nova Era Ep 2 |
 
 ## Comentários recentes (5)
 

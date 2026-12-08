@@ -1,33 +1,34 @@
 # Canal pixel: Vitor Gabriel
 
-- inscritos: 13 | views: 4555 | vídeos: 27
-- atualizado: 2026-12-07T19:52:55-03:00
+- inscritos: 13 | views: 4611 | vídeos: 29
+- atualizado: 2026-12-08T18:22:58-03:00
 
 | id | privacidade | views | data | título |
 |---|---|---|---|---|
-| sOQUCIPKK7g | public | 178 | 2026-12-06 | IA JOGA o dinossauro do Chrome (recorde 8300) #shorts |
-| -KfTum45A9w | private | 2 | 2026-12-06 | Até onde um bot chega no Dino em 30 minutos? |
+| K0sm2VqHHQA | public | 483 | 2026-12-08 | O chão é uma armadilha no Minecraft 🧊 / Deep Freeze #Shorts |
+| 7NMnGAaDdPg | public | 37 | 2026-12-08 | IA JOGA o dinossauro do Chrome (recorde 4400) #shorts |
+| sOQUCIPKK7g | public | 195 | 2026-12-06 | IA JOGA o dinossauro do Chrome (recorde 8300) #shorts |
+| -KfTum45A9w | private | 3 | 2026-12-06 | Até onde um bot chega no Dino em 30 minutos? |
 | IrBK6uIHYAw | private | 2 | 2026-12-04 | IA JOGA o dinossauro do Chrome (recorde 8668) #shorts |
 | Ie6OSVPj8c4 | public | 11 | 2026-12-02 | IA JOGA campo minado (recorde 79 casas) #Shorts |
 | uog4eNq_cYw | public | 17 | 2026-12-01 | IA JOGA tênis retrô (recorde 73 rebatidas) #shorts |
 | bHhbZo7XnFc | public | 275 | 2026-11-29 | Ae. Olha só o Mr. Windychu no trailer! #shorts |
 | TGlDofBbCEc | public | 15 | 2026-11-28 | IA JOGA Hextris (recorde 2593) #shorts |
 | fcOy4ovyC98 | public | 32 | 2026-11-27 | IA JOGA a cobrinha (recorde 40) #shorts |
-| cyMJaG36v9M | public | 234 | 2026-11-21 | IA JOGA o dinossauro do Chrome (recorde 4911) #shorts |
-| zruvbuEIF44 | public | 113 | 2026-11-21 | IA JOGA o dinossauro do Chrome (recorde 4911 pontos) |
+| cyMJaG36v9M | public | 236 | 2026-11-21 | IA JOGA o dinossauro do Chrome (recorde 4911) #shorts |
+| zruvbuEIF44 | public | 114 | 2026-11-21 | IA JOGA o dinossauro do Chrome (recorde 4911 pontos) |
 | GbcF_sNmz-I | public | 303 | 2026-11-15 | Clash Royale: o REI vai enfrentar ELE MESMO? 🪞👑 (teoria) #shorts |
 | 8zk-n9sULno | public | 216 | 2026-11-15 | IA zerou o 2048 na estratégia do canto #shorts |
-| EUHvUew-lZs | public | 8 | 2026-11-15 | IA zerou o 2048 com a estratégia do canto (20.868 pontos) |
+| EUHvUew-lZs | public | 10 | 2026-11-15 | IA zerou o 2048 com a estratégia do canto (20.868 pontos) |
 | F2qZqHWmhEQ | public | 1289 | 2026-11-14 | O segredo que ninguém OUVIU no Minecraft ❄️🔊 (teoria) #shorts |
 | PnoiztnGeuc | public | 40 | 2026-11-14 | Treinei 1 Hora e Fiquei APELÃO no Anime Fighting Simulator 💪 (com narração) |
 | 0SOhwGOYoGE | public | 73 | 2026-11-14 | Minecraft Nova Era #1: Do Zero ao Primeiro Ferro (com narração) |
-| E2Vcrl8NnE0 | public | 119 | 2026-11-14 | Joguei Lethal Company no Celular do PIOR Jeito Possível 💀 (com narração) |
+| E2Vcrl8NnE0 | public | 121 | 2026-11-14 | Joguei Lethal Company no Celular do PIOR Jeito Possível 💀 (com narração) |
 | JrqgowDyUU4 | public | 130 | 2026-11-14 | Minecraft Nova Era #2: Picareta de Ferro e Mina Gigante (com narração) |
-| l0jQcPkQhq4 | public | 5 | 2026-11-14 | Criei um Mundo e Destruí TUDO com Bomba Atômica no Worldblox 💣 (com narração) |
-| 8El3CPtTtis | public | 33 | 2026-11-14 | Lethal Company RODA no Celular?! Testei Sozinho 😱 (com narração) |
 
-## Comentários recentes (5)
+## Comentários recentes (6)
 
+- [2026-12-08] @Pixel-Prosa em 7NMnGAaDdPg: Qual recorde vocês conseguem no o dinossauro do Chrome? Comenta aí!
 - [2026-11-28] @Pixel-Prosa em TGlDofBbCEc: Qual recorde vocês conseguem no Hextris? Comenta aí! 👇
 - [2026-11-23] @ManuelFlores-m2m6f em E2Vcrl8NnE0: Yo también juego ese juego y pues todo bien si quieres yo puedo entrar a jugar contigo bueno si tú quieres pues si no pues no 😊     🥺🙏
 - [2026-11-15] @Pixel-Prosa em GbcF_sNmz-I: Minha teoria: o nome Rei contra Rei + o Espelho Evoluído = a Supercell pode estar preparando um Rei do espelho, uma versão vilã. Ela não confirmou nada, é só pa

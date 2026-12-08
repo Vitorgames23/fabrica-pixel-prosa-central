@@ -1,11 +1,11 @@
 # Canal manga: Vitormax tv
 
 - inscritos: 10 | views: 448 | vídeos: 9
-- atualizado: 2026-12-07T19:52:57-03:00
+- atualizado: 2026-12-08T18:22:59-03:00
 
 | id | privacidade | views | data | título |
 |---|---|---|---|---|
-| xWyiDlNIKM4 | public | 103 | 2026-12-01 | SAKAMOTO DAYS: vale a pena? Resumo sem spoiler #shorts |
+| xWyiDlNIKM4 | public | 104 | 2026-12-01 | SAKAMOTO DAYS: vale a pena? Resumo sem spoiler #shorts |
 | jOi3CgQTERA | public | 86 | 2026-11-29 | JoJo's Bizarre Adventure Part 1–9: vale a pena? Resumo sem spoiler #shorts #manga |
 | cuNyqtrYBA0 | public | 33 | 2026-11-28 | KAMI KILL: vale a pena? Resumo sem spoiler #shorts #manga |
 | zJyHqsOWQcI | public | 117 | 2026-11-21 | Kagurabachi vale a pena? Resumo sem spoiler ⚔️ #shorts #manga |

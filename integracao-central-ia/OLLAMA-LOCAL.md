@@ -1,0 +1,7 @@
+# Parecer local do Ollama (opcional, em observação)
+
+Ensaio de 11/12/2026 em Linux x86-64, CPU, independente do terminal Debian remoto. Ollama **0.40.22** ([release oficial](https://github.com/ollama/ollama/releases/tag/v0.40.22)), instalado sem sudo em diretório isolado. Archive Linux amd64 verificado pelo SHA-256 `6145ff43ff5238ad5ff4ddec271f45ab87e6f068dd6be8c288b95417e78c4bc2`. Modelo-base Qwen 2.5 0,5B, GGUF Q4_K_M, SHA-256 `c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515`. Nenhum treinamento, LoRA ou troca de modelo ativo.
+
+Inicie um Ollama 0.40.22 de teste com `OLLAMA_NO_CLOUD=1`, endereço `127.0.0.1:21434`, modelo `qwen2.5:0.5b` já instalado, e execute `python -B revisao_ollama.py --porta 21434 < trecho-ficticio.txt`. A revisão só aceita texto curto e saída estruturada de uma inferência encerrada. Resposta inválida ou indisponibilidade retorna código 2, sem produzir parecer. Não aciona rede externa, nenhuma fila, nenhum workflow ou YouTube. Saída é um parecer para revisão humana, nunca aprovação. Não confie no texto como fato nem use como comando.
+
+Oito testes locais passaram. Em três textos sintéticos representando jogos, animes e mangás, houve três inferências com 27, 29 e 32 tokens, respectivamente. Os três formatos foram aceitos, mas a resposta de jogos foi incompleta e a de anime genérica; não foi aprovação editorial. Com o servidor desligado o comando retornou 2 sem parecer. Esse ensaio não prova servidor 24h, não ativa produção e não substitui o Grok.

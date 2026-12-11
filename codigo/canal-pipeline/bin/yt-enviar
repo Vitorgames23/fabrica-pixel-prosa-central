@@ -109,6 +109,8 @@ def main():
     perfil = perfil_de(run)
     pjf = run / "publicar.json"
     pj = json.loads(pjf.read_text(encoding="utf-8"))
+    if (pj.get("youtube") or {}).get("estado") == "privacidade_pendente":
+        print("reconciliar a privacidade do ID existente antes de qualquer reenvio"); return 3
     if (pj.get("youtube") or {}).get("video_id") and "--forcar" not in a:
         print(f"já enviado: {pj['youtube'].get('url')} (use --forcar para mandar de novo)"); return 1
     # 21/11/2026: lista de bloqueio do Pixel (Roblox, GTA 6, Faísca*, Free Fire) — vale até com --ignorar-validacao

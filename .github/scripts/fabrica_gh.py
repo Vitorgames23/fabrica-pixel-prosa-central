@@ -21,7 +21,7 @@ BRT = timezone(timedelta(hours=-3))
 ROOT = Path(__file__).resolve().parents[2]
 EST = ROOT / "estado" / "canal-dia"
 ENV = {"pixel": "YOUTUBE_TOKEN_PIXEL", "anime": "YOUTUBE_TOKEN_ANIME", "manga": "YOUTUBE_TOKEN_MANGA"}
-TERMINAIS = {"publicado", "enviado_privado", "reprovado_privado", "bloqueado"}
+TERMINAIS = {"publicado", "enviado_privado", "reprovado_privado", "bloqueado", "privacidade_pendente"}
 
 
 def opt(a, n, d=None):
@@ -94,6 +94,8 @@ def decidir(a):
             produzir, motivo = False, (
                 f"canal {c} NÃO está ativo no GitHub (estado/canal-dia/ATIVO.json) — o box produz"
             )
+    elif st.get("status") == "privacidade_pendente":
+        produzir, motivo = False, "privacidade pendente: reconciliar ID existente antes de tentar novamente"
     elif not forcar and st.get("status") in TERMINAIS:
         produzir, motivo = False, f"GitHub já fez {c} {data}: {st.get('status')} {st.get('video') or ''}"
     elif not forcar and st.get("status") == "produzindo":

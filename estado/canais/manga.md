@@ -1,15 +1,15 @@
 # Canal manga: Vitormax tv
 
-- inscritos: 10 | views: 427 | vídeos: 8
-- atualizado: 2026-12-09T21:05:43-03:00
+- inscritos: 10 | views: 430 | vídeos: 8
+- atualizado: 2026-12-10T23:38:55-03:00
 
 | id | privacidade | views | data | título |
 |---|---|---|---|---|
 | ISLsCIRDr0U | public | 6 | 2026-12-08 | O telefone tocou. Ninguém atendeu. / Black Jack vol. 1 |
-| xWyiDlNIKM4 | public | 104 | 2026-12-01 | SAKAMOTO DAYS: vale a pena? Resumo sem spoiler #shorts |
+| xWyiDlNIKM4 | public | 108 | 2026-12-01 | SAKAMOTO DAYS: vale a pena? Resumo sem spoiler #shorts |
 | jOi3CgQTERA | public | 87 | 2026-11-29 | JoJo's Bizarre Adventure Part 1–9: vale a pena? Resumo sem spoiler #shorts #manga |
-| cuNyqtrYBA0 | public | 33 | 2026-11-28 | KAMI KILL: vale a pena? Resumo sem spoiler #shorts #manga |
-| zJyHqsOWQcI | public | 117 | 2026-11-21 | Kagurabachi vale a pena? Resumo sem spoiler ⚔️ #shorts #manga |
+| cuNyqtrYBA0 | public | 35 | 2026-11-28 | KAMI KILL: vale a pena? Resumo sem spoiler #shorts #manga |
+| zJyHqsOWQcI | public | 118 | 2026-11-21 | Kagurabachi vale a pena? Resumo sem spoiler ⚔️ #shorts #manga |
 | LQSOWh192xQ | public | 33 | 2019-09-19 | O URSO ME PEGOU? - Roblox Bear Alpha |
 | alWev-Fit24 | public | 19 | 2019-09-14 | SOBREVIVI POR UM TRIZ! (Roblox Natural Disaster) |
 | 8BqoSdxYMs0 | public | 28 | 2019-09-14 | Jogando Roblox Bear pela primeira vez |

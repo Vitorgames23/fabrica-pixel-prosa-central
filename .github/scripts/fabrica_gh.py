@@ -105,6 +105,11 @@ def decidir(a):
             produzir, motivo = False, f"outro run já está produzindo {c} {data}"
     if produzir and not forcar and box.get("data") == data and (box.get("ec") in (0, 3, 4) or box.get("box_produzindo")):
         produzir, motivo = False, f"o BOX já cuidou/está cuidando de {c} {data} (ec={box.get('ec')}, produzindo={box.get('box_produzindo')})"
+    if produzir and not manual and c == "pixel" and tipo == "gameplay":
+        if not isinstance(jogo, str) or not jogo.strip():
+            produzir, motivo = False, "Sem jogo na agenda: desativada a escolha automática de Dino."
+        elif jogo.strip().casefold() == "dino":
+            produzir, motivo = False, "Short do Dino pausado por Vitor nos envios agendados."
     blob = json.dumps({"tipo": tipo, "jogo": jogo})
     if re.search(r"(?i)roblox|gta\s*-?\s*(6|vi)\b|fa[ií]sca|free\s*fire", blob):
         produzir, motivo = False, f"BLOQUEADO pelas regras do Vitor: {blob}"

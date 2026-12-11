@@ -158,6 +158,20 @@ def main():
             raise
     video_id = resp["id"]
     url = f"https://youtube.com/shorts/{video_id}"
+    # Persistir o ID antes de consultar a API, evitando reenvio automático
+    # se a verificação falhar após o upload.
+    pj["youtube"] = {"video_id": video_id, "url": url, "estado": "privacidade_pendente", "perfil": perfil}
+    tmp = pjf.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(pj, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.replace(tmp, pjf)
+    try:
+        items = yt.videos().list(part="status", id=video_id).execute().get("items", [])
+        verified = len(items) == 1 and items[0].get("id") == video_id and items[0].get("status", {}).get("privacyStatus") == "private"
+    except Exception:
+        verified = False
+    if not verified:
+        print("ALERTA: upload registrado, privacidade não confirmada; interromper e revisar manualmente.")
+        return 3
     print(f"enviado PRIVADO: {url}")
     feitos, avisos = [], []
     if "--sem-legendas" not in a:

@@ -180,6 +180,7 @@ jobs:
           vid=$(python3 .github/scripts/fabrica_gh.py video-id --pasta "$PK")
           echo "video=$vid" >> "$GITHUB_OUTPUT"
           if [[ -z "$vid" ]]; then echo "status=falhou" >> "$GITHUB_OUTPUT"; echo "::error::envio falhou (exit $ec)"; exit 0; fi
+          if [[ "$ec" -ne 0 ]]; then echo "status=privacidade_pendente" >> "$GITHUB_OUTPUT"; echo "::error::envio requer revisão (exit $ec); não reenviar automaticamente"; exit 0; fi
           if [[ "$APROVADO" != "true" ]]; then echo "status=reprovado_privado" >> "$GITHUB_OUTPUT"; exit 0; fi
           echo "status=enviado_privado" >> "$GITHUB_OUTPUT"
           echo "Controle editorial: aguardando aprovação humana; nenhuma publicação automática."

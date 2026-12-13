@@ -143,6 +143,19 @@ def ler(canal: str, n_videos: int, n_comentarios: int) -> dict:
     }
 
 
+def snapshot_publico(d: dict) -> dict:
+    """Não exporta rascunhos nem comentários de vídeos sem visibilidade pública confirmada."""
+    videos = [v for v in d["videos"] if v.get("privacidade") == "public"]
+    ids_publicos = {v["id"] for v in videos}
+    return {
+        **d,
+        "videos": videos,
+        "comentarios_recentes": [
+            c for c in d["comentarios_recentes"] if c.get("video_id") in ids_publicos
+        ],
+    }
+
+
 def cmd_ler(a):
     canais = ["pixel", "anime", "manga"] if a.canal == "todos" else [a.canal]
     out = ROOT / "estado" / "canais"
@@ -150,7 +163,7 @@ def cmd_ler(a):
     falhas = 0
     for c in canais:
         try:
-            d = ler(c, a.videos, a.comentarios)
+            d = snapshot_publico(ler(c, a.videos, a.comentarios))
         except SystemExit:
             raise
         except Exception as e:

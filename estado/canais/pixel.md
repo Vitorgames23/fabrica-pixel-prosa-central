@@ -1,16 +1,16 @@
 # Canal pixel: Vitor Gabriel
 
-- inscritos: 16 | views: 7467 | vídeos: 34
-- atualizado: 2026-12-13T21:55:23-03:00
+- inscritos: 16 | views: 7491 | vídeos: 34
+- atualizado: 2026-12-15T03:39:40-03:00
 
 | id | privacidade | views | data | título |
 |---|---|---|---|---|
 | Ow_yj_UKvsY | public | 6 | 2026-12-13 | O bot achou a saída em 52 passos? / Labirinto Neon |
-| YRk4wy7MUJo | public | 8 | 2026-12-13 | Dá pra mirar o quique só com a raquete? / Quebra-Luz |
-| snZVEYaRXAg | public | 416 | 2026-12-11 | A calcita ganhou vida no Minecraft / Deep Freeze #Shorts |
+| YRk4wy7MUJo | public | 14 | 2026-12-13 | Dá pra mirar o quique só com a raquete? / Quebra-Luz |
+| snZVEYaRXAg | public | 418 | 2026-12-11 | A calcita ganhou vida no Minecraft / Deep Freeze #Shorts |
 | 60dVd3A8ZpU | public | 1114 | 2026-12-10 | O gelo que quebra debaixo de você no Minecraft |
-| aWgf7tdlS-s | public | 96 | 2026-12-10 | 1 balde, 80 espaços de plantio: a farm mais simples do Minecraft |
-| K0sm2VqHHQA | public | 1158 | 2026-12-08 | O chão é uma armadilha no Minecraft 🧊 / Deep Freeze #Shorts |
+| aWgf7tdlS-s | public | 103 | 2026-12-10 | 1 balde, 80 espaços de plantio: a farm mais simples do Minecraft |
+| K0sm2VqHHQA | public | 1161 | 2026-12-08 | O chão é uma armadilha no Minecraft 🧊 / Deep Freeze #Shorts |
 | 7NMnGAaDdPg | public | 49 | 2026-12-08 | IA JOGA o dinossauro do Chrome (recorde 4400) #shorts |
 | sOQUCIPKK7g | public | 209 | 2026-12-06 | IA JOGA o dinossauro do Chrome (recorde 8300) #shorts |
 | Ie6OSVPj8c4 | public | 12 | 2026-12-02 | IA JOGA campo minado (recorde 79 casas) #Shorts |

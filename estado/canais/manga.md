@@ -1,13 +1,14 @@
 # Canal manga: Vitormax tv
 
-- inscritos: 10 | views: 440 | vídeos: 8
-- atualizado: 2026-12-13T21:55:25-03:00
+- inscritos: 10 | views: 448 | vídeos: 9
+- atualizado: 2026-12-15T03:39:41-03:00
 
 | id | privacidade | views | data | título |
 |---|---|---|---|---|
+| VdYMrQfdMhs | public | 5 | 2026-12-14 | Latna Saga: Preso por 20 Anos no Tutorial / Recap Narrado |
 | eGt15e1v-zs | public | 1 | 2026-12-12 | Pepper&Carrot: o gato que roubou a cena / Recap dos episódios 1 a 7 |
-| ISLsCIRDr0U | public | 8 | 2026-12-08 | O telefone tocou. Ninguém atendeu. / Black Jack vol. 1 |
-| xWyiDlNIKM4 | public | 108 | 2026-12-01 | SAKAMOTO DAYS: vale a pena? Resumo sem spoiler #shorts |
+| ISLsCIRDr0U | public | 9 | 2026-12-08 | O telefone tocou. Ninguém atendeu. / Black Jack vol. 1 |
+| xWyiDlNIKM4 | public | 112 | 2026-12-01 | SAKAMOTO DAYS: vale a pena? Resumo sem spoiler #shorts |
 | jOi3CgQTERA | public | 87 | 2026-11-29 | JoJo's Bizarre Adventure Part 1–9: vale a pena? Resumo sem spoiler #shorts #manga |
 | cuNyqtrYBA0 | public | 35 | 2026-11-28 | KAMI KILL: vale a pena? Resumo sem spoiler #shorts #manga |
 | zJyHqsOWQcI | public | 120 | 2026-11-21 | Kagurabachi vale a pena? Resumo sem spoiler ⚔️ #shorts #manga |

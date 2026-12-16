@@ -1,17 +1,17 @@
 # Canal manga: Vitormax tv
 
-- inscritos: 10 | views: 452 | vídeos: 9
-- atualizado: 2026-12-16T01:19:53-03:00
+- inscritos: 10 | views: 453 | vídeos: 10
+- atualizado: 2026-12-16T16:27:45-03:00
 
 | id | privacidade | views | data | título |
 |---|---|---|---|---|
-| VdYMrQfdMhs | public | 7 | 2026-12-14 | Latna Saga: Preso por 20 Anos no Tutorial / Recap Narrado |
+| VdYMrQfdMhs | public | 8 | 2026-12-14 | Latna Saga: Preso por 20 Anos no Tutorial / Recap Narrado |
 | eGt15e1v-zs | public | 1 | 2026-12-12 | Pepper&Carrot: o gato que roubou a cena / Recap dos episódios 1 a 7 |
 | ISLsCIRDr0U | public | 9 | 2026-12-08 | O telefone tocou. Ninguém atendeu. / Black Jack vol. 1 |
 | xWyiDlNIKM4 | public | 113 | 2026-12-01 | SAKAMOTO DAYS: vale a pena? Resumo sem spoiler #shorts |
 | jOi3CgQTERA | public | 87 | 2026-11-29 | JoJo's Bizarre Adventure Part 1–9: vale a pena? Resumo sem spoiler #shorts #manga |
 | cuNyqtrYBA0 | public | 36 | 2026-11-28 | KAMI KILL: vale a pena? Resumo sem spoiler #shorts #manga |
-| zJyHqsOWQcI | public | 121 | 2026-11-21 | Kagurabachi vale a pena? Resumo sem spoiler ⚔️ #shorts #manga |
+| zJyHqsOWQcI | public | 122 | 2026-11-21 | Kagurabachi vale a pena? Resumo sem spoiler ⚔️ #shorts #manga |
 | LQSOWh192xQ | public | 34 | 2019-09-19 | O URSO ME PEGOU? - Roblox Bear Alpha |
 | alWev-Fit24 | public | 19 | 2019-09-14 | SOBREVIVI POR UM TRIZ! (Roblox Natural Disaster) |
 | 8BqoSdxYMs0 | public | 28 | 2019-09-14 | Jogando Roblox Bear pela primeira vez |

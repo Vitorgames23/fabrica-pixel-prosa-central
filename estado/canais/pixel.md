@@ -1,7 +1,7 @@
 # Canal pixel: Vitor Gabriel
 
-- inscritos: 16 | views: 7503 | vídeos: 34
-- atualizado: 2026-12-16T01:19:52-03:00
+- inscritos: 16 | views: 7511 | vídeos: 34
+- atualizado: 2026-12-16T16:27:44-03:00
 
 | id | privacidade | views | data | título |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@
 | bHhbZo7XnFc | public | 281 | 2026-11-29 | Ae. Olha só o Mr. Windychu no trailer! #shorts |
 | TGlDofBbCEc | public | 15 | 2026-11-28 | IA JOGA Hextris (recorde 2593) #shorts |
 | fcOy4ovyC98 | public | 32 | 2026-11-27 | IA JOGA a cobrinha (recorde 40) #shorts |
-| cyMJaG36v9M | public | 241 | 2026-11-21 | IA JOGA o dinossauro do Chrome (recorde 4911) #shorts |
+| cyMJaG36v9M | public | 242 | 2026-11-21 | IA JOGA o dinossauro do Chrome (recorde 4911) #shorts |
 | zruvbuEIF44 | public | 116 | 2026-11-21 | IA JOGA o dinossauro do Chrome (recorde 4911 pontos) |
 | GbcF_sNmz-I | public | 304 | 2026-11-15 | Clash Royale: o REI vai enfrentar ELE MESMO? 🪞👑 (teoria) #shorts |
 | 8zk-n9sULno | public | 217 | 2026-11-15 | IA zerou o 2048 na estratégia do canto #shorts |

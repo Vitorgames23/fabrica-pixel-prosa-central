@@ -1,0 +1,223 @@
+[
+  {
+    "id": "pausa_intencional",
+    "grupo": "pausa_intencional",
+    "base": {
+      "pausas_protegidas_ms": [
+        [
+          500,
+          900
+        ]
+      ],
+      "silencios_ms": [
+        [
+          570,
+          790
+        ]
+      ],
+      "cortes_propostos_ms": [
+        [
+          510,
+          790
+        ]
+      ],
+      "faixas_voz_sha256": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "videos_anteriores_sha256": [],
+      "temas_anteriores": [],
+      "chave_tema": "farm de cobre",
+      "video_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "revisao_voz_na_mixagem": "sem_duplicacao"
+    },
+    "candidato": {
+      "pausas_protegidas_ms": [
+        [
+          500,
+          900
+        ]
+      ],
+      "silencios_ms": [
+        [
+          570,
+          790
+        ]
+      ],
+      "cortes_propostos_ms": [],
+      "faixas_voz_sha256": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "videos_anteriores_sha256": [],
+      "temas_anteriores": [],
+      "chave_tema": "farm de cobre",
+      "video_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "revisao_voz_na_mixagem": "sem_duplicacao"
+    },
+    "esperado": []
+  },
+  {
+    "id": "silencio_acidental",
+    "grupo": "silencio_acidental",
+    "base": {
+      "pausas_protegidas_ms": [
+        [
+          500,
+          900
+        ]
+      ],
+      "silencios_ms": [
+        [
+          1200,
+          1800
+        ]
+      ],
+      "cortes_propostos_ms": [],
+      "faixas_voz_sha256": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "videos_anteriores_sha256": [],
+      "temas_anteriores": [],
+      "chave_tema": "farm de cobre",
+      "video_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "revisao_voz_na_mixagem": "sem_duplicacao"
+    },
+    "candidato": {
+      "pausas_protegidas_ms": [
+        [
+          500,
+          900
+        ]
+      ],
+      "silencios_ms": [
+        [
+          1200,
+          1800
+        ]
+      ],
+      "cortes_propostos_ms": [],
+      "faixas_voz_sha256": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "videos_anteriores_sha256": [],
+      "temas_anteriores": [],
+      "chave_tema": "farm de cobre",
+      "video_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "revisao_voz_na_mixagem": "sem_duplicacao"
+    },
+    "esperado": [
+      "SILENCIO_NAO_JUSTIFICADO"
+    ]
+  },
+  {
+    "id": "voz_duplicada",
+    "grupo": "voz_duplicada",
+    "base": {
+      "pausas_protegidas_ms": [
+        [
+          500,
+          900
+        ]
+      ],
+      "silencios_ms": [
+        [
+          570,
+          790
+        ]
+      ],
+      "cortes_propostos_ms": [],
+      "faixas_voz_sha256": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "videos_anteriores_sha256": [],
+      "temas_anteriores": [],
+      "chave_tema": "farm de cobre",
+      "video_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "revisao_voz_na_mixagem": "sem_duplicacao"
+    },
+    "candidato": {
+      "pausas_protegidas_ms": [
+        [
+          500,
+          900
+        ]
+      ],
+      "silencios_ms": [
+        [
+          570,
+          790
+        ]
+      ],
+      "cortes_propostos_ms": [],
+      "faixas_voz_sha256": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "videos_anteriores_sha256": [],
+      "temas_anteriores": [],
+      "chave_tema": "farm de cobre",
+      "video_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "revisao_voz_na_mixagem": "sem_duplicacao"
+    },
+    "esperado": [
+      "VOZ_DUPLICADA"
+    ]
+  },
+  {
+    "id": "video_repetido",
+    "grupo": "video_repetido",
+    "base": {
+      "pausas_protegidas_ms": [
+        [
+          500,
+          900
+        ]
+      ],
+      "silencios_ms": [
+        [
+          570,
+          790
+        ]
+      ],
+      "cortes_propostos_ms": [],
+      "faixas_voz_sha256": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "videos_anteriores_sha256": [
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "temas_anteriores": [],
+      "chave_tema": "farm de cobre",
+      "video_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "revisao_voz_na_mixagem": "sem_duplicacao"
+    },
+    "candidato": {
+      "pausas_protegidas_ms": [
+        [
+          500,
+          900
+        ]
+      ],
+      "silencios_ms": [
+        [
+          570,
+          790
+        ]
+      ],
+      "cortes_propostos_ms": [],
+      "faixas_voz_sha256": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "videos_anteriores_sha256": [
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "temas_anteriores": [],
+      "chave_tema": "farm de cobre",
+      "video_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "revisao_voz_na_mixagem": "sem_duplicacao"
+    },
+    "esperado": [
+      "VIDEO_OU_TEMA_REPETIDO"
+    ]
+  }
+]

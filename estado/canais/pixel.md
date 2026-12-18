@@ -1,25 +1,25 @@
 # Canal pixel: Vitor Gabriel
 
-- inscritos: 16 | views: 7514 | vídeos: 35
-- atualizado: 2026-12-17T12:49:36-03:00
+- inscritos: 16 | views: 7998 | vídeos: 35
+- atualizado: 2026-12-18T12:46:37-03:00
 
 | id | privacidade | views | data | título |
 |---|---|---|---|---|
-| cVKdXyn8Y3c | public | 410 | 2026-12-16 | Essa farm de algas colhe sozinha no Minecraft #Shorts |
+| cVKdXyn8Y3c | public | 551 | 2026-12-16 | Essa farm de algas colhe sozinha no Minecraft #Shorts |
 | Ow_yj_UKvsY | public | 9 | 2026-12-13 | O bot achou a saída em 52 passos? / Labirinto Neon |
 | YRk4wy7MUJo | public | 14 | 2026-12-13 | Dá pra mirar o quique só com a raquete? / Quebra-Luz |
 | snZVEYaRXAg | public | 422 | 2026-12-11 | A calcita ganhou vida no Minecraft / Deep Freeze #Shorts |
 | 60dVd3A8ZpU | public | 1114 | 2026-12-10 | O gelo que quebra debaixo de você no Minecraft |
-| aWgf7tdlS-s | public | 105 | 2026-12-10 | 1 balde, 80 espaços de plantio: a farm mais simples do Minecraft |
+| aWgf7tdlS-s | public | 107 | 2026-12-10 | 1 balde, 80 espaços de plantio: a farm mais simples do Minecraft |
 | K0sm2VqHHQA | public | 1161 | 2026-12-08 | O chão é uma armadilha no Minecraft 🧊 / Deep Freeze #Shorts |
 | 7NMnGAaDdPg | public | 49 | 2026-12-08 | IA JOGA o dinossauro do Chrome (recorde 4400) #shorts |
-| sOQUCIPKK7g | public | 210 | 2026-12-06 | IA JOGA o dinossauro do Chrome (recorde 8300) #shorts |
+| sOQUCIPKK7g | public | 212 | 2026-12-06 | IA JOGA o dinossauro do Chrome (recorde 8300) #shorts |
 | Ie6OSVPj8c4 | public | 12 | 2026-12-02 | IA JOGA campo minado (recorde 79 casas) #Shorts |
 | uog4eNq_cYw | public | 17 | 2026-12-01 | IA JOGA tênis retrô (recorde 73 rebatidas) #shorts |
-| bHhbZo7XnFc | public | 281 | 2026-11-29 | Ae. Olha só o Mr. Windychu no trailer! #shorts |
+| bHhbZo7XnFc | public | 282 | 2026-11-29 | Ae. Olha só o Mr. Windychu no trailer! #shorts |
 | TGlDofBbCEc | public | 16 | 2026-11-28 | IA JOGA Hextris (recorde 2593) #shorts |
 | fcOy4ovyC98 | public | 32 | 2026-11-27 | IA JOGA a cobrinha (recorde 40) #shorts |
-| cyMJaG36v9M | public | 242 | 2026-11-21 | IA JOGA o dinossauro do Chrome (recorde 4911) #shorts |
+| cyMJaG36v9M | public | 243 | 2026-11-21 | IA JOGA o dinossauro do Chrome (recorde 4911) #shorts |
 | zruvbuEIF44 | public | 116 | 2026-11-21 | IA JOGA o dinossauro do Chrome (recorde 4911 pontos) |
 | GbcF_sNmz-I | public | 304 | 2026-11-15 | Clash Royale: o REI vai enfrentar ELE MESMO? 🪞👑 (teoria) #shorts |
 | 8zk-n9sULno | public | 217 | 2026-11-15 | IA zerou o 2048 na estratégia do canto #shorts |

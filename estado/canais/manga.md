@@ -1,7 +1,7 @@
 # Canal manga: Vitormax tv
 
-- inscritos: 10 | views: 464 | vídeos: 11
-- atualizado: 2026-12-18T12:46:38-03:00
+- inscritos: 10 | views: 465 | vídeos: 11
+- atualizado: 2026-12-19T11:59:29-03:00
 
 | id | privacidade | views | data | título |
 |---|---|---|---|---|
@@ -12,7 +12,7 @@
 | xWyiDlNIKM4 | public | 113 | 2026-12-01 | SAKAMOTO DAYS: vale a pena? Resumo sem spoiler #shorts |
 | jOi3CgQTERA | public | 87 | 2026-11-29 | JoJo's Bizarre Adventure Part 1–9: vale a pena? Resumo sem spoiler #shorts #manga |
 | cuNyqtrYBA0 | public | 37 | 2026-11-28 | KAMI KILL: vale a pena? Resumo sem spoiler #shorts #manga |
-| zJyHqsOWQcI | public | 127 | 2026-11-21 | Kagurabachi vale a pena? Resumo sem spoiler ⚔️ #shorts #manga |
+| zJyHqsOWQcI | public | 128 | 2026-11-21 | Kagurabachi vale a pena? Resumo sem spoiler ⚔️ #shorts #manga |
 | LQSOWh192xQ | public | 35 | 2019-09-19 | O URSO ME PEGOU? - Roblox Bear Alpha |
 | alWev-Fit24 | public | 19 | 2019-09-14 | SOBREVIVI POR UM TRIZ! (Roblox Natural Disaster) |
 | 8BqoSdxYMs0 | public | 28 | 2019-09-14 | Jogando Roblox Bear pela primeira vez |

@@ -51,6 +51,8 @@ def status_box_fresco(st_box: dict, hoje_s: str) -> bool:
     """Só considera o retrato do box atual quando data e pulso são recentes."""
     try:
         ts = datetime.fromisoformat(str(st_box.get("quando") or ""))
+        if ts.tzinfo is None:
+            return False
         age = (datetime.now(BRT) - ts.astimezone(BRT)).total_seconds()
         return st_box.get("data") == hoje_s and 0 <= age <= 900
     except (TypeError, ValueError, OverflowError):

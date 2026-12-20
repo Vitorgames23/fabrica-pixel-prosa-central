@@ -1,7 +1,7 @@
 # Canal anime: Vitor Games
 
 - inscritos: 0 | views: 220 | vídeos: 3
-- atualizado: 2026-12-19T11:59:29-03:00
+- atualizado: 2026-12-20T12:15:18-03:00
 
 | id | privacidade | views | data | título |
 |---|---|---|---|---|

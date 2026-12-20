@@ -9,6 +9,7 @@
                                                   portões da produção (regras fixas, blocklist, qc-video, QC final, pacote). Nunca envia.
   super-fabrica aprender --canal C --pasta P [--simular]   auto-aprimoramento de um vídeo
   super-fabrica ciclo                             (chamado pelo sync a cada 5 min) aprende com vídeos novos, fora das janelas
+  super-fabrica conferir-repeticao --candidato JSON --fonte NOME ARQUIVO SHA ... (só leitura)
   super-fabrica testes                            roda testes/test_super_fabrica.py
 Nomes antigos continuam valendo (são os mesmos programas) e também por aqui:
   dia=canal-dia  trava=canal-trava  canal=fabrica-canal  gameplay=rodar-gameplay  autonoma=fabrica-autonoma
@@ -168,6 +169,9 @@ def main(a):
     if not a or a[0] in ("-h", "--help", "ajuda"):
         print(__doc__); return 0
     cmd, rest = a[0], a[1:]
+    if cmd == "conferir-repeticao":
+        from regra_repeticao import main as conferir_repeticao
+        return conferir_repeticao(rest)
     if cmd in ALIAS:
         os.execv(str(ALIAS[cmd]), [str(ALIAS[cmd])] + rest)
     if cmd == "status":

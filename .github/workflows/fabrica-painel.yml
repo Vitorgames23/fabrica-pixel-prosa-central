@@ -65,6 +65,8 @@ jobs:
           sha = hashlib.sha1(blob).hexdigest()
           print("ok", st["data"], st["estado_geral"], "fabricas", ids, "sha1", sha)
           PY
+      - name: Testar validade do retrato do box
+        run: python3 -m unittest discover -s tests -p 'test_painel_dados_freshness.py' -v
       - uses: actions/upload-artifact@v4
         with:
           name: painel

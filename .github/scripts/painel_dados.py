@@ -47,6 +47,16 @@ def clean(s, default=""):
     return s.strip() or default
 
 
+def status_box_fresco(st_box: dict, hoje_s: str) -> bool:
+    """Só considera o retrato do box atual quando data e pulso são recentes."""
+    try:
+        ts = datetime.fromisoformat(str(st_box.get("quando") or ""))
+        age = (datetime.now(BRT) - ts.astimezone(BRT)).total_seconds()
+        return st_box.get("data") == hoje_s and 0 <= age <= 900
+    except (TypeError, ValueError, OverflowError):
+        return False
+
+
 def vid_id(url: str) -> str:
     m = re.search(r"(?:shorts/|watch\?v=|youtu\.be/|live/|embed/)([A-Za-z0-9_-]{11})", url or "")
     return m.group(1) if m else ""
@@ -176,6 +186,7 @@ def retrato(estado: Path, hoje_s: str, agenda_d: dict) -> dict:
     etapas = [{"id": i, "nome": n, "estado": "espera", "mensagem": "", "progresso": 0, "nota": "", "erro": ""}
               for i, n in (("pauta", "Pauta"), ("roteiro", "Roteiro"), ("narracao", "Narração"), ("cenas", "Cenas"),
                            ("montagem", "Montagem"), ("shorts", "Shorts"), ("thumbnail", "Thumbnail"), ("agenda", "Agenda"))]
+    box_fresco = status_box_fresco(st_box, hoje_s)
     canais = []
     for c, hh in (("pixel", "15:00"), ("anime", "17:00"), ("manga", "19:00")):
         # prefer canal-dia do GitHub / canal-dia-box
@@ -189,23 +200,28 @@ def retrato(estado: Path, hoje_s: str, agenda_d: dict) -> dict:
         elif box.get("data") == hoje_s and box.get("ec") in (0, 3, 4):
             mapa = {0: "FEITO", 3: "PRONTO", 4: "PRIVADO"}
             est, cod, msg = mapa[box["ec"]], box["ec"], box.get("msg") or ""
-        elif item:
+        elif box_fresco and item:
             est, cod, msg = item.get("estado") or "PENDENTE", item.get("codigo", 1), item.get("mensagem") or ""
-        else:
+        elif box_fresco:
             est, cod, msg = "PENDENTE", 1, f"{c} {hoje_s}: PENDENTE"
+        else:
+            est, cod, msg = "NÃO CONFIRMADO", None, "sem pulso recente do executor"
         canais.append({"canal": c, "horario": hh, "codigo": cod, "estado": est, "mensagem": clean(msg, "")[:200]})
-    loop_ok = bool((st_box.get("loop") or {}).get("rodando"))
-    if "teoria" in tipo:
+    loop_ok = bool((st_box.get("loop") or {}).get("rodando")) if box_fresco else None
+    if not box_fresco:
+        msg = "Estado remoto desatualizado; atividade atual dos loops e canais não confirmada."
+    elif "teoria" in tipo:
         msg = f"Hoje é teoria: {titulo or 'o tema do dia'}. O box produz a partir das 13h."
     elif "gameplay" in tipo:
         msg = f"Hoje é gameplay: {titulo or 'o jogo do dia'}. Produção a partir das 13h (GitHub às 13:30 se o Pixel estiver ativo)."
     else:
         msg = f"Aguardando o vídeo de hoje ({titulo or 'agenda'}). Produção a partir das 13h."
-    msg += " Loops da fábrica rodando." if loop_ok else " AVISO: loop de produção parado."
+    if box_fresco:
+        msg += " Loops da fábrica rodando." if loop_ok else " AVISO: loop de produção parado."
     ev = [{"hora": datetime.now(BRT).strftime("%H:%M:%S"), "mesa": "", "estado": "espera", "msg": msg[:100]}]
     return {
         "canal": "@Pixel-Prosa", "data": hoje_s, "titulo": titulo,
-        "estado_geral": "espera", "mensagem": msg, "atualizado": agora(),
+        "estado_geral": "espera", "mensagem": msg, "atualizado": agora() if box_fresco else (st_box.get("quando") or ""),
         "etapa_atual": None, "inicio": "", "fim": "",
         "eventos": ev, "etapas": etapas, "canais": canais,
         "loops": {"producao": loop_ok},

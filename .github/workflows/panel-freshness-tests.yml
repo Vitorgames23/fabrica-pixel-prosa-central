@@ -1,0 +1,27 @@
+name: Dashboard freshness tests
+on:
+  pull_request:
+    paths:
+      - '.github/scripts/painel_dados.py'
+      - 'tests/test_painel_dados_freshness.py'
+      - '.github/workflows/panel-freshness-tests.yml'
+  push:
+    branches:
+      - 'fix/panel-stale-box-status-*'
+    paths:
+      - '.github/scripts/painel_dados.py'
+      - 'tests/test_painel_dados_freshness.py'
+      - '.github/workflows/panel-freshness-tests.yml'
+permissions:
+  contents: read
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Testar que status antigo não aparece como atual
+        run: python3 -m unittest discover -s tests -p 'test_painel_dados_freshness.py' -v

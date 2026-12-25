@@ -1,14 +1,14 @@
 # Canal pixel: Vitor Gabriel
 
-- inscritos: 16 | views: 8155 | vídeos: 35
-- atualizado: 2026-12-24T13:30:21-03:00
+- inscritos: 16 | views: 8159 | vídeos: 35
+- atualizado: 2026-12-25T13:35:54-03:00
 
 | id | privacidade | views | data | título |
 |---|---|---|---|---|
 | cVKdXyn8Y3c | public | 606 | 2026-12-16 | Essa farm de algas colhe sozinha no Minecraft #Shorts |
 | Ow_yj_UKvsY | public | 10 | 2026-12-13 | O bot achou a saída em 52 passos? / Labirinto Neon |
 | YRk4wy7MUJo | public | 16 | 2026-12-13 | Dá pra mirar o quique só com a raquete? / Quebra-Luz |
-| snZVEYaRXAg | public | 424 | 2026-12-11 | A calcita ganhou vida no Minecraft / Deep Freeze #Shorts |
+| snZVEYaRXAg | public | 425 | 2026-12-11 | A calcita ganhou vida no Minecraft / Deep Freeze #Shorts |
 | 60dVd3A8ZpU | public | 1114 | 2026-12-10 | O gelo que quebra debaixo de você no Minecraft |
 | aWgf7tdlS-s | public | 110 | 2026-12-10 | 1 balde, 80 espaços de plantio: a farm mais simples do Minecraft |
 | K0sm2VqHHQA | public | 1162 | 2026-12-08 | O chão é uma armadilha no Minecraft 🧊 / Deep Freeze #Shorts |

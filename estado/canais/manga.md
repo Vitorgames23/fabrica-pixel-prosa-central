@@ -1,17 +1,17 @@
 # Canal manga: Vitormax tv
 
-- inscritos: 10 | views: 493 | vídeos: 11
-- atualizado: 2026-12-25T13:35:55-03:00
+- inscritos: 10 | views: 496 | vídeos: 11
+- atualizado: 2026-12-26T12:42:08-03:00
 
 | id | privacidade | views | data | título |
 |---|---|---|---|---|
-| uUrub_QV8ME | public | 0 | 2026-12-16 | Até o Inquisidor desconfiou do nível de Han-bin / Latna Saga #3 |
-| VdYMrQfdMhs | public | 20 | 2026-12-14 | Latna Saga: Preso por 20 Anos no Tutorial / Recap Narrado |
+| uUrub_QV8ME | public | 2 | 2026-12-16 | Até o Inquisidor desconfiou do nível de Han-bin / Latna Saga #3 |
+| VdYMrQfdMhs | public | 28 | 2026-12-14 | Latna Saga: Preso por 20 Anos no Tutorial / Recap Narrado |
 | eGt15e1v-zs | public | 1 | 2026-12-12 | Pepper&Carrot: o gato que roubou a cena / Recap dos episódios 1 a 7 |
 | ISLsCIRDr0U | public | 10 | 2026-12-08 | O telefone tocou. Ninguém atendeu. / Black Jack vol. 1 |
 | xWyiDlNIKM4 | public | 116 | 2026-12-01 | SAKAMOTO DAYS: vale a pena? Resumo sem spoiler #shorts |
-| jOi3CgQTERA | public | 89 | 2026-11-29 | JoJo's Bizarre Adventure Part 1–9: vale a pena? Resumo sem spoiler #shorts #manga |
-| cuNyqtrYBA0 | public | 40 | 2026-11-28 | KAMI KILL: vale a pena? Resumo sem spoiler #shorts #manga |
+| jOi3CgQTERA | public | 93 | 2026-11-29 | JoJo's Bizarre Adventure Part 1–9: vale a pena? Resumo sem spoiler #shorts #manga |
+| cuNyqtrYBA0 | public | 41 | 2026-11-28 | KAMI KILL: vale a pena? Resumo sem spoiler #shorts #manga |
 | zJyHqsOWQcI | public | 136 | 2026-11-21 | Kagurabachi vale a pena? Resumo sem spoiler ⚔️ #shorts #manga |
 | LQSOWh192xQ | public | 35 | 2019-09-19 | O URSO ME PEGOU? - Roblox Bear Alpha |
 | alWev-Fit24 | public | 19 | 2019-09-14 | SOBREVIVI POR UM TRIZ! (Roblox Natural Disaster) |

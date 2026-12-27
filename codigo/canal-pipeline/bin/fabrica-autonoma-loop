@@ -34,6 +34,10 @@ LOG="$AUTO/loop.log"
 PIDF="$AUTO/loop.pid"
 log() { printf '[%s] %s\n' "$(date '+%F %T %Z')" "$*" >>"$LOG"; }
 
+# Lock exclusivo durante a vida do loop; a checagem de PID abaixo protege também a versão anterior.
+exec 8>"$AUTO/instance.lock"
+flock -n 8 || { echo "outro loop tem a trava exclusiva"; exit 0; }
+
 if [[ -f "$PIDF" ]]; then
   old=$(cat "$PIDF" 2>/dev/null || true)
   if [[ -n "${old:-}" && "$old" != "$$" ]] && kill -0 "$old" 2>/dev/null; then echo "loop já está rodando (pid $old)"; exit 0; fi

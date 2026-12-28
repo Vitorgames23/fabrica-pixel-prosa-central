@@ -1,12 +1,12 @@
 # Canal anime: Vitor Games
 
 - inscritos: 0 | views: 228 | vídeos: 3
-- atualizado: 2026-12-27T13:11:15-03:00
+- atualizado: 2026-12-28T17:01:30-03:00
 
 | id | privacidade | views | data | título |
 |---|---|---|---|---|
 | LTYOQG5U2f0 | public | 65 | 2026-11-29 | Hirayasumi: resumo + análise do trailer oficial #shorts #anime |
-| weALQ1lqL80 | public | 124 | 2026-11-28 | The Apothecary Diaries 3 vale a pena? Review sem spoiler 🌾 #shorts #anime |
+| weALQ1lqL80 | public | 125 | 2026-11-28 | The Apothecary Diaries 3 vale a pena? Review sem spoiler 🌾 #shorts #anime |
 | zqPzi0c5rwQ | public | 39 | 2026-11-21 | Cyberpunk: Mercenários 2 vale a pena? Review sem spoiler 🔥 #shorts #anime |
 
 ## Comentários recentes (3)

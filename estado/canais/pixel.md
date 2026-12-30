@@ -1,11 +1,11 @@
 # Canal pixel: Vitor Gabriel
 
-- inscritos: 16 | views: 8168 | vídeos: 35
-- atualizado: 2026-12-29T14:16:30-03:00
+- inscritos: 16 | views: 8171 | vídeos: 35
+- atualizado: 2026-12-30T14:00:09-03:00
 
 | id | privacidade | views | data | título |
 |---|---|---|---|---|
-| cVKdXyn8Y3c | public | 612 | 2026-12-16 | Essa farm de algas colhe sozinha no Minecraft #Shorts |
+| cVKdXyn8Y3c | public | 615 | 2026-12-16 | Essa farm de algas colhe sozinha no Minecraft #Shorts |
 | Ow_yj_UKvsY | public | 10 | 2026-12-13 | O bot achou a saída em 52 passos? / Labirinto Neon |
 | YRk4wy7MUJo | public | 16 | 2026-12-13 | Dá pra mirar o quique só com a raquete? / Quebra-Luz |
 | snZVEYaRXAg | public | 425 | 2026-12-11 | A calcita ganhou vida no Minecraft / Deep Freeze #Shorts |

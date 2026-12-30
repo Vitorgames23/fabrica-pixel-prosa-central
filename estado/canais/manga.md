@@ -1,12 +1,12 @@
 # Canal manga: Vitormax tv
 
-- inscritos: 10 | views: 519 | vídeos: 11
-- atualizado: 2026-12-29T14:16:31-03:00
+- inscritos: 10 | views: 522 | vídeos: 11
+- atualizado: 2026-12-30T14:00:11-03:00
 
 | id | privacidade | views | data | título |
 |---|---|---|---|---|
 | uUrub_QV8ME | public | 7 | 2026-12-16 | Até o Inquisidor desconfiou do nível de Han-bin / Latna Saga #3 |
-| VdYMrQfdMhs | public | 30 | 2026-12-14 | Latna Saga: Preso por 20 Anos no Tutorial / Recap Narrado |
+| VdYMrQfdMhs | public | 32 | 2026-12-14 | Latna Saga: Preso por 20 Anos no Tutorial / Recap Narrado |
 | eGt15e1v-zs | public | 1 | 2026-12-12 | Pepper&Carrot: o gato que roubou a cena / Recap dos episódios 1 a 7 |
 | ISLsCIRDr0U | public | 10 | 2026-12-08 | O telefone tocou. Ninguém atendeu. / Black Jack vol. 1 |
 | xWyiDlNIKM4 | public | 116 | 2026-12-01 | SAKAMOTO DAYS: vale a pena? Resumo sem spoiler #shorts |

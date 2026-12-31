@@ -21,9 +21,9 @@ def classify_box(snapshot, now=None):
     now = now or datetime.now(BRT)
     if not isinstance(snapshot, dict):
         return {"state": "UNKNOWN", "reason": "snapshot ausente ou inválido"}
-    raw = snapshot.get("data")
+    raw = snapshot.get("quando") or snapshot.get("timestamp") or snapshot.get("updated_at")
     if not isinstance(raw, str):
-        return {"state": "UNKNOWN", "reason": "data ausente"}
+        return {"state": "UNKNOWN", "reason": "timestamp de pulso ausente; data do canal não é heartbeat"}
     try:
         stamp = datetime.fromisoformat(raw.replace("Z", "+00:00"))
         if stamp.tzinfo is None:

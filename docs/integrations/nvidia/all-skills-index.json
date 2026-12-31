@@ -1,0 +1,3336 @@
+{
+  "schema_version": "1.0.0",
+  "source": "https://github.com/NVIDIA/skills",
+  "source_branch": "main",
+  "retrieved_at": "2026-12-30",
+  "skill_count": 554,
+  "execution_policy": "Use every relevant skill as a reference; do not claim all skills are executable on CPU. Runtime/hardware requirements must be checked per skill.",
+  "cpu_only": true,
+  "gpu_required_by_default": false,
+  "entries": [
+    {
+      "id": "accelerated-computing-cudf",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/accelerated-computing-cudf",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "accelerated-computing-cugraph",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/accelerated-computing-cugraph",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "aerial-sdk-troubleshooting",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/aerial-sdk-troubleshooting",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "ai4m-afx-sdk-dev",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/ai4m-afx-sdk-dev",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "ai4m-afx-sdk-run",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/ai4m-afx-sdk-run",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "ai4m-afx-sdk-setup",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/ai4m-afx-sdk-setup",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "ai4m-afx-sdk-troubleshoot",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/ai4m-afx-sdk-troubleshoot",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "ai4m-ar-sdk-dev",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/ai4m-ar-sdk-dev",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "ai4m-ar-sdk-run",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/ai4m-ar-sdk-run",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "ai4m-ar-sdk-setup",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/ai4m-ar-sdk-setup",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "ai4m-ar-sdk-troubleshoot",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/ai4m-ar-sdk-troubleshoot",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "ai4m-vfx-sdk-dev",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/ai4m-vfx-sdk-dev",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "ai4m-vfx-sdk-run",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/ai4m-vfx-sdk-run",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "ai4m-vfx-sdk-setup",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/ai4m-vfx-sdk-setup",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "ai4m-vfx-sdk-troubleshoot",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/ai4m-vfx-sdk-troubleshoot",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "aisim-deployment-search",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/aisim-deployment-search",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "aisim-gpu-selection-and-sizing",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/aisim-gpu-selection-and-sizing",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "ambient-healthcare-agent-with-nemotron-voice-agent",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/ambient-healthcare-agent-with-nemotron-voice-agent",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "amc-run-rtsp-calibration",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/amc-run-rtsp-calibration",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "amc-run-sample-calibration",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/amc-run-sample-calibration",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "amc-run-video-calibration",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/amc-run-video-calibration",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "amc-setup-calibration-stack",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/amc-setup-calibration-stack",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bioir-bench-perf-oss",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bioir-bench-perf-oss",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bioir-make-data-pipeline",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bioir-make-data-pipeline",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bioir-model-onboard",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bioir-model-onboard",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-boltz2-nim",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-boltz2-nim",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-codonfm-embed",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-codonfm-embed",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-codonfm-finetune",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-codonfm-finetune",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-codonfm-score",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-codonfm-score",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-codonfm-setup",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-codonfm-setup",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-complexa-evaluate-pdbs",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-complexa-evaluate-pdbs",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-complexa-sweep",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-complexa-sweep",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-complexa-target",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-complexa-target",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-cuequivariance",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-cuequivariance",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-cuequivariance-jax",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-cuequivariance-jax",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-cuequivariance-torch",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-cuequivariance-torch",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-cupotential-benchmark",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-cupotential-benchmark",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-cupotential-custom-potentials",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-cupotential-custom-potentials",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-cupotential-install",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-cupotential-install",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-cupotential-openmm",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-cupotential-openmm",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-cupotential-validate",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-cupotential-validate",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-diffdock-nim",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-diffdock-nim",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-drug-discovery-pipeline",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-drug-discovery-pipeline",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-evo2-nim",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-evo2-nim",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-genmol-nim",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-genmol-nim",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-genomics-workflow-acceleration",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-genomics-workflow-acceleration",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-kermt-add-cmim-pretrain",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-kermt-add-cmim-pretrain",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-kermt-continue-pretrain",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-kermt-continue-pretrain",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-kermt-embed",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-kermt-embed",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-kermt-finetune",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-kermt-finetune",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-kermt-infer",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-kermt-infer",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-kermt-monitor",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-kermt-monitor",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-kermt-pretrain-scratch",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-kermt-pretrain-scratch",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-kermt-setup",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-kermt-setup",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-molmim-nim",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-molmim-nim",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-msa-search-nim",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-msa-search-nim",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-msa-structure-prediction-pipeline",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-msa-structure-prediction-pipeline",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-nvmolkit-usage",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-nvmolkit-usage",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-openfold2-nim",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-openfold2-nim",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-openfold3-nim",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-openfold3-nim",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-parabricks",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-parabricks",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-proteinmpnn-nim",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-proteinmpnn-nim",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-rfd4-proteina-nim",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-rfd4-proteina-nim",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "bionemo-rfdiffusion-nim",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/bionemo-rfdiffusion-nim",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cccl",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cccl",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cdf-anomalygen",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cdf-anomalygen",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cdf-augmentation",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cdf-augmentation",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cdf-auto-labeling",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cdf-auto-labeling",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cdf-autonomous-vehicle-dataset-generation",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cdf-autonomous-vehicle-dataset-generation",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cdf-curation-and-retrieval",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cdf-curation-and-retrieval",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cdf-defect-image-generation",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cdf-defect-image-generation",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cdf-event-video-generation",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cdf-event-video-generation",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cdf-image-attribute-augmentation",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cdf-image-attribute-augmentation",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cdf-orchestration-preflight",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cdf-orchestration-preflight",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cdf-orchestration-setup",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cdf-orchestration-setup",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cdf-orchestration-write-dag",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cdf-orchestration-write-dag",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cdf-simulation",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cdf-simulation",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cdf-video-data-augmentation",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cdf-video-data-augmentation",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "compileiq-author-objective",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/compileiq-author-objective",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "compileiq-booster-pack",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/compileiq-booster-pack",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "compileiq-bootstrap",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/compileiq-bootstrap",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "compileiq-debug",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/compileiq-debug",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "compileiq-run-search",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/compileiq-run-search",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "compileiq-search-space",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/compileiq-search-space",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "compileiq-validate-result",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/compileiq-validate-result",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "compute-sanitizer-diagnose-cuda-bugs",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/compute-sanitizer-diagnose-cuda-bugs",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "convert-hf-to-te",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/convert-hf-to-te",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cuda-python",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cuda-python",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cudaq-algorithms",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cudaq-algorithms",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cudaq-guide",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cudaq-guide",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cudaq-importing",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cudaq-importing",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cudf-query-engine-builder",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cudf-query-engine-builder",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cudnn-compile-and-serialize",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cudnn-compile-and-serialize",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cudnn-install",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cudnn-install",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cuml",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cuml",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cuopt",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cuopt",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cuopt-mip-algorithm-discovery",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cuopt-mip-algorithm-discovery",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cuopt-multi-objective-exploration",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cuopt-multi-objective-exploration",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cuphoton-align-fits",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cuphoton-align-fits",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cuphoton-discover",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cuphoton-discover",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cuphoton-measure-signal-delay",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cuphoton-measure-signal-delay",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cuphoton-propagate-uncertainty",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cuphoton-propagate-uncertainty",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cuphoton-read-fits",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cuphoton-read-fits",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cuphoton-run-transient-chain",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cuphoton-run-transient-chain",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "cute-dsl-deprecation-migration",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cute-dsl-deprecation-migration",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "dali",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/dali",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "dali-dynamic-mode",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/dali-dynamic-mode",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "daqiri-onboarding",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/daqiri-onboarding",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "data-designer",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/data-designer",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "data-loading-bottleneck",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/data-loading-bottleneck",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "deepstream-dev",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/deepstream-dev",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "deepstream-generate-pipeline",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/deepstream-generate-pipeline",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "deepstream-import-vision-model",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/deepstream-import-vision-model",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "deepstream-profile-pipeline",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/deepstream-profile-pipeline",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "deepstream-run-mv3dt",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/deepstream-run-mv3dt",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "deepstream-sop",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/deepstream-sop",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "dgx-spark-skills",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/dgx-spark-skills",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "dicom-metadata-extract",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/dicom-metadata-extract",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "dicom-series-preflight",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/dicom-series-preflight",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "dicom-series-to-volume",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/dicom-series-to-volume",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "digital-health-clinical-asr-build",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/digital-health-clinical-asr-build",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "digital-health-clinical-asr-eval",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/digital-health-clinical-asr-eval",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "digital-health-clinical-asr-finetune",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/digital-health-clinical-asr-finetune",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "digital-health-clinical-asr-setup",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/digital-health-clinical-asr-setup",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-aes-gcm",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-aes-gcm",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-argp",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-argp",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-argus",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-argus",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-bare-metal-deployment",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-bare-metal-deployment",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-bench",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-bench",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-bf3-deployment",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-bf3-deployment",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-bf4-deployment",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-bf4-deployment",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-caps",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-caps",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-comch",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-comch",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-comm-channel-admin",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-comm-channel-admin",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-common",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-common",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-compress",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-compress",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-container-deployment",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-container-deployment",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-debug",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-debug",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-devemu",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-devemu",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-dma",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-dma",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-dms",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-dms",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-dpa",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-dpa",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-dpdk-bridge",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-dpdk-bridge",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-dts",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-dts",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-erasure-coding",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-erasure-coding",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-eth",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-eth",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-firefly",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-firefly",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-flow",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-flow",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-flow-tune",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-flow-tune",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-gpunetio",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-gpunetio",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-hardware-safety",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-hardware-safety",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-mgmt",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-mgmt",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-ngauge",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-ngauge",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-pcc",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-pcc",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-pcc-counters",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-pcc-counters",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-perftest",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-perftest",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-pipeline-language-developer-tools",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-pipeline-language-developer-tools",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-programming-guide",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-programming-guide",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-public-knowledge-map",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-public-knowledge-map",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-rdma",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-rdma",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-rmax",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-rmax",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-setup",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-setup",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-sha",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-sha",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-sha-offload-engine",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-sha-offload-engine",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-socket-relay",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-socket-relay",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-spcx-cc",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-spcx-cc",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-sta",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-sta",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-structured-tools-contract",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-structured-tools-contract",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-telemetry",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-telemetry",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-telemetry-exporter",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-telemetry-exporter",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-telemetry-traceback-application",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-telemetry-traceback-application",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-telemetry-utils",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-telemetry-utils",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-upgrade",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-upgrade",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-urom",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-urom",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-urom-svc",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-urom-svc",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-verbs",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-verbs",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "doca-version",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/doca-version",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "dynamo-agent-harness",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/dynamo-agent-harness",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "dynamo-deploy-recipe",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/dynamo-deploy-recipe",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "dynamo-find-serving-recipe",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/dynamo-find-serving-recipe",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "dynamo-frontend-benchmark",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/dynamo-frontend-benchmark",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "dynamo-interconnect-check",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/dynamo-interconnect-check",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "dynamo-profile-with-nsight-operator",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/dynamo-profile-with-nsight-operator",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "dynamo-router-starter",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/dynamo-router-starter",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "dynamo-troubleshoot",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/dynamo-troubleshoot",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "earth2studio-create-datasource",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/earth2studio-create-datasource",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "earth2studio-create-diagnostic",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/earth2studio-create-diagnostic",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "earth2studio-create-prognostic",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/earth2studio-create-prognostic",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "earth2studio-data-fetch",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/earth2studio-data-fetch",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "earth2studio-deterministic-forecast",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/earth2studio-deterministic-forecast",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "earth2studio-discover",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/earth2studio-discover",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "earth2studio-install",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/earth2studio-install",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "edge-llm-benchmark-accuracy",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/edge-llm-benchmark-accuracy",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "edge-llm-benchmark-performance",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/edge-llm-benchmark-performance",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "edge-llm-convert-model",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/edge-llm-convert-model",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "edge-llm-install",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/edge-llm-install",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "edge-llm-serve",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/edge-llm-serve",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "enable-monai-mlflow-tracking",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/enable-monai-mlflow-tracking",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "ethos-explore",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/ethos-explore",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "ethos-orchestrate",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/ethos-orchestrate",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "ethos-write",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/ethos-write",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "fastgen-add-method",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/fastgen-add-method",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "fastgen-add-modality",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/fastgen-add-modality",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "fastgen-add-network",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/fastgen-add-network",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "fastgen-configure",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/fastgen-configure",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "fastgen-dataset",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/fastgen-dataset",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "fastgen-develop",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/fastgen-develop",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "fastgen-inference",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/fastgen-inference",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "fastgen-runtime",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/fastgen-runtime",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "fastgen-setup",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/fastgen-setup",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "fastgen-train",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/fastgen-train",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "fastgen-validate",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/fastgen-validate",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "foundationpose-pipeline",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/foundationpose-pipeline",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "foundationpose-setup",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/foundationpose-setup",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "g-assist-mcp-skill",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/g-assist-mcp-skill",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "holoscan-app-debug-build-run",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/holoscan-app-debug-build-run",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "holoscan-app-lifecycle",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/holoscan-app-lifecycle",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "holoscan-install-conda",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/holoscan-install-conda",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "holoscan-install-container",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/holoscan-install-container",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "holoscan-install-debian",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/holoscan-install-debian",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "holoscan-install-source",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/holoscan-install-source",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "holoscan-install-wheel",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/holoscan-install-wheel",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "holoscan-module-lifecycle",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/holoscan-module-lifecycle",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "holoscan-setup",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/holoscan-setup",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "hsb-app",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/hsb-app",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "hsb-flash",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/hsb-flash",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "hsb-ip-create-top",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/hsb-ip-create-top",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "hsb-ip-def",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/hsb-ip-def",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "hsb-ip-packetizer",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/hsb-ip-packetizer",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "hsb-setup",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/hsb-setup",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "hsb-test",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/hsb-test",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "i4h-lerobot-viz",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/i4h-lerobot-viz",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "i4h-workflow",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/i4h-workflow",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "i4h-workflow-create",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/i4h-workflow-create",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "i4h-workflow-dataset-annotate",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/i4h-workflow-dataset-annotate",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "i4h-workflow-dataset-convert",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/i4h-workflow-dataset-convert",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "i4h-workflow-dataset-mimic",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/i4h-workflow-dataset-mimic",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "i4h-workflow-dataset-replay",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/i4h-workflow-dataset-replay",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "i4h-workflow-dataset-teleop",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/i4h-workflow-dataset-teleop",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "i4h-workflow-e2e",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/i4h-workflow-e2e",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "i4h-workflow-finetune",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/i4h-workflow-finetune",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "i4h-workflow-profile",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/i4h-workflow-profile",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "i4h-workflow-scene-edit",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/i4h-workflow-scene-edit",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "i4h-workflow-setup",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/i4h-workflow-setup",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "i4h-workflow-train-rl",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/i4h-workflow-train-rl",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "i4h-workflow-validate",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/i4h-workflow-validate",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "isaac-cable-insertion-policy-deployment",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/isaac-cable-insertion-policy-deployment",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "isaac-cable-insertion-policy-training",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/isaac-cable-insertion-policy-training",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "isaac-humanoid-cloud-control",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/isaac-humanoid-cloud-control",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "isaac-mission-control-showcase",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/isaac-mission-control-showcase",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "ising-calibration-setup",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/ising-calibration-setup",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-build-source",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-build-source",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-customize-camera",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-customize-camera",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-customize-clocks",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-customize-clocks",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-customize-fan",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-customize-fan",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-customize-mgbe",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-customize-mgbe",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-customize-nvpmodel",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-customize-nvpmodel",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-customize-pcie",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-customize-pcie",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-customize-pinmux",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-customize-pinmux",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-customize-uphy",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-customize-uphy",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-customize-usb",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-customize-usb",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-derive-carrier",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-derive-carrier",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-diagnostic",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-diagnostic",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-download-bsp",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-download-bsp",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-flash-image",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-flash-image",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-generate-kb",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-generate-kb",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-headless-mode",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-headless-mode",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-inference-mem-tune",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-inference-mem-tune",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-init-image",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-init-image",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-init-source",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-init-source",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-init-target",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-init-target",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-link-docs",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-link-docs",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-llm-benchmark",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-llm-benchmark",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-llm-serve",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-llm-serve",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-memory-audit",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-memory-audit",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-optimize-memory",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-optimize-memory",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-package",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-package",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-print-bsp-info",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-print-bsp-info",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-print-device-info",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-print-device-info",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-promote-image",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-promote-image",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-quick-start",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-quick-start",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-set-target",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-set-target",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-speculative-decoding",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-speculative-decoding",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-validate-image",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-validate-image",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-video-benchmark",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-video-benchmark",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-video-capability",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-video-capability",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-video-pipeline",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-video-pipeline",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-video-recipe",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-video-recipe",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "jetson-video-setup",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/jetson-video-setup",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "kumo-custom-populations",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/kumo-custom-populations",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "kumo-data-science",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/kumo-data-science",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "kumo-graph-visualization",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/kumo-graph-visualization",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "kumo-model-explanations",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/kumo-model-explanations",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "kumo-model-persistence",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/kumo-model-persistence",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "kumo-model-tuning",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/kumo-model-tuning",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "kumo-training-diagnostics",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/kumo-training-diagnostics",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "kumoai-reference",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/kumoai-reference",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "launch-nemo-rl",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/launch-nemo-rl",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "mcore-create-issue",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/mcore-create-issue",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "mcore-linting-and-formatting",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/mcore-linting-and-formatting",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "mcore-run-on-slurm",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/mcore-run-on-slurm",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "mcore-split-pr",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/mcore-split-pr",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "mcore-testing",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/mcore-testing",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "medtech-model-evidence-export",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/medtech-model-evidence-export",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "modelopt-day0-release",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/modelopt-day0-release",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "modelopt-quant-recipe-search",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/modelopt-quant-recipe-search",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nccl-build",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nccl-build",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nccl-docs",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nccl-docs",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nccl-tutorial",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nccl-tutorial",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-automodel-distributed-training",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-automodel-distributed-training",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-automodel-launcher-config",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-automodel-launcher-config",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-automodel-model-onboarding",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-automodel-model-onboarding",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-automodel-recipe-development",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-automodel-recipe-development",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-fabric-build-adapter",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-fabric-build-adapter",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-fabric-integrate",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-fabric-integrate",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-gym-analyzing-results",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-gym-analyzing-results",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-gym-reward-profiling",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-gym-reward-profiling",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-gym-run-and-babysit-eval",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-gym-run-and-babysit-eval",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-mbridge-mlm-bridge-training",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-mbridge-mlm-bridge-training",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-mbridge-multi-node-slurm",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-mbridge-multi-node-slurm",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-mbridge-perf-activation-recompute",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-mbridge-perf-activation-recompute",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-mbridge-perf-cpu-offloading",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-mbridge-perf-cpu-offloading",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-mbridge-perf-cuda-graphs",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-mbridge-perf-cuda-graphs",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-mbridge-perf-expert-parallel-overlap",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-mbridge-perf-expert-parallel-overlap",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-mbridge-perf-hierarchical-context-parallel",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-mbridge-perf-hierarchical-context-parallel",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-mbridge-perf-megatron-fsdp",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-mbridge-perf-megatron-fsdp",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-mbridge-perf-memory-tuning",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-mbridge-perf-memory-tuning",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-mbridge-perf-moe-comm-overlap",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-mbridge-perf-moe-comm-overlap",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-mbridge-perf-moe-dispatcher-selection",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-mbridge-perf-moe-dispatcher-selection",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-mbridge-perf-moe-hardware-configs",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-mbridge-perf-moe-hardware-configs",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-mbridge-perf-moe-long-context",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-mbridge-perf-moe-long-context",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-mbridge-perf-moe-optimization-workflow",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-mbridge-perf-moe-optimization-workflow",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-mbridge-perf-moe-vlm-training",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-mbridge-perf-moe-vlm-training",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-mbridge-perf-parallelism-strategies",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-mbridge-perf-parallelism-strategies",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-mbridge-perf-sequence-packing",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-mbridge-perf-sequence-packing",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-mbridge-perf-tp-dp-comm-overlap",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-mbridge-perf-tp-dp-comm-overlap",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-mbridge-recipe-recommender",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-mbridge-recipe-recommender",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-mbridge-resiliency",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-mbridge-resiliency",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-relay-debug-runtime-integration",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-relay-debug-runtime-integration",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-relay-get-started",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-relay-get-started",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-relay-install",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-relay-install",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-relay-instrument-calls",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-relay-instrument-calls",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-relay-instrument-context-isolation",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-relay-instrument-context-isolation",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-relay-instrument-typed-wrappers",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-relay-instrument-typed-wrappers",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-relay-migrate-from-flow",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-relay-migrate-from-flow",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-relay-plugin-adaptive-tuning",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-relay-plugin-adaptive-tuning",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-relay-plugin-build",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-relay-plugin-build",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-relay-plugin-observability",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-relay-plugin-observability",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-retriever",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-retriever",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-retriever-mcp",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-retriever-mcp",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-rl-auto-research",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-rl-auto-research",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-rl-brev-etiquette",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-rl-brev-etiquette",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-rl-docs",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-rl-docs",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemo-rl-session-memory",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemo-rl-session-memory",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemoclaw-user-guide",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemoclaw-user-guide",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemotron-asr-finetune",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemotron-asr-finetune",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemotron-customize",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemotron-customize",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemotron-policy-generator",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemotron-policy-generator",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemotron-retrieval-recipes",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemotron-retrieval-recipes",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemotron-speech",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemotron-speech",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nemotron-voice-agent-builder",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nemotron-voice-agent-builder",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "newton-performance",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/newton-performance",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "newton-usage",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/newton-usage",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nim-benchmark",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nim-benchmark",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nim-deploy",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nim-deploy",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nim-select",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nim-select",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nim-smoke-check",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nim-smoke-check",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nim-tune",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nim-tune",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nixl-docs",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nixl-docs",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nixl-install",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nixl-install",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nsight-port-cpu-to-gpu",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nsight-port-cpu-to-gpu",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nv-generate-ct-rflow",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nv-generate-ct-rflow",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nv-generate-mr",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nv-generate-mr",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nv-generate-mr-brain",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nv-generate-mr-brain",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nv-generate-mr-brain-finetune",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nv-generate-mr-brain-finetune",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nv-generate-vae-finetune",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nv-generate-vae-finetune",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nv-monai-autoresearch",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nv-monai-autoresearch",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nv-reason-ct",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nv-reason-ct",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nv-reason-cxr",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nv-reason-cxr",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nv-reason-pathwsi",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nv-reason-pathwsi",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nv-segment-ct",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nv-segment-ct",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nv-segment-ct-finetune",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nv-segment-ct-finetune",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nv-segment-ctmr",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nv-segment-ctmr",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvalchemi-toolkit",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvalchemi-toolkit",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvat-corim-attestation",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvat-corim-attestation",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvat-install-and-guide",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvat-install-and-guide",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvat-troubleshooting",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvat-troubleshooting",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvflare-autofl",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvflare-autofl",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvflare-autofl-report",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvflare-autofl-report",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvflare-convert-huggingface",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvflare-convert-huggingface",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvflare-convert-lightning",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvflare-convert-lightning",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvflare-convert-pytorch",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvflare-convert-pytorch",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvflare-diagnose-job",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvflare-diagnose-job",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvflare-fed-stats",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvflare-fed-stats",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvflare-orient",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvflare-orient",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvflare-shared",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvflare-shared",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvidia-app",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvidia-app",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvidia-broadcast",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvidia-broadcast",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvidia-ontology-management",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvidia-ontology-management",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvidia-ontology-query",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvidia-ontology-query",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvidia-ontology-setup",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvidia-ontology-setup",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvidia-skill-finder",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvidia-skill-finder",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvshmem-collect-performance-data",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvshmem-collect-performance-data",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvshmem-configure-nic-pe-mapping",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvshmem-configure-nic-pe-mapping",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvshmem-docs",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvshmem-docs",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvshmem-enable-tma",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvshmem-enable-tma",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvshmem-get-started",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvshmem-get-started",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvshmem-install",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvshmem-install",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvshmem-select-remote-transport",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvshmem-select-remote-transport",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvshmem-troubleshoot-and-report-bugs",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvshmem-troubleshoot-and-report-bugs",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "nvshmem-tune-performance",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nvshmem-tune-performance",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "omniverse-cad-to-simready",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/omniverse-cad-to-simready",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "omniverse-content-services",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/omniverse-content-services",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "omniverse-realtime-viewer",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/omniverse-realtime-viewer",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "omniverse-usd-performance-tuning",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/omniverse-usd-performance-tuning",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "ovannotators-dataset-capture",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/ovannotators-dataset-capture",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "ovannotators-dataset-quickstart",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/ovannotators-dataset-quickstart",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "ovnewton-usage",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/ovnewton-usage",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "physical-ai-defect-image-generation",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/physical-ai-defect-image-generation",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "physical-ai-infrastructure-setup-and-resilient-scaling",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/physical-ai-infrastructure-setup-and-resilient-scaling",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "physical-ai-neural-reconstruction",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/physical-ai-neural-reconstruction",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "physical-ai-physics-selection",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/physical-ai-physics-selection",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "physical-ai-video-data-augmentation",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/physical-ai-video-data-augmentation",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "physicsnemo-discover",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/physicsnemo-discover",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "physicsnemo-shard-tensor",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/physicsnemo-shard-tensor",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "portfolio-optimization",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/portfolio-optimization",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "pva-build-test",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/pva-build-test",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "pva-debug",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/pva-debug",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "pva-doctor",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/pva-doctor",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "pva-opgen",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/pva-opgen",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "pva-setup",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/pva-setup",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "pva-spec",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/pva-spec",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "rag-blueprint",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/rag-blueprint",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "rag-eval",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/rag-eval",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "rag-perf",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/rag-perf",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "rtvi-cv-customize-model",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/rtvi-cv-customize-model",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "rtvi-cv-scaffold-vss-service",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/rtvi-cv-scaffold-vss-service",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "rtvi-vlm-customize-model",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/rtvi-vlm-customize-model",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "rtx-remix-modding",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/rtx-remix-modding",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "runai-audit-assigned-quota",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/runai-audit-assigned-quota",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "runai-diagnose-failed-workload",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/runai-diagnose-failed-workload",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "runai-get-cluster-health-summary",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/runai-get-cluster-health-summary",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "runai-get-utilization-overview",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/runai-get-utilization-overview",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "runai-get-workload-health-summary",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/runai-get-workload-health-summary",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "sdm-tabular-prediction",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/sdm-tabular-prediction",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "sionna-bench-paper2sionna",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/sionna-bench-paper2sionna",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "sionna-install",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/sionna-install",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "sionna-rt-install",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/sionna-rt-install",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "skill-card-generator",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/skill-card-generator",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "skillevaluator",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/skillevaluator",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-analyze-changenet-rca",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-analyze-changenet-rca",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-analyze-detection-kpi",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-analyze-detection-kpi",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-analyze-gaps-od-map",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-analyze-gaps-od-map",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-analyze-gaps-visual-changenet",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-analyze-gaps-visual-changenet",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-analyze-gaps-vlm-bcq",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-analyze-gaps-vlm-bcq",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-artifacts",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-artifacts",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-convert-dataset-format",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-convert-dataset-format",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-data-io",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-data-io",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-finetune-anomalygennext",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-finetune-anomalygennext",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-finetune-clip",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-finetune-clip",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-finetune-cosmos-embed",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-finetune-cosmos-embed",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-finetune-cosmos-reason",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-finetune-cosmos-reason",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-finetune-huggingface-model",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-finetune-huggingface-model",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-finetune-kumo-anomaly",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-finetune-kumo-anomaly",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-finetune-kumo-forecast",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-finetune-kumo-forecast",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-finetune-video-clip",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-finetune-video-clip",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-generate-anomalies",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-generate-anomalies",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-generate-cosmos-predict-videos",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-generate-cosmos-predict-videos",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-generate-image-embeddings",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-generate-image-embeddings",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-generate-image-grounding",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-generate-image-grounding",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-generate-od-defects",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-generate-od-defects",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-generate-referring-expressions",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-generate-referring-expressions",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-generate-video-reasoning-annotations",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-generate-video-reasoning-annotations",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-launch-workflow",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-launch-workflow",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-list-capabilities",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-list-capabilities",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-mine-aoi-images",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-mine-aoi-images",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-mine-nearest-neighbors",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-mine-nearest-neighbors",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-mine-od-images",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-mine-od-images",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-port-huggingface-model",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-port-huggingface-model",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-prepare-anomalygennext-inputs",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-prepare-anomalygennext-inputs",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-route-visual-changenet-samples",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-route-visual-changenet-samples",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-run-automl",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-run-automl",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-run-automl-deft-pipeline",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-run-automl-deft-pipeline",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-run-deft-aoi",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-run-deft-aoi",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-run-deft-aoi-cosmos3",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-run-deft-aoi-cosmos3",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-run-deft-cr-its-mining",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-run-deft-cr-its-mining",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-run-deft-object-detection",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-run-deft-object-detection",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-run-deft-od-aoi",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-run-deft-od-aoi",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-run-deft-pas",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-run-deft-pas",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-run-dinov3-ssl-deft",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-run-dinov3-ssl-deft",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-run-inference-service",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-run-inference-service",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-run-on-brev",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-run-on-brev",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-run-on-docker",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-run-on-docker",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-run-on-kubernetes",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-run-on-kubernetes",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-run-on-slurm",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-run-on-slurm",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-run-on-virtualenv",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-run-on-virtualenv",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-setup",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-setup",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-setup-nvidia-gpu-host",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-setup-nvidia-gpu-host",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-token-efficient-execution",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-token-efficient-execution",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-action-recognition",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-action-recognition",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-bevfusion",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-bevfusion",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-centerpose",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-centerpose",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-codetr",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-codetr",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-deformable-detr",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-deformable-detr",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-depth-anything-v2",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-depth-anything-v2",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-dino",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-dino",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-dinov3",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-dinov3",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-fast-foundation-stereo",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-fast-foundation-stereo",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-foundation-stereo",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-foundation-stereo",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-grounding-dino",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-grounding-dino",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-image-classification",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-image-classification",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-mask-auto-encoder",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-mask-auto-encoder",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-mask-auto-label",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-mask-auto-label",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-mask-grounding-dino",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-mask-grounding-dino",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-mask2former",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-mask2former",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-metric-learning-recognition",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-metric-learning-recognition",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-nvdinov2",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-nvdinov2",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-nvpanoptix3d",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-nvpanoptix3d",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-ocdnet",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-ocdnet",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-ocrnet",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-ocrnet",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-oneformer",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-oneformer",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-optical-inspection",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-optical-inspection",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-pointpillars",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-pointpillars",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-pose-classification",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-pose-classification",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-reid",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-reid",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-rtdetr",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-rtdetr",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-segformer",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-segformer",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-single-step",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-single-step",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-sparse4d",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-sparse4d",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-train-visual-changenet",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-train-visual-changenet",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-validate-dataset-format",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-validate-dataset-format",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tao-validate-recipe-transfer",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tao-validate-recipe-transfer",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tilegym-adding-cutile-kernel",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tilegym-adding-cutile-kernel",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tilegym-converting-cutile-to-julia",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tilegym-converting-cutile-to-julia",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tilegym-converting-cutile-to-triton",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tilegym-converting-cutile-to-triton",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tilegym-cutile-autotuning",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tilegym-cutile-autotuning",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tilegym-cutile-python",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tilegym-cutile-python",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tilegym-improve-cutile-kernel-perf",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tilegym-improve-cutile-kernel-perf",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "tilegym-monkey-patch-kernels-to-transformers",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/tilegym-monkey-patch-kernels-to-transformers",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "triton-onnx-model-repository",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/triton-onnx-model-repository",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "triton-pytorch-model-repository",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/triton-pytorch-model-repository",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "trtllm-serve-config-guide",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/trtllm-serve-config-guide",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "ue-profile-gpu",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/ue-profile-gpu",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "ue-run",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/ue-run",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "vss-ask-video",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/vss-ask-video",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "vss-build-vision-ai",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/vss-build-vision-ai",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "vss-generate-video-report",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/vss-generate-video-report",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "vss-generate-video-report-rag",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/vss-generate-video-report-rag",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "vss-query-analytics",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/vss-query-analytics",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "vss-search-archive",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/vss-search-archive",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "vss-summarize-video",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/vss-summarize-video",
+      "execution_class": "hardware_or_NVIDIA_runtime",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "warp-compile-time-optimizer",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/warp-compile-time-optimizer",
+      "execution_class": "environment_dependent",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "warp-debug-gradients",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/warp-debug-gradients",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    },
+    {
+      "id": "warp-eval",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/warp-eval",
+      "execution_class": "potential_CPU_or_remote_check",
+      "note": "Skill metadata inventory only; inspect its SKILL.md and prerequisites before execution."
+    }
+  ]
+}

@@ -1,6 +1,7 @@
-import tempfile, unittest, json
+import tempfile, unittest, json, sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / '.github/scripts'))
 from factory_diagnostics import classify_box, inspect
 
 BRT=timezone(timedelta(hours=-3))

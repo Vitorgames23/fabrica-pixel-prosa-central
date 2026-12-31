@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<title>NVIDIA Skills | Painel móvel</title>
+<style>
+:root{color-scheme:dark;--bg:#101820;--panel:#1a2632;--line:#304252;--text:#f3f6f8;--muted:#a9bac7;--green:#76b900;--amber:#f0a43a;--red:#ed6a6a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px 18px 18px;background:linear-gradient(145deg,#1c2c38,#101820);border-bottom:1px solid var(--line)}
+h1{font-size:1.45rem;margin:0 0 6px}h2{font-size:1.05rem;margin:22px 0 10px}.sub{color:var(--muted);margin:0}
+main{max-width:760px;margin:auto;padding:16px}
+.notice{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px;margin:12px 0}
+.notice strong{color:var(--green)}.grid{display:grid;grid-template-columns:1fr;gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{font-size:1rem;margin:0 0 5px}.card p{margin:5px 0;color:var(--muted);font-size:.92rem}
+.state{display:inline-block;border-radius:99px;padding:3px 9px;font-size:.78rem;font-weight:700;background:#293844;color:#dbe6ec}
+.state.ok{background:#18321a;color:#a9e58a}.state.wait{background:#3a2b16;color:#ffd08a}.state.no{background:#3b2020;color:#ffaaaa}
+a{color:#b8e36d;text-decoration:none}a:focus,button:focus{outline:2px solid var(--green);outline-offset:3px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{background:#273744;border:1px solid #506575;color:var(--text);border-radius:10px;padding:9px 12px;font:inherit}
+footer{color:var(--muted);font-size:.85rem;padding:18px 0 36px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><h1>NVIDIA Skills — painel móvel</h1><p class="sub">Visão de compatibilidade para operar pelo Android.</p></header>
+<main>
+<div class="notice"><strong>Estado: integração de referência.</strong><br>Este painel não instala skills nem executa modelos. A execução só é habilitada quando existir um runtime compatível, acessível e autorizado.</div>
+<h2>Regras de execução</h2>
+<div class="grid">
+<section class="card"><h3>Modo local</h3><span class="state wait">Condicional</span><p>Usar apenas se o Android suportar o modelo e passar nas verificações de RAM, CPU e armazenamento. Ollama/Qwen não são presumidos como instalados.</p></section>
+<section class="card"><h3>Modo remoto</h3><span class="state no">Bloqueado por padrão</span><p>Exige provedor, região, dados enviados, duração e custo apresentados antes. Nenhum serviço GPU foi configurado.</p></section>
+<section class="card"><h3>CUDA / TensorRT</h3><span class="state no">Não nativo no Android comum</span><p>Não instalar drivers NVIDIA no telefone nem prometer aceleração local.</p></section>
+<section class="card"><h3>Dados privados</h3><span class="state ok">Protegidos por padrão</span><p>Não enviar vídeos privados, roteiros inéditos, tokens ou dados pessoais para serviços externos sem autorização específica.</p></section>
+</div>
+<h2>Skills priorizadas</h2>
+<div class="grid">
+<section class="card"><h3>NeMo Retriever</h3><span class="state wait">Runtime remoto/MCP</span><p>Busca e recuperação de informação para RAG. Exige serviço ou host compatível.</p><p><a href="https://github.com/NVIDIA/skills/tree/main/skills/nemo-retriever">Documentação oficial</a></p></section>
+<section class="card"><h3>RAG Blueprint</h3><span class="state wait">Runtime compatível</span><p>Referência para arquiteturas de recuperação e geração.</p><p><a href="https://github.com/NVIDIA/skills/tree/main/skills/rag-blueprint">Documentação oficial</a></p></section>
+<section class="card"><h3>VSS — vídeo</h3><span class="state no">Infraestrutura remota</span><p>Resumo e pesquisa de vídeo dependem da stack NVIDIA adequada.</p><p><a href="https://github.com/NVIDIA/skills/tree/main/skills/vss-summarize-video">Resumo de vídeo</a> · <a href="https://github.com/NVIDIA/skills/tree/main/skills/vss-search-archive">Busca em arquivo</a></p></section>
+<section class="card"><h3>TAO / ModelOpt</h3><span class="state wait">Ambiente de treino</span><p>Fine-tuning e quantização dependem de ambiente suportado; nada é iniciado automaticamente.</p><p><a href="https://github.com/NVIDIA/skills/tree/main/skills/tao-finetune-huggingface-model">TAO</a> · <a href="https://github.com/NVIDIA/skills/tree/main/skills/modelopt-quant-recipe-search">ModelOpt</a></p></section>
+<section class="card"><h3>DeepStream</h3><span class="state no">Edge/servidor NVIDIA</span><p>Não é execução nativa em Android comum.</p><p><a href="https://github.com/NVIDIA/skills/tree/main/skills/deepstream-dev">Documentação oficial</a></p></section>
+<section class="card"><h3>Omniverse</h3><span class="state no">Workstation/cloud</span><p>Fluxos 3D exigem infraestrutura Omniverse compatível.</p><p><a href="https://github.com/NVIDIA/skills/tree/main/skills/omniverse-usd-performance-tuning">Documentação oficial</a></p></section>
+</div>
+<h2>Fontes e catálogo</h2>
+<div class="card"><p>O catálogo oficial pode mudar. Consulte a fonte antes de instalar ou atualizar qualquer skill.</p><p><a href="https://github.com/NVIDIA/skills">NVIDIA Agent Skills</a> · <a href="https://github.com/NVIDIA/skills/blob/main/docs/index.mdx">Índice de categorias</a></p></div>
+<footer>Sem chamadas externas automáticas, sem chaves de API, sem custos e sem alterações de produção. Este painel é informativo e funciona como página estática.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "upstream": {
+    "name": "NVIDIA Agent Skills and Plugins",
+    "url": "https://github.com/NVIDIA/skills",
+    "catalog_url": "https://github.com/NVIDIA/skills/blob/main/docs/index.mdx",
+    "verified_at": "2026-12-30"
+  },
+  "integration_status": "reference_only_not_installed",
+  "policy": {
+    "mobile_first": true,
+    "android_cuda_install": false,
+    "paid_api_default": false,
+    "remote_gpu_default": false,
+    "require_explicit_user_approval_for_remote_compute": true,
+    "require_explicit_user_approval_for_costs": true,
+    "never_write_production_branch_automatically": true
+  },
+  "skills": [
+    {
+      "id": "nemo-retriever",
+      "category": "RAG / retrieval",
+      "execution": "remote_service_or_supported_agent",
+      "fit": "conditional"
+    },
+    {
+      "id": "nemo-retriever-mcp",
+      "category": "RAG / MCP",
+      "execution": "requires_MCP_host",
+      "fit": "conditional"
+    },
+    {
+      "id": "rag-blueprint",
+      "category": "RAG / blueprint",
+      "execution": "requires_supported_runtime",
+      "fit": "conditional"
+    },
+    {
+      "id": "vss-summarize-video",
+      "category": "video understanding",
+      "execution": "remote_GPU_or_supported_NVIDIA_stack",
+      "fit": "remote_only"
+    },
+    {
+      "id": "vss-search-archive",
+      "category": "video search",
+      "execution": "remote_GPU_or_supported_NVIDIA_stack",
+      "fit": "remote_only"
+    },
+    {
+      "id": "deepstream-dev",
+      "category": "video analytics",
+      "execution": "NVIDIA_edge_or_server_platform",
+      "fit": "not_android_native"
+    },
+    {
+      "id": "tao-finetune-huggingface-model",
+      "category": "model training",
+      "execution": "supported_training_environment",
+      "fit": "remote_or_external_machine"
+    },
+    {
+      "id": "modelopt-quant-recipe-search",
+      "category": "model optimization",
+      "execution": "supported_NVIDIA_runtime",
+      "fit": "conditional"
+    },
+    {
+      "id": "omniverse-usd-performance-tuning",
+      "category": "3D / Omniverse",
+      "execution": "Omniverse_workstation_or_cloud",
+      "fit": "remote_only"
+    },
+    {
+      "id": "edge-llm-*",
+      "category": "edge LLM",
+      "execution": "supported_edge_hardware",
+      "fit": "device_specific"
+    }
+  ]
+}

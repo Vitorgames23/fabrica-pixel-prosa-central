@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "mode": "advisory_only",
+  "enforcement": "No agent may execute a skill from this map automatically. Runtime, hardware, data-handling and cost checks remain mandatory.",
+  "factory_rules": {
+    "no_cross_bot_messaging": true,
+    "no_production_publish_by_chatgpt": true,
+    "production_changes_require_owner_approval": true
+  },
+  "agents": [
+    {
+      "agent": "Farelo",
+      "stage": "pauta",
+      "skills": [
+        "nemo-retriever",
+        "rag-blueprint"
+      ],
+      "purpose": "Consultar fontes e organizar evidências; fontes oficiais continuam obrigatórias.",
+      "execution": "reference_or_approved_RAG_service"
+    },
+    {
+      "agent": "Lente",
+      "stage": "cenas",
+      "skills": [
+        "vss-summarize-video",
+        "vss-search-archive",
+        "deepstream-dev"
+      ],
+      "purpose": "Análise e busca de vídeo.",
+      "execution": "remote_NVIDIA_stack_only"
+    },
+    {
+      "agent": "Tinta",
+      "stage": "roteiro",
+      "skills": [
+        "nemo-retriever",
+        "rag-blueprint"
+      ],
+      "purpose": "Recuperar fontes oficiais e evidências para alegações.",
+      "execution": "reference_or_approved_RAG_service"
+    },
+    {
+      "agent": "Eco",
+      "stage": "narracao",
+      "skills": [],
+      "purpose": "Nenhuma dependência NVIDIA prevista; preservar voz C e regras de áudio existentes.",
+      "execution": "existing_factory_runtime_only"
+    },
+    {
+      "agent": "Tesoura",
+      "stage": "montagem",
+      "skills": [
+        "vss-summarize-video"
+      ],
+      "purpose": "Análise auxiliar de mídia, sem substituir FFmpeg/QC existente.",
+      "execution": "remote_NVIDIA_stack_only"
+    },
+    {
+      "agent": "Selo",
+      "stage": "shorts",
+      "skills": [
+        "modelopt-quant-recipe-search"
+      ],
+      "purpose": "Apenas referência futura para otimização de modelos; não participa do QC editorial atual.",
+      "execution": "reference_only"
+    },
+    {
+      "agent": "Pincel",
+      "stage": "thumbnail",
+      "skills": [
+        "omniverse-usd-performance-tuning"
+      ],
+      "purpose": "Somente se houver pipeline 3D USD/Omniverse real.",
+      "execution": "remote_omniverse_only"
+    },
+    {
+      "agent": "Ronda",
+      "stage": "agenda",
+      "skills": [],
+      "purpose": "Nenhuma dependência NVIDIA prevista.",
+      "execution": "existing_factory_runtime_only"
+    }
+  ]
+}

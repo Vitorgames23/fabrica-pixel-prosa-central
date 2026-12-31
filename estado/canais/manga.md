@@ -1,7 +1,7 @@
 # Canal manga: Vitormax tv
 
 - inscritos: 10 | views: 522 | vídeos: 11
-- atualizado: 2026-12-30T14:00:11-03:00
+- atualizado: 2026-12-31T14:12:31-03:00
 
 | id | privacidade | views | data | título |
 |---|---|---|---|---|

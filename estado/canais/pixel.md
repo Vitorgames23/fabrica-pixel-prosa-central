@@ -1,16 +1,16 @@
 # Canal pixel: Vitor Gabriel
 
-- inscritos: 16 | views: 8171 | vídeos: 35
-- atualizado: 2026-12-30T14:00:09-03:00
+- inscritos: 16 | views: 8173 | vídeos: 35
+- atualizado: 2026-12-31T14:12:29-03:00
 
 | id | privacidade | views | data | título |
 |---|---|---|---|---|
-| cVKdXyn8Y3c | public | 615 | 2026-12-16 | Essa farm de algas colhe sozinha no Minecraft #Shorts |
+| cVKdXyn8Y3c | public | 616 | 2026-12-16 | Essa farm de algas colhe sozinha no Minecraft #Shorts |
 | Ow_yj_UKvsY | public | 10 | 2026-12-13 | O bot achou a saída em 52 passos? / Labirinto Neon |
 | YRk4wy7MUJo | public | 16 | 2026-12-13 | Dá pra mirar o quique só com a raquete? / Quebra-Luz |
 | snZVEYaRXAg | public | 425 | 2026-12-11 | A calcita ganhou vida no Minecraft / Deep Freeze #Shorts |
 | 60dVd3A8ZpU | public | 1114 | 2026-12-10 | O gelo que quebra debaixo de você no Minecraft |
-| aWgf7tdlS-s | public | 110 | 2026-12-10 | 1 balde, 80 espaços de plantio: a farm mais simples do Minecraft |
+| aWgf7tdlS-s | public | 111 | 2026-12-10 | 1 balde, 80 espaços de plantio: a farm mais simples do Minecraft |
 | K0sm2VqHHQA | public | 1162 | 2026-12-08 | O chão é uma armadilha no Minecraft 🧊 / Deep Freeze #Shorts |
 | 7NMnGAaDdPg | public | 51 | 2026-12-08 | IA JOGA o dinossauro do Chrome (recorde 4400) #shorts |
 | sOQUCIPKK7g | public | 220 | 2026-12-06 | IA JOGA o dinossauro do Chrome (recorde 8300) #shorts |

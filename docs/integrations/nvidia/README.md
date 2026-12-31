@@ -27,3 +27,9 @@ O orquestrador pode selecionar skills por metadados, mas não deve alegar que ex
 
 ## Política de alterações
 Esta integração foi preparada em branch isolada. Não fazer merge, deploy, alteração de canal, treinamento remoto, instalação ou gasto sem autorização explícita.
+
+
+## Painel para celular
+Abra [mobile.html](./mobile.html) no navegador para consultar a matriz de compatibilidade e os links oficiais das skills NVIDIA. É uma página estática, sem login, sem chamadas automáticas e sem execução de modelos.
+
+O mapa consultivo dos oito agentes está em [agent-skill-map.json](./agent-skill-map.json). Ele não autoriza execução automática nem comunicação entre bots.

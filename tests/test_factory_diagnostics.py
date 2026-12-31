@@ -7,20 +7,23 @@ BRT=timezone(timedelta(hours=-3))
 class DiagnosticsTests(unittest.TestCase):
     def test_missing_is_unknown(self):
         self.assertEqual(classify_box(None)["state"], "UNKNOWN")
+    def test_date_only_is_not_a_heartbeat(self):
+        now=datetime(2026,12,30,12,0,tzinfo=BRT)
+        self.assertEqual(classify_box({"data":"2026-12-30"},now)["state"],"UNKNOWN")
     def test_stale_is_not_fresh(self):
         now=datetime(2026,12,30,12,0,tzinfo=BRT)
         d=(now-timedelta(minutes=16)).isoformat()
-        self.assertEqual(classify_box({"data":d},now)["state"],"STALE")
+        self.assertEqual(classify_box({"quando":d},now)["state"],"STALE")
     def test_fresh_with_timezone(self):
         now=datetime(2026,12,30,12,0,tzinfo=BRT)
         d=(now-timedelta(minutes=5)).isoformat()
-        self.assertEqual(classify_box({"data":d},now)["state"],"FRESH")
+        self.assertEqual(classify_box({"quando":d},now)["state"],"FRESH")
     def test_naive_timestamp_is_unknown(self):
-        self.assertEqual(classify_box({"data":"2026-12-30T12:00:00"})["state"],"UNKNOWN")
+        self.assertEqual(classify_box({"quando":"2026-12-30T12:00:00"})["state"],"UNKNOWN")
     def test_future_timestamp_is_unknown(self):
         now=datetime(2026,12,30,12,0,tzinfo=BRT)
         d=(now+timedelta(minutes=10)).isoformat()
-        self.assertEqual(classify_box({"data":d},now)["state"],"UNKNOWN")
+        self.assertEqual(classify_box({"quando":d},now)["state"],"UNKNOWN")
     def test_reports_no_mutation(self):
         with tempfile.TemporaryDirectory() as t:
             root=Path(t)

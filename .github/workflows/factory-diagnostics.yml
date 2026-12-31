@@ -1,0 +1,29 @@
+name: Factory operational diagnostics
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/diagnostico-operacional-multiagente-20261230]
+    paths:
+      - '.github/scripts/factory_diagnostics.py'
+      - 'tests/test_factory_diagnostics.py'
+      - '.github/workflows/factory-diagnostics.yml'
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Diagnóstico sem segredos e sem alterar produção
+        run: |
+          python3 -m unittest discover -s tests -p 'test_factory_diagnostics.py' -v
+          python3 .github/scripts/factory_diagnostics.py --json /tmp/factory-diagnostics.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: factory-diagnostics-${{ github.run_id }}
+          path: /tmp/factory-diagnostics.json
+          retention-days: 7
